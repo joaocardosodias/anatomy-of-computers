@@ -1,0 +1,220 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 01 · Códigos &amp; Bits</div>
+  <h1 className="masthead-title masthead-title--chapter">Códigos, Sinais e o <span className="accent-word">Bit</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Imagine duas pessoas tentando conversar entre janelas opostas de uma rua
+      escura, longe demais para se ouvirem. Com uma lanterna em mãos, a
+      primeira ideia costuma ser desenhar as letras no ar usando o feixe de luz
+      — mas isso falha já na segunda palavra, porque o traço some rápido, letras
+      como <code>B</code> e <code>D</code> ficam indistinguíveis e o braço logo
+      cansa. Para vencer a distância, é preciso abandonar o desenho das letras e
+      combinar antes uma regra simples: um lampejo curto significa uma coisa, um
+      lampejo longo significa outra. Esse acordo compartilhado é um{" "}
+      <strong>código</strong>, capaz de transformar ideias em sinais enxutos o
+      bastante para atravessar o escuro sem ambiguidade.
+    </DropCapParagraph>
+
+    <SectionHeading number="01" title="Conversar à distância: da lanterna ao telégrafo" />
+
+    Na década de 1830, esse mesmo dilema saiu das janelas e virou um desafio
+    concreto de engenharia. Antes do telégrafo elétrico, nenhuma notícia corria
+    mais rápido que um cavalo, um trem ou um navio, e uma mensagem podia levar
+    semanas para cruzar um país. Quando os primeiros fios de cobre ligaram duas
+    cidades, a eletricidade resolveu a pressa, mas impôs um limite severo: o fio
+    ainda não transportava a voz humana. Na ponta transmissora, tudo o que o
+    operador podia decidir era por quanto tempo mantinha o circuito fechado —
+    produzindo apenas um toque curto, o <strong>ponto</strong> (<code>·</code>),
+    ou um toque mais demorado, o <strong>traço</strong> (<code>—</code>).
+
+    Com apenas esses dois pulsos disponíveis, <strong>Samuel Morse e Alfred Vail</strong>{" "}
+    montaram, entre 1838 e 1844, um alfabeto feito para caber no fio e manter a
+    transmissão rápida. Como algumas letras surgem com muito mais frequência em
+    um texto do que outras, eles descartaram a ideia de dar o mesmo comprimento
+    a todas. Assim, <code>E</code> e <code>T</code> ficaram com os sinais mais
+    curtos possíveis — um único ponto (<code>·</code>) e um único traço (
+    <code>—</code>) —, enquanto letras raras como <code>Q</code> (
+    <code>— — · —</code>) e <code>Z</code> (<code>— — · ·</code>) receberam
+    sequências de quatro pulsos.
+
+    Limitar o alfabeto a combinações de um a quatro pulsos foi o que garantiu
+    agilidade ao telégrafo — mas também desperta uma pergunta direta sobre o
+    tamanho desse espaço: quantas letras diferentes cabem quando temos apenas
+    ponto e traço para combinar?
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="02" title="A árvore de escolhas e o papel da pausa" />
+
+    A resposta aparece com nitidez quando montamos as combinações passo a passo.
+    Com apenas <strong>1 pulso</strong>, há só duas opções: <code>·</code> ou{" "}
+    <code>—</code>. Ao acrescentar um <strong>2º pulso</strong>, cada opção
+    anterior se abre em dois novos caminhos — quem começou com <code>·</code>{" "}
+    vira <code>· ·</code> ou <code>· —</code>, e quem começou com{" "}
+    <code>—</code> vira <code>— ·</code> ou <code>— —</code> —, elevando o total
+    para quatro possibilidades. O <strong>3º pulso</strong> dobra esses quatro
+    caminhos para oito, e o <strong>4º pulso</strong> dobra os oito para
+    dezesseis.
+
+    Esse desdobramento em dois ramos a cada etapa forma uma{" "}
+    <strong>árvore binária</strong>. Somando todos os níveis usados pelo Morse,
+    chegamos a <code>2 + 4 + 8 + 16 = 30</code> posições distintas — espaço de
+    sobra para as 26 letras do alfabeto, com quatro combinações livres no último
+    nível (<code>· · — —</code>, <code>· — · —</code>, <code>— — — ·</code> e{" "}
+    <code>— — — —</code>). A estrutura também facilitava a leitura em tempo
+    real: bastava partir do topo e descer para a esquerda a cada ponto ou para a
+    direita a cada traço.
+
+    <AcademicTable
+      headers={["Tamanho", "Novos padrões", "Total acumulado", "Exemplos"]}
+      rows={[
+        ["1 pulso", <code key="n1">2¹ = 2</code>, "2", "E (·), T (—)"],
+        ["2 pulsos", <code key="n2">2² = 4</code>, "6", "I, A, N, M"],
+        ["3 pulsos", <code key="n3">2³ = 8</code>, "14", "S, U, R, W, D, K, G, O"],
+        ["4 pulsos", <code key="n4">2⁴ = 16</code>, "30", "H, V, F, L, P, J, B, X..."],
+      ]}
+      caption="Tabela 1.1 — Cada pulso adicional dobra o número de combinações no código Morse."
+    />
+
+    A árvore da Figura 1.1 abaixo reúne os quatro níveis inteiros — clique em
+    qualquer nó ou envie pulsos para acompanhar a descida. Só existe um custo
+    oculto nessa economia de tamanhos variáveis: sem um breve silêncio entre uma
+    letra e outra, quem ouvisse <code>· —</code> não saberia se recebeu um{" "}
+    <code>A</code> ou as letras <code>E</code> e <code>T</code> em sequência. É
+    a <strong>pausa</strong> que separa letras e palavras no fio — um apoio no
+    tempo que desmorona no instante em que a mensagem precisa pousar imóvel
+    sobre uma folha de papel.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MorseTreeDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="03" title="Do tempo para o papel: Barbier e Braille" />
+
+    No telégrafo, a pausa resolve tudo porque o som corre no tempo, um sinal
+    atrás do outro. Quando o texto precisa ficar gravado em uma página parada,
+    essa muleta desaparece: o dedo que desliza pelo papel não consegue medir
+    quanto tempo durou um ponto nem esperar por intervalos no ar. Para o tato
+    reconhecer uma letra de imediato, ela precisa ocupar uma área fixa que caiba
+    inteira sob a ponta de um único dedo.
+
+    Compare, por exemplo, a palavra <strong>SOL</strong> nos dois mundos. Em
+    Morse, ela vira uma fita desigual que só faz sentido com pausas bem
+    marcadas: <code>· · ·</code> para <code>S</code>, <code>— — —</code> para{" "}
+    <code>O</code> e <code>· — · ·</code> para <code>L</code> — três pulsos,
+    depois três traços longos, depois quatro sinais misturados. No papel tátil,
+    cada letra ganha a exata mesma moldura de seis pontos: <code>⠎</code> (
+    <code>S</code>), <code>⠕</code> (<code>O</code>) e <code>⠇</code> (
+    <code>L</code>). O olho ou o dedo já sabem onde uma termina e a outra
+    começa, sem depender de silêncio nenhum.
+
+    A pista para chegar a essa grade nasceu no exército francês, onde o capitão
+    Charles Barbier criou uma escrita noturna com 12 pontos em relevo para que
+    soldados lessem ordens no escuro. A grade de Barbier era engenhosa, mas alta
+    demais para caber sob uma única polpa digital e codificava sons da fala em
+    vez das letras do alfabeto. Em 1824, em Paris, o jovem{" "}
+    <strong>Louis Braille</strong> — então com 15 anos — reduziu a matriz pela
+    metade e fixou a célula de <strong>6 pontos</strong> em duas colunas de
+    três.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="04" title="64 padrões e o código de escape" />
+
+    Como cada um dos seis pontos da célula só admite dois estados —{" "}
+    <strong>liso</strong> ou <strong>em relevo</strong> —, a mesma regra de
+    duplicação do Morse retorna aqui, agora distribuída no espaço em vez do
+    tempo. Seis escolhas independentes geram exatamente{" "}
+    <code>2 × 2 × 2 × 2 × 2 × 2 = 2⁶ = 64</code> padrões distintos, todos com a
+    mesma largura e altura. Não existe ambiguidade entre fronteiras nem
+    necessidade de pausa para saber onde acaba uma letra.
+
+    Sessenta e quatro molduras, porém, esbarram depressa no tamanho real da
+    escrita. Uma língua precisa abrigar minúsculas, maiúsculas, algarismos e
+    pontuação, e somar tudo isso em uma célula fixa parece impossível. A saída
+    de Braille não foi alargar a grade — o que devolveria o problema de Barbier
+    —, mas inventar o <strong>código de escape</strong>: o padrão dos pontos 3,
+    4, 5 e 6 (<code>⠼</code>) funciona como um aviso silencioso dizendo que as
+    células seguintes devem ser lidas como números.
+
+    Graças a esse sinal especial, os mesmos dez relevos que representam{" "}
+    <code>A</code> até <code>J</code> passam a valer como os algarismos de{" "}
+    <code>1</code> a <code>9</code> e <code>0</code>, sem gastar um único
+    ponto a mais na folha. É o contexto, e não o desenho isolado, que decide o
+    significado. Na Figura 1.2 abaixo, clique nos seis pontos da célula e
+    alterne o modo entre <em>Letras</em> e <em>Números</em> para sentir na mão
+    como o mesmo padrão de 6 bits muda de leitura.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <BrailleCellDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="05" title="O elo comum: o nascimento do bit e do byte" />
+
+    Lanterna acesa ou apagada, telégrafo com ponto ou traço, papel Braille liso
+    ou em relevo: o meio físico muda por inteiro a cada invenção, mas a peça
+    mínima que sustenta todas elas é rigorosamente a mesma — uma{" "}
+    <strong>escolha entre dois estados bem distintos</strong>. Escolher apenas
+    dois extremos não é economia mesquinha, e sim segurança: é muito mais fácil
+    distinguir luz acesa de apagada do que dez níveis de brilho, assim como o
+    dedo reconhece na hora um relevo contra o papel liso, mas erraria diante de
+    dez alturas diferentes. A eletricidade que move os computadores dos próximos
+    capítulos obedece exatamente a essa mesma lógica.
+
+    Na década de 1940, o estatístico John Tukey comprimiu a expressão{" "}
+    <em>binary digit</em> e cunhou o nome <strong>bit</strong> para essa unidade
+    elementar, quase sempre escrita como <code>0</code> e <code>1</code>. Em
+    1948, Claude Shannon formalizou o bit como medida matemática da informação,
+    selando a lei que apareceu no Morse e no Braille: cada novo bit dobra o
+    total de combinações disponíveis.
+
+    Quando os computadores da década de 1960 começaram a lidar com textos
+    misturando maiúsculas, minúsculas, números e símbolos de controle, os 64
+    padrões de 6 bits ficaram apertados e exigiam trocas constantes de modo. A
+    indústria adotou então um bloco de <strong>8 bits</strong> chamado{" "}
+    <strong>byte</strong>, capaz de representar <code>2⁸ = 256</code> padrões
+    diferentes sem precisar alternar o contexto a todo instante.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <ProcessFlow
+      nodes={[
+        { label: "Sinal físico" },
+        { label: "2 estados" },
+        { label: "Bit", highlight: true },
+        { label: "Byte (8 bits)" },
+      ]}
+      caption="Do sinal físico ao byte: cada camada organiza a mesma escolha binária."
+    />
+
+    <RuleBand label="REGRA">
+      Cada bit independente dobra o total de combinações possíveis: com n bits
+      existem exatamente 2ⁿ padrões distintos.
+    </RuleBand>
+
+    De uma lanterna na janela até o byte de oito bits, atravessamos séculos de
+    invenções usando a mesma ideia central: combinar escolhas simples de sim ou
+    não para construir alfabetos inteiros. Agora que sabemos como símbolos cabem
+    em sequências de <code>0</code> e <code>1</code>, o próximo passo — no
+    Capítulo 02 — é descobrir como esses dois dígitos sozinhos também bastam para
+    contar e escrever qualquer número.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. — Code: The Hidden Language of Computer Hardware and Software (Capítulos 1, 2, 3 e 9).",
+    "Shannon, C. E. (1948) — A Mathematical Theory of Communication (definição formal da informação em bits).",
+  ]}
+/>
