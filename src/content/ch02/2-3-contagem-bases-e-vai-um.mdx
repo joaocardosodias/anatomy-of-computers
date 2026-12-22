@@ -1,0 +1,377 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.3</div>
+  <h1 className="masthead-title masthead-title--chapter">Bases 10, 8 e <span className="accent-word">2</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      A estrutura posicional que acabamos de estudar não depende da quantidade
+      específica de símbolos que usamos no cotidiano. O sistema decimal emprega
+      dez algarismos (<code>0</code> a <code>9</code>) e multiplica o peso de
+      cada coluna por <code>10</code>, uma escolha histórica e anatômica ligada
+      ao hábito de contar nos dedos das duas mãos. Não há nenhuma obrigação
+      matemática para que o número dez seja o único ponto de troca de coluna.
+    </DropCapParagraph>
+
+    Ao longo da história, diferentes civilizações adotaram outras bases de
+    agrupamento com plena consistência. A Babilônia, como vimos, trabalhou com a
+    base <code>60</code>; povos da América Central, como os maias, construíram
+    um sistema posicional de base <code>20</code> (ainda ecoado em línguas
+    europeias como o francês <em>quatre-vingts</em>, literalmente "quatro
+    vintes", para <code>80</code>); e o comércio tradicional conservou vestígios
+    da base <code>12</code> nas dúzias e na divisão do dia. O mesmo mecanismo
+    posicional funciona igualmente bem para qualquer número inteiro{" "}
+    <code>b</code> maior que <code>1</code>.
+
+    Repare em uma consequência elegante dessa definição: em nenhuma base{" "}
+    <code>b</code> existe um dígito único para o próprio número <code>b</code>.
+    Ele é sempre escrito como <code>10</code> (uma unidade na segunda coluna e
+    zero na primeira). Por isso, para evitar ambiguidades quando misturamos
+    bases na mesma página, acrescentamos um índice subscrito: <code>10₁₀</code>{" "}
+    vale dez, <code>10₈</code> vale oito e <code>10₂</code> vale dois. Do mesmo
+    modo, <code>100₁₀</code> representa cem, <code>100₈</code> representa{" "}
+    <code>64</code> e <code>100₂</code> representa apenas <code>4</code>.
+
+    <RuleBand label="REGRA">
+      Em qualquer base <code>b</code>, a sequência <code>10</code> escrita nessa
+      base representa sempre o valor da própria base <code>b</code>. O maior
+      dígito individual disponível é <code>b − 1</code>.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="2.3.1" title="A mesma regra para qualquer base" />
+
+    Em uma base inteira <code>b</code> qualquer, dispomos de exatamente{" "}
+    <code>b</code> dígitos distintos, indo de <code>0</code> até{" "}
+    <code>b − 1</code>. Se um número é escrito com os dígitos{" "}
+    <code>dₙ ... d₁ d₀</code>, o seu valor numérico total é dado sempre pelo
+    mesmo polinômio:
+
+    <ProofPlate
+      title="POLINÔMIO GERAL DA BASE b"
+      subtitle="A mesma regra posicional vale para todo inteiro b > 1."
+      steps={[
+        {
+          note: "Definição do valor numérico",
+          math: (
+            <>
+              <em>V</em> = ∑ <em>d</em><sub><em>i</em></sub> ·{" "}
+              <strong style={{ color: "#1b4f9c" }}><em>b</em></strong><sup><em>i</em></sup> ={" "}
+              <em>d</em><sub><em>n</em></sub>·<em>b</em><sup><em>n</em></sup> + … +{" "}
+              <em>d</em><sub>2</sub>·<em>b</em><sup>2</sup> +{" "}
+              <em>d</em><sub>1</sub>·<em>b</em><sup>1</sup> +{" "}
+              <em>d</em><sub>0</sub>·<em>b</em><sup>0</sup>
+            </>
+          ),
+        },
+        {
+          note: "Restrição dos dígitos permitidos",
+          math: (
+            <>
+              0 ≤ <em>d</em><sub><em>i</em></sub> ≤ <em>b</em> − 1
+            </>
+          ),
+        },
+        {
+          note: "Base 10 (decimal)",
+          math: (
+            <>
+              Dígitos <code>0..9</code> · pesos: <code>1, 10, 100, 1.000, …</code>
+            </>
+          ),
+        },
+        {
+          note: "Base 8 (octal)",
+          math: (
+            <>
+              Dígitos <code>0..7</code> · pesos: <code>1, 8, 64, 512, …</code>
+            </>
+          ),
+        },
+        {
+          note: "Base 2 (binário)",
+          math: (
+            <>
+              Dígitos <code>0, 1</code> · pesos: <code>1, 2, 4, 8, 16, 32, 64, …</code>
+            </>
+          ),
+        },
+      ]}
+    />
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Decimal", "Octal", "Binário", "Marco de contagem"]}
+    rows={[
+      ["0", "0", <code key="b0">00000</code>, "Início em todas as bases"],
+      ["1", "1", <code key="b1">00001</code>, "Último dígito binário"],
+      ["2", "2", <code key="b2">00010</code>, "Primeiro vai-um em binário"],
+      ["3", "3", <code key="b3">00011</code>, "Dois dígitos binários no limite"],
+      ["4", "4", <code key="b4">00100</code>, "Cascata de dois vai-uns em binário"],
+      ["7", "7", <code key="b7">00111</code>, "Último dígito octal"],
+      ["8", "10", <code key="b8">01000</code>, "Vai-um em octal e em binário"],
+      ["9", "11", <code key="b9">01001</code>, "Último dígito decimal"],
+      ["10", "12", <code key="b10">01010</code>, "Primeiro vai-um em decimal"],
+      ["15", "17", <code key="b15">01111</code>, "Quatro dígitos binários no limite"],
+      ["16", "20", <code key="b16">10000</code>, "Vai-um em octal e cascata de quatro em binário"],
+    ]}
+    caption="Tabela 2.3: A mesma contagem em base 10, base 8 e base 2 mostra o exato momento de cada vai-um."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <PositionalCounterDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Na figura interativa acima, os três contadores avançam juntos sobre a mesma
+  quantidade física de pontos. Repare que a coleção de pontos nunca muda de
+  natureza; apenas o momento em que cada coluna esgota os seus símbolos e
+  dispara um vai-um varia conforme o tamanho da base. <strong>Pergunta:</strong>{" "}
+  quando a contagem está em <code>15</code>, quais dígitos mudam ao avançar para{" "}
+  <code>16</code> em cada base, e quais bases sofrem vai-um nesse passo?
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.3.2" title="Odômetros e o vai-um em cascata" />
+
+    A imagem mais fiel para entender a contagem posicional é o odômetro mecânico
+    de um automóvel, composto por várias rodas numeradas lado a lado. Em uma
+    base <code>b</code>, cada roda traz impressos apenas os dígitos de{" "}
+    <code>0</code> a <code>b − 1</code>. Ao somar <code>1</code>, gira-se a roda
+    da extrema direita um dente adiante. Enquanto houver um símbolo maior na
+    mesma roda, as demais permanecem paradas.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Quando a roda já está no seu maior dígito e recebe mais um pulso, ela dá a
+    volta completa até <code>0</code> e, por meio de um pequeno dente metálico,
+    empurra a roda vizinha à esquerda uma posição adiante. É o{" "}
+    <strong>vai-um</strong>. Se a vizinha também já estiver no limite, ela
+    também zera e empurra a próxima roda à esquerda, gerando um{" "}
+    <strong>vai-um em cascata</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CASCATAS DE VAI-UM COMPARADAS"
+    rows={[
+      {
+        step: "Base 10",
+        expr: "9 → 10 (limite = 9; 1 coluna zera)",
+        result: "vai 1 p/ 10¹",
+      },
+      {
+        step: "99 + 1",
+        expr: "unidades: 9→0 (vai 1); dezenas: 9→0 (vai 1)",
+        result: "100₁₀",
+        highlight: true,
+      },
+      {
+        step: "Base 8",
+        expr: "7₈ → 10₈ (limite = 7; 1 coluna zera)",
+        result: "vai 1 p/ 8¹",
+      },
+      {
+        step: "77₈ + 1",
+        expr: "unidades: 7→0 (vai 1); coluna 8¹: 7→0 (vai 1)",
+        result: "100₈ (64₁₀)",
+        highlight: true,
+      },
+      {
+        step: "Base 2",
+        expr: "1₂ → 10₂ (limite = 1; 1 coluna zera)",
+        result: "vai 1 p/ 2¹",
+      },
+      {
+        step: "01111₂ + 1",
+        expr: "col 2⁰..2³: 1→0 (vai 1 em cascata); col 2⁴: 0→1",
+        result: "10000₂ (16₁₀)",
+        highlight: true,
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Quanto menor a base, menos símbolos cabem em cada roda e mais cedo as
+    cascatas acontecem. Em decimal, dez passos separam um vai-um do seguinte; em
+    binário, com apenas dois símbolos (<code>0</code> e <code>1</code>, ligados
+    aos dois estados físicos fáceis de distinguir que examinamos no Capítulo 1),
+    uma coluna se esgota a cada dois passos.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="2.3.3" title="Avaliando números em octal e binário" />
+
+    Sempre que quisermos descobrir quanto vale em decimal um número escrito em
+    outra base, basta aplicar o polinômio geral coluna por coluna: multiplicamos
+    cada dígito pelo peso correspondente à sua posição e somamos os termos
+    obtidos. Abaixo estão quatro avaliações resolvidas passo a passo em octal e
+    em binário.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="EXEMPLOS POLINOMIAIS RESOLVIDOS"
+    rows={[
+      {
+        step: "1) 111₈",
+        expr: (
+          <>
+            1×8<sup>2</sup> + 1×8<sup>1</sup> + 1×8<sup>0</sup> = 64 + 8 + 1
+          </>
+        ),
+        result: "73₁₀",
+        highlight: true,
+      },
+      {
+        step: "2) 347₈",
+        expr: (
+          <>
+            3×8<sup>2</sup> + 4×8<sup>1</sup> + 7×8<sup>0</sup> = 192 + 32 + 7
+          </>
+        ),
+        result: "231₁₀",
+      },
+      {
+        step: "3) 10110₂",
+        expr: (
+          <>
+            1×2<sup>4</sup> + 0×2<sup>3</sup> + 1×2<sup>2</sup> + 1×2<sup>1</sup> + 0×2<sup>0</sup> = 16 + 4 + 2
+          </>
+        ),
+        result: "22₁₀",
+      },
+      {
+        step: "4) 01001001₂",
+        expr: (
+          <>
+            1×2<sup>6</sup> + 1×2<sup>3</sup> + 1×2<sup>0</sup> = 64 + 8 + 1
+          </>
+        ),
+        result: "73₁₀",
+        highlight: true,
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Repare na coincidência instrutiva entre o primeiro e o quarto exemplos: tanto{" "}
+    <code>111₈</code> quanto <code>01001001₂</code> correspondem exatamente ao
+    valor decimal <code>73₁₀</code>. Isso não é acaso. Se separarmos os nove
+    dígitos de <code>001001001₂</code> (acrescentando um zero à esquerda, que
+    não altera o valor) em três blocos de três dígitos binários, obtemos{" "}
+    <code>001</code>, <code>001</code> e <code>001</code>. Como cada trio vale
+    exatamente <code>1</code> em octal, a leitura direta produz{" "}
+    <code>111₈</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="2.3.4" title="Por que a base 8 entrou na computação" />
+
+    Pode parecer estranho dar tanta atenção à base 8, já que quase ninguém conta
+    objetos de oito em oito no dia a dia. A justificativa não está na anatomia
+    humana, mas na relação exata entre dois e oito: <code>8 = 2³</code>. Por
+    causa dessa potência inteira, cada dígito octal resume exatamente um grupo
+    de <strong>três dígitos binários</strong> (três <em>bits</em>), sem sobras
+    e sem exigir nenhuma divisão por dez.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Essa propriedade tornou a base 8 extremamente prática nos computadores das
+    décadas de 1960 e 1970, quando muitos projetos organizavam seus valores
+    internos em tamanhos múltiplos de três. O célebre PDP-8 trabalhava com grupos
+    de <code>12</code> bits, que cabiam com precisão em exatamente{" "}
+    <code>4</code> dígitos octais. Máquinas de porte maior, com grupos de{" "}
+    <code>24</code> bits (<code>8</code> dígitos octais) ou de <code>36</code>{" "}
+    bits como o PDP-10 (<code>12</code> dígitos octais), exibiam seus painéis
+    frontais com chaves agrupadas de três em três. Ler e digitar valores em
+    octal poupava os operadores de transcrever longas sequências de zeros e uns
+    propensas a erros de cópia.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Mesmo depois que a indústria passou a preferir agrupamentos múltiplos de
+    quatro bits (como os blocos de oito bits que estudaremos adiante), a base 8
+    permaneceu viva em um dos cantos mais conhecidos dos sistemas do tipo Unix.
+    As permissões clássicas de arquivos são escritas em notação octal, como{" "}
+    <code>0755</code> ou <code>0644</code>, porque cada dígito controla um
+    conjunto de três autorizações independentes: leitura (<code>r</code>, peso{" "}
+    <code>4</code>), escrita (<code>w</code>, peso <code>2</code>) e execução (
+    <code>x</code>, peso <code>1</code>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="PERMISSÕES UNIX EM OCTAL E BINÁRIO"
+    rows={[
+      {
+        step: "Pesos",
+        expr: "r = 4  |  w = 2  |  x = 1",
+        result: "trio (3 bits)",
+      },
+      {
+        step: "0755 · dono",
+        expr: "7 = 4 + 2 + 1 → 111₂",
+        result: "rwx",
+        highlight: true,
+      },
+      {
+        step: "0755 · grupo",
+        expr: "5 = 4 + 0 + 1 → 101₂",
+        result: "r-x",
+      },
+      {
+        step: "0755 · outros",
+        expr: "5 = 4 + 0 + 1 → 101₂",
+        result: "r-x",
+      },
+      {
+        step: "0644 · dono",
+        expr: "6 = 4 + 2 + 0 → 110₂",
+        result: "rw-",
+        highlight: true,
+      },
+      {
+        step: "0644 · grupo",
+        expr: "4 = 4 + 0 + 0 → 100₂",
+        result: "r--",
+      },
+      {
+        step: "0644 · outros",
+        expr: "4 = 4 + 0 + 0 → 100₂",
+        result: "r--",
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Com essa ponte direta entre base 10, base 8 e base 2, concluímos o alicerce
+  da representação numérica posicional. Na próxima seção, vamos usar o mesmo
+  princípio de potências de dois para converter números entre decimal e
+  binário e entender como as máquinas agrupam esses dígitos em escalas cada
+  vez maiores.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), caps. 7–8: contagem em bases 10, 8 e 2 e o mecanismo do vai-um.",
+    "Knuth, D. E. The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3ª ed. (Addison-Wesley, 1997), seção 4.1: representação polinomial geral em base b e uso histórico da base 8.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits & Gates to C & Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 2: bases posicionais e avaliação polinomial.",
+  ]}
+/>

@@ -1,0 +1,363 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.5</div>
+  <h1 className="masthead-title masthead-title--chapter">Conversões e inteiros <span className="accent-word">sem sinal</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      As quatro expressões que percorreram este capítulo (<code>73</code> em
+      decimal, <code>0o111</code> em octal, <code>0b01001001</code> em binário e{" "}
+      <code>0x49</code> em hexadecimal) designam exatamente a mesma quantidade.
+      O que muda de uma forma para outra não é o número em si, mas o tamanho da
+      base escolhida para agrupar os pesos posicionais. Saber transitar entre
+      essas notações com segurança permite conferir resultados por caminhos
+      independentes e ler dados diretamente na forma mais conveniente para cada
+      tarefa.
+    </DropCapParagraph>
+
+    O caminho mais imediato é partir do <strong>binário para o decimal</strong>,
+    pois basta aplicar a própria definição de sistema posicional: somam-se as
+    potências de 2 correspondentes às colunas ocupadas por <code>1</code>. Em{" "}
+    <code>01001001₂</code>, apenas os bits <code>b₆</code>, <code>b₃</code> e{" "}
+    <code>b₀</code> estão ligados; a soma dos pesos é{" "}
+    <code>2⁶ + 2³ + 2⁰ = 64 + 8 + 1 = 73</code>. Em <code>11010101₂</code>,
+    somamos <code>128 + 64 + 16 + 4 + 1 = 213</code>.
+
+    O sentido inverso (<strong>decimal para binário</strong>) exige descobrir
+    quais potências de 2 se combinam para formar o valor desejado. Existem dois
+    algoritmos clássicos e equivalentes para essa tarefa: a{" "}
+    <strong>subtração das maiores potências de 2</strong> e as{" "}
+    <strong>divisões sucessivas por 2</strong>. O primeiro costuma ser mais
+    intuitivo para cálculos mentais em valores pequenos; o segundo é puramente
+    mecânico, exige menos esforço de memória e funciona sem adaptação para
+    números arbitrariamente grandes.
+
+    <RuleBand label="REGRA">
+      Em qualquer base b, cada coluna à esquerda vale b vezes a coluna anterior.
+      Trocar de base altera apenas a notação, nunca a quantidade representada.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="2.5" title="Por que o primeiro resto é o bit menos significativo" />
+
+    Quem aprende o método das divisões sucessivas por 2 costuma aceitar como
+    regra prática a instrução de ler os restos <em>de baixo para cima</em>. Vale
+    entender o motivo algébrico exato dessa ordem, pois ele elimina qualquer
+    dúvida na hora de conferir um cálculo.
+
+    Qualquer inteiro não negativo <code>N</code> em binário é a soma{" "}
+    <code>bₙ₋₁·2ⁿ⁻¹ + … + b₁·2¹ + b₀·2⁰</code>. Todos os termos a partir de{" "}
+    <code>b₁·2¹</code> contêm o fator <code>2</code> e são sempre pares; apenas{" "}
+    <code>b₀·2⁰ = b₀</code> pode ser ímpar. Ao dividir <code>N</code> por{" "}
+    <code>2</code>, obtemos <code>N = 2·Q₀ + r₀</code>: o resto{" "}
+    <code>r₀</code> é exatamente o bit de paridade <code>b₀</code>.
+
+    O quociente <code>Q₀ = bₙ₋₁·2ⁿ⁻² + … + b₂·2¹ + b₁·2⁰</code> é a própria
+    sequência binária deslocada uma coluna à direita, sem <code>b₀</code>. Logo,
+    dividir <code>Q₀</code> por <code>2</code> extrai <code>b₁</code>; repetir o
+    processo extrai <code>b₂</code>, e assim por diante até o quociente zerar no
+    bit mais significativo <code>bₙ₋₁</code>.
+
+    <ProofPlate
+      title="POR QUE A DIVISÃO POR 2 EXTRAI OS BITS DA DIREITA PARA A ESQUERDA"
+      subtitle="Fatoração sucessiva do fator 2 em um inteiro de 4 bits."
+      steps={[
+        {
+          note: "Separar b₀ do resto dos termos pares",
+          math: (
+            <>
+              <em>N</em> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>2</sub>·2<sup>1</sup> + <em>b</em><sub>1</sub>) +{" "}
+              <em>b</em><sub>0</sub> = 2·<em>Q</em><sub>0</sub> + <em>r</em><sub>0</sub>
+            </>
+          ),
+        },
+        {
+          note: "Dividir Q₀ por 2 extrai b₁",
+          math: (
+            <>
+              <em>Q</em><sub>0</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>2</sub>) + <em>b</em><sub>1</sub> = 2·<em>Q</em><sub>1</sub> +{" "}
+              <em>r</em><sub>1</sub>
+            </>
+          ),
+        },
+        {
+          note: "Dividir Q₁ por 2 extrai b₂",
+          math: (
+            <>
+              <em>Q</em><sub>1</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>) +{" "}
+              <em>b</em><sub>2</sub> = 2·<em>Q</em><sub>2</sub> + <em>r</em><sub>2</sub>
+            </>
+          ),
+        },
+        {
+          note: "Última divisão zera o quociente e extrai b₃",
+          math: (
+            <>
+              <em>Q</em><sub>2</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(0) +{" "}
+              <em>b</em><sub>3</sub> → <em>r</em><sub>3</sub> = <em>b</em><sub>3</sub>
+            </>
+          ),
+        },
+      ]}
+      conclusion={
+        <>
+          Ordem de obtenção: <code>b₀, b₁, b₂, b₃</code> (menor para maior peso). Ordem de escrita:{" "}
+          <strong><code>b₃ b₂ b₁ b₀</code></strong> (de baixo para cima).
+        </>
+      }
+    />
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.5.1" title="Dois métodos aplicados a 73 e 213" />
+
+    Para converter <code>73₁₀</code> pela subtração de potências,{" "}
+    <code>64 = 2⁶</code> cabe (<code>73 − 64 = 9</code>); pulamos{" "}
+    <code>32</code> e <code>16</code>; usamos <code>8 = 2³</code> (
+    <code>9 − 8 = 1</code>); pulamos <code>4</code> e <code>2</code>; e fechamos
+    com <code>1 = 2⁰</code>. O resultado é <code>1001001₂</code> (em 8 bits,{" "}
+    <code>01001001₂ = 0x49</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para <code>213₁₀</code>, retiramos <code>128</code> (sobram{" "}
+    <code>85</code>), <code>64</code> (<code>21</code>), <code>16</code> (
+    <code>5</code>), <code>4</code> (<code>1</code>) e <code>1</code> (
+    <code>0</code>), obtendo <code>11010101₂</code> (soma ponderada:{" "}
+    <code>128 + 64 + 16 + 4 + 1 = 213</code>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="DECIMAL → BINÁRIO: 73₁₀ E 213₁₀ PELOS DOIS MÉTODOS"
+    rows={[
+      {
+        step: "73 · potências",
+        expr: "73 − 64 = 9 (2⁶); 9 − 8 = 1 (2³); 1 − 1 = 0 (2⁰)",
+        result: "1001001₂",
+        highlight: true,
+      },
+      {
+        step: "73 ÷ 2",
+        expr: "73 → 36 (r=1) → 18 (r=0) → 9 (r=0) → 4 (r=1) → 2 (r=0) → 1 (r=0) → 0 (r=1)",
+        result: "0x49",
+      },
+      {
+        step: "213 · potências",
+        expr: "213 − 128 = 85 (2⁷); −64 = 21 (2⁶); −16 = 5 (2⁴); −4 = 1 (2²); −1 = 0 (2⁰)",
+        result: "11010101₂",
+        highlight: true,
+      },
+      {
+        step: "213 ÷ 2",
+        expr: "213 → 106 (r=1) → 53 (r=0) → 26 (r=1) → 13 (r=0) → 6 (r=1) → 3 (r=0) → 1 (r=1) → 0 (r=1)",
+        result: "0xD5 · 0o325",
+      },
+    ]}
+    summary={
+      <>
+        Em 8 bits: <code>73₁₀ = 01001001₂</code> e <code>213₁₀ = 11010101₂</code> (ler restos de baixo para cima).
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.5.2" title="Decimal direto para hex e pontes via binário" />
+
+    A mesma lógica de divisões sucessivas funciona para qualquer base{" "}
+    <code>b</code>. Quando queremos ir direto de <strong>decimal para
+    hexadecimal</strong> sem passar por uma longa cadeia de divisões por 2,
+    basta dividir repetidamente por <code>16</code>, convertendo restos entre{" "}
+    <code>10</code> e <code>15</code> para as letras <code>A</code> a{" "}
+    <code>F</code> e lendo o resultado de baixo para cima.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para o número <code>2026</code>, apenas três divisões bastam para obter a
+    forma hexadecimal completa, em vez de onze divisões por 2. O mesmo método
+    resolve <code>493</code> em três passos curtos. Sempre vale conferir a
+    resposta multiplicando cada dígito pela potência de 16 da sua coluna.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="DECIMAL → HEXADECIMAL DIRETO (DIVISÕES POR 16)"
+    rows={[
+      {
+        step: "2026 ÷ 16",
+        expr: "126, resto 10 (A) · 126 ÷ 16 = 7, resto 14 (E) · 7 ÷ 16 = 0, resto 7",
+        result: "0x7EA",
+        highlight: true,
+      },
+      {
+        step: "Conferência",
+        expr: "7·256 + 14·16 + 10 = 1792 + 224 + 10",
+        result: "2026₁₀",
+      },
+      {
+        step: "493 ÷ 16",
+        expr: "30, resto 13 (D) · 30 ÷ 16 = 1, resto 14 (E) · 1 ÷ 16 = 0, resto 1",
+        result: "0x1ED",
+        highlight: true,
+      },
+      {
+        step: "Conferência",
+        expr: "1·256 + 14·16 + 13 = 256 + 224 + 13",
+        result: "493₁₀",
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Já entre <strong>binário, octal e hexadecimal</strong>, não há razão para
+  passar pela base 10. Como <code>8 = 2³</code> e <code>16 = 2⁴</code>, o
+  binário serve de ponte imediata entre octal e hexadecimal: basta expandir
+  cada dígito na sua base original para grupos de 3 ou 4 bits e reagrupá-lo na
+  outra largura, sempre partindo da direita para a esquerda e completando o
+  bloco mais à esquerda com zeros quando necessário.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CONVERSÃO DIRETA BINÁRIO ↔ OCTAL ↔ HEX"
+    rows={[
+      {
+        step: "0x7EA → bin",
+        expr: "0111 1110 1010₂  (4 bits por dígito hex)",
+        result: "12 bits",
+      },
+      {
+        step: "trios → oct",
+        expr: "011 111 101 010₂  (agrupando de 3 em 3)",
+        result: "0o3752",
+        highlight: true,
+      },
+      {
+        step: "0o325 → bin",
+        expr: "011 010 101₂  (3 bits por dígito octal)",
+        result: "9 bits",
+      },
+      {
+        step: "nibbles → hex",
+        expr: "0000 1101 0101₂  (zeros à esquerda p/ fechar 4)",
+        result: "0xD5",
+        highlight: true,
+      },
+      {
+        step: "0x1ED → bin",
+        expr: "0001 1110 1101₂  →  000 111 101 101₂",
+        result: "0o755",
+        highlight: true,
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Note que o primeiro zero de <code>000 111 101 101₂</code> em{" "}
+  <code>0x1ED</code> não altera o valor: ele apenas informa que os três bits
+  mais altos valem zero, resultando em <code>0o755</code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Largura em bits", "Total de combinações", "Intervalo sem sinal", "Intervalo hexadecimal"]}
+    rows={[
+      ["8 bits (1 byte)", <code key="c8">2⁸ = 256</code>, <code key="r8">0 a 255</code>, <code key="h8">0x00 a 0xFF</code>],
+      ["16 bits (2 bytes)", <code key="c16">2¹⁶ = 65.536</code>, <code key="r16">0 a 65.535</code>, <code key="h16">0x0000 a 0xFFFF</code>],
+      ["32 bits (4 bytes)", <code key="c32">2³² = 4.294.967.296</code>, <code key="r32">0 a 4.294.967.295</code>, <code key="h32">0x00000000 a 0xFFFFFFFF</code>],
+      ["64 bits (8 bytes)", <code key="c64">2⁶⁴ = 18.446.744.073.709.551.616</code>, <code key="r64">0 a 18.446.744.073.709.551.615</code>, <code key="h64">0x0000000000000000 a 0xFFFFFFFFFFFFFFFF</code>],
+    ]}
+    caption="Tabela 2.4: Capacidade e limites de inteiros sem sinal em larguras comuns de bits."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.5.3" title="Largura fixa, capacidade e estouro por retorno" />
+
+    No papel, um número natural pode crescer indefinidamente: basta escrever
+    mais um algarismo à esquerda. Em um sistema físico com armazenamento finito,
+    cada valor precisa caber em uma <strong>largura fixa de n bits</strong>. Se
+    esse padrão for interpretado como <strong>inteiro sem sinal</strong> (apenas
+    zero e números positivos), teremos exatamente <code>2ⁿ</code> combinações
+    distintas possíveis.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Um engano comum é esperar que o teto seja <code>2ⁿ</code>. Ele fica em{" "}
+    <code>2ⁿ − 1</code> porque o <code>0</code> ocupa a primeira das{" "}
+    <code>2ⁿ</code> posições. Em 8 bits há <code>256</code> padrões, de{" "}
+    <code>00000000₂</code> (<code>0</code>) a <code>11111111₂</code> (
+    <code>255</code>). Como mostra a Tabela 2.4, dobrar a largura de 8 para 16
+    bits eleva o total de combinações ao quadrado (de 256 para 65.536).
+
+    O que acontece quando um contador de 8 bits está no seu valor máximo,{" "}
+    <code>11111111₂</code> (<code>255</code>), e recebe a soma de{" "}
+    <code>+1</code>? O transporte propaga-se da direita para a esquerda em
+    todas as oito colunas: <code>1 + 1</code> dá zero com vai-um na coluna
+    seguinte, que por sua vez soma <code>1 + 1</code> e dá zero com vai-um, até
+    empurrar um nono bit para fora da largura disponível.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <OverflowOdometerDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Como o recipiente só comporta oito bits, os dígitos guardados voltam a ser{" "}
+    <code>00000000₂</code> (<code>0</code>). É o mesmo comportamento de um
+    hodômetro mecânico de cinco rodas ao passar de <code>99999</code> para{" "}
+    <code>00000</code>: o sexto algarismo não existe no mostrador, e a contagem
+    retorna ao início.
+
+    <SectionHeading number="2.5.4" title="O limite entre o padrão e a convenção" />
+
+    A Tabela 2.4 e o exemplo de <code>255 + 1</code> encerram o ciclo básico da
+    aritmética posicional sem sinal. Ao longo deste capítulo, partimos de um
+    princípio simples, a posição determina o peso, e verificamos que trocar de
+    base (binário, octal, decimal ou hexadecimal) reorganiza os mesmos dados sem
+    acrescentar nem perder informação.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Ainda assim, há um ponto decisivo que merece permanecer em aberto antes de
+    avançarmos. Nenhum desses limites numéricos está gravado fisicamente nos
+    próprios bits. Assim como vimos no código Braille do Capítulo 1, em que uma
+    mesma configuração de pontos em relevo pode representar uma letra ou um
+    algarismo dependendo do sinal de contexto que a precede, uma fileira de
+    zeros e uns não carrega dentro de si o seu significado.
+
+    O byte <code>0x49</code> (<code>01001001₂</code>) vale <code>73</code>{" "}
+    apenas porque combinamos lê-lo sob a <strong>convenção de interpretação</strong>{" "}
+    dos inteiros sem sinal. Esse acordo é suficiente para contar objetos, medir
+    tamanhos ou indexar posições a partir de zero, mas não diz nada sobre como
+    representar dívidas e temperaturas negativas, valores com casas fracionárias
+    ou os caracteres de uma frase escrita.
+
+    Nos capítulos seguintes, os mesmos bits receberão novas convenções para
+    números negativos, valores fracionários, texto, imagem e som. Separar a
+    representação física do acordo de leitura é a ideia central da Parte I.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), caps. 7–9: contagem em bases 10, 8, 2 e 16 e agrupamento em nibbles.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits and Gates to C and Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 2: conversão entre bases e inteiros sem sinal em largura fixa.",
+    "Knuth, D. E. The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3ª ed. (Addison-Wesley, 1997), seção 4.4 (Radix Conversion): algoritmos de conversão entre bases.",
+  ]}
+/>

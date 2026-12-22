@@ -1,0 +1,263 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 1 · Seção 1.4</div>
+  <h1 className="masthead-title masthead-title--chapter">Braille e indicadores de <span className="accent-word">modo</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      A solução adotada no telégrafo funciona de maneira notável enquanto o
+      sinal percorre o tempo. O ouvido humano distingue com facilidade um pulso
+      curto de um pulso longo, e reconhece o silêncio breve que separa duas
+      letras sucessivas. O problema muda de natureza quando desejamos gravar um
+      texto permanente em uma folha de papel destinada à leitura pelo tato. Sob
+      a ponta do dedo não existe duração sonora nem intervalo de espera: todos
+      os sinais coexistem lado a lado no espaço. Se cada letra ocupasse uma
+      extensão diferente, o leitor precisaria contar espaços vazios irregulares
+      para descobrir onde um símbolo termina e o seguinte começa, perdendo a
+      fluidez indispensável à leitura contínua.
+    </DropCapParagraph>
+
+    Compare a palavra <strong>SOL</strong> nos dois meios. No telégrafo, em
+    Morse, cada letra tem uma duração própria e exige pausas no tempo para não
+    misturar fronteiras: <code>·</code> <code>·</code> <code>·</code> (<code>S</code>),{" "}
+    <code>—</code> <code>—</code> <code>—</code> (<code>O</code>) e{" "}
+    <code>·</code> <code>—</code> <code>·</code> <code>·</code> (<code>L</code>).
+    A letra <code>S</code> gasta cinco unidades de tempo com seus intervalos
+    internos, a letra <code>O</code> gasta onze e a letra <code>L</code> gasta
+    nove. No papel tátil, todas as letras cabem em exatamente a mesma moldura
+    retangular, dispostas em ritmo regular: <code>⠎</code> (<code>S</code>),{" "}
+    <code>⠕</code> (<code>O</code>) e <code>⠇</code> (<code>L</code>). Como a
+    largura da célula nunca varia, a própria grade geométrica informa onde um
+    caractere acaba e o próximo começa. O problema dos prefixos desaparece sem
+    que seja preciso inserir pausas especiais entre as letras.
+
+    Essa solução espacial nasceu da adaptação de uma invenção militar criada na
+    França no início do século XIX. O capitão de artilharia{" "}
+    <strong>Charles Barbier de la Serre</strong> concebeu uma escrita em relevo
+    chamada <em>écriture nocturne</em> (escrita noturna), destinada aos
+    oficiais do exército de Napoleão. A necessidade era prática: no campo de
+    batalha, acender uma lanterna para ler uma ordem à noite revelava a posição
+    da tropa ao inimigo. Barbier imaginou um sistema de pontos perfurados em
+    cartolina espessa que pudesse ser lido pelos dedos no escuro absoluto, usando
+    uma matriz fonética de 6 por 6 sons básicos da língua francesa, totalizando
+    36 sílabas e fonemas.
+
+    Cada símbolo da escrita noturna era composto por duas colunas verticais de
+    até 6 pontos cada uma, somando 12 posições possíveis por caractere. A
+    primeira coluna indicava a linha da matriz sonora (de 1 a 6 pontos em relevo)
+    e a segunda indicava a coluna (também de 1 a 6 pontos). Quando Barbier
+    apresentou o método ao Instituto Real dos Jovens Cegos, em Paris, por volta
+    de 1821, os alunos receberam a ideia com entusiasmo, pois pela primeira vez
+    podiam escrever mensagens por conta própria usando um estilete simples.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="1.4" title="Da escrita noturna à célula de 6 pontos" />
+
+    Apesar da engenhosidade, a prática diária revelou rapidamente duas falhas
+    severas no método de Barbier. A primeira era de natureza física e
+    anatômica. Uma coluna vertical de seis pontos perfurados em papel grosso
+    atingia facilmente mais de um centímetro de altura, ultrapassando a área
+    sensível da polpa de um dedo humano. Para identificar um único símbolo, o
+    leitor precisava apoiar o indicador na parte superior da grade e deslizar
+    para baixo, interrompendo o avanço horizontal ao longo da linha. A leitura
+    tornava-se lenta, fragmentada e cansativa.
+
+    A segunda falha era linguística. Como o sistema registrava apenas sons
+    aproximados em vez de letras, uma mesma palavra podia ser grafada de
+    maneiras diferentes dependendo da pronúncia do autor. Não havia lugar claro
+    para a ortografia tradicional, para as letras maiúsculas, para a pontuação
+    exata nem para a notação matemática. Para quem precisava estudar literatura,
+    ciências e documentos oficiais, um código puramente fonético deixava o texto
+    ambíguo e impedia o aprendizado das regras reais da escrita.
+
+    Em 1824, aos quinze anos de idade, um aluno do mesmo instituto parisiense
+    resolveu atacar as duas limitações ao mesmo tempo.{" "}
+    <strong>Louis Braille</strong> preservou o princípio brilhante dos pontos em
+    relevo em grade fixa, mas abandonou a codificação por sílabas em favor do
+    alfabeto completo e reduziu a célula exatamente pela metade. Em vez de duas
+    colunas de seis pontos, a nova célula passou a ter apenas duas colunas de
+    três pontos, medindo cerca de seis milímetros de altura por quatro de
+    largura.
+
+    Essa dimensão corresponde precisamente à superfície tátil de uma única polpa
+    de dedo indicador. Com a grade reduzida, o leitor não precisa mais mover o
+    dedo para cima e para baixo em cada letra. Ele desliza suavemente da
+    esquerda para a direita ao longo da linha, percebendo os seis pontos de uma
+    célula inteira em um só toque simultâneo. Para facilitar a referência e o
+    ensino, os seis pontos recebem números fixos: <code>1</code>,{" "}
+    <code>2</code> e <code>3</code> na coluna da esquerda, de cima para baixo;{" "}
+    <code>4</code>, <code>5</code> e <code>6</code> na coluna da direita,
+    também de cima para baixo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="GEOMETRIA E CONTAGEM DA CÉLULA DE 6 PONTOS"
+    rows={[
+      { step: "Linha sup.", expr: <><code>[ 1 ]</code> &nbsp; <code>[ 4 ]</code></>, result: "base das séries A–J" },
+      { step: "Linha meio", expr: <><code>[ 2 ]</code> &nbsp; <code>[ 5 ]</code></>, result: "base das séries A–J" },
+      { step: "Linha inf.", expr: <><code>[ 3 ]</code> &nbsp; <code>[ 6 ]</code></>, result: "ativa séries K–T e U–Z" },
+      { step: "Por ponto", expr: "liso ou em relevo", result: "2 estados" },
+      { step: "Total", expr: <>2 × 2 × 2 × 2 × 2 × 2 = 2<sup>6</sup></>, result: "64 padrões", highlight: true },
+    ]}
+    summary="Os 64 padrões incluem a célula totalmente lisa, usada como espaço entre palavras."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-1-4-braille.jpg"
+    figure="Prancha 1.3"
+    caption="Leitura tátil de uma célula Braille de seis pontos em relevo sob a polpa digital."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="1.4" title="Simetria interna e combinatória exata" />
+
+    Um sistema novo poderia ter atribuído os 64 desenhos possíveis de modo
+    arbitrário às letras do alfabeto, mas Louis Braille escolheu um arranjo
+    sistemático que reduz drasticamente o esforço de memorização. Ele dividiu o
+    alfabeto em séries de dez letras e reservou os dois pontos inferiores como
+    marcadores de repetição.
+
+    A primeira série, de <code>A</code> a <code>J</code>, utiliza
+    exclusivamente os quatro pontos superiores (<code>1</code>, <code>2</code>,{" "}
+    <code>4</code> e <code>5</code>). Os pontos <code>3</code> e{" "}
+    <code>6</code> permanecem sempre lisos. A segunda série, de <code>K</code>{" "}
+    a <code>T</code>, reproduz exatamente os mesmos dez desenhos da primeira,
+    com uma única diferença: acrescenta o ponto <code>3</code> no canto inferior
+    esquerdo. Assim, quem conhece a forma de <code>A</code> (ponto{" "}
+    <code>1</code>) descobre imediatamente a forma de <code>K</code> (pontos{" "}
+    <code>1</code> e <code>3</code>); quem conhece <code>B</code> (pontos{" "}
+    <code>1, 2</code>) obtém <code>L</code> (pontos <code>1, 2, 3</code>); e
+    assim por diante até <code>J</code> e <code>T</code>.
+
+    A terceira série, iniciada em <code>U</code>, aplica o mesmo raciocínio
+    acrescentando tanto o ponto <code>3</code> quanto o ponto <code>6</code> aos
+    desenhos iniciais de <code>A</code> a <code>E</code>, formando{" "}
+    <code>U</code>, <code>V</code>, <code>X</code>, <code>Y</code> e{" "}
+    <code>Z</code>. O único desvio visível dessa regra regular é a letra{" "}
+    <code>W</code> (pontos <code>2, 4, 5, 6</code>). O motivo é histórico: o
+    alfabeto francês de 1824 não empregava o <code>W</code> nas palavras
+    correntes. Quando o Braille foi adotado em outros países, como a Inglaterra
+    e a Alemanha, a letra precisou ser encaixada em uma configuração que ainda
+    estava livre na tabela.
+
+    Do ponto de vista matemático, a célula fixa permite uma contagem exata e
+    elegante. Cada um dos seis pontos é independente dos vizinhos e admite
+    apenas dois estados físicos: liso ou em relevo. Quando combinamos seis
+    escolhas independentes de dois estados, o número total de configurações
+    possíveis multiplica-se por dois a cada novo ponto adicionado. Uma célula
+    de 1 ponto teria 2 padrões; com 2 pontos teria 4; com 3 teria 8; com 4
+    teria 16; com 5 teria 32; e com 6 pontos atinge exatamente{" "}
+    <code>2⁶ = 64</code> padrões distintos.
+
+    Essa conta de 64 inclui necessariamente a célula totalmente vazia, na qual
+    nenhum ponto está em relevo. Longe de ser um desperdício, essa configuração
+    em branco cumpre o papel indispensável de espaço entre palavras. Se
+    desejássemos ignorá-la como símbolo gráfico, restariam 63 células com pelo
+    menos um ponto em relevo para distribuir entre letras, pontuação, acentos e
+    marcadores especiais.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="1.4" title="Indicadores de modo e limites da analogia" />
+
+    Sessenta e quatro desenhos bastam para as 26 letras minúsculas e para os
+    sinais de pontuação mais frequentes, mas uma língua escrita precisa de muito
+    mais: letras maiúsculas, dez algarismos, acentos gráficos, parênteses e
+    operadores matemáticos. Em vez de voltar a uma grade maior e sacrificar a
+    leitura confortável em um único toque, o Braille emprega uma estratégia
+    notável: os <strong>indicadores de modo</strong> (ou prefixos de
+    interpretação).
+
+    Um indicador de modo é uma célula especial que não representa uma letra
+    pronunciável por si só, mas altera o significado das células que vêm logo
+    depois dela. O exemplo mais conhecido é o indicador numérico, formado pelos
+    pontos <code>3, 4, 5, 6</code> (<code>⠼</code>). Quando o leitor encontra
+    esse símbolo, o sistema entra em modo numérico e os mesmos dez padrões da
+    primeira série (<code>A</code> a <code>J</code>) passam a ser lidos como
+    os algarismos <code>1</code> a <code>9</code> e <code>0</code>: o padrão de{" "}
+    <code>A</code> torna-se <code>1</code>, o de <code>B</code> torna-se{" "}
+    <code>2</code>, e o de <code>J</code> torna-se <code>0</code>. Em um texto
+    comum, um espaço em branco encerra o modo numérico e devolve o leitor ao
+    modo de letras. Se um número aparecer colado diretamente a uma letra
+    (como em um código ou nota de rodapé), insere-se um indicador de letra para
+    desfazer o modo numérico sem criar espaço.
+
+    Outro marcador essencial é o indicador de maiúscula, representado pelo ponto{" "}
+    <code>6</code> isolado (<code>⠠</code>) na maioria das adaptações
+    modernas, incluindo o português. Colocado imediatamente antes de uma célula
+    qualquer, ele avisa que apenas aquela letra seguinte deve ser entendida como
+    maiúscula, dispensando a criação de 26 novos desenhos. Caso uma palavra
+    inteira esteja em caixa alta, repete-se o indicador duas vezes seguidas (
+    <code>⠠⠠</code>), mantendo o modo ativo até o próximo espaço ou sinal de
+    encerramento.
+
+    Com frequência, livros introdutórios comparam a célula de Braille a uma
+    codificação eletrônica de dois estados. A semelhança visual existe e ajuda
+    a fixar a intuição de que seis escolhas independentes rendem{" "}
+    <code>2⁶ = 64</code> padrões. Ainda assim, convém tratar essa comparação
+    como uma <strong>analogia didática limitada</strong>. O Braille não foi
+    projetado para máquinas, mas para o sistema nervoso humano. Ele convive com
+    regras ortográficas vivas, variações nacionais para acentuação e até versões
+    contraídas (o Braille de grau 2), nas quais uma única célula representa uma
+    palavra inteira ou uma sílaba comum para acelerar a leitura profissional.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="MESMOS PADRÕES, SIGNIFICADOS DIFERENTES POR MODO"
+    rows={[
+      { step: "Letras", expr: <code>⠁ ⠃ ⠉</code>, result: "a b c" },
+      { step: "Numérico", expr: <code>⠼ ⠁ ⠃ ⠉</code>, result: "1 2 3 (mesmos pontos, novo sentido)", highlight: true },
+      { step: "Numérico", expr: <code>⠼ ⠁ ⠚ ⠚</code>, result: "1 0 0 (espaço encerra o modo)" },
+      { step: "Maiúscula", expr: <code>⠠ ⠁ ⠃ ⠉</code>, result: "A b c (apenas a primeira célula muda)" },
+    ]}
+    summary="Os indicadores de modo alteram a interpretação das células seguintes sem aumentar o tamanho da grade física."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Série", "Letras", "Pontos fixos inferiores", "Regra de derivação"]}
+    rows={[
+      ["1ª série", "A a J", "Nenhum (usa apenas 1, 2, 4, 5)", "10 desenhos fundamentais nos 4 pontos superiores"],
+      ["2ª série", "K a T", "Ponto 3", "Repete A a J acrescentando o ponto 3"],
+      ["3ª série", "U, V, X, Y, Z", "Pontos 3 e 6", "Repete A a E acrescentando os pontos 3 e 6"],
+      ["Exceção", "W", "Ponto 6 (com 2, 4, 5)", "Adotada depois para idiomas além do francês"],
+    ]}
+    caption="Tabela 1.3: Estrutura sistemática do alfabeto Braille na célula de 6 pontos."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <BrailleCellDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <strong>Para explorar a Figura 1.2:</strong> ative apenas o ponto{" "}
+  <code>1</code> na célula interativa e alterne entre o modo de letras e o modo
+  numérico para ver como o mesmo padrão físico muda de interpretação quando o
+  prefixo <code>⠼</code> está presente. Em seguida, teste o padrão de{" "}
+  <code>J</code> (pontos <code>2, 4, 5</code>) e observe por que ele corresponde
+  ao algarismo <code>0</code>. Ao fechar este estudo sobre Morse e Braille, já
+  temos todos os exemplos concretos de que precisamos para dar nomes formais aos
+  conceitos: na próxima seção, vamos separar com rigor o fenômeno físico, a
+  convenção de código, a representação simbólica e as unidades fundamentais que
+  a computação usa para medir e agrupar escolhas de dois estados.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 3, pp. 31–44: origem do Braille, célula de 6 pontos, simetria alfabética e indicadores de modo.",
+    "Mellor, C. M. Louis Braille: A Touch of Genius (National Braille Press, 2006), cap. 5–6: escrita noturna de Charles Barbier, limitações fonéticas e adaptação da letra W.",
+    "Ministério da Educação (Brasil). Grafia Braille para a Língua Portuguesa, 3ª ed. (Brasília: MEC/SECADI, 2018): convenções modernas dos indicadores de número e de maiúscula.",
+  ]}
+/>

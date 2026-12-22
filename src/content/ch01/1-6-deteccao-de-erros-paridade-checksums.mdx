@@ -1,0 +1,222 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 1 · Seção 1.6</div>
+  <h1 className="masthead-title masthead-title--chapter">Paridade e <span className="accent-word">checksums</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Separar com folga as faixas elétricas de <code>0</code> e <code>1</code>{" "}
+      protege os sistemas digitais contra a maior parte dos ruídos cotidianos,
+      mas nenhum meio físico é invulnerável. Um cabo que passa próximo a um
+      motor elétrico sofre rajadas de interferência eletromagnética. A agitação
+      térmica dos elétrons produz flutuações aleatórias em linhas muito rápidas.
+      Contatos metálicos mal encaixados causam quedas bruscas de tensão. Riscos
+      microscópicos comprometem discos ópticos e, em casos mais raros, partículas
+      energéticas de origem cósmica atingem células de memória e invertem o
+      estado guardado ali. Se o destinatário receber apenas os bits brutos da
+      mensagem, não terá pista alguma para saber se o conteúdo que chegou é o
+      mesmo que partiu.
+    </DropCapParagraph>
+
+    Para detectar essas alterações silenciosas, a engenharia recorre a um
+    princípio simples e inevitável: a <strong>redundância</strong>. Em vez de
+    transmitir somente os dados úteis, o emissor acrescenta bits extras de
+    verificação calculados a partir da própria mensagem. O receptor refaz a
+    mesma conta ao receber o pacote; se o resultado não bater com o valor de
+    controle anexado, ele sabe com certeza que algo mudou durante o percurso.
+    A redundância tem um custo concreto, pois os bits de controle ocupam espaço
+    no fio ou no disco, mas sem ela a confiabilidade de redes e arquivos se
+    tornaria impossível.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A forma mais elementar de redundância é o <strong>bit de paridade</strong>.
+    Imagine que desejemos enviar uma carga útil de 7 bits (como um caractere
+    básico) dentro de um byte completo de 8 bits. O oitavo bit não carrega uma
+    letra nova: sua única tarefa é garantir que a quantidade total de bits{" "}
+    <code>1</code> no byte obedeça a uma regra combinada de antemão.
+
+    Na <strong>paridade par</strong>, o bit extra é escolhido para que o total
+    de uns seja sempre um número par (0, 2, 4, 6 ou 8). Se a carga útil já tiver
+    uma quantidade par de uns, o bit de paridade recebe <code>0</code>; se tiver
+    uma quantidade ímpar, recebe <code>1</code>. Na{" "}
+    <strong>paridade ímpar</strong>, a meta é exatamente oposta: o total de uns
+    no conjunto transmitido deve ser sempre ímpar (1, 3, 5 ou 7).
+
+    <SectionHeading number="1.6" title="Paridade simples: o que detecta e o que escapa" />
+
+    Acompanhe o comportamento da paridade passo a passo sobre uma carga útil de
+    7 bits: <code>1001011</code>. Contando os dígitos acesos, encontramos quatro
+    bits <code>1</code>, o que já é um número par. Sob paridade par, o emissor
+    anexa <code>0</code> ao final e transmite o byte <code>10010110</code>. Sob
+    paridade ímpar, o emissor precisaria tornar a soma ímpar, anexando{" "}
+    <code>1</code> para formar <code>10010111</code> (cinco uns ao todo).
+
+    Observe agora o que acontece quando o ruído atinge o byte{" "}
+    <code>10010110</code> (enviado em paridade par) no meio do caminho. Três
+    cenários distintos revelam tanto a força quanto o limite dessa técnica:
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="TESTE BIT A BIT EM PARIDADE PAR (CARGA 1001011 + BIT 0)"
+    rows={[
+      { step: "Sem erro", expr: <code>1 0 0 1 0 1 1 | 0</code>, result: "4 uns (par) → ACEITO" },
+      { step: "1 bit inv.", expr: <><code>1 0 1 1 0 1 1 | 0</code> (pos. 3: 0→1)</>, result: "5 uns (ímpar) → DETECTADO!", highlight: true },
+      { step: "2 bits inv.", expr: <><code>1 0 1 0 0 1 1 | 0</code> (pos. 3: 0→1, pos. 4: 1→0)</>, result: "4 uns (par) → PASSA!" },
+      { step: "3 bits inv.", expr: <><code>1 1 1 1 0 0 1 | 0</code> (pos. 2: 0→1, pos. 3: 0→1, pos. 6: 1→0)</>, result: "5 uns (ímpar) → DETECTADO!", highlight: true },
+    ]}
+    summary="A paridade simples denuncia qualquer quantidade ímpar de inversões, mas não percebe quantidades pares."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  O padrão fica claro de imediato. Cada bit invertido altera a contagem de uns
+  em exatamente <code>+1</code> ou <code>-1</code>, trocando sua paridade de
+  par para ímpar ou de ímpar para par. Por isso, a paridade simples detecta
+  infalivelmente qualquer quantidade <strong>ímpar</strong> de inversões (1, 3,
+  5 ou 7 bits alterados). Em contrapartida, duas inversões simultâneas podem
+  cancelar a mudança de paridade (ou somar <code>+2</code>, ou{" "}
+  <code>-2</code>, ou <code>0</code>), devolvendo um total par. Assim,
+  qualquer quantidade <strong>par</strong> de erros (2, 4, 6 ou 8 bits) passa
+  completamente despercebida pelo receptor. Além disso, mesmo quando a paridade
+  simples denuncia um erro de 1 bit, ela não consegue dizer <em>qual</em>{" "}
+  posição foi alterada. O receptor sabe que o byte está estragado e precisa
+  descartá-lo ou pedir uma retransmissão.
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="1.6" title="Paridade bidimensional: localizar e corrigir" />
+
+    Um passo notável além da paridade simples consiste em organizar os bits em
+    uma grade retangular. Na <strong>paridade bidimensional</strong> (ou
+    paridade em bloco), distribuímos os dados em linhas e colunas e calculamos
+    dois conjuntos de verificações: um bit de paridade par ao final de cada
+    linha e uma linha adicional ao pé da tabela contendo a paridade par de cada
+    coluna. No canto inferior direito, coloca-se o bit de paridade das próprias
+    paridades.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Considere um bloco pequeno de 16 bits de dados organizados em 4 linhas por 4
+    colunas. Ao todo, acrescentamos 4 bits de linha, 4 bits de coluna e 1 bit de
+    canto, totalizando 9 bits extras para proteger 16 bits úteis.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <ParityGrid2DDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O resultado é surpreendente. Quando um único bit se inverte em qualquer
+    posição da matriz, exatamente uma linha e exatamente uma coluna perdem a
+    paridade ao mesmo tempo. No exemplo acima, a linha 2 acusa três uns (ímpar)
+    e a coluna 3 acusa três uns (ímpar). O cruzamento dessas duas coordenadas
+    aponta diretamente para o bit na linha 2, coluna 3. Como o sistema é
+    binário, corrigir o erro é trivial: basta inverter o bit suspeito de{" "}
+    <code>1</code> para <code>0</code>, restaurando o bloco original sem pedir
+    retransmissão.
+
+    Ainda assim, a paridade bidimensional também possui um ponto cego conhecido.
+    Se quatro bits se inverterem ao mesmo tempo formando os quatro cantos de um
+    retângulo (por exemplo, L1C1, L1C3, L3C1 e L3C3), cada linha afetada e cada
+    coluna afetada sofrerão duas alterações simultâneas e continuarão exibindo
+    paridade par. Para proteger grandes volumes de dados contra rajadas de
+    erros, precisamos de esquemas capazes de misturar melhor os valores.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="1.6" title="Checksums e o limite da soma simples" />
+
+    Outra família amplamente utilizada em redes e arquivos é a dos{" "}
+    <strong>checksums</strong> (somas de verificação). A ideia consiste em
+    tratar a mensagem como uma sequência de blocos numéricos (por exemplo,
+    bytes de 8 bits), somá-los em aritmética simples e enviar o resultado como
+    um campo extra no fim do pacote.
+
+    Para que o checksum caiba em um tamanho fixo, como um único byte de 8 bits
+    (valores de 0 a 255), guardamos apenas o resto da divisão por 256, operação
+    chamada de <strong>soma módulo 256</strong>. Imagine transmitir quatro bytes
+    com os valores decimais <code>120</code>, <code>85</code>, <code>40</code> e{" "}
+    <code>30</code>:
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CHECKSUM MÓDULO 256 EM UM PACOTE DE 4 BYTES"
+    rows={[
+      { step: "Pacote", expr: <code>[120, 85, 40, 30]</code>, result: "4 bytes de dados" },
+      { step: "Soma exata", expr: "120 + 85 + 40 + 30", result: "275" },
+      { step: "Mód. 256", expr: "275 mod 256 (275 = 1×256 + 19)", result: "checksum = 19", highlight: true },
+      { step: "Cenário A", expr: "85 → 89: 120 + 89 + 40 + 30 = 279", result: "279 mod 256 = 23 ≠ 19 (DETECTADO)" },
+      { step: "Cenário B", expr: "85 → 86 e 40 → 39: 120 + 86 + 39 + 30 = 275", result: "275 mod 256 = 19 = 19 (ESCAPA)", highlight: true },
+    ]}
+    summary="Erros que se compensam (+1 em um byte e −1 em outro) preservam a mesma soma modular e passam sem detecção."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O Cenário B expõe a fraqueza estrutural da soma simples: ela não se importa
+    com a posição dos bytes nem com trocas compensatórias. Se um byte ganhar{" "}
+    <code>+1</code> e outro perder <code>-1</code>, ou se dois bytes forem
+    inteiramente trocados de ordem no pacote, o total final permanecerá idêntico
+    e o checksum aceitará os dados corrompidos como íntegros.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    É exatamente para superar essa limitação que protocolos modernos de
+    comunicação e armazenamento empregam verificações sensíveis à ordem dos
+    bits, como o <strong>CRC</strong> (<em>Cyclic Redundancy Check</em>, ou
+    verificação cíclica de redundância). Em vez de apenas somar os bytes em uma
+    fila plana, o CRC trata toda a sequência de bits como os coeficientes de um
+    grande polinômio e calcula o resto de sua divisão por um polinômio fixo.
+    Assim, mesmo pequenas trocas de posição ou erros que se compensariam em uma
+    soma comum alteram drasticamente o resto obtido.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Esquema", "Custo de redundância", "Capacidade de detecção", "Principal limitação"]}
+    rows={[
+      ["Sem proteção", "0 bit", "Nenhuma", "Qualquer bit alterado passa em silêncio"],
+      ["Paridade simples", "1 bit por bloco", "Qualquer número ímpar de inversões (1, 3, 5...)", "Inversões pares (2, 4, 6...) escapam; não localiza"],
+      ["Paridade 2D (bloco)", "1 bit por linha + 1 linha extra", "Detecta e corrige qualquer erro isolado de 1 bit", "4 erros nos cantos de um retângulo passam"],
+      ["Checksum (mod 256)", "1 byte por pacote", "Mudanças que alterem a soma modular do bloco", "Erros compensatórios (+1 / -1) e trocas de ordem"],
+      ["CRC (conceitual)", "Tipicamente 16 ou 32 bits", "Alta confiança contra rajadas e erros posicionais", "Exige cálculo polinomial; detecta, não corrige"],
+    ]}
+    caption="Tabela 1.6: Comparação das principais estratégias de verificação e do custo de redundância."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <RuleBand label="REGRA">
+    Confiabilidade sobre canais imperfeitos exige redundância: quanto mais forte
+    a garantia de detecção ou correção, maior a quantidade de bits de controle
+    que precisa acompanhar os dados úteis.
+  </RuleBand>
+
+  Com esta seção, concluímos o percurso do Capítulo 1. Partimos do desafio
+  humano de enviar um sinal à distância, passamos pela codificação no tempo do
+  Morse e pela grade espacial do Braille, separamos com precisão sinal, código,
+  bit e byte e, por fim, aprendemos a proteger sequências binárias contra
+  falhas físicas por meio da redundância. No Capítulo 2, daremos um passo
+  decisivo: organizar esses grupos de <code>0</code> e <code>1</code> em
+  sistemas de numeração posicionais para contar, converter e calcular de maneira
+  sistemática.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Hamming, R. W. \"Error Detecting and Error Correcting Codes\", Bell System Technical Journal, vol. 29 (1950), pp. 147–160: fundamentos matemáticos da paridade, da redundância e da correção de erros.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), caps. 9 e 27: contexto de confiabilidade em códigos e transmissão digital.",
+    "Tanenbaum, A. S. & Wetherall, D. Redes de Computadores, 5ª ed. (Pearson, 2011), cap. 3: paridade bidimensional, checksums e motivação dos códigos CRC.",
+  ]}
+/>

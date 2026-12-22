@@ -1,0 +1,246 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 1 · Seção 1.3</div>
+  <h1 className="masthead-title masthead-title--chapter">Árvore binária e <span className="accent-word">prefixos</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Quando alguém recebe uma mensagem em Morse na ponta do telégrafo, a
+      primeira preocupação prática não é contar quantas combinações existem no
+      papel, e sim descobrir exatamente onde termina uma letra e onde começa a
+      próxima. Como as letras do Morse têm comprimentos diferentes, variando de
+      um a quatro pulsos, sequências curtas coincidem com o início de sequências
+      mais longas. Na matemática e na computação, dizemos que uma sequência
+      curta é <strong>prefixo</strong> de outra mais comprida quando os primeiros
+      elementos da segunda reproduzem integralmente a primeira.
+    </DropCapParagraph>
+
+    O sinal de <code>E</code> (<code>·</code>), por exemplo, funciona como
+    prefixo de todas as letras que começam com ponto: <code>I</code> (
+    <code>· ·</code>), <code>A</code> (<code>· —</code>), <code>S</code> (
+    <code>· · ·</code>), <code>U</code> (<code>· · —</code>), <code>R</code> (
+    <code>· — ·</code>), <code>W</code> (<code>· — —</code>) e várias outras.
+    O mesmo acontece com <code>T</code> (<code>—</code>), que aparece inteiro no
+    início de <code>N</code> (<code>— ·</code>), <code>M</code> (
+    <code>— —</code>), <code>D</code> (<code>— · ·</code>), <code>K</code> (
+    <code>— · —</code>) e de toda a metade direita do alfabeto. Por isso, o
+    código Morse <strong>não é livre de prefixo</strong>.
+
+    <SectionHeading number="1.3.1" title="Quando a pausa desaparece" />
+
+    A consequência dessa sobreposição aparece imediatamente se tentarmos
+    suprimir o intervalo de três unidades entre letras. Suponha que alguém ouça
+    os dois pulsos <code>· —</code> colados, sem pausa longa após o primeiro
+    pulso. Há duas interpretações perfeitamente válidas: a única letra{" "}
+    <code>A</code> (<code>· —</code>) ou o par <code>ET</code> (<code>·</code>{" "}
+    seguido de <code>—</code>). Nada nos pulsos sonoros decide qual delas o
+    emissor quis escrever.
+
+    Com três pulsos, a ambiguidade cresce ainda mais. Ao ouvir{" "}
+    <code>· · ·</code> sem fronteiras marcadas, o receptor encontra quatro
+    leituras concorrentes: <code>S</code> (<code>· · ·</code>), <code>IE</code>{" "}
+    (<code>· ·</code> e <code>·</code>), <code>EI</code> (<code>·</code> e{" "}
+    <code>· ·</code>) ou <code>EEE</code> (três letras <code>E</code> seguidas).
+    Trocando os pontos por uma sequência mista como <code>— · —</code>, surgem
+    igualmente quatro partições válidas: <code>K</code> (<code>— · —</code>),{" "}
+    <code>NT</code> (<code>— ·</code> e <code>—</code>), <code>TA</code> (
+    <code>—</code> e <code>· —</code>) e <code>TET</code> (<code>—</code>,{" "}
+    <code>·</code> e <code>—</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em sequências de quatro pulsos, o leque de interpretações se abre com
+    rapidez surpreendente. Tome a sequência contínua <code>· — · ·</code>, que
+    com o ritmo correto representa a letra <code>L</code>. Sem as pausas de três
+    unidades delimitando as bordas, o receptor enfrenta nada menos que oito
+    combinações igualmente aceitas pelas regras do alfabeto:
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MorsePartitionsDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Esse exercício demonstra uma verdade discreta, porém essencial para entender
+  qualquer sistema de codificação: na prática, o Morse não funciona com apenas
+  dois símbolos. Ele opera como um{" "}
+  <strong>alfabeto de três símbolos no tempo</strong>: o ponto, o traço e o
+  silêncio. O ponto e o traço carregam a forma de cada letra, enquanto o
+  silêncio medido de três unidades atua como o marcador de fronteira que
+  impede duas letras vizinhas de se fundirem em uma terceira. Sem o silêncio,
+  toda a economia conquistada ao encurtar <code>E</code> e <code>T</code>{" "}
+  seria paga com incerteza na recepção.
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="1.3.2" title="Contagem combinatória por nível" />
+
+    Só depois de incluir o silêncio no modelo faz sentido responder à pergunta
+    quantitativa: quantas sequências distintas podemos construir usando apenas
+    ponto e traço até um determinado número de pulsos? A contagem obedece a uma
+    regra de duplicação muito regular. Com <strong>1 pulso</strong>, há apenas
+    duas possibilidades: <code>·</code> ou <code>—</code>. Ao acrescentar um{" "}
+    <strong>2º pulso</strong>, cada opção anterior se abre em dois novos
+    caminhos (<code>· ·</code>, <code>· —</code>, <code>— ·</code> e{" "}
+    <code>— —</code>), somando quatro novas sequências. O{" "}
+    <strong>3º pulso</strong> dobra novamente o número de novidades para oito, e
+    o <strong>4º pulso</strong> produz dezesseis novas combinações.
+
+    Essa ramificação em dois galhos a cada etapa desenha uma{" "}
+    <strong>árvore binária</strong>. Se parássemos no terceiro nível, o total
+    acumulado seria <code>2 + 4 + 8 = 14</code> sequências, insuficiente para
+    abrigar as 26 letras do alfabeto latino. Avançando para o quarto nível, o
+    total acumulado alcança <code>2 + 4 + 8 + 16 = 30</code> vagas. Desse
+    conjunto, 26 são ocupadas pelas letras de <code>A</code> a <code>Z</code> e
+    exatamente 4 permanecem livres no quarto nível (<code>· · — —</code>,{" "}
+    <code>· — · —</code>, <code>— — — ·</code> e <code>— — — —</code>).
+
+    Como restam apenas quatro posições vagas após o alfabeto, não há espaço ali
+    para os dez algarismos de <code>0</code> a <code>9</code>. A solução adotada
+    pelo código Morse internacional foi descer mais um degrau na árvore e usar{" "}
+    <strong>5 pulsos</strong> para cada dígito. Esse quinto nível acrescenta{" "}
+    <code>2⁵ = 32</code> novas combinações, mais do que o bastante para abrigar
+    os dez algarismos em um padrão visual simétrico (cada número troca um ponto
+    por um traço, ou vice-versa, em ordem regular) e ainda deixar espaço amplo
+    para sinais de pontuação e avisos de serviço.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <ProofPlate
+      title="SOMA GEOMÉTRICA DOS NÍVEIS DA ÁRVORE"
+      subtitle="Total acumulado de padrões até o nível k"
+      steps={[
+        {
+          note: "Soma dos termos de cada nível até k:",
+          math: <><em>S</em>(<em>k</em>) = 2<sup>1</sup> + 2<sup>2</sup> + 2<sup>3</sup> + ... + 2<sup><em>k</em></sup></>,
+        },
+        {
+          note: "Multiplicando toda a expressão por 2:",
+          math: <>2·<em>S</em>(<em>k</em>) = 2<sup>2</sup> + 2<sup>3</sup> + ... + 2<sup><em>k</em></sup> + 2<sup><em>k</em>+1</sup></>,
+        },
+        {
+          note: "Subtraindo a primeira equação da segunda (os termos intermediários se cancelam):",
+          math: <>2·<em>S</em>(<em>k</em>) − <em>S</em>(<em>k</em>) = 2<sup><em>k</em>+1</sup> − 2<sup>1</sup></>,
+        },
+        {
+          note: "Simplificando o resultado final:",
+          math: <><em>S</em>(<em>k</em>) = 2<sup><em>k</em>+1</sup> − 2</>,
+        },
+      ]}
+      conclusion={
+        <>
+          Conferindo a tabela: <em>k</em> = 1 → 2<sup>2</sup> − 2 = 2;{" "}
+          <em>k</em> = 2 → 2<sup>3</sup> − 2 = 6;{" "}
+          <em>k</em> = 3 → 2<sup>4</sup> − 2 = 14;{" "}
+          <em>k</em> = 4 → 2<sup>5</sup> − 2 = 30;{" "}
+          <em>k</em> = 5 → 2<sup>6</sup> − 2 = 62.
+        </>
+      }
+    />
+
+    A fórmula geral resume toda a geometria da árvore em uma única expressão:
+    cada novo nível quase dobra a capacidade acumulada anteriormente, ficando
+    apenas duas unidades abaixo da potência de dois seguinte.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Nível", "Novos padrões", "Total acumulado", "Exemplos"]}
+    rows={[
+      ["1 pulso", <code key="n1">2¹ = 2</code>, "2", "E (·), T (—)"],
+      ["2 pulsos", <code key="n2">2² = 4</code>, "6", "I, A, N, M"],
+      ["3 pulsos", <code key="n3">2³ = 8</code>, "14", "S, U, R, W, D, K, G, O"],
+      ["4 pulsos", <code key="n4">2⁴ = 16</code>, "30", "H, V, F, L, P, J... (4 vagas livres)"],
+      ["5 pulsos", <code key="n5">2⁵ = 32</code>, "62", "Algarismos 0-9 e pontuação"],
+    ]}
+    caption="Tabela 1.4: Capacidade combinatória acumulada na árvore binária do código Morse."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <MorseTreeDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="1.3.3" title="Caminhando pela árvore para decodificar" />
+
+    A árvore da Figura 1.1 oferece uma maneira visual e precisa de executar a
+    decodificação sem consultar nenhuma tabela alfabética. Antes de ouvir o
+    primeiro pulso de uma palavra, o leitor posiciona um dedo imaginário na{" "}
+    <strong>raiz</strong>, o ponto de partida no topo. A regra de navegação é
+    sempre a mesma: cada <strong>ponto</strong> move o dedo um nível para a
+    esquerda; cada <strong>traço</strong> move o dedo um nível para a direita.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Enquanto os pulsos chegam separados apenas pela pausa curta dentro da mesma
+    letra (1 unidade), o dedo continua descendo pelos galhos. Somente quando o
+    silêncio se prolonga por 3 unidades é que o leitor confirma a letra escrita
+    no nó atual, anota o caractere e retorna imediatamente à raiz para receber a
+    próxima letra. Vamos acompanhar o trajeto completo para a palavra{" "}
+    <strong>SOL</strong> (<code>· · ·</code> | <code>— — —</code> |{" "}
+    <code>· — · ·</code>):
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="RASTREAMENTO NA ÁRVORE: DECODIFICANDO SOL"
+    rows={[
+      { step: "Início", expr: "dedo na raiz", result: "aguardando pulso" },
+      { step: "1ª letra", expr: <><code>·</code> → esquerda: <code>E</code> | <code>·</code> → esquerda: <code>I</code> | <code>·</code> → esquerda: <code>S</code></>, result: <>[pausa 3] → emite <strong>S</strong></>, highlight: true },
+      { step: "2ª letra", expr: <><code>—</code> → direita: <code>T</code> | <code>—</code> → direita: <code>M</code> | <code>—</code> → direita: <code>O</code></>, result: <>[pausa 3] → emite <strong>O</strong></>, highlight: true },
+      { step: "3ª letra", expr: <><code>·</code> → esq: <code>E</code> | <code>—</code> → dir: <code>A</code> | <code>·</code> → esq: <code>R</code> | <code>·</code> → esq: <code>L</code></>, result: <>[pausa 3] → emite <strong>L</strong></>, highlight: true },
+    ]}
+    summary={<>Saída final: <strong>S O L</strong>. Cada pausa de 3 unidades confirma o nó atual e devolve o dedo à raiz.</>}
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Observe na demonstração acima um detalhe sutil durante a leitura da terceira
+    letra: ao descer para <code>L</code>, o dedo passa pelos nós de{" "}
+    <code>E</code>, <code>A</code> e <code>R</code> pelo caminho. Cada um
+    desses nós intermediários já contém uma letra válida, motivo pelo qual o
+    receptor não pode encerrar a busca cedo demais. É exclusivamente o silêncio
+    entre letras que autoriza a parada e dispara o retorno à raiz.
+
+    Na teoria da informação, existe uma família alternativa de representações
+    chamada de códigos livres de prefixo. Nessa organização, nenhum código
+    válido pode ser o início de outro; na árvore, isso significaria colocar
+    letras apenas nas pontas mais externas (as folhas), deixando os nós
+    intermediários vazios. Em um código assim, o leitor poderia retornar à raiz
+    automaticamente no exato instante em que atingisse uma folha, dispensando a
+    pausa de fronteira. O Morse clássico abriu mão dessa comodidade para
+    conseguir códigos de um único pulso para as letras mais comuns, delegando ao
+    tempo a tarefa de separar os caracteres.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="IDEIA CENTRAL">
+      Na árvore binária do Morse, cada nível dobra o número de caminhos
+      possíveis, mas as letras também ocupam nós intermediários. Por isso, a
+      decodificação exige três elementos em conjunto: ponto, traço e pausa para
+      retornar à raiz.
+    </RuleBand>
+
+    Todo esse ciclo funciona com perfeição enquanto há tempo correndo e um
+    ouvido atento para medir os intervalos de silêncio. Quando precisamos
+    registrar o mesmo tipo de código em um suporte imóvel, porém, o silêncio
+    deixa de existir como duração. Na próxima seção, veremos como o desafio
+    mudou de forma ao sair do som no fio de cobre para o relevo tátil em uma
+    folha de papel.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 2, pp. 24-30: estrutura em árvore binária do código Morse, prefixos e papel das pausas.",
+    "ITU-R Recommendation M.1677-1, International Morse code (2009), seção 1: tabela completa de letras (1 a 4 pulsos) e algarismos (5 pulsos).",
+  ]}
+/>

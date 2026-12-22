@@ -1,0 +1,369 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.4</div>
+  <h1 className="masthead-title masthead-title--chapter">Nibbles e <span className="accent-word">hexadecimal</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      A contagem lado a lado da seção anterior expõe uma dificuldade prática da
+      base 2: embora ela se adapte com naturalidade a sistemas físicos que operam
+      com dois estados bem separados, ela produz cadeias compridas demais para a
+      leitura humana. A mesma quantidade <code>65.535</code> ocupa apenas{" "}
+      <code>5</code> algarismos em decimal, mas salta para <code>16</code>{" "}
+      dígitos em binário (<code>1111111111111111₂</code>) e recolhe-se para{" "}
+      <code>4</code> caracteres em hexadecimal (<code>0xFFFF</code>).
+    </DropCapParagraph>
+
+    O olho humano foi treinado para reconhecer formas distintas em sequências
+    curtas, e não para contar repetições de dois únicos símbolos. Mesmo em 8
+    bits, o cansaço aparece: compare <code>10100101</code> e{" "}
+    <code>10101001</code>. Ambos começam com <code>1010</code> e terminam com{" "}
+    <code>01</code>; apenas dois bits vizinhos trocam de lugar no meio. Quando
+    a palavra cresce para 16, 32 ou 64 bits, o risco de erro sobe de maneira
+    desproporcional.
+
+    Considere uma sequência de 32 bits, como{" "}
+    <code>00000000000110110100111110011100</code>. Tentar copiá-la para outro
+    caderno sem conferir duas vezes quase sempre gera erros: perde-se a conta
+    dos onze zeros iniciais ou inverte-se um par <code>01</code> no centro. Em
+    palavras de 64 bits, a fileira ultrapassa a largura confortável de uma
+    linha. Esses erros de transposição e de contagem não revelam desatenção:
+    nascem do uso de apenas dois símbolos para codificar dezenas de posições.
+
+    A reação imediata de quem começa a estudar sistemas digitais costuma ser
+    traduzir tudo para a base 10. Afinal, estamos acostumados com os dez
+    algarismos desde a infância, e <code>65.535</code> é muito mais legível do
+    que dezesseis uns consecutivos. No entanto, a base 10 fracassa como atalho
+    para inspecionar bits individuais, e o motivo não é cultural, mas
+    aritmético.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="2.4" title="Por que a base 10 não serve como atalho" />
+
+    Um bom sistema de abreviação para binário precisa preservar uma propriedade
+    estrutural rigorosa: cada algarismo da notação abreviada deve corresponder,
+    sempre e sem exceção, a um grupo fixo e independente de bits. Quando essa
+    propriedade vale, alterar um bit lá no meio do número muda exatamente um
+    dígito da representação compacta, deixando todos os outros intactos.
+
+    A base 10 não possui essa propriedade porque <code>10 = 2 × 5</code> carrega
+    o fator primo <code>5</code>, que não divide nenhuma potência de{" "}
+    <code>2</code>. Em termos práticos, não existe um inteiro positivo{" "}
+    <code>k</code> tal que <code>2ᵏ = 10</code>. Com <code>k = 3</code> bits,
+    chegamos apenas a <code>2³ = 8</code> combinações (de <code>0</code> a{" "}
+    <code>7</code>), desperdiçando os algarismos decimais <code>8</code> e{" "}
+    <code>9</code>. Com <code>k = 4</code> bits, temos <code>2⁴ = 16</code>{" "}
+    combinações (de <code>0</code> a <code>15</code>), o que transborda um único
+    dígito decimal e obriga a usar dois caracteres para certos padrões.
+
+    As fronteiras dos bits, portanto, derivam pelos dígitos decimais. Trocar o
+    bit mais significativo (<code>2⁷ = 128</code>) em <code>01011001₂</code> (
+    <code>89</code>) produz <code>11011001₂</code> (<code>217</code>), mudando
+    centenas, dezenas e unidades ao mesmo tempo. Não é possível olhar para o
+    dígito das centenas de <code>217</code> e deduzir quais bits estão ligados
+    na ponta esquerda da palavra.
+
+    As bases <strong>8</strong> (<code>2³</code>) e <strong>16</strong> (
+    <code>2⁴</code>), ao contrário, são potências puras de dois. Elas não
+    introduzem nenhum fator primo estranho, o que permite fatiar qualquer
+    sequência de bits em blocos rigorosamente alinhados, sem sobra nem
+    vazamento entre um bloco e o vizinho.
+
+    <RuleBand label="CRITÉRIO">
+      Uma base b funciona como taquigrafia de largura fixa para binário somente
+      quando b = 2ᵏ para algum inteiro k ≥ 1. Nesse caso, cada dígito na base b
+      resume exatamente k bits consecutivos.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.4.1" title="Octal e hexadecimal: a prova algébrica" />
+
+    A independência entre os grupos de bits não é uma coincidência de tabela,
+    nem um truque de memorização: ela decorre diretamente da distributividade da
+    multiplicação sobre a soma. Podemos provar o resultado para qualquer base
+    que seja potência de 2, começando pela base 8 (octal) e passando em seguida
+    para a base 16 (hexadecimal).
+
+    Suponha um número de 9 bits escrito em três trios:{" "}
+    <code>(b₈b₇b₆)(b₅b₄b₃)(b₂b₁b₀)</code>. Na soma posicional, agrupamos as
+    parcelas de três em três e fatoramos <code>2⁶ = 8²</code> no primeiro grupo
+    e <code>2³ = 8¹</code> no segundo. Como o maior trio possível é{" "}
+    <code>111₂ = 7</code>, cada parêntese fica entre <code>0</code> e{" "}
+    <code>7</code>: nenhum vai-um cruza de um trio para o outro, e cada trio
+    vira exatamente um algarismo octal.
+
+    <ProofPlate
+      title="PROVA ALGÉBRICA: AGRUPAMENTO DE 3 BITS (BASE 8)"
+      subtitle="Distributividade aplicada a um número de 9 bits."
+      steps={[
+        {
+          note: "Agrupar os 9 bits em três trios",
+          math: (
+            <>
+              <em>V</em> = (<em>b</em><sub>8</sub>·2<sup>8</sup> +{" "}
+              <em>b</em><sub>7</sub>·2<sup>7</sup> +{" "}
+              <em>b</em><sub>6</sub>·2<sup>6</sup>) + (<em>b</em><sub>5</sub>·2<sup>5</sup> +{" "}
+              <em>b</em><sub>4</sub>·2<sup>4</sup> +{" "}
+              <em>b</em><sub>3</sub>·2<sup>3</sup>) + (<em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>1</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>0</sub>·2<sup>0</sup>)
+            </>
+          ),
+        },
+        {
+          note: "Fatorar 2⁶ = 8² e 2³ = 8¹",
+          math: (
+            <>
+              <em>V</em> ={" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>2</sup></strong>·(<em>b</em><sub>8</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>7</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>6</sub>·2<sup>0</sup>) +{" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>1</sup></strong>·(<em>b</em><sub>5</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>4</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>3</sub>·2<sup>0</sup>) +{" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>0</sup></strong>·(<em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>1</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>0</sub>·2<sup>0</sup>)
+            </>
+          ),
+        },
+        {
+          note: "Substituir cada parêntese por um dígito octal",
+          math: (
+            <>
+              <em>V</em> ={" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>2</sup></strong>·<em>d</em><sub>2</sub> +{" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>1</sup></strong>·<em>d</em><sub>1</sub> +{" "}
+              <strong style={{ color: "#1b4f9c" }}>8<sup>0</sup></strong>·<em>d</em><sub>0</sub>,{" "}
+              com 0 ≤ <em>d</em><sub><em>i</em></sub> ≤ 7
+            </>
+          ),
+        },
+      ]}
+      conclusion={
+        <>
+          Cada <em>d</em><sub><em>i</em></sub> depende apenas dos seus próprios 3 bits: nenhum vai-um cruza entre trios.
+        </>
+      }
+    />
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O mesmo raciocínio aplica-se integralmente a um byte de 8 bits na base 16.
+    Se separarmos o byte em dois blocos de quatro bits,{" "}
+    <code>(b₇b₆b₅b₄)(b₃b₂b₁b₀)</code>, e fatorarmos <code>2⁴ = 16</code> no
+    bloco superior, obtemos <code>V = 16·H + L</code>. Tanto o quociente{" "}
+    <code>H</code> quanto o resto <code>L</code> assumem valores inteiros no
+    intervalo de <code>0</code> a <code>15</code>, pois{" "}
+    <code>1111₂ = 8 + 4 + 2 + 1 = 15</code>. Como <code>L</code> jamais atinge{" "}
+    <code>16</code>, qualquer alteração em <code>b₃, b₂, b₁</code> ou{" "}
+    <code>b₀</code> modifica exclusivamente o dígito baixo <code>L</code>, sem
+    jamais influenciar o dígito alto <code>H</code>.
+
+    <ProofPlate
+      title="PROVA ALGÉBRICA: AGRUPAMENTO DE 4 BITS (BASE 16)"
+      subtitle="Fatoração de um byte em dois nibbles independentes."
+      steps={[
+        {
+          note: "Separar o byte em dois blocos de 4 bits",
+          math: (
+            <>
+              <em>V</em> = (<em>b</em><sub>7</sub>·2<sup>7</sup> +{" "}
+              <em>b</em><sub>6</sub>·2<sup>6</sup> +{" "}
+              <em>b</em><sub>5</sub>·2<sup>5</sup> +{" "}
+              <em>b</em><sub>4</sub>·2<sup>4</sup>) + (<em>b</em><sub>3</sub>·2<sup>3</sup> +{" "}
+              <em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>1</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>0</sub>·2<sup>0</sup>)
+            </>
+          ),
+        },
+        {
+          note: "Fatorar 2⁴ = 16 no nibble superior",
+          math: (
+            <>
+              <em>V</em> ={" "}
+              <strong style={{ color: "#1b4f9c" }}>16</strong>·(<em>b</em><sub>7</sub>·2<sup>3</sup> +{" "}
+              <em>b</em><sub>6</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>5</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>4</sub>·2<sup>0</sup>) + (<em>b</em><sub>3</sub>·2<sup>3</sup> +{" "}
+              <em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
+              <em>b</em><sub>1</sub>·2<sup>1</sup> +{" "}
+              <em>b</em><sub>0</sub>·2<sup>0</sup>)
+            </>
+          ),
+        },
+        {
+          note: "Identificar dígito alto H e dígito baixo L",
+          math: (
+            <>
+              <em>V</em> = <strong style={{ color: "#1b4f9c" }}>16</strong>·<em>H</em> +{" "}
+              <em>L</em>, com 0 ≤ <em>H</em> ≤ 15 e 0 ≤ <em>L</em> ≤ 15
+            </>
+          ),
+        },
+      ]}
+      conclusion={
+        <>
+          Como <em>L</em> nunca alcança 16, alterar <em>b</em><sub>3</sub>–<em>b</em><sub>0</sub> muda apenas o resto{" "}
+          <em>L</em> (dígito baixo) e nunca afeta <em>H</em> (dígito alto).
+        </>
+      }
+    />
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.4.2" title="Por que o hexadecimal venceu no byte de 8 bits" />
+
+    A base 8 foi muito usada quando máquinas antigas operavam com palavras de 12,
+    18 ou 36 bits (múltiplos de 3). Quando a indústria convergiu para o{" "}
+    <strong>byte de 8 bits</strong> e palavras de 16, 32 e 64 bits, a base 16
+    assumiu vantagem clara.
+
+    Em octal, como <code>8</code> não divide <code>3</code>, o fatiamento da
+    direita para a esquerda resulta em <code>2 + 3 + 3</code>. Os dois trios
+    inferiores vão de <code>0</code> a <code>7</code>, mas o grupo superior tem
+    apenas dois bits (<code>b₇b₆</code>), restringindo o primeiro dígito a{" "}
+    <code>0–3</code>. Um byte inteiro vai de <code>0o000</code> a{" "}
+    <code>0o377</code>, uma fronteira assimétrica ao concatenar vários bytes.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em hexadecimal, <code>4</code> divide <code>8</code>, <code>16</code>,{" "}
+    <code>32</code> e <code>64</code> sem resto. Cada bloco de quatro bits é um{" "}
+    <strong>nibble</strong> (meio byte) e corresponde a um dígito hexadecimal.
+    Um byte ocupa sempre <strong>dois dígitos</strong>, de <code>0x00</code> a{" "}
+    <code>0xFF</code>: juntar <code>0x1B</code> e <code>0x4F</code> produz{" "}
+    <code>0x1B4F</code> diretamente, sem recalcular fronteiras.
+
+    Como só dispomos de dez algarismos indo-arábicos (<code>0</code> a{" "}
+    <code>9</code>), a notação hexadecimal adota as seis primeiras letras do
+    alfabeto latino para representar dez a quinze: <code>A = 10</code>,{" "}
+    <code>B = 11</code>, <code>C = 12</code>, <code>D = 13</code>,{" "}
+    <code>E = 14</code> e <code>F = 15</code>. A convenção é indiferente a
+    maiúsculas e minúsculas (<code>0xaf</code> e <code>0xAF</code> designam o
+    mesmo valor), embora as maiúsculas sejam frequentes em tabelas e manuais
+    técnicos pela clareza visual.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Nibble (0–7)", "Hex (0–7)", "Nibble (8–F)", "Hex (8–F)"]}
+    rows={[
+      [<code key="n0">0000</code>, <code key="h0">0</code>, <code key="n8">1000</code>, <code key="h8">8</code>],
+      [<code key="n1">0001</code>, <code key="h1">1</code>, <code key="n9">1001</code>, <code key="h9">9</code>],
+      [<code key="n2">0010</code>, <code key="h2">2</code>, <code key="n10">1010</code>, <code key="h10">A</code>],
+      [<code key="n3">0011</code>, <code key="h3">3</code>, <code key="n11">1011</code>, <code key="h11">B</code>],
+      [<code key="n4">0100</code>, <code key="h4">4</code>, <code key="n12">1100</code>, <code key="h12">C</code>],
+      [<code key="n5">0101</code>, <code key="h5">5</code>, <code key="n13">1101</code>, <code key="h13">D</code>],
+      [<code key="n6">0110</code>, <code key="h6">6</code>, <code key="n14">1110</code>, <code key="h14">E</code>],
+      [<code key="n7">0111</code>, <code key="h7">7</code>, <code key="n15">1111</code>, <code key="h15">F</code>],
+    ]}
+    caption="Tabela 2.2: Os 16 padrões de um nibble mapeados um a um para os dígitos hexadecimais."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Com a tabela acima, a comparação que abriu a seção fica imediata:{" "}
+  <code>0b10100101</code> divide-se em <code>1010</code> e <code>0101</code>,
+  logo <code>0xA5</code>; já <code>0b10101001</code> divide-se em{" "}
+  <code>1010</code> e <code>1001</code>, logo <code>0xA9</code>. O primeiro
+  nibble é idêntico nos dois bytes; a diferença salta aos olhos no segundo
+  caractere.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <PositionalBaseDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.4.3" title="Cores, palavras de vários bytes e leitura prática" />
+
+    A notação hexadecimal aparece diariamente em folhas de estilo, redes e
+    depuração. Nesta própria página, o azul-cobalto dos destaques é{" "}
+    <code>#1B4F9C</code>: o símbolo <code>#</code> indica três bytes (24 bits)
+    para vermelho (R), verde (G) e azul (B), cada um de 0 a 255. Lemos de
+    relance <code>0x1B</code>, <code>0x4F</code> e <code>0x9C</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Repare como <code>#1B4F9C</code> revela a predominância do azul (
+    <code>9C</code>), uma dose média de verde (<code>4F</code>) e pouco vermelho
+    (<code>1B</code>). A mesma escala vale para palavras maiores: 16 bits ocupam
+    4 dígitos hex (2 bytes), 32 bits ocupam 8 dígitos (4 bytes) e 64 bits ocupam
+    16 dígitos (8 bytes). A cadeia de 32 bits do início da seção era apenas{" "}
+    <code>0x001B4F9C</code>: o mesmo azul-cobalto precedido por um byte zero.
+
+    Em palavras muito extensas, como 32 ou 64 bits, é comum ainda separar os
+    dígitos em grupos de dois ou quatro usando espaços ou sublinhados (como{" "}
+    <code>0x001B_4F9C</code> ou <code>0b0100_1001</code>). Esses separadores não
+    alteram o valor numérico; apenas ajudam o olho a localizar imediatamente as
+    fronteiras de byte e de nibble.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <HexColorAnatomyDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.4.4" title="Prefixos literais e eliminação de ambiguidade" />
+
+    Quando apenas a base 10 está em uso, uma sequência de algarismos como{" "}
+    <code>100</code> tem um único sentido possível: uma centena. Em textos
+    técnicos e linguagens de programação, porém, binário, octal, decimal e
+    hexadecimal convivem na mesma frase ou no mesmo trecho de código. Sem uma
+    marca explícita, <code>100</code> torna-se completamente ambíguo: pode
+    significar quatro, sessenta e quatro, cem ou duzentos e cinquenta e seis.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para eliminar esse risco, a convenção matemática usa um pequeno índice
+    subscrito à direita (<code>100₂</code>, <code>100₈</code>,{" "}
+    <code>100₁₀</code>, <code>100₁₆</code>), enquanto linguagens de programação
+    e manuais de sistema preferem <strong>prefixos literais</strong> antes do
+    primeiro dígito, mais fáceis de digitar em teclado comum:
+    <code>0b</code> indica binário, <code>0o</code> indica octal e{" "}
+    <code>0x</code> indica hexadecimal. Na ausência de prefixo, subentende-se a
+    base 10.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Notação escrita", "Base assumida", "Valor em decimal", "Expansão em bits"]}
+    rows={[
+      [<code key="p0">0b100</code>, "Base 2 (binário)", <code key="v0">4</code>, <code key="b0">00000100₂</code>],
+      [<code key="p1">0o100</code>, "Base 8 (octal)", <code key="v1">64</code>, <code key="b1">01000000₂</code>],
+      [<code key="p2">100</code>, "Base 10 (decimal)", <code key="v2">100</code>, <code key="b2">01100100₂</code>],
+      [<code key="p3">0x100</code>, "Base 16 (hexadecimal)", <code key="v3">256</code>, <code key="b3">0001 0000 0000₂</code>],
+    ]}
+    caption="Tabela 2.3: Os mesmos três algarismos (100) sob quatro prefixos diferentes."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Na Figura 2.2 acima, <code>01001001₂</code> equivale a <code>0x49</code> (e
+  a <code>0o111</code> e <code>73₁₀</code>): o nibble superior vale{" "}
+  <code>4</code> e o inferior vale <code>9</code>. Na seção seguinte,
+  praticaremos as conversões sistemáticas entre bases e os limites da largura
+  fixa de bits.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 9: nibbles, base 16 e leitura compacta de bytes.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits and Gates to C and Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 2: notação hexadecimal e conversão direta entre binário e base 16.",
+    "Knuth, D. E. The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3ª ed. (Addison-Wesley, 1997), seção 4.1: propriedades de bases potências de 2.",
+  ]}
+/>

@@ -1,0 +1,335 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.2</div>
+  <h1 className="masthead-title masthead-title--chapter">Sistema posicional e <span className="accent-word">zero</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Na seção anterior, vimos que a tábua de contar já organizava as quantidades
+      em colunas de peso crescente, mas obrigava o calculador a separar a mesa
+      de fichas do registro no papel. O avanço decisivo ocorreu quando essas
+      colunas deixaram de ser sulcos na madeira e passaram a existir na própria
+      escrita, separando o símbolo desenhado da posição que ele ocupa na linha.
+      No <strong>sistema posicional</strong> indo-arábico, apenas dez algarismos
+      (<code>0</code> a <code>9</code>) bastam para escrever qualquer número
+      natural, porque o mesmo símbolo muda de peso conforme a coluna em que
+      aparece.
+    </DropCapParagraph>
+
+    <ProofPlate
+      title="DECOMPOSIÇÃO POLINOMIAL NA BASE 10"
+      subtitle="Mesmos algarismos não nulos deslocados pelo marcador zero."
+      steps={[
+        {
+          note: "Forma geral decimal",
+          math: (
+            <>
+              <em>V</em> = ∑ <em>d</em><sub><em>i</em></sub> ·{" "}
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup><em>i</em></sup> ={" "}
+              <em>d</em><sub><em>n</em></sub>·10<sup><em>n</em></sup> + … +{" "}
+              <em>d</em><sub>2</sub>·10<sup>2</sup> +{" "}
+              <em>d</em><sub>1</sub>·10<sup>1</sup> +{" "}
+              <em>d</em><sub>0</sub>·10<sup>0</sup>
+            </>
+          ),
+        },
+        {
+          note: "Três algarismos (sem zero)",
+          math: (
+            <>
+              372 = 3×<strong style={{ color: "#1b4f9c" }}>10</strong><sup>2</sup> + 7×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>1</sup> + 2×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>0</sup> = 300 + 70 + 2
+            </>
+          ),
+        },
+        {
+          note: "Um zero desloca o 3 para os milhares",
+          math: (
+            <>
+              3.072 = 3×<strong style={{ color: "#1b4f9c" }}>10</strong><sup>3</sup> + 0×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>2</sup> + 7×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>1</sup> + 2×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>0</sup> = 3.000 + 0 + 70 + 2
+            </>
+          ),
+        },
+        {
+          note: "Dois zeros deslocam o 3 para as dezenas de milhar",
+          math: (
+            <>
+              30.072 = 3×<strong style={{ color: "#1b4f9c" }}>10</strong><sup>4</sup> + 0×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>3</sup> + 0×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>2</sup> + 7×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>1</sup> + 2×
+              <strong style={{ color: "#1b4f9c" }}>10</strong><sup>0</sup> = 30.000 + 0 + 0 + 70 + 2
+            </>
+          ),
+        },
+      ]}
+      conclusion={
+        <>
+          Cada <strong>0</strong> preserva o alinhamento das colunas sem exigir símbolos novos.
+        </>
+      }
+    />
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Compare três números formados pelos mesmos três algarismos não nulos:{" "}
+    <code>372</code>, <code>3.072</code> e <code>30.072</code>. Em{" "}
+    <code>372</code>, o algarismo <code>3</code> ocupa a terceira coluna da
+    direita para a esquerda, a das centenas, e contribui com <code>300</code>.
+    Ao inserir um único zero em <code>3.072</code>, o <code>3</code> avança para
+    a coluna dos milhares e passa a valer <code>3.000</code>, enquanto o{" "}
+    <code>7</code> e o <code>2</code> permanecem imóveis em suas respectivas
+    casas. Em <code>30.072</code>, dois zeros consecutivos deslocam o{" "}
+    <code>3</code> para a casa das dezenas de milhar (<code>30.000</code>), sem
+    que seja preciso inventar nenhuma letra nova.
+
+    <SectionHeading number="2.2.1" title="Os dois papéis do zero" />
+
+    Um sistema posicional sem um sinal explícito para a coluna vazia não se
+    sustenta no papel. Se omitíssemos o zero nas decomposições ao lado, os três
+    números <code>372</code>, <code>3.072</code> e <code>30.072</code>{" "}
+    colapsariam na mesma sequência gráfica <code>372</code>. Na tábua de contar
+    romana, uma coluna vazia permanecia visível pela linha riscada na madeira,
+    simplesmente desprovida de pedras. No papel, onde não desenhamos a grade de
+    linhas verticais para cada quantia escrita em uma frase, o <strong>zero</strong>{" "}
+    cumpre a função de uma coluna vazia desenhada à tinta.
+
+    Essa função, chamada de <strong>marcador de posição</strong>, já bastaria
+    para distinguir <code>307</code> de <code>37</code>. Mas a matemática
+    indiana deu um passo ainda mais fundo ao reconhecer um segundo papel para o
+    mesmo símbolo: tratar o zero como um <strong>número aritmético</strong>{" "}
+    completo, dotado de regras próprias de combinação com os demais. Quando
+    usamos o zero como número, a subtração <code>7 − 7</code> deixa de ser uma
+    ausência de resposta e passa a ter resultado legítimo (<code>0</code>). Além
+    disso, qualquer número <code>a</code> obedece às identidades fundamentais{" "}
+    <code>a + 0 = a</code>, <code>a − 0 = a</code> e <code>a × 0 = 0</code>.
+    (Apenas a divisão por zero permanece indefinida, pois nenhum número{" "}
+    <code>q</code> satisfaz <code>0 × q = a</code> quando <code>a ≠ 0</code>.)
+
+    <RuleBand label="REGRA">
+      Em um sistema posicional decimal, cada coluna à esquerda vale exatamente 10
+      vezes a coluna anterior. O zero atua ao mesmo tempo como marcador de
+      coluna vazia e como número que preserva a soma (<code>a + 0 = a</code>) e
+      anula o produto (<code>a × 0 = 0</code>).
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.2.2" title="Da Babilônia à Índia e Bagdá" />
+
+    A ideia de usar a posição para variar o valor de um sinal não nasceu de uma
+    só vez nem em um único continente. Cerca de dois mil anos antes da nossa era,
+    os escribas da Babilônia já registravam contas e tábuas astronômicas em
+    escrita cuneiforme usando um sistema posicional de <strong>base 60</strong>{" "}
+    (sexagesimal). A escolha do sessenta tinha vantagem aritmética concreta: ele
+    pode ser dividido sem resto por <code>2, 3, 4, 5, 6, 10, 12, 15, 20</code> e{" "}
+    <code>30</code>, o que simplificava frações e partilhas. Ainda herdamos
+    essa convenção todos os dias ao dividir uma hora em <code>60</code> minutos,
+    um minuto em <code>60</code> segundos e um círculo em <code>360</code>{" "}
+    graus.
+
+    Durante mais de um milênio, porém, o sistema babilônico conviveu com uma
+    ambiguidade séria: não havia um sinal para o zero. Um único cravo vertical
+    gravado no barro podia significar <code>1</code>, <code>60</code> ou{" "}
+    <code>3.600</code>, dependendo do contexto da tabela ou da frase ao redor.
+    Mais tarde, os escribas passaram a marcar uma posição vazia intermediária
+    com dois pequenos traços inclinados, eliminando parte da confusão entre
+    colunas internas; ainda assim, esse sinal não era usado no final dos números
+    nem tratado como um valor em operações aritméticas.
+
+    A combinação completa entre notação posicional decimal e zero explícito foi
+    consolidada na Índia entre os séculos VI e VII. Ali, o conceito recebeu o
+    nome sânscrito <em>shunya</em> (literalmente "vazio") e foi representado por
+    um ponto ou pequeno círculo. Astrônomos e matemáticos indianos, como
+    Brahmagupta em sua obra de 628, formularam explicitamente as regras para
+    somar, subtrair e multiplicar quantidades envolvendo o zero, transformando o
+    espaço vazio em parte regular da aritmética.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Pelas rotas comerciais e científicas que ligavam a Índia ao mundo islâmico,
+    esse conhecimento alcançou Bagdá no século IX. Na corte abássida, o erudito
+    Muhammad ibn Musa al-Khwarizmi redigiu um tratado sobre o cálculo com os
+    nove algarismos indianos e o zero, explicando passo a passo como executar
+    adição, subtração, multiplicação e divisão no papel. Quando a obra foi
+    traduzida para o latim séculos depois, a latinização do nome de seu autor
+    (<em>Algoritmi</em>) originou a palavra <em>algoritmo</em>, hoje usada para
+    designar qualquer procedimento preciso e repetível de cálculo.
+
+    Na Europa ocidental, a difusão ganhou impulso marcante em 1202, com a
+    publicação do <em>Liber Abaci</em> por Leonardo de Pisa, mais conhecido como
+    Fibonacci. Filho de um funcionário alfandegário italiano, Fibonacci cresceu
+    observando mercadores no porto norte-africano de Bugia (atual Argélia), onde
+    aprendeu o cálculo indo-arábico na prática diária. Em seu livro, reuniu
+    dezenas de problemas de câmbio de moedas, juros, conversão de pesos e
+    sociedades comerciais para mostrar a vantagem de registrar e conferir cada
+    etapa da conta diretamente na folha.
+
+    Um detalhe costuma confundir o leitor moderno: embora <em>Liber Abaci</em>{" "}
+    soe como "livro do ábaco", a obra não ensinava a deslocar pedras sobre uma
+    mesa de madeira. Na época de Fibonacci, o termo latino <em>abacus</em> já
+    havia ampliado seu sentido para abranger a arte geral do cálculo prático. O
+    livro ensinava justamente a dispensar as fichas e executar a aritmética
+    escrita com pena e tinta.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Época e região", "Base e notação", "Situação do zero", "Efeito no cálculo"]}
+    rows={[
+      [
+        "Babilônia (~1800 a.C.)",
+        "Posicional sexagesimal (base 60)",
+        "Ausente no início; depois apenas separador interno",
+        "Compacto para astronomia, mas dependente do contexto para saber a ordem de grandeza.",
+      ],
+      [
+        "Índia (séculos VI–VII)",
+        "Posicional decimal (base 10)",
+        "Símbolo próprio (shunya) e regras aritméticas",
+        "Elimina ambiguidades de coluna e unifica a aritmética escrita.",
+      ],
+      [
+        "Bagdá (século IX)",
+        "Difusão do método indiano",
+        "Incorporado aos procedimentos passo a passo",
+        "Tratado de Al-Khwarizmi sistematiza algoritmos escritos (origem do termo).",
+      ],
+      [
+        "Pisa (1202)",
+        "Liber Abaci de Fibonacci",
+        "Aplicado a câmbio, juros e contabilidade",
+        "Apresenta o cálculo indo-arábico escrito às casas comerciais europeias.",
+      ],
+      [
+        "Florença (1299)",
+        "Estatuto dos cambistas",
+        "Restrição por temor de fraude (0 → 6 ou 9)",
+        "Demonstra a resistência institucional antes da adoção definitiva.",
+      ],
+    ]}
+    caption="Tabela 2.2: Etapas históricas da consolidação do sistema posicional com zero."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-2-2-algorist.jpg"
+    figure="Prancha 2.2"
+    caption="Contraste entre o cálculo sobre tábua de contar (abacista, à esquerda) e o cálculo posicional escrito à pena (algorista, à direita)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.2.3" title="Abacistas, algoristas e a tabuada finita" />
+
+    A vantagem matemática da nova notação não garantiu sua aceitação imediata.
+    Entre os séculos XIII e XV, a Europa assistiu a uma longa disputa entre dois
+    grupos: os <strong>abacistas</strong>, defensores das tábuas de contar e dos
+    algarismos romanos tradicionais, e os <strong>algoristas</strong>, partidários
+    do cálculo escrito com algarismos indo-arábicos inspirado em Al-Khwarizmi.
+    Para os mestres do ábaco, abandonar as fichas parecia arriscado e pouco
+    transparente; além disso, o pergaminho ainda era caro, o que desestimulava
+    gastar espaço com rascunhos intermediários.
+
+    Havia também uma preocupação prática com a segurança documental. Em letras
+    romanas, alterar um valor exigia espaço visível e frequentemente mudava o
+    ritmo das letras; já com algarismos manuscritos, um único traço rápido de
+    pena podia transformar um <code>0</code> em <code>6</code> ou <code>9</code>,
+    e acrescentar um zero ao final de uma dívida multiplicava o valor por dez.
+    Em 1299, a cidade de Florença aprovou um estatuto proibindo os banqueiros da
+    arte do câmbio de empregar os novos algarismos em livros-caixa oficiais,
+    exigindo algarismos romanos ou valores escritos por extenso.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O equilíbrio pendeu definitivamente para os algoristas quando dois fatores
+    se somaram: o barateamento do papel de trapo na Europa e a expansão da
+    contabilidade por partidas dobradas. Casas comerciais que movimentavam
+    centenas de lançamentos diários passaram a exigir registros auditáveis, nos
+    quais cada parcela e cada transporte pudessem ser revisados semanas depois
+    por outro contador. Na tábua de contar, o cálculo desaparecia ao varrer as
+    fichas; no papel, o procedimento escrito ficava preservado como prova.
+
+    O ganho decisivo dessa transição fica nítido quando comparamos a
+    multiplicação escrita. No sistema romano, como vimos ao expandir{" "}
+    <code>XLIV × XXVII</code>, cada novo patamar de grandeza introduz letras
+    novas e combinações heterogêneas a gerenciar. Na notação posicional decimal,
+    uma <strong>única tabuada finita</strong> de <code>0</code> a <code>9</code>{" "}
+    basta para multiplicar números de qualquer largura.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="MULTIPLICAÇÃO POSICIONAL: 45 × 27"
+    rows={[
+      {
+        step: "Fatores",
+        expr: "45 × 27",
+        result: "base 10",
+      },
+      {
+        step: "7 × 45",
+        expr: "7×5 = 35 (vai 3); 7×4 + 3 = 31",
+        result: "315",
+      },
+      {
+        step: "20 × 45",
+        expr: "2×45 = 90, deslocado 1 coluna à esquerda",
+        result: "+ 900",
+      },
+      {
+        step: "Soma",
+        expr: "Coluna por coluna (315 + 900)",
+        result: "1.215",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Uma única tabuada de <strong>0 a 9</strong> resolve produtos de qualquer largura.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Observe a uniformidade de cada linha. Primeiro multiplicamos <code>45</code>{" "}
+    por <code>7</code> usando apenas fatos elementares da tabuada (
+    <code>7 × 5 = 35</code> e <code>7 × 4 = 28</code>, mais o vai-um{" "}
+    <code>3</code>). Depois multiplicamos <code>45</code> por <code>2</code> e
+    deslocamos o resultado uma coluna para a esquerda (ou preenchemos a casa das
+    unidades com <code>0</code>), pois o <code>2</code> ocupa a coluna das
+    dezenas. Por fim, somamos <code>315 + 900 = 1.215</code> usando a mesma
+    regra de soma coluna por coluna.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Se trocássemos esses fatores por <code>45.812 × 27.903</code>, o total de
+    passos intermediários cresceria, mas nenhum produto novo precisaria ser
+    memorizado: continuaríamos recorrendo exatamente às mesmas cem combinações
+    entre <code>0 × 0</code> e <code>9 × 9</code>, mudando apenas o deslocamento
+    das colunas conforme as potências de <code>10</code>. Ao separar o algarismo
+    da sua posição, a humanidade obteve um algoritmo escrito de alcance
+    arbitrário.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Ifrah, G. História Universal dos Algarismos, vols. 1–2 (Nova Fronteira, 1997): sistema sexagesimal babilônico, consolidação indiana do zero, transmissão por Al-Khwarizmi e disputa medieval na Europa.",
+    "Knuth, D. E. The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3ª ed. (Addison-Wesley, 1997), seção 4.1 (Positional Number Systems): definição formal de sistemas posicionais.",
+    "Devlin, K. The Man of Numbers: Fibonacci's Arithmetic Revolution (Walker, 2011): o Liber Abaci (1202) e o estatuto florentino de 1299 sobre algarismos nos livros-caixa.",
+  ]}
+/>

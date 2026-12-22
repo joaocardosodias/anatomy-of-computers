@@ -1,0 +1,402 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Algarismos romanos e <span className="accent-word">ábacos</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      No capítulo anterior, acompanhamos como padrões simples permitem registrar
+      letras e palavras sobre meios tão distintos quanto luz, fio e papel. Uma
+      sociedade que troca mensagens, porém, também precisa contar rebanhos, medir
+      terrenos, cobrar impostos e conferir estoques sem erro. Para essas tarefas,
+      não basta atribuir um sinal a cada quantidade imaginável: a própria forma
+      de escrever um número determina quanto esforço será exigido para somar,
+      subtrair ou multiplicar.
+    </DropCapParagraph>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O recurso mais antigo e imediato para registrar quantidades é a marca de
+    contagem: um risco em um osso, um entalhe na madeira ou um traço no barro
+    para cada objeto observado. Um pastor que conduz ovelhas para fora do curral
+    pode fazer um entalhe em um bastão para cada animal que passa pela porteira;
+    no retorno, ao entardecer, basta encostar o dedo em um entalhe por ovelha
+    que entra. Esse procedimento dispensa alfabetização, resiste à chuva e não
+    falha enquanto o rebanho couber em poucos riscos.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="MARCAS DE CONTAGEM: SEM E COM AGRUPAMENTO"
+    rows={[
+      {
+        step: "Sem grupo",
+        expr: "|||||||||||||||||||||||||||",
+        result: "difícil ler",
+      },
+      {
+        step: "De 5 em 5",
+        expr: "||||/  ||||/  ||||/  ||||/  ||||/  ||",
+        result: "5×5 + 2",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Resultado: <strong>5 grupos completos de 5 + 2 marcas = 27</strong>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O limite das marcas idênticas nasce da percepção visual humana. Psicólogos
+    cognitivos chamam de <em>subitização</em> a capacidade imediata de reconhecer
+    quantos objetos existem em um grupo sem contá-los um a um. Esse olhar direto
+    funciona muito bem até quatro itens, e às vezes até cinco quando dispostos
+    em padrão familiar. Acima desse patamar, o cérebro deixa de distinguir
+    visualmente duas quantidades vizinhas. Diante de uma fileira de vinte e sete
+    traços verticais iguais, ninguém sabe de relance se há vinte e seis, vinte e
+    sete ou vinte e oito marcas: é preciso recomeçar da extremidade e tocar cada
+    risco em sequência.
+
+    <SectionHeading number="2.1.1" title="Sistemas aditivos e agrupamentos" />
+
+    A primeira maneira de superar longas fileiras de traços indistinguíveis foi
+    criar símbolos distintos para pacotes maiores de unidades. Os antigos egípcios
+    empregaram essa estratégia em seus hieróglifos numéricos com grande clareza:
+    um traço vertical valia <code>1</code>, um arco (osso de calcanhar) valia{" "}
+    <code>10</code>, uma corda enrolada valia <code>100</code>, uma flor de lótus
+    valia <code>1.000</code> e um dedo dobrado valia <code>10.000</code>. Para
+    escrever um número, bastava repetir cada símbolo quantas vezes fosse
+    necessário e somar tudo. Trata-se de um sistema puramente aditivo: a ordem
+    dos símbolos em um cartucho de pedra podia até variar por razões estéticas
+    sem alterar o valor total.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Os algarismos romanos partiram da mesma base aditiva, mas acrescentaram um
+    atalho intermediário. Em vez de criar símbolos apenas para potências de dez,
+    introduziram marcas específicas para as metades de cada patamar:{" "}
+    <code>I</code> vale <code>1</code>, <code>V</code> vale <code>5</code>,{" "}
+    <code>X</code> vale <code>10</code>, <code>L</code> vale <code>50</code>,{" "}
+    <code>C</code> vale <code>100</code>, <code>D</code> vale <code>500</code>{" "}
+    e <code>M</code> vale <code>1.000</code>. Com esses sete caracteres, uma
+    quantia como trezentos e oitenta e quatro exige menos repetições do que
+    exigiria apenas com unidades, dezenas e centenas.
+
+    A convenção subtrativa que hoje aprendemos na escola, na qual um símbolo
+    menor colocado à esquerda de um maior deve ser subtraído (<code>IV</code>{" "}
+    para <code>4</code>, <code>IX</code> para <code>9</code>, <code>XL</code>{" "}
+    para <code>40</code>, <code>XC</code> para <code>90</code>, <code>CD</code>{" "}
+    para <code>400</code> e <code>CM</code> para <code>900</code>), consolidou-se
+    tardiamente e nunca foi aplicada com rigidez absoluta na Antiguidade ou na
+    Idade Média. Em inscrições em mármore, marcos de estrada e documentos
+    contábeis antigos, formas puramente aditivas como <code>IIII</code> e{" "}
+    <code>XXXX</code> convivem com os pares abreviados. Até hoje, numerosos
+    relógios de torre e de pulso exibem <code>IIII</code> na marca das quatro
+    horas em vez de <code>IV</code>. A regra subtrativa encurta a escrita de
+    certos números, mas torna a leitura menos uniforme, pois o valor de um{" "}
+    <code>I</code> ou de um <code>X</code> passa a depender do vizinho à sua
+    direita.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Sistema", "Agrupamento", "Representação de 47", "Efeito na aritmética no papel"]}
+    rows={[
+      [
+        "Marcas de contagem",
+        "Nenhum (ou feixes visuais de 5)",
+        "47 traços idênticos",
+        "Fácil acrescentar riscos; impraticável ler ou multiplicar números grandes.",
+      ],
+      [
+        "Hieróglifos egípcios",
+        "Potências de 10 (1, 10, 100, 1.000...)",
+        "4 arcos + 7 traços",
+        "Ordem livre; exige muitos símbolos repetidos e reagrupamento manual constante.",
+      ],
+      [
+        "Algarismos romanos",
+        "Patamares 1, 5, 10, 50, 100, 500, 1.000",
+        <code key="r47">XLVII</code>,
+        "Compacto para gravar resultados; exceções subtrativas quebram a uniformidade do cálculo escrito.",
+      ],
+    ]}
+    caption="Tabela 2.1: Comparação entre marcas simples, notação aditiva egípcia e notação romana."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-2-1-abacus.jpg"
+    figure="Prancha 2.1"
+    caption="Tábua de contar romana com colunas verticais e fichas (calculi) dispostas para agrupamento e troca."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.1.2" title="A tábua de contar e os calculi" />
+
+    Repete-se com frequência que os romanos eram incapazes de fazer contas
+    simples por causa dos seus algarismos, mas os vestígios arqueológicos
+    contam uma história diferente. No cotidiano romano, a aritmética prática não
+    era executada diretamente com a pena sobre o pergaminho, e sim sobre{" "}
+    <strong>ábacos e tábuas de contar</strong>: superfícies de madeira, pedra ou
+    metal riscadas com linhas paralelas onde pequenas pedras ou fichas eram
+    deslocadas. Havia também ábacos portáteis de bronze com ranhuras e contas
+    deslizantes, que comerciantes levavam em viagem. Em latim, essas pedrinhas
+    chamavam-se <em>calculi</em>, palavra que deu origem direta ao nosso termo{" "}
+    <em>cálculo</em>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O segredo da tábua de contar está em uma decisão geométrica simples: ela já
+    separa as ordens de grandeza em <strong>colunas físicas fixas</strong>. Uma
+    coluna recebe apenas fichas de valor <code>I</code>, a seguinte recebe
+    apenas fichas de <code>V</code>, depois <code>X</code>, <code>L</code> e{" "}
+    <code>C</code>. Sobre a mesa não existe notação subtrativa: o número{" "}
+    <code>XLIV</code> é representado literalmente por quatro fichas em{" "}
+    <code>X</code> e quatro fichas em <code>I</code>. A tarefa de somar{" "}
+    <code>XLIV + XXVII</code> transforma-se em reunir fichas nas mesmas colunas
+    e aplicar trocas locais sempre que uma coluna acumula o suficiente para
+    formar uma ficha da coluna vizinha à esquerda.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <AbacusBoardDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A subtração segue exatamente o caminho inverso na tábua de contar. Se o
+    calculador parte de <code>LXXI</code> (<code>71</code>) e precisa subtrair{" "}
+    <code>XXVII</code> (<code>27</code>), ele procura retirar duas fichas da
+    coluna <code>X</code>, uma da coluna <code>V</code> e duas da coluna{" "}
+    <code>I</code>. Logo de início há um impedimento local: a coluna{" "}
+    <code>I</code> contém apenas uma ficha, e a coluna <code>V</code> está vazia.
+    A solução é desagrupar fichas das colunas mais pesadas, trocando uma pedra
+    da esquerda pelo seu equivalente exato à direita.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Retira-se uma ficha de <code>X</code> e colocam-se duas em <code>V</code>;
+    em seguida, retira-se uma dessas fichas de <code>V</code> e colocam-se cinco
+    em <code>I</code>. Com a mesa rearranjada, todas as retiradas tornam-se
+    imediatas. Restam uma ficha em <code>L</code> (que também se pode desagrupar
+    se a retirada exigir mais dezenas), uma em <code>X</code> e quatro em{" "}
+    <code>I</code>. Aqui, como queremos subtrair <code>2×X</code> de{" "}
+    <code>1×X</code>, trocamos a ficha de <code>L</code> por cinco em{" "}
+    <code>X</code>, retiramos duas e ficamos com quatro fichas em <code>X</code>{" "}
+    e quatro em <code>I</code>: exatamente <code>XLIV</code> (<code>44</code>).
+
+    Um operador treinado realiza essas trocas com grande velocidade, deslocando
+    fichas com a ponta dos dedos. O problema dessa técnica não é a lentidão do
+    cálculo instantâneo, mas a ausência de registro permanente: terminada a
+    operação, as pedras são varridas para o canto da mesa. Se alguém duvidar do
+    total anotado no livro-caixa, não há passo intermediário que possa ser
+    conferido sem refazer toda a conta do zero.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="TÁBUA DE CONTAR: LXXI − XXVII"
+    rows={[
+      {
+        step: "1. LXXI",
+        expr: "L: ● | X: ●● | V: · | I: ●",
+        result: "71",
+      },
+      {
+        step: "2. 1×X → 2×V",
+        expr: "L: ● | X: ● | V: ●● | I: ●",
+        result: "71",
+      },
+      {
+        step: "3. 1×V → 5×I",
+        expr: "L: ● | X: ● | V: ● | I: ●●●●●●",
+        result: "71",
+      },
+      {
+        step: "4. 1×L → 5×X",
+        expr: "L: · | X: ●●●●●● | V: ● | I: ●●●●●●",
+        result: "71",
+      },
+      {
+        step: "5. − XXVII",
+        expr: "Retirar 2×X, 1×V, 2×I",
+        result: "−27",
+      },
+      {
+        step: "Sobra",
+        expr: "L: · | X: ●●●● | V: · | I: ●●●●",
+        result: "40 + 4",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Resultado: <strong>4×X + 4×I = XLIV (44)</strong>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.1.3" title="O custo da aritmética escrita" />
+
+    A verdadeira fragilidade dos algarismos romanos aparece quando afastamos a
+    tábua de contar e tentamos calcular diretamente com pena e papel sobre as
+    letras. Como o sistema não separa posições fixas e mistura adições com
+    subtrações locais, não existe um procedimento único que percorra os símbolos
+    coluna por coluna da direita para a esquerda. Basta observar o que acontece
+    quando tentamos multiplicar <code>XLIV × XXVII</code> sem converter os
+    números para a nossa notação decimal.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Primeiro, somos obrigados a desfazer os pares subtrativos e reescrever os
+    fatores em forma puramente aditiva: <code>XLIV</code> vira{" "}
+    <code>XXXXIIII</code>, e <code>XXVII</code> mantém suas sete letras. Em
+    seguida, cada símbolo do primeiro número precisa ser multiplicado por todos
+    os símbolos do segundo. Como os símbolos têm valores heterogêneos, o
+    calculador gera produtos de naturezas variadas (<code>X×X = C</code>,{" "}
+    <code>X×V = L</code>, <code>X×I = X</code>, <code>I×X = X</code>,{" "}
+    <code>I×V = V</code> e <code>I×I = I</code>) e precisa manter uma pequena
+    tabela diferente para cada par de letras. Por fim, soma-se a multidão de
+    símbolos parciais, reagrupa-se tudo de cinco em cinco ou de dois em dois e
+    reaplica-se a abreviação subtrativa para obter o resultado final.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="MULTIPLICAÇÃO ESCRITA: XLIV × XXVII"
+    rows={[
+      {
+        step: "1. Expandir",
+        expr: "XLIV = XXXXIIII  ·  XXVII = XXVII",
+        result: "aditivo",
+      },
+      {
+        step: "2. Parciais",
+        expr: "(4×X) × (2×X) = 8×C",
+        result: "800",
+      },
+      {
+        step: "",
+        expr: "(4×X) × (1×V) = 4×L",
+        result: "200",
+      },
+      {
+        step: "",
+        expr: "(4×X) × (2×I) = 8×X",
+        result: "80",
+      },
+      {
+        step: "",
+        expr: "(4×I) × (2×X) = 8×X",
+        result: "80",
+      },
+      {
+        step: "",
+        expr: "(4×I) × (1×V) = 4×V",
+        result: "20",
+      },
+      {
+        step: "",
+        expr: "(4×I) × (2×I) = 8×I",
+        result: "8",
+      },
+      {
+        step: "3. Reagrupar",
+        expr: "8×I → 1×V + 3×I",
+        result: "I = 3",
+      },
+      {
+        step: "",
+        expr: "(4+1)×V = 5×V → 2×X + 1×V",
+        result: "V = 1",
+      },
+      {
+        step: "",
+        expr: "(8+8+2)×X = 18×X → 3×L + 3×X",
+        result: "X = 3",
+      },
+      {
+        step: "",
+        expr: "(4+3)×L = 7×L → 3×C + 1×L",
+        result: "L = 1",
+      },
+      {
+        step: "",
+        expr: "(8+3)×C = 11×C → 1×M + 1×C",
+        result: "M = 1, C = 1",
+      },
+      {
+        step: "4. Total",
+        expr: "M + C + L + XXX + V + III",
+        result: "1.188",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Resultado escrito: <strong>MCLXXXVIII (1.188)</strong>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Observe o contraste entre o que fizemos acima e o que um estudante faz hoje
+    em uma folha de caderno. Embora o resultado <code>MCLXXXVIII</code> esteja
+    correto (pois <code>44 × 27 = 1.188</code>), cada etapa misturou símbolos
+    distintos com regras de conversão diferentes: ora cinco unidades viram um
+    cinco, ora dois cincos viram um dez, ora cinco dezenas viram um cinquenta,
+    ora dois cinquentas viram um cem. Se o problema crescesse para números na
+    casa dos milhares ou milhões, surgiriam novas letras ou barras horizontais
+    sobre os algarismos, obrigando o calculador a ampliar suas regras de
+    multiplicação de letras.
+
+    É importante não caricaturar a engenharia ou a contabilidade da Antiguidade.
+    Administradores romanos construíram aquedutos, arrecadaram impostos em três
+    continentes e mantiveram inventários extensos de grãos e tropas. Eles não
+    eram impedidos de calcular: apenas separavam fisicamente o lugar onde se
+    calculava (a mesa de contagem) do lugar onde se registrava o resultado (a
+    pedra, a tabuinha de cera ou o papiro).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="REGRA">
+      Uma notação boa para gravar um número em pedra nem sempre é boa para
+      transformá-lo no papel. O cálculo escrito auditável exige que as colunas
+      da mesa de contagem sejam desenhadas diretamente na linha do texto.
+    </RuleBand>
+
+    Enquanto os negócios permaneceram compatíveis com a memória da mesa de
+    fichas, esse modelo sobreviveu por muitos séculos. Porém, à medida que o
+    comércio marítimo, o câmbio entre moedas e a ciência passaram a demandar
+    contas longas, conferíveis passo a passo por terceiros no papel, tornou-se
+    necessário dar um passo decisivo: desvincular o símbolo desenhado do peso da
+    coluna que ele ocupa.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Ifrah, G. História Universal dos Algarismos, vols. 1–2 (Nova Fronteira, 1997): marcas de contagem, hieróglifos egípcios, uso de ábacos romanos (calculi) e limites da notação aditiva na aritmética escrita.",
+    "Menninger, K. Number Words and Number Symbols: A Cultural History of Numbers (Dover, 1992): tábuas de contar, origem de cálculo e evolução histórica dos símbolos de agrupamento romanos.",
+    "Flegg, G. Numbers: Their History and Meaning (Dover, 2002): subitização, registros em madeira e aritmética prática na Antiguidade.",
+  ]}
+/>
