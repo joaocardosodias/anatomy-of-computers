@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ChapterSidebar } from "./ChapterSidebar";
+import { SidebarArrowIcon, SiteLogo } from "./SiteLogo";
 
 interface BroadsheetLayoutProps {
   runningTitle?: string;
@@ -8,7 +9,6 @@ interface BroadsheetLayoutProps {
 }
 
 export function BroadsheetLayout({
-  runningTitle = "ANATOMY OF COMPUTERS",
   currentPath,
   children,
 }: BroadsheetLayoutProps) {
@@ -40,22 +40,27 @@ export function BroadsheetLayout({
 
       <div className="app-content">
         <div className="sheet">
-          <header className="running-header">
+          <header
+            className={
+              sidebarOpen
+                ? "running-header running-header--hidden-desktop"
+                : "running-header"
+            }
+          >
             <nav className="running-header-nav" aria-label="Navegação principal">
-              <button
-                type="button"
-                className="sidebar-toggle-btn"
-                onClick={() => setSidebarOpen((open) => !open)}
-                aria-expanded={sidebarOpen}
-                aria-label={
-                  sidebarOpen ? "Ocultar índice de capítulos" : "Abrir índice de capítulos"
-                }
-              >
-                {sidebarOpen ? "← Ocultar índice" : "☰ Capítulos"}
-              </button>
-              <a href="#/" className="running-header-brand">
-                {runningTitle}
-              </a>
+              <div className="running-header-left">
+                <button
+                  type="button"
+                  className="sidebar-arrow-btn"
+                  onClick={() => setSidebarOpen(true)}
+                  aria-expanded={sidebarOpen}
+                  title="Abrir barra lateral"
+                  aria-label="Abrir barra lateral"
+                >
+                  <SidebarArrowIcon dir="open" />
+                </button>
+                <SiteLogo compact />
+              </div>
             </nav>
           </header>
 

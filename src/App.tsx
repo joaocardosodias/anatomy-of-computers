@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BroadsheetLayout } from "./components/BroadsheetLayout";
-import { CHAPTERS } from "./content/chapters";
+import { ALL_SUBCHAPTERS } from "./content/chapters";
 import { ChapterPage } from "./pages/ChapterPage";
 import { HomePage } from "./pages/HomePage";
 
@@ -22,20 +22,24 @@ export function App() {
   }, []);
 
   const match = path.match(/^\/cap\/([^/]+)$/);
-  const activeChapter = match
-    ? CHAPTERS.find((c) => c.slug === match[1])
+  const activeSubchapter = match
+    ? ALL_SUBCHAPTERS.find((s) => s.slug === match[1])
     : undefined;
 
   return (
     <BroadsheetLayout
       currentPath={path}
       runningTitle={
-        activeChapter
-          ? `ANATOMY OF COMPUTERS · CAP. ${activeChapter.number}`
+        activeSubchapter
+          ? `ANATOMY OF COMPUTERS · SEÇÃO ${activeSubchapter.number}`
           : "ANATOMY OF COMPUTERS"
       }
     >
-      {activeChapter ? <ChapterPage chapter={activeChapter} /> : <HomePage />}
+      {activeSubchapter ? (
+        <ChapterPage chapter={activeSubchapter} />
+      ) : (
+        <HomePage />
+      )}
     </BroadsheetLayout>
   );
 }

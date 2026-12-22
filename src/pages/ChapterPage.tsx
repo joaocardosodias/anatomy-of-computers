@@ -5,21 +5,37 @@ import {
   BroadsheetColumns,
   BroadsheetSpan,
   DropCapParagraph,
+  EditorialPlate,
+  ExerciseBox,
   FramedBox,
   MilestoneTimeline,
   ProcessFlow,
+  ProofPlate,
   RuleBand,
   SectionHeading,
   SourcesFooter,
+  WorkedCalculation,
 } from "../components/EditorialPrimitives";
+import {
+  MorsePartitionsDiagram,
+  NoiseMarginDiagram,
+  ParityGrid2DDiagram,
+  TelegraphCircuitDiagram,
+} from "../components/diagrams/Ch01Diagrams";
+import {
+  AbacusBoardDiagram,
+  HexColorAnatomyDiagram,
+  OverflowOdometerDiagram,
+} from "../components/diagrams/Ch02Diagrams";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
 import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
 import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
+import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
 import { VonNeumannCycleDemo } from "../components/interactive/VonNeumannCycleDemo";
-import type { ChapterMeta } from "../content/chapters";
-import { CHAPTERS } from "../content/chapters";
+import type { SubchapterMeta } from "../content/chapters";
+import { ALL_SUBCHAPTERS } from "../content/chapters";
 
 const MDX_COMPONENTS = {
   BroadsheetColumns,
@@ -28,26 +44,38 @@ const MDX_COMPONENTS = {
   SectionHeading,
   DropCapParagraph,
   RuleBand,
+  ExerciseBox,
   FramedBox,
   AcademicTable,
   MilestoneTimeline,
   ProcessFlow,
   SourcesFooter,
+  EditorialPlate,
+  ProofPlate,
+  WorkedCalculation,
+  MorsePartitionsDiagram,
+  TelegraphCircuitDiagram,
+  NoiseMarginDiagram,
+  ParityGrid2DDiagram,
+  AbacusBoardDiagram,
+  HexColorAnatomyDiagram,
+  OverflowOdometerDiagram,
   MorseTreeDemo,
   BrailleCellDemo,
+  PositionalCounterDemo,
   PositionalBaseDemo,
   AbstractionLayersDemo,
   TriStateBusDemo,
   VonNeumannCycleDemo,
 };
 
-export function ChapterPage({ chapter }: { chapter: ChapterMeta }) {
+export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
   const ChapterContent = chapter.component;
-  const currentIdx = CHAPTERS.findIndex((c) => c.slug === chapter.slug);
-  const nextPublished = CHAPTERS.slice(currentIdx + 1).find(
+  const currentIdx = ALL_SUBCHAPTERS.findIndex((c) => c.slug === chapter.slug);
+  const nextPublished = ALL_SUBCHAPTERS.slice(currentIdx + 1).find(
     (c) => c.status === "published"
   );
-  const prevPublished = [...CHAPTERS.slice(0, currentIdx)]
+  const prevPublished = [...ALL_SUBCHAPTERS.slice(0, currentIdx)]
     .reverse()
     .find((c) => c.status === "published");
 
@@ -63,17 +91,17 @@ export function ChapterPage({ chapter }: { chapter: ChapterMeta }) {
           <h1 className="masthead-title masthead-title--chapter">
             {chapter.title}
           </h1>
-          <p className="masthead-subtitle">{chapter.subtitle}</p>
+          <p className="masthead-subtitle">Conteúdo planejado.</p>
         </header>
       )}
 
-      <nav className="chapter-nav" aria-label="Navegação entre capítulos">
+      <nav className="chapter-nav" aria-label="Navegação entre seções">
         {prevPublished ? (
           <a
             href={`#/cap/${prevPublished.slug}`}
             className="chapter-nav-link"
           >
-            ← Cap. {prevPublished.number}
+            ← {prevPublished.number}
           </a>
         ) : (
           <a href="#/" className="chapter-nav-link">
@@ -86,7 +114,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterMeta }) {
             href={`#/cap/${nextPublished.slug}`}
             className="chapter-nav-link"
           >
-            Cap. {nextPublished.number} →
+            {nextPublished.number} →
           </a>
         ) : (
           <span
@@ -98,7 +126,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterMeta }) {
               textTransform: "uppercase",
             }}
           >
-            Próximo capítulo em breve
+            Próxima seção em breve
           </span>
         )}
       </nav>
