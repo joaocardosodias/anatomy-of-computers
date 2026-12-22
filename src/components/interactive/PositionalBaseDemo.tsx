@@ -9,13 +9,6 @@ const INITIAL_VALUE = 73; // 01001001₂ = 0x49 = 0o111
 
 const BIT_INDICES = [7, 6, 5, 4, 3, 2, 1, 0] as const;
 
-const PRESETS: { label: string; value: number }[] = [
-  { label: "0", value: 0 },
-  { label: "42", value: 42 },
-  { label: "0xA5 (165)", value: 165 },
-  { label: "0xFF (255)", value: 255 },
-];
-
 export function PositionalBaseDemo() {
   const idPrefix = `pb-${React.useId().replace(/:/g, "")}`;
   const [value, setValue] = useState<number>(INITIAL_VALUE);
@@ -96,7 +89,7 @@ export function PositionalBaseDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 2.1 · ESQUEMA INTERATIVO
+            FIGURA 2.2 · ESQUEMA INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Pesos posicionais, nibbles e conversão de bases
@@ -648,20 +641,14 @@ export function PositionalBaseDemo() {
           >
             +1
           </button>
-          {PRESETS.map((preset) => (
-            <button
-              key={preset.value}
-              type="button"
-              className={
-                value === preset.value
-                  ? "editorial-btn editorial-btn--active"
-                  : "editorial-btn"
-              }
-              onClick={() => setValue(preset.value)}
-            >
-              {preset.label}
-            </button>
-          ))}
+          <button
+            type="button"
+            className="editorial-btn"
+            onClick={() => setValue(0)}
+            aria-label="Zerar byte"
+          >
+            Zerar
+          </button>
         </div>
 
         <div className="lab-readout" aria-live="polite">

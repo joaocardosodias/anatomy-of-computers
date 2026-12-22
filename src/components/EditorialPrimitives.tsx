@@ -531,6 +531,62 @@ export function FramedBox({
   );
 }
 
+export interface ExerciseItem {
+  question: React.ReactNode;
+  answer: React.ReactNode;
+}
+
+export function ExerciseBox({
+  label = "EXERCÍCIOS RÁPIDOS",
+  items,
+}: {
+  label?: string;
+  items: ExerciseItem[];
+}) {
+  const [openMap, setOpenMap] = React.useState<Record<number, boolean>>({});
+
+  const toggleItem = (idx: number) => {
+    setOpenMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  return (
+    <aside className="framed-box exercise-box">
+      <span className="framed-box-label">{label}</span>
+      <ol className="exercise-list">
+        {items.map((item, idx) => {
+          const isOpen = Boolean(openMap[idx]);
+          return (
+            <li key={idx} className="exercise-item">
+              <div className="exercise-row">
+                <div className="exercise-question">
+                  <strong>{idx + 1}.</strong> {item.question}
+                </div>
+                <button
+                  type="button"
+                  className={
+                    isOpen
+                      ? "editorial-btn editorial-btn--active exercise-toggle-btn"
+                      : "editorial-btn exercise-toggle-btn"
+                  }
+                  onClick={() => toggleItem(idx)}
+                  aria-expanded={isOpen}
+                >
+                  {isOpen ? "Ocultar resposta" : "Mostrar resposta"}
+                </button>
+              </div>
+              {isOpen && (
+                <div className="exercise-answer">
+                  <strong>Resposta:</strong> {item.answer}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </aside>
+  );
+}
+
 export function AcademicTable({
   headers,
   rows,
@@ -781,5 +837,123 @@ export function SourcesFooter({ items }: { items: React.ReactNode[] }) {
         ))}
       </ol>
     </footer>
+  );
+}
+
+export function EditorialPlate({
+  src,
+  figure,
+  caption,
+  alt,
+}: {
+  src: string;
+  figure?: string;
+  caption: string;
+  alt?: string;
+}) {
+  const imageUrl = `${import.meta.env.BASE_URL}images/${src}`;
+  return (
+    <figure className="editorial-plate">
+      <div className="editorial-plate-frame">
+        <img
+          className="editorial-plate-img"
+          src={imageUrl}
+          alt={alt ?? caption}
+          loading="lazy"
+        />
+      </div>
+      <figcaption className="editorial-plate-caption">
+        {figure && <span className="editorial-plate-fig">{figure}</span>}
+        <span className="editorial-plate-text">{caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export interface ProofStep {
+  note?: string;
+  math: React.ReactNode;
+}
+
+export function ProofPlate({
+  title,
+  subtitle,
+  steps,
+  conclusion,
+}: {
+  title: string;
+  subtitle?: string;
+  steps: ProofStep[];
+  conclusion?: React.ReactNode;
+}) {
+  return (
+    <aside className="proof-plate">
+      <div className="proof-plate-header">
+        <span className="proof-plate-kicker">{title}</span>
+        {subtitle && <p className="proof-plate-subtitle">{subtitle}</p>}
+      </div>
+      <ol className="proof-plate-steps">
+        {steps.map((step, idx) => (
+          <li key={idx} className="proof-plate-step">
+            <span className="proof-plate-num">
+              {String(idx + 1).padStart(2, "0")}
+            </span>
+            <div className="proof-plate-body">
+              {step.note && <div className="proof-plate-note">{step.note}</div>}
+              <div className="proof-plate-math">{step.math}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {conclusion !== undefined && (
+        <div className="proof-plate-conclusion">{conclusion}</div>
+      )}
+    </aside>
+  );
+}
+
+export interface CalcRow {
+  step?: string;
+  expr: React.ReactNode;
+  result?: React.ReactNode;
+  highlight?: boolean;
+}
+
+export function WorkedCalculation({
+  title,
+  rows,
+  summary,
+}: {
+  title: string;
+  rows: CalcRow[];
+  summary?: React.ReactNode;
+}) {
+  return (
+    <aside className="worked-calc">
+      <div className="worked-calc-kicker">{title}</div>
+      <div className="worked-calc-scroll">
+        <table className="worked-calc-table">
+          <tbody>
+            {rows.map((row, idx) => (
+              <tr
+                key={idx}
+                className={
+                  row.highlight
+                    ? "worked-calc-row worked-calc-row--highlight"
+                    : "worked-calc-row"
+                }
+              >
+                <td className="worked-calc-step">{row.step ?? ""}</td>
+                <td className="worked-calc-expr">{row.expr}</td>
+                <td className="worked-calc-result">{row.result ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {summary !== undefined && (
+        <div className="worked-calc-summary">{summary}</div>
+      )}
+    </aside>
   );
 }
