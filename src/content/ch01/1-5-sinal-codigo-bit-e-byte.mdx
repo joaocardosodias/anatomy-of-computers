@@ -9,9 +9,10 @@
       Ao longo das quatro seções anteriores, analisamos meios físicos bem
       diferentes entre si: uma lanterna que se acende e apaga na janela, pulsos
       elétricos de durações distintas em um fio de telégrafo e pontos lisos ou
-      em relevo gravados em uma folha de papel. Todos esses exemplos têm uma
-      propriedade em comum: transmitem informação usando apenas duas opções
-      distintas em cada posição. Para encerrar o capítulo e preparar o terreno
+      em relevo gravados em uma folha de papel. Em quase todos eles, cada
+      posição admite apenas duas opções distintas; a exceção instrutiva é o
+      Morse, que, como vimos na Seção 1.3, depende também de um terceiro
+      símbolo, o silêncio. Para encerrar o capítulo e preparar o terreno
       para os sistemas numéricos do Capítulo 2, precisamos organizar esse
       vocabulário com precisão, separando cinco ideias que a conversa cotidiana
       costuma misturar: sinal, código, representação, bit e byte.
@@ -47,8 +48,11 @@
 
     <SectionHeading number="1.5.1" title="Por que a engenharia escolhe dois estados" />
 
-    A essa altura, surge uma pergunta natural: se um fio elétrico pode carregar
-    qualquer valor contínuo de tensão entre 0 e 5 volts, por que os engenheiros
+    A essa altura, surge uma pergunta natural. Em um circuito digital, o sinal
+    é uma <strong>tensão elétrica</strong>, medida em volts: por ora, basta
+    pensá-la como a "pressão" que empurra a corrente pelo fio (o Capítulo 4
+    trata disso com rigor). Se um fio pode carregar qualquer valor contínuo de
+    tensão entre 0 e 5 volts, por que os engenheiros
     desperdiçam quase todo esse intervalo para representar apenas dois estados,
     <code>0</code> e <code>1</code>? Não seria muito mais econômico dividir os 5
     volts em dez degraus decimais, correspondentes aos dígitos de 0 a 9?
@@ -96,7 +100,7 @@
       ["Lanterna", "Luz acesa ou apagada", "Protocolo combinado", "1 clarão = sim", "1 bit (0 ou 1)"],
       ["Telégrafo", "Pulso curto ou longo", "Morse internacional", "S = · · ·", "Inclui o silêncio (não é só 2 estados)"],
       ["Braille", "Ponto liso ou em relevo", "Grade tátil 3×2", "S = ⠎", "Analogia limitada de 6 escolhas"],
-      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (codificação de S em 8 bits)", "8 bits agrupados"],
+      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (S em ASCII, Seção 3.5)", "8 bits agrupados"],
     ]}
     caption="Tabela 1.6: Separação entre sinal físico, código, representação e abstração binária."
   />
@@ -165,10 +169,11 @@
     A padronização mundial em torno do <strong>byte de 8 bits</strong> ganhou
     impulso decisivo em 1964, com o lançamento da linha{" "}
     <strong>IBM System/360</strong>. Ao unificar uma família inteira de
-    computadores compatíveis em torno de blocos de 8 bits, a arquitetura abriu
-    caminho para o padrão ASCII de 7 bits com um bit de sobra (totalizando 8),
-    além de aproveitar uma potência exata de dois (<code>2³ = 8</code>), o que
-    simplificava o desenho de endereços e barramentos. Com a chegada dos
+    computadores compatíveis em torno de blocos de 8 bits, a arquitetura criou
+    um recipiente grande o bastante para os códigos de caracteres da época (o
+    ASCII, de 7 bits, que estudaremos na Seção 3.5, cabe nele com um bit de
+    sobra), além de aproveitar uma potência exata de dois (<code>2³ = 8</code>),
+    o que simplificava o endereçamento da memória. Com a chegada dos
     microprocessadores na década de 1970, o byte de 8 bits (capaz de assumir{" "}
     <code>2⁸ = 256</code> padrões distintos) consolidou-se como o tijolo básico
     para medir texto, dados e capacidade de armazenamento.
@@ -192,7 +197,7 @@
       ["4 bits", "2⁴", "16", "Os 16 estados de um controle simples ou código compacto"],
       ["6 bits", "2⁶", "64", "Um baralho de 52 cartas (sobram 12 códigos) ou uma célula tátil"],
       ["7 bits", "2⁷", "128", "Conjunto básico ASCII de letras, dígitos e comandos de teletipo"],
-      ["8 bits (1 byte)", "2⁸", "256", "Um caractere estendido ou a intensidade de uma cor básica"],
+      ["8 bits (1 byte)", "2⁸", "256", "Um caractere de texto ou a intensidade de uma cor básica"],
       ["16 bits (2 bytes)", "2¹⁶", "65.536", "Grandes tabelas de símbolos ou amostras simples de áudio"],
       ["24 bits (3 bytes)", "2²⁴", "16.777.216", "Cores verdadeiras em telas (8 bits cada para vermelho, verde e azul)"],
       ["32 bits (4 bytes)", "2³²", "4.294.967.296", "Endereçamento de redes IPv4 ou espaços extensos de memória"],

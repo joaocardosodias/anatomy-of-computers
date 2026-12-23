@@ -16,7 +16,10 @@
       elementos da segunda reproduzem integralmente a primeira.
     </DropCapParagraph>
 
-    O sinal de <code>E</code> (<code>·</code>), por exemplo, funciona como
+    Um código em que nenhuma sequência é o início de outra recebe o nome de{" "}
+    <strong>código livre de prefixo</strong>. Veremos que o Morse não tem essa
+    propriedade, e por quê. O sinal de <code>E</code> (<code>·</code>), por
+    exemplo, funciona como
     prefixo de todas as letras que começam com ponto: <code>I</code> (
     <code>· ·</code>), <code>A</code> (<code>· —</code>), <code>S</code> (
     <code>· · ·</code>), <code>U</code> (<code>· · —</code>), <code>R</code> (
@@ -175,7 +178,7 @@
   <BroadsheetCol>
     <SectionHeading number="1.3.3" title="Caminhando pela árvore para decodificar" />
 
-    A árvore da Figura 1.1 oferece uma maneira visual e precisa de executar a
+    A árvore interativa acima oferece uma maneira visual e precisa de executar a
     decodificação sem consultar nenhuma tabela alfabética. Antes de ouvir o
     primeiro pulso de uma palavra, o leitor posiciona um dedo imaginário na{" "}
     <strong>raiz</strong>, o ponto de partida no topo. A regra de navegação é
@@ -216,9 +219,9 @@
     receptor não pode encerrar a busca cedo demais. É exclusivamente o silêncio
     entre letras que autoriza a parada e dispara o retorno à raiz.
 
-    Na teoria da informação, existe uma família alternativa de representações
-    chamada de códigos livres de prefixo. Nessa organização, nenhum código
-    válido pode ser o início de outro; na árvore, isso significaria colocar
+    Voltemos agora aos códigos livres de prefixo, definidos no início da
+    seção. Neles, nenhum código válido pode ser o início de outro; na árvore,
+    isso significaria colocar
     letras apenas nas pontas mais externas (as folhas), deixando os nós
     intermediários vazios. Em um código assim, o leitor poderia retornar à raiz
     automaticamente no exato instante em que atingisse uma folha, dispensando a

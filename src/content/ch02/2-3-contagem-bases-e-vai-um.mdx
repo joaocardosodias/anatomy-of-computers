@@ -33,6 +33,13 @@
     modo, <code>100₁₀</code> representa cem, <code>100₈</code> representa{" "}
     <code>64</code> e <code>100₂</code> representa apenas <code>4</code>.
 
+    Em programas de computador e em arquivos de texto, onde não há como
+    escrever subscritos, usa-se um <strong>prefixo</strong> antes do número:{" "}
+    <code>0b</code> para binário (<code>0b100</code> = 4), <code>0o</code> para
+    octal (<code>0o100</code> = 64) e <code>0x</code> para hexadecimal, a base
+    16 que estudaremos na Seção 2.4. Sem prefixo nem subscrito, subentende-se a
+    base 10. Usaremos as duas notações daqui em diante.
+
     <RuleBand label="REGRA">
       Em qualquer base <code>b</code>, a sequência <code>10</code> escrita nessa
       base representa sempre o valor da própria base <code>b</code>. O maior
@@ -45,7 +52,12 @@
 
     Em uma base inteira <code>b</code> qualquer, dispomos de exatamente{" "}
     <code>b</code> dígitos distintos, indo de <code>0</code> até{" "}
-    <code>b − 1</code>. Se um número é escrito com os dígitos{" "}
+    <code>b − 1</code>. A coluna da extrema direita, de peso{" "}
+    <code>b⁰ = 1</code>, é a <strong>menos significativa</strong>; a da extrema
+    esquerda, de maior peso, é a <strong>mais significativa</strong>. Em
+    binário, falamos em bit menos significativo (<strong>LSB</strong>, do
+    inglês <em>least significant bit</em>) e bit mais significativo (
+    <strong>MSB</strong>, <em>most significant bit</em>). Se um número é escrito com os dígitos{" "}
     <code>dₙ ... d₁ d₀</code>, o seu valor numérico total é dado sempre pelo
     mesmo polinômio:
 
@@ -102,39 +114,6 @@
     />
   </BroadsheetCol>
 </BroadsheetColumns>
-
-<BroadsheetSpan>
-  <AcademicTable
-    headers={["Decimal", "Octal", "Binário", "Marco de contagem"]}
-    rows={[
-      ["0", "0", <code key="b0">00000</code>, "Início em todas as bases"],
-      ["1", "1", <code key="b1">00001</code>, "Último dígito binário"],
-      ["2", "2", <code key="b2">00010</code>, "Primeiro vai-um em binário"],
-      ["3", "3", <code key="b3">00011</code>, "Dois dígitos binários no limite"],
-      ["4", "4", <code key="b4">00100</code>, "Cascata de dois vai-uns em binário"],
-      ["7", "7", <code key="b7">00111</code>, "Último dígito octal"],
-      ["8", "10", <code key="b8">01000</code>, "Vai-um em octal e em binário"],
-      ["9", "11", <code key="b9">01001</code>, "Último dígito decimal"],
-      ["10", "12", <code key="b10">01010</code>, "Primeiro vai-um em decimal"],
-      ["15", "17", <code key="b15">01111</code>, "Quatro dígitos binários no limite"],
-      ["16", "20", <code key="b16">10000</code>, "Vai-um em octal e cascata de quatro em binário"],
-    ]}
-    caption="Tabela 2.3: A mesma contagem em base 10, base 8 e base 2 mostra o exato momento de cada vai-um."
-  />
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
-  <PositionalCounterDemo />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  Na figura interativa acima, os três contadores avançam juntos sobre a mesma
-  quantidade física de pontos. Repare que a coleção de pontos nunca muda de
-  natureza; apenas o momento em que cada coluna esgota os seus símbolos e
-  dispara um vai-um varia conforme o tamanho da base. <strong>Pergunta:</strong>{" "}
-  quando a contagem está em <code>15</code>, quais dígitos mudam ao avançar para{" "}
-  <code>16</code> em cada base, e quais bases sofrem vai-um nesse passo?
-</BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -199,6 +178,39 @@
       },
     ]}
   />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Decimal", "Octal", "Binário", "Marco de contagem"]}
+    rows={[
+      ["0", "0", <code key="b0">00000</code>, "Início em todas as bases"],
+      ["1", "1", <code key="b1">00001</code>, "Último dígito binário"],
+      ["2", "2", <code key="b2">00010</code>, "Primeiro vai-um em binário"],
+      ["3", "3", <code key="b3">00011</code>, "Dois dígitos binários no limite"],
+      ["4", "4", <code key="b4">00100</code>, "Cascata de dois vai-uns em binário"],
+      ["7", "7", <code key="b7">00111</code>, "Último dígito octal"],
+      ["8", "10", <code key="b8">01000</code>, "Vai-um em octal e em binário"],
+      ["9", "11", <code key="b9">01001</code>, "Último dígito decimal"],
+      ["10", "12", <code key="b10">01010</code>, "Primeiro vai-um em decimal"],
+      ["15", "17", <code key="b15">01111</code>, "Quatro dígitos binários no limite"],
+      ["16", "20", <code key="b16">10000</code>, "Vai-um em octal e cascata de quatro em binário"],
+    ]}
+    caption="Tabela 2.3: A mesma contagem em base 10, base 8 e base 2 mostra o exato momento de cada vai-um. Os zeros à esquerda da coluna binária apenas completam cinco posições e não alteram o valor."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <PositionalCounterDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Na figura interativa acima, os três contadores avançam juntos sobre a mesma
+  quantidade física de pontos. Repare que a coleção de pontos nunca muda de
+  natureza; apenas o momento em que cada coluna esgota os seus símbolos e
+  dispara um vai-um varia conforme o tamanho da base. <strong>Pergunta:</strong>{" "}
+  quando a contagem está em <code>15</code>, quais dígitos mudam ao avançar para{" "}
+  <code>16</code> em cada base, e quais bases sofrem vai-um nesse passo?
 </BroadsheetSpan>
 
 <BroadsheetColumns>
@@ -307,15 +319,13 @@
 
   <BroadsheetCol>
     Mesmo depois que a indústria passou a preferir agrupamentos múltiplos de
-    quatro bits (como os blocos de oito bits que estudaremos adiante), a base 8
+    quatro bits (como o byte de 8 bits visto na Seção 1.5), a base 8
     permaneceu viva em um dos cantos mais conhecidos dos sistemas do tipo Unix.
-    As permissões clássicas de arquivos são escritas em notação octal, como{" "}
-    <code>0755</code> ou <code>0644</code>: o zero inicial segue a convenção de
-    C e Unix para sinalizar base octal (diferente do prefixo <code>0o</code> que
-    adotaremos na Seção 2.4) e, no quarto dígito à esquerda, também corresponde
-    aos bits de permissões especiais (<em>setuid</em>, <em>setgid</em> e{" "}
-    <em>sticky</em>, zerados nos exemplos comuns). Cada um dos três dígitos
-    restantes controla um conjunto de três autorizações independentes: leitura (
+    As permissões clássicas de arquivos são escritas como números octais de
+    três dígitos, como <code>755</code> ou <code>644</code> (é comum vê-los
+    com um zero à esquerda, <code>0755</code>, forma que a linguagem C usa para
+    marcar um número octal no lugar do prefixo <code>0o</code>). Cada um dos
+    três dígitos controla um conjunto de três autorizações independentes: leitura (
     <code>r</code>, peso <code>4</code>), escrita (<code>w</code>, peso{" "}
     <code>2</code>) e execução (<code>x</code>, peso <code>1</code>).
   </BroadsheetCol>

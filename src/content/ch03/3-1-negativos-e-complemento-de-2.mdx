@@ -9,7 +9,7 @@
       No capítulo anterior, tratamos cada sequência de <code>n</code> bits como
       uma contagem que parte do zero e avança até <code>2ⁿ − 1</code>. Em 8 bits,
       um byte percorre os valores de <code>0</code> a <code>255</code> e, ao
-      receber mais uma unidade, volta silenciosamente para zero como um hodômetro
+      receber mais uma unidade, volta silenciosamente para zero como um odômetro
       mecânico. Essa convenção resolve com perfeição a contagem de objetos, a
       indexação de posições de memória e a medida de comprimentos. Mas o mundo
       real exige muito mais do que grandezas não negativas: precisamos registrar
@@ -52,8 +52,7 @@
     <code>235</code>, isto é, <code>10.000 − 235 = 9.765</code>. O resultado
     exato da soma é <code>600 + 9.765 = 10.365</code>. Como a máquina só possui
     quatro mostradores, o algarismo <code>1</code> da quinta casa se perde para
-    fora da janela e sobra exatamente <code>0365</code>. Repare no detalhe
-    notável dessa técnica: o complemento de 10 é apenas o complemento de 9
+    fora da janela e sobra exatamente <code>0365</code>. Repare em um detalhe dessa técnica: o complemento de 10 é apenas o complemento de 9
     (<code>9.999 − 235 = 9.764</code>, obtido dígito a dígito sem nenhum
     empréstimo) acrescido de uma única unidade (<code>9.764 + 1 = 9.765</code>).
     A mesma astúcia sobreviveu nas máquinas de somar de escritório e na célebre
@@ -127,49 +126,12 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  <AcademicTable
-    headers={["Convenção (8 bits)", "Peso do MSB (b₇)", "Representação do zero", "Faixa representável", "Regra de negação (−x)"]}
-    rows={[
-      [
-        "Sem sinal",
-        <code key="u">{"+128 (+2⁷)"}</code>,
-        <code key="uz">{"00000000₂ (único)"}</code>,
-        <code key="ur">{"[0, +255]"}</code>,
-        "Não definida",
-      ],
-      [
-        "Sinal-magnitude",
-        <code key="sm">{"bit de sinal (±)"}</code>,
-        <code key="smz">{"00000000₂ e 10000000₂"}</code>,
-        <code key="smr">{"[−127, +127]"}</code>,
-        "Inverter apenas o MSB",
-      ],
-      [
-        "Complemento de 1",
-        <code key="c1">{"−127 (−(2⁷ − 1))"}</code>,
-        <code key="c1z">{"00000000₂ e 11111111₂"}</code>,
-        <code key="c1r">{"[−127, +127]"}</code>,
-        <code key="c1n">{"~x (inverter todos os bits)"}</code>,
-      ],
-      [
-        "Complemento de 2",
-        <code key="c2">{"−128 (−2⁷)"}</code>,
-        <code key="c2z">{"00000000₂ (único)"}</code>,
-        <code key="c2r">{"[−128, +127]"}</code>,
-        <code key="c2n">{"(~x) + 1 (mod 2⁸)"}</code>,
-      ],
-    ]}
-    caption="Tabela 3.1: Comparação das quatro convenções de interpretação de um byte (8 bits)."
-  />
-</BroadsheetSpan>
-
 <BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="3.1.3" title="Complemento de 2 e o peso negativo do MSB" />
 
     A forma mais direta de entender o <strong>complemento de 2</strong> é
-    esquecer por um instante as regras anteriores e imaginar um hodômetro de
+    esquecer por um instante as regras anteriores e imaginar um odômetro de
     apenas <strong>4 bits</strong> andando para trás a partir do zero. Em{" "}
     <code>0000₂</code> estamos em <code>0</code>. Se recuarmos uma unidade,
     caímos em <code>1111₂</code>: faz sentido chamar esse padrão de{" "}
@@ -191,7 +153,7 @@
     <code>[−8, +7]</code> em 4 bits e{" "}
     <code>[−128, +127]</code> em 8 bits.
 
-    O resultado surpreendente é que essa contagem circular coincide exatamente
+    O resultado é que essa contagem circular coincide exatamente
     com uma única mudança de peso no sistema posicional: em vez de valer{" "}
     <code>+8</code>, a coluna mais à esquerda passa a valer <code>−8</code>. As
     outras três colunas continuam valendo <code>+4</code>, <code>+2</code> e{" "}
@@ -233,7 +195,12 @@
     <code>−1</code>. Falta exatamente <code>+1</code> para fechar a volta em{" "}
     <code>0000₂</code>. Por isso basta inverter todos os bits e somar{" "}
     <code>1</code>. A demonstração formal dessa identidade para qualquer largura
-    de <code>n</code> bits aparece logo depois.
+    de <code>n</code> bits aparece logo depois. Nela usamos a notação{" "}
+    <code>a ≡ b (mod 2ⁿ)</code>, lida "<code>a</code> é congruente a{" "}
+    <code>b</code> módulo <code>2ⁿ</code>": os dois números deixam o mesmo resto
+    na divisão por <code>2ⁿ</code>, ou seja, viram o mesmo padrão de{" "}
+    <code>n</code> bits depois de descartado o que transborda (como no odômetro
+    de 8 bits da Seção 2.5.4).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -283,6 +250,43 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Convenção (8 bits)", "Peso do MSB (b₇)", "Representação do zero", "Faixa representável", "Regra de negação (−x)"]}
+    rows={[
+      [
+        "Sem sinal",
+        <code key="u">{"+128 (+2⁷)"}</code>,
+        <code key="uz">{"00000000₂ (único)"}</code>,
+        <code key="ur">{"[0, +255]"}</code>,
+        "Não definida",
+      ],
+      [
+        "Sinal-magnitude",
+        <code key="sm">{"bit de sinal (±)"}</code>,
+        <code key="smz">{"00000000₂ e 10000000₂"}</code>,
+        <code key="smr">{"[−127, +127]"}</code>,
+        "Inverter apenas o MSB",
+      ],
+      [
+        "Complemento de 1",
+        <code key="c1">{"−127 (−(2⁷ − 1))"}</code>,
+        <code key="c1z">{"00000000₂ e 11111111₂"}</code>,
+        <code key="c1r">{"[−127, +127]"}</code>,
+        <code key="c1n">{"~x (inverter todos os bits)"}</code>,
+      ],
+      [
+        "Complemento de 2",
+        <code key="c2">{"−128 (−2⁷)"}</code>,
+        <code key="c2z">{"00000000₂ (único)"}</code>,
+        <code key="c2r">{"[−128, +127]"}</code>,
+        <code key="c2n">{"(~x) + 1 (mod 2⁸)"}</code>,
+      ],
+    ]}
+    caption="Tabela 3.1: Comparação das quatro convenções de interpretação de um byte (8 bits)."
+  />
+</BroadsheetSpan>
+
 <BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="3.1.4" title="O anel modular e casos práticos em 8 bits" />
@@ -321,7 +325,7 @@
     <code>0</code> e para todos os inteiros de <code>−127</code> a{" "}
     <code>+127</code>.
 
-    Há ainda um atalho manual elegante para converter um negativo direto do
+    Há ainda um atalho manual para converter um negativo direto do
     binário positivo sem passar por dois passos mentais separados: percorra os
     bits da direita para a esquerda copiando cada <code>0</code> e também o{" "}
     <strong>primeiro <code>1</code></strong> encontrado; a partir dali,
@@ -336,8 +340,8 @@
     Em linguagens como C, C++, Rust e Go, e em arquiteturas modernas de
     computadores (x86-64, ARM e RISC-V), o complemento de 2 deixou de ser uma
     escolha de projeto entre várias para tornar-se o padrão universal dos
-    inteiros com sinal. As tabelas de bits mais conhecidas da computação
-    explicam essa onipresença: em 16 bits, <code>int16_t</code> cobre{" "}
+    inteiros com sinal. Na linguagem C, os tipos inteiros de largura fixa mostram as faixas
+    resultantes: em 16 bits, <code>int16_t</code> cobre{" "}
     <code>[−32.768, +32.767]</code>; em 32 bits, <code>int32_t</code> cobre{" "}
     <code>[−2.147.483.648, +2.147.483.647]</code>; em 64 bits,{" "}
     <code>int64_t</code> alcança mais de nove quintilhões para cada lado.

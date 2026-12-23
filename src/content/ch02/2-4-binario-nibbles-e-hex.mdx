@@ -289,9 +289,9 @@
     <SectionHeading number="2.4.4" title="Cores, palavras de vários bytes e leitura prática" />
 
     A notação hexadecimal aparece diariamente em folhas de estilo, redes e
-    depuração. Nesta própria página, o azul-cobalto dos destaques é{" "}
-    <code>#1B4F9C</code>: o símbolo <code>#</code> indica três bytes (24 bits)
-    para vermelho (R), verde (G) e azul (B), cada um de 0 a 255. Lemos de
+    depuração. No tema claro desta página, o azul-cobalto dos destaques é{" "}
+    <code>#1B4F9C</code>: o símbolo <code>#</code> anuncia uma cor escrita em
+    hexadecimal, e os seis dígitos seguintes formam três bytes (24 bits) para vermelho (R), verde (G) e azul (B), cada um de 0 a 255. Lemos de
     relance <code>0x1B</code>, <code>0x4F</code> e <code>0x9C</code>.
   </BroadsheetCol>
 
@@ -326,12 +326,12 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Índices subscritos funcionam muito bem no papel impresso, mas não existem em
-    arquivos de texto puro nem são práticos para digitar em um teclado comum.
-    Por isso, linguagens de programação e manuais de sistema substituem o índice
-    por <strong>prefixos literais</strong> antes do primeiro dígito:{" "}
-    <code>0b</code> para binário, <code>0o</code> para octal e <code>0x</code>{" "}
-    para hexadecimal. Quando nenhum prefixo aparece, subentende-se a base 10.
+    Como antecipamos na Seção 2.3, textos de programação trocam o índice por{" "}
+    <strong>prefixos literais</strong> antes do primeiro dígito, e eles já
+    apareceram ao longo desta seção: <code>0b</code> para binário,{" "}
+    <code>0o</code> para octal e <code>0x</code> para hexadecimal; sem prefixo,
+    subentende-se a base 10. A tabela abaixo reúne as quatro leituras dos
+    mesmos três algarismos.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -349,7 +349,7 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  No demonstrador posicional acima (<code>PositionalBaseDemo</code>),{" "}
+  No demonstrador posicional acima,{" "}
   <code>01001001₂</code> equivale a <code>0x49</code> (e
   a <code>0o111</code> e <code>73₁₀</code>): o nibble superior vale{" "}
   <code>4</code> e o inferior vale <code>9</code>. Na seção seguinte,

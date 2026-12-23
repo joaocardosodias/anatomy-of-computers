@@ -6,12 +6,12 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Com os inteiros sem sinal e o complemento de dois resolvidos, uma máquina
+      Com os inteiros sem sinal e o complemento de 2 resolvidos, uma máquina
       digital consegue contar objetos, indexar endereços de memória e registrar
       dívidas ou temperaturas abaixo de zero com exatidão absoluta. O mundo
       físico, porém, raramente se apresenta em múltiplos inteiros de uma unidade
       indivisível. Tensões elétricas em um sensor, frequências de uma onda sonora,
-      coordenadas de um ponto em rotação ou alíquotas de juros exigem quantidades
+      coordenadas de um ponto em rotação ou taxas de juros exigem quantidades
       fracionárias, números que se situam entre um inteiro e o seguinte. Estender
       o sistema posicional binário para a direita da vírgula resolve o problema
       conceitualmente em poucos passos, mas logo revela uma assimetria sutil
@@ -160,7 +160,7 @@
     de <strong>aritmética de ponto fixo</strong> e costuma ser anotada como{" "}
     <code>Qm.n</code>: aqui, seguimos a convenção em que <code>m</code> indica a
     quantidade de bits da parte inteira (incluindo o bit de sinal em complemento
-    de dois) e <code>n</code> indica os bits da parte fracionária, totalizando{" "}
+    de 2) e <code>n</code> indica os bits da parte fracionária, totalizando{" "}
     <code>m + n</code> bits armazenados.
 
     Na prática, o hardware não precisa de nenhum circuito especial para operar
@@ -306,7 +306,7 @@
     O diagrama acima ilustra a grande troca do ponto flutuante: em vez de uma
     precisão absoluta fixa, ele oferece uma <strong>precisão relativa quase
     constante</strong> em dezenas de ordens de grandeza. Perto de zero, os
-    números representáveis se aglomeram com densidade extraordinária, permitindo
+    números representáveis se aglomeram com grande densidade, permitindo
     expressar grandezas atômicas sem perder algarismos significativos. À medida
     que nos afastamos de zero, os degraus entre valores adjacentes alargam-se
     proporcionalmente, até o ponto em que a distância entre dois floats supera{" "}

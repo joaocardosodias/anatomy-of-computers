@@ -17,12 +17,17 @@
     </DropCapParagraph>
 
     Essa economia explica uma característica que costuma intrigar quem lê código
-    em linguagem de montagem pela primeira vez: na maioria das arquiteturas
+    em
+    linguagem de montagem (<em>assembly</em>, a forma textual das instruções
+    da máquina, tema do Capítulo 9) pela primeira vez: na maioria das arquiteturas
     (como x86-64, ARM e RISC-V), existe apenas uma instrução{" "}
     <code>ADD</code> para somar inteiros, sem versão "com sinal" nem versão "sem
     sinal". O somador não pergunta qual é a convenção do programador. Ele
     simplesmente executa a adição binária bit a bit da direita para a esquerda,
-    descartando o bit de transporte que ultrapassa a largura do registrador.
+    descartando o bit de transporte que ultrapassa a largura do{" "}
+    <strong>registrador</strong> (a pequena caixa de <code>n</code> bits,
+    dentro do processador, que guarda operandos e resultados; o Capítulo 6
+    mostra como ela é construída).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -42,8 +47,9 @@
     <code>A − B</code>, basta calcular <code>A + (~B) + 1</code>. Em termos de
     hardware, o somador de <code>n</code> bits já possui uma entrada de
     transporte inicial (<code>C_in</code>) na coluna menos significativa{" "}
-    <code>b₀</code>. Colocar um inversor controlado (uma porta XOR) em cada bit
-    de <code>B</code> permite alternar entre soma e subtração com um único fio
+    <code>b₀</code>. Colocar um inversor controlado em cada bit de <code>B</code> (na
+    prática, uma porta XOR, circuito do Capítulo 4 cuja saída vale{" "}
+    <code>1</code> quando suas duas entradas diferem) permite alternar entre soma e subtração com um único fio
     de controle <code>SUB</code>: quando <code>SUB = 0</code>, o circuito recebe{" "}
     <code>B</code> intacto e <code>C_in = 0</code> (calcula{" "}
     <code>A + B</code>); quando <code>SUB = 1</code>, os bits de <code>B</code>{" "}
@@ -164,8 +170,9 @@
 
     Se o mesmo somador realiza adições sem sinal e com sinal, como o processador
     sabe quando um resultado ultrapassou a capacidade do registrador? A resposta
-    reside em duas flags distintas gravadas no registrador de status após cada
-    operação aritmética: <strong>C</strong> (<em>carry-out</em>) e{" "}
+    reside em duas <strong>flags</strong>, bits de sinalização que o
+    processador grava em um registrador de status após cada operação
+    aritmética (a Seção 5.7 mostra como o circuito os produz): <strong>C</strong> (<em>carry-out</em>) e{" "}
     <strong>V</strong> (<em>overflow</em> com sinal).
 
     A flag <strong>C</strong> sinaliza estouro em aritmética{" "}
@@ -189,13 +196,13 @@
     <code>+100 + (+50) = −106</code> em 8 bits), ou negativo mais negativo dando
     positivo (como <code>−100 + (−50) = +106</code>).
 
-    No circuito do somador, essa condição tem uma expressão espantosamente
-    compacta: basta comparar o vai-um que <em>entra</em> na coluna mais
+    No circuito do somador, essa condição tem uma expressão compacta: basta comparar o vai-um que <em>entra</em> na coluna mais
     significativa (<code>C_in(MSB)</code>) com o vai-um que <em>sai</em> dela (
     <code>C_out(MSB)</code>). Se ambos forem iguais (<code>0</code> e{" "}
     <code>0</code>, ou <code>1</code> e <code>1</code>), o resultado cabe na
     faixa e <code>V = 0</code>. Se divergirem, houve overflow e{" "}
-    <code>V = 1</code>. Em notação booleana:{" "}
+    <code>V = 1</code>. Com o símbolo <code>⊕</code> para a operação XOR (que vale{" "}
+    <code>1</code> quando as entradas diferem; ver Capítulo 4), escreve-se:{" "}
     <code>V = C_in(MSB) ⊕ C_out(MSB)</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -292,7 +299,9 @@
     <code>abs(INT_MIN)</code> exige negar <code>INT_MIN</code>, mas{" "}
     <code>+2.147.483.648</code> não cabe em 32 bits com sinal. Na maioria das
     linguagens de baixo nível, a tentativa devolve o próprio número negativo ou
-    dispara comportamento indefinido em compiladores otimizadores.
+    cai em <em>comportamento indefinido</em>, situação em que o padrão
+    da linguagem C não garante resultado algum e o compilador pode gerar
+    código imprevisível.
 
     Quando o overflow de inteiros deixa os exercícios de sala de aula e invade
     sistemas críticos, as consequências podem ser catastróficas. Em 4 de junho
@@ -301,7 +310,8 @@
     destruído em voo. O relatório oficial da comissão de inquérito revelou a
     causa: o sistema de referência inercial herdou um trecho de código do
     Ariane 4 que convertia um valor de velocidade horizontal em ponto flutuante
-    de 64 bits para um inteiro com sinal de 16 bits (faixa de{" "}
+    de 64 bits (formato para números fracionários que veremos nas Seções 3.3 e
+    3.4) para um inteiro com sinal de 16 bits (faixa de{" "}
     <code>−32.768</code> a <code>+32.767</code>). Como o Ariane 5 era muito mais
     veloz, a variável ultrapassou <code>32.767</code>, disparou uma exceção de
     overflow não tratada e derrubou tanto o computador principal quanto o de
@@ -324,7 +334,7 @@
     atenção.
 
     Ambos os incidentes ensinam a mesma lição prática de engenharia: o silício
-    faz apenas aritmética modular de largura fixa com velocidade extraordinária.
+    faz apenas aritmética modular de largura fixa em altíssima velocidade.
     Em linguagens que não verificam estouro automaticamente, cabe ao projetista
     escolher larguras com folga suficiente, validar faixas em conversões
     estreitadas (especialmente entre tipos de 64, 32 e 16 bits) e lembrar que

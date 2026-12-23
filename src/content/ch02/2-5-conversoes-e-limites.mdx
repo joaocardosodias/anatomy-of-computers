@@ -40,11 +40,71 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="2.5.1" title="Por que o primeiro resto é o bit menos significativo" />
+    <SectionHeading number="2.5.1" title="Dois métodos aplicados a 73 e 213" />
+
+
+    Para converter <code>73₁₀</code> pela subtração de potências,{" "}
+    <code>64 = 2⁶</code> cabe (<code>73 − 64 = 9</code>); pulamos{" "}
+    <code>32</code> e <code>16</code>; usamos <code>8 = 2³</code> (
+    <code>9 − 8 = 1</code>); pulamos <code>4</code> e <code>2</code>; e fechamos
+    com <code>1 = 2⁰</code>. O resultado é <code>1001001₂</code> (em 8 bits,{" "}
+    <code>01001001₂ = 0x49</code>).
+
+    Para <code>213₁₀</code>, retiramos <code>128</code> (sobram{" "}
+    <code>85</code>), <code>64</code> (<code>21</code>), <code>16</code> (
+    <code>5</code>), <code>4</code> (<code>1</code>) e <code>1</code> (
+    <code>0</code>), obtendo <code>11010101₂</code> (soma ponderada:{" "}
+    <code>128 + 64 + 16 + 4 + 1 = 213</code>).
+
+    No segundo método, dividimos o número por 2 repetidamente e anotamos
+    cada resto (<code>0</code> ou <code>1</code>) até o quociente chegar a
+    zero; os restos, lidos do último para o primeiro, formam o número
+    binário. O quadro abaixo aplica os dois métodos.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="DECIMAL → BINÁRIO: 73₁₀ E 213₁₀ PELOS DOIS MÉTODOS"
+    rows={[
+      {
+        step: "73 · potências",
+        expr: "73 − 64 = 9 (2⁶); 9 − 8 = 1 (2³); 1 − 1 = 0 (2⁰)",
+        result: "1001001₂",
+        highlight: true,
+      },
+      {
+        step: "73 ÷ 2",
+        expr: "73 → 36 (r=1) → 18 (r=0) → 9 (r=0) → 4 (r=1) → 2 (r=0) → 1 (r=0) → 0 (r=1)",
+        result: "0x49",
+      },
+      {
+        step: "213 · potências",
+        expr: "213 − 128 = 85 (2⁷); −64 = 21 (2⁶); −16 = 5 (2⁴); −4 = 1 (2²); −1 = 0 (2⁰)",
+        result: "11010101₂",
+        highlight: true,
+      },
+      {
+        step: "213 ÷ 2",
+        expr: "213 → 106 (r=1) → 53 (r=0) → 26 (r=1) → 13 (r=0) → 6 (r=1) → 3 (r=0) → 1 (r=1) → 0 (r=1)",
+        result: "0xD5 · 0o325",
+      },
+    ]}
+    summary={
+      <>
+        Em 8 bits: <code>73₁₀ = 01001001₂</code> e <code>213₁₀ = 11010101₂</code> (ler os restos da direita para a esquerda, do último ao primeiro).
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="2.5.2" title="Por que o primeiro resto é o bit menos significativo" />
 
     Quem aprende o método das divisões sucessivas por 2 costuma aceitar como
     regra prática a instrução de ler os restos <em>de baixo para cima</em> (ou,
-    quando anotados em uma linha horizontal como nos quadros abaixo,{" "}
+    quando anotados em uma linha horizontal como no quadro acima,{" "}
     <em>da direita para a esquerda</em>). Vale
     entender o motivo algébrico exato dessa ordem, pois ele elimina qualquer
     dúvida na hora de conferir um cálculo.
@@ -62,7 +122,9 @@
     dividir <code>Q₀</code> por <code>2</code> extrai <code>b₁</code>; repetir o
     processo extrai <code>b₂</code>, e assim por diante até o quociente zerar no
     bit mais significativo <code>bₙ₋₁</code>.
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     <ProofPlate
       title="POR QUE A DIVISÃO POR 2 EXTRAI OS BITS DA DIREITA PARA A ESQUERDA"
       subtitle="Fatoração sucessiva do fator 2 em um inteiro de 4 bits."
@@ -115,62 +177,6 @@
     />
   </BroadsheetCol>
 </BroadsheetColumns>
-
-<BroadsheetColumns>
-  <BroadsheetCol>
-    <SectionHeading number="2.5.2" title="Dois métodos aplicados a 73 e 213" />
-
-    Para converter <code>73₁₀</code> pela subtração de potências,{" "}
-    <code>64 = 2⁶</code> cabe (<code>73 − 64 = 9</code>); pulamos{" "}
-    <code>32</code> e <code>16</code>; usamos <code>8 = 2³</code> (
-    <code>9 − 8 = 1</code>); pulamos <code>4</code> e <code>2</code>; e fechamos
-    com <code>1 = 2⁰</code>. O resultado é <code>1001001₂</code> (em 8 bits,{" "}
-    <code>01001001₂ = 0x49</code>).
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    Para <code>213₁₀</code>, retiramos <code>128</code> (sobram{" "}
-    <code>85</code>), <code>64</code> (<code>21</code>), <code>16</code> (
-    <code>5</code>), <code>4</code> (<code>1</code>) e <code>1</code> (
-    <code>0</code>), obtendo <code>11010101₂</code> (soma ponderada:{" "}
-    <code>128 + 64 + 16 + 4 + 1 = 213</code>).
-  </BroadsheetCol>
-</BroadsheetColumns>
-
-<BroadsheetSpan>
-  <WorkedCalculation
-    title="DECIMAL → BINÁRIO: 73₁₀ E 213₁₀ PELOS DOIS MÉTODOS"
-    rows={[
-      {
-        step: "73 · potências",
-        expr: "73 − 64 = 9 (2⁶); 9 − 8 = 1 (2³); 1 − 1 = 0 (2⁰)",
-        result: "1001001₂",
-        highlight: true,
-      },
-      {
-        step: "73 ÷ 2",
-        expr: "73 → 36 (r=1) → 18 (r=0) → 9 (r=0) → 4 (r=1) → 2 (r=0) → 1 (r=0) → 0 (r=1)",
-        result: "0x49",
-      },
-      {
-        step: "213 · potências",
-        expr: "213 − 128 = 85 (2⁷); −64 = 21 (2⁶); −16 = 5 (2⁴); −4 = 1 (2²); −1 = 0 (2⁰)",
-        result: "11010101₂",
-        highlight: true,
-      },
-      {
-        step: "213 ÷ 2",
-        expr: "213 → 106 (r=1) → 53 (r=0) → 26 (r=1) → 13 (r=0) → 6 (r=1) → 3 (r=0) → 1 (r=1) → 0 (r=1)",
-        result: "0xD5 · 0o325",
-      },
-    ]}
-    summary={
-      <>
-        Em 8 bits: <code>73₁₀ = 01001001₂</code> e <code>213₁₀ = 11010101₂</code> (ler os restos da direita para a esquerda, do último ao primeiro).
-      </>
-    }
-  />
-</BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -324,7 +330,7 @@
   <BroadsheetCol>
     Como o recipiente só comporta oito bits, os dígitos guardados voltam a ser{" "}
     <code>00000000₂</code> (<code>0</code>). É o mesmo comportamento de um
-    hodômetro mecânico de cinco rodas ao passar de <code>99999</code> para{" "}
+    odômetro mecânico de cinco rodas ao passar de <code>99999</code> para{" "}
     <code>00000</code>: o sexto algarismo não existe no mostrador, e a contagem
     retorna ao início. Em aritmética sem sinal, esse transporte para fora da
     largura disponível chama-se <strong>carry-out</strong> (estouro sem sinal) e

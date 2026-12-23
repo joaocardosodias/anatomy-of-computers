@@ -6,7 +6,7 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      A solução adotada no telégrafo funciona de maneira notável enquanto o
+      A solução adotada no telégrafo funciona bem enquanto o
       sinal percorre o tempo. O ouvido humano distingue com facilidade um pulso
       curto de um pulso longo, e reconhece o silêncio breve que separa duas
       letras sucessivas. O problema muda de natureza quando desejamos gravar um
@@ -177,7 +177,7 @@
     mais: letras maiúsculas, dez algarismos, acentos gráficos, parênteses e
     operadores matemáticos. Em vez de voltar a uma grade maior e sacrificar a
     leitura confortável em um único toque, o Braille emprega uma estratégia
-    notável: os <strong>indicadores de modo</strong> (ou prefixos de
+    diferente: os <strong>indicadores de modo</strong> (ou prefixos de
     interpretação).
 
     Um indicador de modo é uma célula especial que não representa uma letra
@@ -198,14 +198,15 @@
     (como em um código ou nota de rodapé), insere-se um indicador de letra para
     desfazer o modo numérico sem criar espaço.
 
-    Outro marcador essencial é o indicador de maiúscula, representado pelo ponto{" "}
-    <code>6</code> isolado (<code>⠠</code>) na maioria das adaptações
-    modernas, incluindo o português. Colocado imediatamente antes de uma célula
-    qualquer, ele avisa que apenas aquela letra seguinte deve ser entendida como
-    maiúscula, dispensando a criação de 26 novos desenhos. Caso uma palavra
-    inteira esteja em maiúsculas, repete-se o indicador duas vezes seguidas (
-    <code>⠠⠠</code>), mantendo o modo ativo até o próximo espaço ou sinal de
-    encerramento.
+    Outro marcador essencial é o indicador de maiúscula. Na grafia braille
+    para a língua portuguesa, ele é formado pelos pontos <code>4</code> e{" "}
+    <code>6</code> (<code>⠨</code>); no braille inglês unificado, usa-se o
+    ponto <code>6</code> isolado (<code>⠠</code>). Colocado imediatamente
+    antes de uma célula qualquer, ele avisa que apenas aquela letra seguinte
+    deve ser entendida como maiúscula, dispensando a criação de 26 novos
+    desenhos. Caso uma palavra inteira esteja em maiúsculas, repete-se o
+    indicador duas vezes seguidas (<code>⠨⠨</code> em português), mantendo o
+    modo ativo até o próximo espaço ou sinal de encerramento.
 
     Com frequência, livros introdutórios comparam a célula de Braille a uma
     codificação eletrônica de dois estados. A semelhança visual existe e ajuda
@@ -226,7 +227,7 @@
       { step: "Letras", expr: <code>⠁ ⠃ ⠉</code>, result: "a b c" },
       { step: "Numérico", expr: <code>⠼ ⠁ ⠃ ⠉</code>, result: "1 2 3 (mesmos pontos, novo sentido)", highlight: true },
       { step: "Numérico", expr: <code>⠼ ⠁ ⠚ ⠚</code>, result: "1 0 0 (espaço encerra o modo)" },
-      { step: "Maiúscula", expr: <code>⠠ ⠁ ⠃ ⠉</code>, result: "A b c (apenas a primeira célula muda)" },
+      { step: "Maiúscula", expr: <code>⠨ ⠁ ⠃ ⠉</code>, result: "A b c (apenas a primeira célula muda)" },
     ]}
     summary="Os indicadores de modo alteram a interpretação das células seguintes sem aumentar o tamanho da grade física."
   />
@@ -250,7 +251,7 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  <strong>Para explorar a Figura 1.2:</strong> ative apenas o ponto{" "}
+  <strong>Para explorar a célula interativa:</strong> ative apenas o ponto{" "}
   <code>1</code> na célula interativa e alterne entre o modo de letras e o modo
   numérico para ver como o mesmo padrão físico muda de interpretação quando o
   prefixo <code>⠼</code> está presente. Em seguida, teste o padrão de{" "}

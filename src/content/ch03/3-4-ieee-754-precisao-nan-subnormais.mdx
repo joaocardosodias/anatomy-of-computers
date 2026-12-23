@@ -44,7 +44,7 @@
     armazena apenas os bits à direita da vírgula após o bit implícito{" "}
     <code>1</code>.
 
-    Em vez de guardar o expoente real <code>e</code> em complemento de dois, o
+    Em vez de guardar o expoente real <code>e</code> em complemento de 2, o
     padrão soma a ele um deslocamento fixo chamado <strong>viés</strong>{" "}
     (<em>bias</em>): <code>127</code> em <code>binary32</code> e{" "}
     <code>1023</code> em <code>binary64</code>. Assim, o valor armazenado é
@@ -54,13 +54,13 @@
     a muito grandes) e depois pela fração, dois floats positivos (ou dois floats
     de mesmo sinal) podem ser <strong>comparados e ordenados exatamente como
     inteiros sem sinal</strong> usando um comparador simples de hardware. Se o
-    expoente usasse complemento de dois, os números menores que <code>1,0</code>{" "}
+    expoente usasse complemento de 2, os números menores que <code>1,0</code>{" "}
     (expoentes negativos) teriam o bit mais alto do expoente igual a{" "}
     <code>1</code> e pareceriam maiores do que os números acima de{" "}
     <code>1,0</code> aos olhos de um comparador inteiro comum. Com o viés,
     <code>2⁻¹²⁶</code> recebe <code>E = 1</code> e <code>2⁺¹²⁷</code> recebe{" "}
     <code>E = 254</code>: a ordem numérica coincide exatamente com a ordem
-    lexicográfica dos bits, economizando transistores e ciclos de relógio em
+    lexicográfica dos bits, economizando transistores e tempo em
     comparações e buscas binárias.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -119,7 +119,9 @@
     <code>0,10000000149011611938…</code>). O mesmo fenômeno ocorre em{" "}
     <code>binary64</code>, apenas com mais casas: os 52 bits dão a ilusão de
     exatidão em impressões comuns, mas os erros microscópicos acumulam-se e
-    quebram a igualdade <code>0.1 + 0.2 === 0.3</code>.
+    quebram a igualdade <code>0.1 + 0.2 === 0.3</code> (em JavaScript,{" "}
+    <code>===</code> testa igualdade estrita; nos trechos de código usamos o
+    ponto como separador decimal, como exigem as linguagens de programação).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -283,7 +285,7 @@
   <BroadsheetCol>
     <SectionHeading number="3.4.4" title="Absorção, cancelamento catastrófico e não associatividade" />
 
-    Mesmo com toda a elegância do IEEE 754, os floats não obedecem às leis
+    Mesmo com o IEEE 754, os floats não obedecem às leis
     ideais do corpo dos números reais. O primeiro efeito prático é a{" "}
     <strong>absorção</strong>: quando somamos um número muito pequeno a outro
     muito grande cujo ULP supera a parcela menor, o alinhamento de expoentes
@@ -297,8 +299,8 @@
     próximos que já carregavam pequenos erros de arredondamento nos últimos bits,
     os algarismos mais significativos (confiáveis) se anulam mutuamente, e o que
     sobra é amplificado justamente pelo ruído residual. Um exemplo clássico
-    aparece na fórmula de Bhaskara para <code>x² − bx + c = 0</code> quando{" "}
-    <code>b</code> é muito grande e positivo em comparação com <code>c</code>:
+    aparece na fórmula de Bhaskara para <code>ax² − bx + c = 0</code> quando{" "}
+    <code>b</code> é muito grande e positivo em comparação com <code>a</code> e <code>c</code>:
     calcular <code>√(b² − 4ac)</code> produz um número quase igual a{" "}
     <code>b</code>, e a subtração <code>b − √(b² − 4ac)</code> na menor raiz
     descarta quase todos os dígitos corretos. Em engenharia numérica, contorna-se
@@ -329,8 +331,7 @@
     Encerramos aqui o percurso pelas representações numéricas fundamentais da
     máquina moderna: naturais, inteiros negativos, frações em ponto fixo e reais
     aproximados em ponto flutuante. Mas computadores não lidam apenas com
-    grandezas matemáticas. Na próxima seção (<strong>3.5 · Texto em bits: de
-    ASCII a UTF-8</strong>), voltaremos nossa atenção para outro acordo
+    grandezas matemáticas. Na próxima seção (<strong>3.5 · ASCII, Unicode e UTF-8</strong>), voltaremos nossa atenção para outro acordo
     essencial de codificação: como sequências de bytes representam letras,
     acentos, símbolos de dezenas de sistemas de escrita e emojis em qualquer
     parte do mundo.

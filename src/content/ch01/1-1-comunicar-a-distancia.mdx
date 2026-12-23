@@ -103,15 +103,15 @@
 
 <BroadsheetSpan>
   <AcademicTable
-    headers={["Meio pré-elétrico", "Alcance típico", "Vocabulário", "Principal limite físico"]}
+    headers={["Meio sem fio elétrico", "Alcance típico", "Vocabulário", "Principal limite físico"]}
     rows={[
       ["Voz e gestos", "Dezenas de metros", "Alto (fala natural)", "Dispersão sonora, eco e perda de detalhe visual"],
       ["Fogueiras e fumaça", "Dezenas de quilômetros", "Muito baixo (alarmes fixos)", "Não transmite frases inéditas nem nomes próprios"],
       ["Bandeiras marítimas", "Poucos quilômetros", "Médio (códigos padronizados)", "Calmaria, ângulo do navio e escuridão"],
-      ["Semáforo de Chappe", "Centenas de km (com relés)", "Alto (98 posições + livro)", "Neblina, chuva forte, relevo e noite"],
+      ["Semáforo de Chappe", "Centenas de km (com estações repetidoras)", "Alto (98 posições + livro)", "Neblina, chuva forte, relevo e noite"],
       ["Lanterna à noite", "Centenas de metros", "Definido pelo acordo", "Linha de visada direta e fadiga visual"],
     ]}
-    caption="Tabela 1.1: Comparação entre sistemas de comunicação à distância anteriores à eletricidade."
+    caption="Tabela 1.1: Comparação entre sistemas de comunicação à distância que não dependem de fios elétricos."
   />
 </BroadsheetSpan>
 
@@ -142,7 +142,9 @@
     desaparece. Por isso, qualquer sistema de comunicação confiável começa por
     pequenos avisos de coordenação, hoje chamados de sinais de protocolo.
 
-    O primeiro é o <strong>sinal de atenção</strong> (quatro lampejos curtos
+    Para montá-los, bastam os dois gestos mais fáceis de produzir com o
+    polegar no botão da lanterna: um lampejo curto e um lampejo longo,
+    separados por breves intervalos escuros. O primeiro é o <strong>sinal de atenção</strong> (quatro lampejos curtos
     seguidos), avisando que uma mensagem vai começar. O segundo é a{" "}
     <strong>confirmação de prontidão ou recebimento</strong> (um lampejo curto),
     dizendo "sim", "pronto" ou "recebido". O terceiro é o{" "}
@@ -155,23 +157,22 @@
     fora do fluxo das letras, após uma pausa longa de fronteira (ou usando um
     padrão reservado fora do alfabeto). Se fossem misturados no meio de uma
     palavra sem separação clara, poderiam colidir com sequências que mais
-    adiante representarão letras comuns, como <code>H</code>, <code>S</code>,{" "}
-    <code>T</code> e <code>M</code>.
+    adiante representarão letras comuns: no código Morse, que veremos na
+    próxima seção, quatro curtos são <code>H</code>, um curto é{" "}
+    <code>E</code>, dois curtos são <code>I</code> e dois longos são{" "}
+    <code>M</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Só depois de dominar esse controle mínimo é que faz sentido construir o
-    conteúdo da mensagem. O ponto de partida mais simples é um código de{" "}
-    <strong>sim</strong> e <strong>não</strong>: um lampejo curto quer dizer
-    "sim" ou "recebido"; dois lampejos curtos querem dizer "não" ou "repita".
-    Repare como esse contraste sobrevive à distância. Mesmo que o feixe trema
-    levemente ou seja visto de lado, a diferença entre um e dois clarões não
-    sofre espelhamento e não depende de enxergar o contorno de uma figura.
+    O par "sim" e "não" já mostra por que contar clarões funciona melhor do que
+    desenhar letras. Mesmo que o feixe trema levemente ou seja visto de lado,
+    a diferença entre um e dois clarões não sofre espelhamento e não depende de
+    enxergar o contorno de uma figura.
 
-    A partir daí, ampliar o vocabulário até cobrir todo o alfabeto torna-se uma
-    questão de combinar os dois gestos mais fáceis de produzir com o polegar no
-    botão da lanterna: um lampejo curto e um lampejo longo, separados por curtos
-    intervalos escuros. Cada letra recebe uma sequência própria e combinada com
+    Só depois de dominar esse controle mínimo faz sentido construir o conteúdo
+    da mensagem. Ampliar o vocabulário até cobrir todo o alfabeto torna-se uma
+    questão de combinar os mesmos dois gestos, curto e longo, em sequências
+    maiores. Cada letra recebe uma sequência própria e combinada com
     antecedência. Esse acordo compartilhado recebe o nome de{" "}
     <strong>código</strong>. Sem ele, o feixe luminoso que atravessa a rua é
     apenas uma sucessão de clarões sem sentido. Com o acordo presente nos dois
@@ -202,7 +203,7 @@
       { step: "Janela B", expr: <code>· ·</code>, result: "Não entendi, repita o último item." },
       { step: "Janela A", expr: "[letra 2]", result: "reenvia apenas a letra perdida" },
       { step: "Janela B", expr: <code>·</code>, result: "Recebi corretamente." },
-      { step: "Janela A", expr: <code>- -</code>, result: "Fim da mensagem.", highlight: true },
+      { step: "Janela A", expr: <code>— —</code>, result: "Fim da mensagem.", highlight: true },
     ]}
     summary="Quatro sinais de controle (emitidos sempre após uma pausa longa de fronteira) bastam para abrir o canal, recuperar um trecho perdido e encerrar a troca sem colidir com letras do alfabeto."
   />
