@@ -20,7 +20,6 @@ import {
   MorsePartitionsDiagram,
   NoiseMarginDiagram,
   ParityGrid2DDiagram,
-  TelegraphCircuitDiagram,
 } from "../components/diagrams/Ch01Diagrams";
 import {
   AbacusBoardDiagram,
@@ -54,7 +53,6 @@ const MDX_COMPONENTS = {
   ProofPlate,
   WorkedCalculation,
   MorsePartitionsDiagram,
-  TelegraphCircuitDiagram,
   NoiseMarginDiagram,
   ParityGrid2DDiagram,
   AbacusBoardDiagram,
@@ -101,7 +99,7 @@ export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
             href={`#/cap/${prevPublished.slug}`}
             className="chapter-nav-link"
           >
-            ← {prevPublished.number}
+            ← {prevPublished.number} · {prevPublished.title}
           </a>
         ) : (
           <a href="#/" className="chapter-nav-link">
@@ -114,7 +112,7 @@ export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
             href={`#/cap/${nextPublished.slug}`}
             className="chapter-nav-link"
           >
-            {nextPublished.number} →
+            {nextPublished.number} · {nextPublished.title} →
           </a>
         ) : (
           <span

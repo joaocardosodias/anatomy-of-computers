@@ -1,20 +1,50 @@
 import React, { useEffect, useState } from "react";
 import { ChapterSidebar } from "./ChapterSidebar";
-import { SidebarArrowIcon, SiteLogo } from "./SiteLogo";
+import { SidebarArrowIcon, SiteLogo, ThemeToggleIcon } from "./SiteLogo";
+
+type ThemeMode = "light" | "dark";
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === "undefined") return "light";
+  const preset = document.documentElement.dataset.theme;
+  if (preset === "dark" || preset === "light") return preset;
+  const saved = window.localStorage.getItem("aoc-theme");
+  if (saved === "dark" || saved === "light") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
 
 interface BroadsheetLayoutProps {
-  runningTitle?: string;
+  sectionLabel?: string;
   currentPath: string;
   children: React.ReactNode;
 }
 
 export function BroadsheetLayout({
+  sectionLabel,
   currentPath,
   children,
 }: BroadsheetLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth >= 1080 : true
   );
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [progress, setProgress] = useState<number>(0);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("aoc-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1080px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      setSidebarOpen(e.matches);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -25,6 +55,34 @@ export function BroadsheetLayout({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [sidebarOpen]);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      setProgress(pct);
+    };
+
+    updateProgress();
+    const ro = new ResizeObserver(updateProgress);
+    ro.observe(document.documentElement);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [currentPath]);
+
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
     <div
@@ -39,16 +97,16 @@ export function BroadsheetLayout({
       />
 
       <div className="app-content">
-        <div className="sheet">
-          <header
-            className={
-              sidebarOpen
-                ? "running-header running-header--hidden-desktop"
-                : "running-header"
-            }
-          >
-            <nav className="running-header-nav" aria-label="Navegação principal">
-              <div className="running-header-left">
+        <header className="top-bar">
+          <div className="top-bar-inner">
+            <div className="top-bar-left">
+              <div
+                className={
+                  sidebarOpen
+                    ? "top-bar-collapsed-controls top-bar-collapsed-only"
+                    : "top-bar-collapsed-controls"
+                }
+              >
                 <button
                   type="button"
                   className="sidebar-arrow-btn"
@@ -61,9 +119,35 @@ export function BroadsheetLayout({
                 </button>
                 <SiteLogo compact />
               </div>
-            </nav>
-          </header>
 
+              {sectionLabel && (
+                <span className="top-bar-section">{sectionLabel}</span>
+              )}
+            </div>
+
+            <div className="top-bar-right">
+              <button
+                type="button"
+                className="sidebar-arrow-btn"
+                onClick={toggleTheme}
+                title={theme === "dark" ? "Modo claro" : "Modo escuro"}
+                aria-label={
+                  theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"
+                }
+              >
+                <ThemeToggleIcon theme={theme} />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="top-bar-progress"
+            style={{ transform: `scaleX(${progress / 100})` }}
+            aria-hidden="true"
+          />
+        </header>
+
+        <div className="sheet">
           <main>{children}</main>
 
           <footer className="sheet-footer">

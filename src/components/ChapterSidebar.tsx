@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ALL_SUBCHAPTERS, BOOK_CHAPTERS } from "../content/chapters";
 import type { ChapterGroup } from "../content/chapters";
 import { SidebarArrowIcon, SiteLogo } from "./SiteLogo";
@@ -34,6 +34,61 @@ export function ChapterSidebar({
   const isHome = currentPath === "/" || currentPath === "";
   const groups = groupByPart(BOOK_CHAPTERS);
   const activeChapterNum = getActiveChapterNumber(currentPath);
+
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth < 1080 : false
+  );
+  const asideRef = useRef<HTMLElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const wasOpenMobileRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 1080);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    const isOpenMobile = open && isMobile;
+    if (isOpenMobile && !wasOpenMobileRef.current) {
+      lastFocusedRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      const closeBtn = asideRef.current?.querySelector<HTMLElement>(
+        'button[aria-label="Ocultar barra lateral"]'
+      );
+      (closeBtn ?? asideRef.current)?.focus();
+    } else if (!isOpenMobile && wasOpenMobileRef.current) {
+      lastFocusedRef.current?.focus();
+      lastFocusedRef.current = null;
+    }
+    wasOpenMobileRef.current = isOpenMobile;
+  }, [open, isMobile]);
+
+  useEffect(() => {
+    if (!open || !isMobile) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !asideRef.current) return;
+      const focusables = Array.from(
+        asideRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, isMobile]);
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
@@ -73,9 +128,13 @@ export function ChapterSidebar({
         />
       )}
       <aside
+        ref={asideRef}
+        tabIndex={-1}
         className={
           open ? "chapter-sidebar chapter-sidebar--open" : "chapter-sidebar"
         }
+        role={open && isMobile ? "dialog" : undefined}
+        aria-modal={open && isMobile ? true : undefined}
         aria-label="Índice de capítulos"
       >
         <div className="sidebar-header">
@@ -100,6 +159,7 @@ export function ChapterSidebar({
             className={
               isHome ? "sidebar-item sidebar-item--active" : "sidebar-item"
             }
+            aria-current={isHome ? "page" : undefined}
             onClick={handleLinkClick}
           >
             <span className="sidebar-item-num">00</span>
@@ -152,7 +212,6 @@ export function ChapterSidebar({
                               <div
                                 key={sub.slug}
                                 className="sidebar-subitem sidebar-subitem--planned"
-                                aria-disabled="true"
                               >
                                 <span className="sidebar-subitem-num">
                                   {sub.number}
@@ -173,6 +232,7 @@ export function ChapterSidebar({
                                   ? "sidebar-subitem sidebar-subitem--active"
                                   : "sidebar-subitem"
                               }
+                              aria-current={isActive ? "page" : undefined}
                               onClick={handleLinkClick}
                             >
                               <span className="sidebar-subitem-num">

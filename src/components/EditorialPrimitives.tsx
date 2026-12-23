@@ -14,15 +14,15 @@ export function RedHatchDefs({ prefix = "ed" }: { prefix?: string }) {
         patternUnits="userSpaceOnUse"
         patternTransform="rotate(45)"
       >
-        <rect width="7" height="7" fill="#fcfcfa" />
+        <rect width="7" height="7" fill="var(--paper)" />
         <line
           x1="0"
           y1="0"
           x2="0"
           y2="7"
-          stroke="#1b4f9c"
+          stroke="var(--accent)"
           strokeWidth="1.2"
-          strokeOpacity="0.62"
+          strokeOpacity="0.78"
         />
       </pattern>
 
@@ -33,13 +33,13 @@ export function RedHatchDefs({ prefix = "ed" }: { prefix?: string }) {
         patternUnits="userSpaceOnUse"
         patternTransform="rotate(45)"
       >
-        <rect width="5" height="5" fill="#e8effa" />
+        <rect width="5" height="5" fill="var(--accent-wash)" />
         <line
           x1="0"
           y1="0"
           x2="0"
           y2="5"
-          stroke="#1b4f9c"
+          stroke="var(--accent)"
           strokeWidth="1.6"
         />
       </pattern>
@@ -54,7 +54,7 @@ export function RedHatchDefs({ prefix = "ed" }: { prefix?: string }) {
         markerUnits="userSpaceOnUse"
         orient="auto-start-reverse"
       >
-        <path d="M 0 0.8 L 7.5 4 L 0 7.2 z" fill="#161616" />
+        <path d="M 0 0.8 L 7.5 4 L 0 7.2 z" fill="var(--ink)" />
       </marker>
 
       <marker
@@ -67,7 +67,7 @@ export function RedHatchDefs({ prefix = "ed" }: { prefix?: string }) {
         markerUnits="userSpaceOnUse"
         orient="auto-start-reverse"
       >
-        <path d="M 0 0.8 L 7.5 4 L 0 7.2 z" fill="#1b4f9c" />
+        <path d="M 0 0.8 L 7.5 4 L 0 7.2 z" fill="var(--accent)" />
       </marker>
     </defs>
   );
@@ -83,7 +83,7 @@ export function MidArrow({
   x,
   y,
   dir,
-  color = "#161616",
+  color = "var(--ink)",
 }: {
   x: number;
   y: number;
@@ -248,7 +248,7 @@ function prepareFlowSegment(
  */
 export function SequentialPathFlow({
   segments,
-  defaultColor = "#1b4f9c",
+  defaultColor = "var(--accent)",
 }: {
   segments: FlowSegment[];
   defaultColor?: string;
@@ -405,7 +405,7 @@ export function SequentialPathFlow({
  */
 export function PathFlowArrow({
   path,
-  color = "#1b4f9c",
+  color = "var(--accent)",
   dur = "2.2s",
   count = 1,
 }: {
@@ -661,7 +661,7 @@ export function MilestoneTimeline({
           y1={axisY}
           x2={width - padX}
           y2={axisY}
-          stroke="#161616"
+          stroke="var(--ink)"
           strokeWidth="1.2"
         />
         {steps.map((step, i) => {
@@ -673,7 +673,7 @@ export function MilestoneTimeline({
                 cx={cx}
                 cy={axisY}
                 r={isRed ? 6 : 4.8}
-                fill={isRed ? "#1b4f9c" : "#161616"}
+                fill={isRed ? "var(--accent)" : "var(--ink)"}
               />
               {isRed && (
                 <circle
@@ -681,7 +681,7 @@ export function MilestoneTimeline({
                   cy={axisY}
                   r={9.5}
                   fill="none"
-                  stroke="#1b4f9c"
+                  stroke="var(--accent)"
                   strokeWidth="1"
                 />
               )}
@@ -692,7 +692,7 @@ export function MilestoneTimeline({
                 fontFamily="Newsreader, Georgia, serif"
                 fontSize="12.5"
                 fontWeight={isRed ? 600 : 500}
-                fill={isRed ? "#1b4f9c" : "#161616"}
+                fill={isRed ? "var(--accent)" : "var(--ink)"}
               >
                 {step.label}
               </text>
@@ -704,7 +704,7 @@ export function MilestoneTimeline({
                   fontFamily="Newsreader, Georgia, serif"
                   fontStyle="italic"
                   fontSize="11"
-                  fill="#5c5c58"
+                  fill="var(--ink-muted)"
                 >
                   {step.sublabel}
                 </text>
@@ -750,14 +750,14 @@ export function ProcessFlow({
     flowSegments.push({
       path: `M ${x + boxW} ${topY + boxH / 2} L ${x + boxW + gap} ${topY + boxH / 2}`,
       dur: 0.9,
-      color: "#161616",
+      color: "var(--ink)",
     });
   }
   if (returnLoop) {
     flowSegments.push({
       path: `M ${getCenterX(returnLoop.from)} ${topY + boxH} L ${getCenterX(returnLoop.from)} ${topY + boxH + 20} L ${getCenterX(returnLoop.to)} ${topY + boxH + 20} L ${getCenterX(returnLoop.to)} ${topY + boxH}`,
       dur: 1.8,
-      color: "#1b4f9c",
+      color: "var(--accent)",
     });
   }
 
@@ -780,8 +780,8 @@ export function ProcessFlow({
                 y={topY}
                 width={boxW}
                 height={boxH}
-                fill={isRed ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                stroke={isRed ? "#1b4f9c" : "#161616"}
+                fill={isRed ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                stroke={isRed ? "var(--accent)" : "var(--ink)"}
                 strokeWidth={isRed ? "1.4" : "1.1"}
               />
               <text
@@ -792,7 +792,7 @@ export function ProcessFlow({
                 fontSize="12.5"
                 fontStyle={isRed ? "italic" : "normal"}
                 fontWeight={isRed ? 600 : 500}
-                fill={isRed ? "#133870" : "#161616"}
+                fill={isRed ? "var(--accent-deep)" : "var(--ink)"}
               >
                 {node.label}
               </text>
@@ -802,7 +802,7 @@ export function ProcessFlow({
                   y1={topY + boxH / 2}
                   x2={x + boxW + gap}
                   y2={topY + boxH / 2}
-                  stroke="#161616"
+                  stroke="var(--ink)"
                   strokeWidth="1.2"
                 />
               )}
@@ -814,7 +814,7 @@ export function ProcessFlow({
           <path
             d={`M ${getCenterX(returnLoop.from)} ${topY + boxH} L ${getCenterX(returnLoop.from)} ${topY + boxH + 20} L ${getCenterX(returnLoop.to)} ${topY + boxH + 20} L ${getCenterX(returnLoop.to)} ${topY + boxH}`}
             fill="none"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.2"
             strokeDasharray="4 3"
           />

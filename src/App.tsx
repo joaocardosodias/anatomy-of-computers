@@ -21,22 +21,49 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  const isHome = path === "/" || path === "";
   const match = path.match(/^\/cap\/([^/]+)$/);
   const activeSubchapter = match
     ? ALL_SUBCHAPTERS.find((s) => s.slug === match[1])
     : undefined;
+  const isNotFound = !isHome && !activeSubchapter;
+
+  useEffect(() => {
+    document.title = activeSubchapter
+      ? `${activeSubchapter.number} · ${activeSubchapter.title} — Anatomy of Computers`
+      : isNotFound
+        ? "Seção não encontrada — Anatomy of Computers"
+        : "Anatomy of Computers";
+  }, [activeSubchapter, isNotFound]);
 
   return (
     <BroadsheetLayout
       currentPath={path}
-      runningTitle={
+      sectionLabel={
         activeSubchapter
-          ? `ANATOMY OF COMPUTERS · SEÇÃO ${activeSubchapter.number}`
-          : "ANATOMY OF COMPUTERS"
+          ? `${activeSubchapter.number} · ${activeSubchapter.title}`
+          : undefined
       }
     >
       {activeSubchapter ? (
         <ChapterPage chapter={activeSubchapter} />
+      ) : isNotFound ? (
+        <article>
+          <header className="masthead">
+            <p className="masthead-eyebrow">Erro 404</p>
+            <h1 className="masthead-title masthead-title--chapter">
+              Seção não encontrada
+            </h1>
+            <p className="masthead-subtitle">
+              O endereço solicitado não corresponde a nenhuma seção publicada.
+            </p>
+          </header>
+          <nav className="chapter-nav" aria-label="Retorno à capa">
+            <a href="#/" className="chapter-nav-link">
+              ← Voltar à capa
+            </a>
+          </nav>
+        </article>
       ) : (
         <HomePage />
       )}
