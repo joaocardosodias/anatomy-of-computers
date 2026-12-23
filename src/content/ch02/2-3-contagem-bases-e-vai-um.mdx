@@ -57,8 +57,8 @@
           note: "Definição do valor numérico",
           math: (
             <>
-              <em>V</em> = ∑ <em>d</em><sub><em>i</em></sub> ·{" "}
-              <strong style={{ color: "#1b4f9c" }}><em>b</em></strong><sup><em>i</em></sup> ={" "}
+              <em>V</em> = ∑<sub><em>i</em>=0</sub><sup><em>n</em></sup> <em>d</em><sub><em>i</em></sub> ·{" "}
+              <strong style={{ color: "var(--accent)" }}><em>b</em></strong><sup><em>i</em></sup> ={" "}
               <em>d</em><sub><em>n</em></sub>·<em>b</em><sup><em>n</em></sup> + … +{" "}
               <em>d</em><sub>2</sub>·<em>b</em><sup>2</sup> +{" "}
               <em>d</em><sub>1</sub>·<em>b</em><sup>1</sup> +{" "}
@@ -154,7 +154,9 @@
     empurra a roda vizinha à esquerda uma posição adiante. É o{" "}
     <strong>vai-um</strong>. Se a vizinha também já estiver no limite, ela
     também zera e empurra a próxima roda à esquerda, gerando um{" "}
-    <strong>vai-um em cascata</strong>.
+    <strong>vai-um em cascata</strong>. Em binário, as únicas três regras
+    elementares de adição são <code>0 + 0 = 0</code>, <code>0 + 1 = 1</code> e{" "}
+    <code>1 + 1 = 10₂</code> (escreve-se zero e vai um para a coluna seguinte).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -308,10 +310,14 @@
     quatro bits (como os blocos de oito bits que estudaremos adiante), a base 8
     permaneceu viva em um dos cantos mais conhecidos dos sistemas do tipo Unix.
     As permissões clássicas de arquivos são escritas em notação octal, como{" "}
-    <code>0755</code> ou <code>0644</code>, porque cada dígito controla um
-    conjunto de três autorizações independentes: leitura (<code>r</code>, peso{" "}
-    <code>4</code>), escrita (<code>w</code>, peso <code>2</code>) e execução (
-    <code>x</code>, peso <code>1</code>).
+    <code>0755</code> ou <code>0644</code>: o zero inicial segue a convenção de
+    C e Unix para sinalizar base octal (diferente do prefixo <code>0o</code> que
+    adotaremos na Seção 2.4) e, no quarto dígito à esquerda, também corresponde
+    aos bits de permissões especiais (<em>setuid</em>, <em>setgid</em> e{" "}
+    <em>sticky</em>, zerados nos exemplos comuns). Cada um dos três dígitos
+    restantes controla um conjunto de três autorizações independentes: leitura (
+    <code>r</code>, peso <code>4</code>), escrita (<code>w</code>, peso{" "}
+    <code>2</code>) e execução (<code>x</code>, peso <code>1</code>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -362,10 +368,10 @@
 
 <BroadsheetSpan>
   Com essa ponte direta entre base 10, base 8 e base 2, concluímos o alicerce
-  da representação numérica posicional. Na próxima seção, vamos usar o mesmo
-  princípio de potências de dois para converter números entre decimal e
-  binário e entender como as máquinas agrupam esses dígitos em escalas cada
-  vez maiores.
+  da representação numérica posicional. Na próxima seção (2.4), veremos por que
+  longas cadeias binárias cansam o olho humano e como os{" "}
+  <strong>nibbles e a notação hexadecimal</strong> agrupam os bits de quatro em
+  quatro para tornar a leitura compacta e exata.
 </BroadsheetSpan>
 
 <SourcesFooter

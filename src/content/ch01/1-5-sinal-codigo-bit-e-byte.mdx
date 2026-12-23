@@ -11,8 +11,8 @@
       elétricos de durações distintas em um fio de telégrafo e pontos lisos ou
       em relevo gravados em uma folha de papel. Todos esses exemplos têm uma
       propriedade em comum: transmitem informação usando apenas duas opções
-      distintas em cada posição. Antes de encerrar o capítulo com a detecção de
-      erros e avançar para a aritmética numérica, precisamos organizar esse
+      distintas em cada posição. Para encerrar o capítulo e preparar o terreno
+      para os sistemas numéricos do Capítulo 2, precisamos organizar esse
       vocabulário com precisão, separando cinco ideias que a conversa cotidiana
       costuma misturar: sinal, código, representação, bit e byte.
     </DropCapParagraph>
@@ -41,10 +41,11 @@
     O <strong>bit</strong> ocupa um degrau acima desses elementos. Ele é uma
     abstração digital, normalmente escrita com os dígitos <code>0</code> e{" "}
     <code>1</code>, que expressa a menor unidade matemática de informação: a
-    distinção entre duas alternativas igualmente plausíveis. Um bit não é o fio
+    distinção entre duas alternativas igualmente prováveis. Um bit não é o fio
     de cobre, nem o clarão de luz, nem a tinta preta no papel. Ele é o nome
     lógico que damos à escolha capturada a partir de um sinal físico.
-    <SectionHeading number="1.5" title="Por que a engenharia escolhe dois estados" />
+
+    <SectionHeading number="1.5.1" title="Por que a engenharia escolhe dois estados" />
 
     A essa altura, surge uma pergunta natural: se um fio elétrico pode carregar
     qualquer valor contínuo de tensão entre 0 e 5 volts, por que os engenheiros
@@ -61,9 +62,9 @@
     própria fonte de energia oscila levemente quando outros componentes entram em
     ação. Se um sistema tentasse acomodar dez níveis distintos entre 0,0 V e
     5,0 V, cada dígito ficaria confinado a uma fatia estreita de apenas 0,5 V.
-    Uma queda momentânea de 0,3 V ou 0,6 V empurraria o sinal para a faixa do
-    dígito vizinho, alterando silenciosamente um <code>4</code> em um{" "}
-    <code>5</code> ou um <code>7</code> em um <code>6</code>.
+    Um pico positivo momentâneo de +0,6 V empurraria o sinal para a faixa do
+    dígito vizinho, alterando silenciosamente um <code>3</code> (1,7 V) em um{" "}
+    <code>4</code> (2,3 V).
 
     Quando o projeto adota sinalização binária, o mesmo intervalo de 5 volts é
     repartido em duas bandas largas separadas por uma região intermediária de
@@ -77,8 +78,8 @@
 
     A escolha binária troca densidade por confiabilidade extrema. Em vez de
     tentar medir com precisão absoluta se uma tensão vale 2,37 V ou 2,82 V, o
-    receptor precisa responder apenas a uma pergunta grosseira: o sinal está
-    claramente embaixo ou claramente em cima? Essa simplificação física permite
+    receptor precisa responder apenas a uma pergunta simples: o sinal está em
+    nível lógico baixo ou nível lógico alto? Essa simplificação física permite
     restaurar o sinal a cada etapa do caminho, impedindo que pequenos ruídos se
     acumulem ao longo de um sistema complexo.
   </BroadsheetCol>
@@ -95,15 +96,15 @@
       ["Lanterna", "Luz acesa ou apagada", "Protocolo combinado", "1 clarão = sim", "1 bit (0 ou 1)"],
       ["Telégrafo", "Pulso curto ou longo", "Morse internacional", "S = · · ·", "Inclui o silêncio (não é só 2 estados)"],
       ["Braille", "Ponto liso ou em relevo", "Grade tátil 3×2", "S = ⠎", "Analogia limitada de 6 escolhas"],
-      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "01010011", "8 bits agrupados"],
+      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (codificação de S em 8 bits)", "8 bits agrupados"],
     ]}
-    caption="Tabela 1.4: Separação entre sinal físico, código, representação e abstração binária."
+    caption="Tabela 1.6: Separação entre sinal físico, código, representação e abstração binária."
   />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="1.5" title="Tukey, Shannon e a medida da incerteza" />
+    <SectionHeading number="1.5.2" title="Tukey, Shannon e a medida da incerteza" />
 
     A palavra <strong>bit</strong> é uma contração da expressão inglesa{" "}
     <em>binary digit</em> (dígito binário). Ela foi sugerida pelo estatístico
@@ -138,7 +139,8 @@
     ou os quatro naipes de um baralho. A quantidade de bits mede exclusivamente
     o tamanho do espaço de escolhas possíveis; quem fornece o significado humano
     continua sendo o código combinado entre remetente e destinatário.
-    <SectionHeading number="1.5" title="O byte e a convergência para 8 bits" />
+
+    <SectionHeading number="1.5.3" title="O byte e a convergência para 8 bits" />
 
     Um único bit distingue apenas duas opções, e mesmo um pequeno conjunto de
     caracteres exige agrupamentos maiores. Em julho de 1956, durante o projeto
@@ -187,7 +189,7 @@
   <AcademicTable
     headers={["Largura (n)", "Cálculo (2ⁿ)", "Padrões distintos", "Exemplo concreto de uso"]}
     rows={[
-      ["4 bits", "2⁴", "16", "Um dígito hexadecimal ou os 16 estados de um controle simples"],
+      ["4 bits", "2⁴", "16", "Os 16 estados de um controle simples ou código compacto"],
       ["6 bits", "2⁶", "64", "Um baralho de 52 cartas (sobram 12 códigos) ou uma célula tátil"],
       ["7 bits", "2⁷", "128", "Conjunto básico ASCII de letras, dígitos e comandos de teletipo"],
       ["8 bits (1 byte)", "2⁸", "256", "Um caractere estendido ou a intensidade de uma cor básica"],
@@ -195,7 +197,7 @@
       ["24 bits (3 bytes)", "2²⁴", "16.777.216", "Cores verdadeiras em telas (8 bits cada para vermelho, verde e azul)"],
       ["32 bits (4 bytes)", "2³²", "4.294.967.296", "Endereçamento de redes IPv4 ou espaços extensos de memória"],
     ]}
-    caption="Tabela 1.5: Crescimento exponencial da capacidade de representação conforme o número de bits."
+    caption="Tabela 1.7: Crescimento exponencial da capacidade de representação conforme o número de bits."
   />
 </BroadsheetSpan>
 
@@ -209,11 +211,12 @@
   produzem saltos imensos de capacidade. Dobrar de 8 para 16 bits não dobra o
   número de combinações de 256 para 512: eleva o total ao quadrado, passando
   para 65.536. Dobrar novamente para 32 bits ultrapassa quatro bilhões de
-  padrões únicos. No entanto, mesmo com sinais bem separados em faixas largas e
-  agrupamentos organizados em bytes, o mundo físico nunca deixa de oferecer
-  riscos de erro. Na seção final deste capítulo, veremos como acrescentar
-  informação de controle extra para descobrir quando um sinal é alterado no
-  caminho.
+  padrões únicos. Com os conceitos de sinal, código, representação, bit e byte
+  bem estabelecidos, encerramos este primeiro capítulo. No{" "}
+  <strong>Capítulo 2 (Sistemas Numéricos)</strong>, veremos como essas
+  sequências de <code>0</code> e <code>1</code> ganham valor numérico exato e
+  como podemos passar com segurança entre decimal, binário e outras bases de
+  numeração.
 </BroadsheetSpan>
 
 <SourcesFooter

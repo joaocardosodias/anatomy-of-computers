@@ -40,7 +40,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="2.4" title="Por que a base 10 não serve como atalho" />
+    <SectionHeading number="2.4.1" title="Por que a base 10 não serve como atalho" />
 
     Um bom sistema de abreviação para binário precisa preservar uma propriedade
     estrutural rigorosa: cada algarismo da notação abreviada deve corresponder,
@@ -58,7 +58,7 @@
     combinações (de <code>0</code> a <code>15</code>), o que transborda um único
     dígito decimal e obriga a usar dois caracteres para certos padrões.
 
-    As fronteiras dos bits, portanto, derivam pelos dígitos decimais. Trocar o
+    As fronteiras dos bits, portanto, não se alinham aos dígitos decimais. Trocar o
     bit mais significativo (<code>2⁷ = 128</code>) em <code>01011001₂</code> (
     <code>89</code>) produz <code>11011001₂</code> (<code>217</code>), mudando
     centenas, dezenas e unidades ao mesmo tempo. Não é possível olhar para o
@@ -81,7 +81,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.1" title="Octal e hexadecimal: a prova algébrica" />
+    <SectionHeading number="2.4.2" title="Octal e hexadecimal: a prova algébrica" />
 
     A independência entre os grupos de bits não é uma coincidência de tabela,
     nem um truque de memorização: ela decorre diretamente da distributividade da
@@ -120,13 +120,13 @@
           math: (
             <>
               <em>V</em> ={" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>2</sup></strong>·(<em>b</em><sub>8</sub>·2<sup>2</sup> +{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>2</sup></strong>·(<em>b</em><sub>8</sub>·2<sup>2</sup> +{" "}
               <em>b</em><sub>7</sub>·2<sup>1</sup> +{" "}
               <em>b</em><sub>6</sub>·2<sup>0</sup>) +{" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>1</sup></strong>·(<em>b</em><sub>5</sub>·2<sup>2</sup> +{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>1</sup></strong>·(<em>b</em><sub>5</sub>·2<sup>2</sup> +{" "}
               <em>b</em><sub>4</sub>·2<sup>1</sup> +{" "}
               <em>b</em><sub>3</sub>·2<sup>0</sup>) +{" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>0</sup></strong>·(<em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>0</sup></strong>·(<em>b</em><sub>2</sub>·2<sup>2</sup> +{" "}
               <em>b</em><sub>1</sub>·2<sup>1</sup> +{" "}
               <em>b</em><sub>0</sub>·2<sup>0</sup>)
             </>
@@ -137,9 +137,9 @@
           math: (
             <>
               <em>V</em> ={" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>2</sup></strong>·<em>d</em><sub>2</sub> +{" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>1</sup></strong>·<em>d</em><sub>1</sub> +{" "}
-              <strong style={{ color: "#1b4f9c" }}>8<sup>0</sup></strong>·<em>d</em><sub>0</sub>,{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>2</sup></strong>·<em>d</em><sub>2</sub> +{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>1</sup></strong>·<em>d</em><sub>1</sub> +{" "}
+              <strong style={{ color: "var(--accent)" }}>8<sup>0</sup></strong>·<em>d</em><sub>0</sub>,{" "}
               com 0 ≤ <em>d</em><sub><em>i</em></sub> ≤ 7
             </>
           ),
@@ -188,7 +188,7 @@
           math: (
             <>
               <em>V</em> ={" "}
-              <strong style={{ color: "#1b4f9c" }}>16</strong>·(<em>b</em><sub>7</sub>·2<sup>3</sup> +{" "}
+              <strong style={{ color: "var(--accent)" }}>16</strong>·(<em>b</em><sub>7</sub>·2<sup>3</sup> +{" "}
               <em>b</em><sub>6</sub>·2<sup>2</sup> +{" "}
               <em>b</em><sub>5</sub>·2<sup>1</sup> +{" "}
               <em>b</em><sub>4</sub>·2<sup>0</sup>) + (<em>b</em><sub>3</sub>·2<sup>3</sup> +{" "}
@@ -202,7 +202,7 @@
           note: "Identificar dígito alto H e dígito baixo L",
           math: (
             <>
-              <em>V</em> = <strong style={{ color: "#1b4f9c" }}>16</strong>·<em>H</em> +{" "}
+              <em>V</em> = <strong style={{ color: "var(--accent)" }}>16</strong>·<em>H</em> +{" "}
               <em>L</em>, com 0 ≤ <em>H</em> ≤ 15 e 0 ≤ <em>L</em> ≤ 15
             </>
           ),
@@ -220,14 +220,14 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.2" title="Por que o hexadecimal venceu no byte de 8 bits" />
+    <SectionHeading number="2.4.3" title="Por que o hexadecimal venceu no byte de 8 bits" />
 
     A base 8 foi muito usada quando máquinas antigas operavam com palavras de 12,
     18 ou 36 bits (múltiplos de 3). Quando a indústria convergiu para o{" "}
     <strong>byte de 8 bits</strong> e palavras de 16, 32 e 64 bits, a base 16
     assumiu vantagem clara.
 
-    Em octal, como <code>8</code> não divide <code>3</code>, o fatiamento da
+    Em octal, como <code>3</code> não divide <code>8</code>, o fatiamento da
     direita para a esquerda resulta em <code>2 + 3 + 3</code>. Os dois trios
     inferiores vão de <code>0</code> a <code>7</code>, mas o grupo superior tem
     apenas dois bits (<code>b₇b₆</code>), restringindo o primeiro dígito a{" "}
@@ -267,7 +267,7 @@
       [<code key="n6">0110</code>, <code key="h6">6</code>, <code key="n14">1110</code>, <code key="h14">E</code>],
       [<code key="n7">0111</code>, <code key="h7">7</code>, <code key="n15">1111</code>, <code key="h15">F</code>],
     ]}
-    caption="Tabela 2.2: Os 16 padrões de um nibble mapeados um a um para os dígitos hexadecimais."
+    caption="Tabela 2.4: Os 16 padrões de um nibble mapeados um a um para os dígitos hexadecimais."
   />
 </BroadsheetSpan>
 
@@ -286,7 +286,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.3" title="Cores, palavras de vários bytes e leitura prática" />
+    <SectionHeading number="2.4.4" title="Cores, palavras de vários bytes e leitura prática" />
 
     A notação hexadecimal aparece diariamente em folhas de estilo, redes e
     depuração. Nesta própria página, o azul-cobalto dos destaques é{" "}
@@ -317,25 +317,21 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.4" title="Prefixos literais e eliminação de ambiguidade" />
+    <SectionHeading number="2.4.5" title="Prefixos literais em código e manuais" />
 
-    Quando apenas a base 10 está em uso, uma sequência de algarismos como{" "}
-    <code>100</code> tem um único sentido possível: uma centena. Em textos
-    técnicos e linguagens de programação, porém, binário, octal, decimal e
-    hexadecimal convivem na mesma frase ou no mesmo trecho de código. Sem uma
-    marca explícita, <code>100</code> torna-se completamente ambíguo: pode
-    significar quatro, sessenta e quatro, cem ou duzentos e cinquenta e seis.
+    Na seção 2.3, resolvemos o choque entre bases com índices subscritos à
+    direita (<code>100₂</code>, <code>100₈</code>, <code>100₁₀</code>). Com a
+    chegada da base 16, o mesmo conjunto de dígitos ganha ainda uma quarta
+    leitura: <code>100₁₆ = 256</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Para eliminar esse risco, a convenção matemática usa um pequeno índice
-    subscrito à direita (<code>100₂</code>, <code>100₈</code>,{" "}
-    <code>100₁₀</code>, <code>100₁₆</code>), enquanto linguagens de programação
-    e manuais de sistema preferem <strong>prefixos literais</strong> antes do
-    primeiro dígito, mais fáceis de digitar em teclado comum:
-    <code>0b</code> indica binário, <code>0o</code> indica octal e{" "}
-    <code>0x</code> indica hexadecimal. Na ausência de prefixo, subentende-se a
-    base 10.
+    Índices subscritos funcionam muito bem no papel impresso, mas não existem em
+    arquivos de texto puro nem são práticos para digitar em um teclado comum.
+    Por isso, linguagens de programação e manuais de sistema substituem o índice
+    por <strong>prefixos literais</strong> antes do primeiro dígito:{" "}
+    <code>0b</code> para binário, <code>0o</code> para octal e <code>0x</code>{" "}
+    para hexadecimal. Quando nenhum prefixo aparece, subentende-se a base 10.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -348,12 +344,13 @@
       [<code key="p2">100</code>, "Base 10 (decimal)", <code key="v2">100</code>, <code key="b2">01100100₂</code>],
       [<code key="p3">0x100</code>, "Base 16 (hexadecimal)", <code key="v3">256</code>, <code key="b3">0001 0000 0000₂</code>],
     ]}
-    caption="Tabela 2.3: Os mesmos três algarismos (100) sob quatro prefixos diferentes."
+    caption="Tabela 2.5: Os mesmos três algarismos (100) sob quatro prefixos diferentes."
   />
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  Na Figura 2.2 acima, <code>01001001₂</code> equivale a <code>0x49</code> (e
+  No demonstrador posicional acima (<code>PositionalBaseDemo</code>),{" "}
+  <code>01001001₂</code> equivale a <code>0x49</code> (e
   a <code>0o111</code> e <code>73₁₀</code>): o nibble superior vale{" "}
   <code>4</code> e o inferior vale <code>9</code>. Na seção seguinte,
   praticaremos as conversões sistemáticas entre bases e os limites da largura

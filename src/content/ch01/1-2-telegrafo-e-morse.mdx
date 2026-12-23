@@ -51,12 +51,12 @@
     força magnética e uma mola devolvia a armadura ao repouso com outro estalo
     característico.
 
-    Com um único movimento de pulso sobre a chave, o operador só dispunha de
+    Com um único movimento do punho sobre a chave, o operador só dispunha de
     duas durações fiáveis para oferecer ao receptor: fechar o circuito por um
     instante breve ou mantê-lo fechado por um instante mais longo. Assim
     nasceram o <strong>ponto</strong> (<code>·</code>) e o{" "}
     <strong>traço</strong> (<code>—</code>), os dois únicos pulsos ativos do
-    sistema desenvolvido entre 1838 e 1844 por{" "}
+    sistema desenvolvido entre 1837 e 1844 por{" "}
     <strong>Samuel Morse e Alfred Vail</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -107,53 +107,65 @@
 
     Uma vez decidido que cada letra teria uma sequência própria de pulsos,
     restava escolher quais sequências caberiam a cada caractere. O caminho mais
-    simples seria atribuir a todas as letras o mesmo comprimento fixo, por
-    exemplo quatro pulsos por letra. Embora organizado, esse critério ignora uma
-    característica marcante das línguas naturais: algumas letras aparecem o
-    tempo todo, enquanto outras são raras.
+    simples seria atribuir a todas as letras o mesmo comprimento fixo. Como
+    quatro pulsos geram apenas <code>2⁴ = 16</code> combinações (insuficientes
+    para as 26 letras do alfabeto latino), um código fixo precisa de pelo menos{" "}
+    <strong>cinco pulsos</strong> por letra (<code>2⁵ = 32 ≥ 26</code>, solução
+    adotada mais tarde pelo código Baudot). Embora organizado, esse critério
+    ignora uma característica marcante das línguas naturais: algumas letras
+    aparecem o tempo todo, enquanto outras são raras.
 
-    Segundo os relatos sobre o desenvolvimento do código, Alfred Vail foi a uma
-    oficina tipográfica local e observou a quantidade de peças metálicas
-    guardadas nas caixas de tipos móveis usadas para compor jornais em inglês.
-    Os tipógrafos mantinham muito mais cópias das letras mais gastas no dia a
-    dia do que das letras pouco empregadas. Ao aproveitar essa contagem empírica,
-    Morse e Vail concederam sequências mínimas às letras frequentes, como{" "}
-    <code>E</code> (<code>·</code>) e <code>T</code> (<code>—</code>), e
-    reservaram quatro pulsos para letras raras como <code>Q</code> (
-    <code>— — · —</code>), <code>X</code> (<code>— · · —</code>),{" "}
-    <code>Y</code> (<code>— · — —</code>) e <code>Z</code> (
-    <code>— — · ·</code>).
+    Segundo os relatos sobre o desenvolvimento do código original (o{" "}
+    <strong>Morse americano</strong>, concebido entre 1837 e 1844), Alfred Vail
+    foi a uma oficina tipográfica local e observou a quantidade de peças
+    metálicas guardadas nas caixas de tipos móveis usadas para compor jornais em
+    inglês. Os tipógrafos mantinham muito mais cópias das letras mais gastas no
+    dia a dia do que das letras pouco empregadas. Ao aproveitar essa contagem
+    empírica, Morse e Vail concederam sequências mínimas às letras frequentes,
+    como <code>E</code> (<code>·</code>) e <code>T</code> (<code>—</code>), e
+    reservaram combinações mais longas para letras raras. Na versão usada hoje
+    no mundo inteiro (o <strong>Morse internacional</strong>, cujas origens e
+    diferenças em relação ao modelo americano veremos na subseção 1.2.4), letras
+    raras como <code>Q</code> (<code>— — · —</code>), <code>X</code> (
+    <code>— · · —</code>), <code>Y</code> (<code>— · — —</code>) e{" "}
+    <code>Z</code> (<code>— — · ·</code>) ocupam quatro pulsos.
 
-    Essa escolha é uma forma direta de economia de tempo guiada pela frequência.
-    A diferença fica evidente quando comparamos três palavras em português
-    transmitidas primeiro com tamanho fixo de quatro pulsos por letra e depois
-    em código Morse internacional (medindo tanto a quantidade de pulsos quanto o
-    tempo total em unidades de ponto):
+    Para comparar não apenas o número de pulsos, mas também o tempo real no fio,
+    convém fixar desde já as proporções adotadas pelo Morse internacional, todas
+    medidas em relação à duração do ponto: o <strong>ponto</strong> vale{" "}
+    <strong>1</strong> unidade; o <strong>traço</strong> vale{" "}
+    <strong>3</strong>; o silêncio entre pulsos da mesma letra vale{" "}
+    <strong>1</strong>; o intervalo entre letras vale <strong>3</strong>; e o
+    espaço entre palavras vale <strong>7</strong>. Com essa régua, a diferença
+    fica evidente quando comparamos três palavras em português transmitidas
+    primeiro em tamanho fixo de cinco pulsos por letra e depois em Morse
+    internacional.
 
-    Repare como palavras recheadas de letras frequentes, como{" "}
-    <strong>TESTE</strong>, exigem menos da metade dos pulsos do esquema fixo,
-    enquanto uma palavra com letras mais raras e longas, como{" "}
-    <strong>QUEIJO</strong>, consome 17 pulsos e 63 unidades de tempo. Em
-    mensagens comerciais com centenas de palavras, encurtar as letras mais
-    comuns libera o fio de cobre para muito mais telegramas por hora.
+    Repare como palavras compostas por letras frequentes, como{" "}
+    <strong>TESTE</strong>, exigem menos de um terço dos pulsos do esquema
+    fixo (7 contra 25), enquanto uma palavra com letras mais raras e longas,
+    como <strong>QUEIJO</strong>, consome 17 pulsos (contra 30 no fixo) e 63
+    unidades de tempo. Em mensagens comerciais com centenas de palavras,
+    encurtar as letras mais comuns libera o fio de cobre para muito mais
+    telegramas por hora.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan>
   <WorkedCalculation
-    title="COMPARAÇÃO: TAMANHO FIXO (4 PULSOS) VS. MORSE"
+    title="COMPARAÇÃO: TAMANHO FIXO (5 PULSOS) VS. MORSE"
     rows={[
-      { step: "TESTE", expr: <><code>T: —</code> <code>E: ·</code> <code>S: ···</code> <code>T: —</code> <code>E: ·</code></>, result: "Fixo: 5 × 4 = 20 pulsos" },
+      { step: "TESTE", expr: <><code>T: —</code> <code>E: ·</code> <code>S: ···</code> <code>T: —</code> <code>E: ·</code></>, result: "Fixo: 5 × 5 = 25 pulsos" },
       { step: "Morse", expr: "1 + 1 + 3 + 1 + 1", result: "7 pulsos", highlight: true },
       { step: "Tempo", expr: "T(3) + [3] + E(1) + [3] + S(5) + [3] + T(3) + [3] + E(1)", result: "25 unidades" },
-      { step: "CASA", expr: <><code>C: —·—·</code> <code>A: ·—</code> <code>S: ···</code> <code>A: ·—</code></>, result: "Fixo: 4 × 4 = 16 pulsos" },
+      { step: "CASA", expr: <><code>C: —·—·</code> <code>A: ·—</code> <code>S: ···</code> <code>A: ·—</code></>, result: "Fixo: 4 × 5 = 20 pulsos" },
       { step: "Morse", expr: "4 + 2 + 3 + 2", result: "11 pulsos", highlight: true },
       { step: "Tempo", expr: "C(11) + [3] + A(5) + [3] + S(5) + [3] + A(5)", result: "35 unidades" },
-      { step: "QUEIJO", expr: <><code>Q: ——·—</code> <code>U: ··—</code> <code>E: ·</code> <code>I: ··</code> <code>J: ·———</code> <code>O: ———</code></>, result: "Fixo: 6 × 4 = 24 pulsos" },
+      { step: "QUEIJO", expr: <><code>Q: ——·—</code> <code>U: ··—</code> <code>E: ·</code> <code>I: ··</code> <code>J: ·———</code> <code>O: ———</code></>, result: "Fixo: 6 × 5 = 30 pulsos" },
       { step: "Morse", expr: "4 + 3 + 1 + 2 + 4 + 3", result: "17 pulsos", highlight: true },
       { step: "Tempo", expr: "Q(13) + [3] + U(7) + [3] + E(1) + [3] + I(3) + [3] + J(13) + [3] + O(11)", result: "63 unidades" },
     ]}
-    summary="Palavras com letras frequentes como TESTE economizam mais da metade dos pulsos; [3] indica o intervalo padrão de três unidades entre letras."
+    summary="Um código fixo para 26 letras exige 5 pulsos (2⁵ = 32 ≥ 26). Palavras com letras frequentes como TESTE economizam mais de dois terços dos pulsos; [3] indica o intervalo padrão de três unidades entre letras."
   />
 </BroadsheetSpan>
 
@@ -162,21 +174,22 @@
     <SectionHeading number="1.2.4" title="Morse americano e Morse internacional" />
 
     O código adotado nas primeiras linhas dos Estados Unidos, hoje chamado de{" "}
-    <strong>Morse americano</strong>, não é idêntico ao padrão ensinado
-    atualmente no mundo inteiro. A versão original admitia pausas internas
-    dentro de uma mesma letra (como em <code>C</code>, <code>O</code> e{" "}
-    <code>R</code>, que continham intervalos um pouco maiores entre alguns de
-    seus pontos) e usava mais de um comprimento de traço: havia o traço comum, um
-    traço mais longo para a letra <code>L</code> e outro ainda mais comprido
-    para o algarismo zero.
+    <strong>Morse americano</strong> (desenvolvido por Morse e Vail entre 1837 e
+    1844), não é idêntico ao padrão ensinado atualmente no mundo inteiro. A
+    versão original admitia pausas internas dentro de uma mesma letra (como em{" "}
+    <code>C</code>, <code>O</code> e <code>R</code>, que continham intervalos um
+    pouco maiores entre alguns de seus pontos) e usava mais de um comprimento de
+    traço: havia o traço comum, um traço mais longo para a letra <code>L</code> e
+    outro ainda mais comprido para o algarismo zero.
 
     Enquanto dois operadores treinados trabalhavam em linhas curtas e com boa
     qualidade de contato, essas nuances passavam sem grandes contratempos. O
     cenário complicou-se na Europa, em redes ferroviárias internacionais e
     principalmente nos cabos submarinos, onde a distorção elétrica alongava os
-    pulsos e confundia espaços sutis. A partir da revisão proposta em 1848 por
-    Friedrich Clemens Gerke e consolidada posteriormente na recomendação{" "}
-    <strong>ITU-R M.1677-1</strong>, o{" "}
+    pulsos e confundia espaços sutis. A partir da revisão alemã proposta em 1848
+    por <strong>Friedrich Clemens Gerke</strong>, padronizada na Europa e pela
+    União Internacional de Telecomunicações (UIT/ITU) ao longo do século XIX e
+    atualizada em 2009 na recomendação <strong>ITU-R M.1677-1</strong>, o{" "}
     <strong>código Morse internacional</strong> eliminou todas as pausas
     internas irregulares e fixou apenas duas durações de som: o ponto e o traço.
   </BroadsheetCol>

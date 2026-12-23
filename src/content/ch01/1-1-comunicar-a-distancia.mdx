@@ -18,17 +18,20 @@
 
     Imagine duas pessoas em janelas opostas de uma rua escura, sem telefone e
     longe demais para conversar em voz alta. Cada uma tem apenas uma lanterna
-    nas mãos. Diante desse cenário modesto, quase todo mundo testa três
+    nas mãos. Diante desse cenário modesto, quase todo mundo faz três
     tentativas intuitivas. A primeira é gritar mais forte. O resultado raramente
     compensa: a intensidade sonora cai rapidamente conforme a onda se espalha
     pelo espaço, o vento arrasta parte das frequências mais agudas e as fachadas
     de pedra criam ecos que misturam o fim de uma sílaba com o começo da próxima.
     Em poucos minutos, a garganta cansa e o vizinho ainda pede para repetir.
 
-    A segunda tentativa é acenar com os braços. Gestos amplos servem para chamar
-    atenção ou indicar direções genéricas, mas perdem nitidez com a distância.
-    A poucos metros, vemos cada dedo; do outro lado da avenida, a mão inteira
-    vira um pequeno ponto escuro, insuficiente para soletrar nomes ou datas.
+    A segunda tentativa é acenar com os braços. Em uma rua escura e sem uma
+    fonte de luz iluminando o emissor, esse gesto praticamente desaparece no
+    escuro antes mesmo de o vizinho perceber o movimento. Mesmo sob iluminação
+    fraca ou ao entardecer, gestos amplos servem apenas para chamar atenção ou
+    indicar direções genéricas e perdem nitidez com a distância: a poucos
+    metros, vemos cada dedo; do outro lado da avenida, a mão inteira vira um
+    pequeno ponto escuro, insuficiente para soletrar nomes ou datas.
 
     A terceira tentativa parece mais engenhosa: apontar a lanterna para a frente
     e desenhar as letras no ar com o feixe luminoso. Por um ou dois segundos, a
@@ -137,15 +140,23 @@
     conversa presencial, olhamos nos olhos de quem ouve e percebemos no mesmo
     instante se ele está atento ou distraído. À distância, essa confirmação
     desaparece. Por isso, qualquer sistema de comunicação confiável começa por
-    pequenos avisos de coordenação, hoje chamados de sinais de protocolo:
+    pequenos avisos de coordenação, hoje chamados de sinais de protocolo.
 
-    O primeiro é o <strong>sinal de atenção</strong> (acender e apagar a
-    lanterna várias vezes seguidas), avisando que uma mensagem vai começar. O
-    segundo é a <strong>confirmação de prontidão</strong> (um lampejo longo do
-    receptor), indicando olhar atento e caderno aberto. O terceiro é o{" "}
-    <strong>aviso de erro ou repetição</strong> (três lampejos rápidos), útil
-    quando algo encobre a janela ou o observador pisca no instante errado. Por
-    fim, um <strong>sinal de encerramento</strong> fecha o diálogo com clareza.
+    O primeiro é o <strong>sinal de atenção</strong> (quatro lampejos curtos
+    seguidos), avisando que uma mensagem vai começar. O segundo é a{" "}
+    <strong>confirmação de prontidão ou recebimento</strong> (um lampejo curto),
+    dizendo "sim", "pronto" ou "recebido". O terceiro é o{" "}
+    <strong>pedido de repetição</strong> (dois lampejos curtos), dizendo "não"
+    ou "repita o último item" quando algo encobre a janela ou o observador pisca
+    no instante errado. Por fim, um <strong>sinal de encerramento</strong> (dois
+    lampejos longos) fecha o diálogo com clareza.
+
+    Note um cuidado indispensável: esses sinais de controle são válidos apenas
+    fora do fluxo das letras, após uma pausa longa de fronteira (ou usando um
+    padrão reservado fora do alfabeto). Se fossem misturados no meio de uma
+    palavra sem separação clara, poderiam colidir com sequências que mais
+    adiante representarão letras comuns, como <code>H</code>, <code>S</code>,{" "}
+    <code>T</code> e <code>M</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -181,19 +192,19 @@
     title="PROTOCOLO DE LANTERNA: EXEMPLO DE TROCA ENTRE JANELAS"
     rows={[
       { step: "Controle", expr: "4 lampejos curtos", result: "atenção (vou transmitir)" },
-      { step: "Controle", expr: "1 lampejo longo", result: "pronto / recebido" },
-      { step: "Controle", expr: "3 lampejos curtos", result: "não entendi, repita o último item" },
+      { step: "Controle", expr: "1 lampejo curto", result: "sim / pronto / recebido" },
+      { step: "Controle", expr: "2 lampejos curtos", result: "não / repita o último item" },
       { step: "Controle", expr: "2 lampejos longos", result: "fim da mensagem" },
       { step: "Janela A", expr: <code>· · · ·</code>, result: "Atenção, tenho um recado." },
-      { step: "Janela B", expr: <code>-</code>, result: "Estou olhando, pode começar." },
+      { step: "Janela B", expr: <code>·</code>, result: "Sim, estou olhando, pode começar." },
       { step: "Janela A", expr: "[letra 1]", result: "envia o primeiro caractere" },
       { step: "Janela A", expr: "[letra 2]", result: "um galho encobre parte da janela" },
-      { step: "Janela B", expr: <code>· · ·</code>, result: "Perdi o último sinal, repita." },
+      { step: "Janela B", expr: <code>· ·</code>, result: "Não entendi, repita o último item." },
       { step: "Janela A", expr: "[letra 2]", result: "reenvia apenas a letra perdida" },
-      { step: "Janela B", expr: <code>-</code>, result: "Recebi corretamente." },
+      { step: "Janela B", expr: <code>·</code>, result: "Recebi corretamente." },
       { step: "Janela A", expr: <code>- -</code>, result: "Fim da mensagem.", highlight: true },
     ]}
-    summary="Quatro sinais de controle bastam para abrir o canal, recuperar um trecho perdido e encerrar a troca sem ambiguidade."
+    summary="Quatro sinais de controle (emitidos sempre após uma pausa longa de fronteira) bastam para abrir o canal, recuperar um trecho perdido e encerrar a troca sem colidir com letras do alfabeto."
   />
 </BroadsheetSpan>
 

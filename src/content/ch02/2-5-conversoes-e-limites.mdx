@@ -40,10 +40,12 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="2.5" title="Por que o primeiro resto é o bit menos significativo" />
+    <SectionHeading number="2.5.1" title="Por que o primeiro resto é o bit menos significativo" />
 
     Quem aprende o método das divisões sucessivas por 2 costuma aceitar como
-    regra prática a instrução de ler os restos <em>de baixo para cima</em>. Vale
+    regra prática a instrução de ler os restos <em>de baixo para cima</em> (ou,
+    quando anotados em uma linha horizontal como nos quadros abaixo,{" "}
+    <em>da direita para a esquerda</em>). Vale
     entender o motivo algébrico exato dessa ordem, pois ele elimina qualquer
     dúvida na hora de conferir um cálculo.
 
@@ -52,7 +54,8 @@
     <code>b₁·2¹</code> contêm o fator <code>2</code> e são sempre pares; apenas{" "}
     <code>b₀·2⁰ = b₀</code> pode ser ímpar. Ao dividir <code>N</code> por{" "}
     <code>2</code>, obtemos <code>N = 2·Q₀ + r₀</code>: o resto{" "}
-    <code>r₀</code> é exatamente o bit de paridade <code>b₀</code>.
+    <code>r₀</code> é exatamente o bit menos significativo <code>b₀</code> (que
+    indica a paridade de <em>N</em>).
 
     O quociente <code>Q₀ = bₙ₋₁·2ⁿ⁻² + … + b₂·2¹ + b₁·2⁰</code> é a própria
     sequência binária deslocada uma coluna à direita, sem <code>b₀</code>. Logo,
@@ -68,7 +71,7 @@
           note: "Separar b₀ do resto dos termos pares",
           math: (
             <>
-              <em>N</em> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>2</sup> +{" "}
+              <em>N</em> = <strong style={{ color: "var(--accent)" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>2</sup> +{" "}
               <em>b</em><sub>2</sub>·2<sup>1</sup> + <em>b</em><sub>1</sub>) +{" "}
               <em>b</em><sub>0</sub> = 2·<em>Q</em><sub>0</sub> + <em>r</em><sub>0</sub>
             </>
@@ -78,7 +81,7 @@
           note: "Dividir Q₀ por 2 extrai b₁",
           math: (
             <>
-              <em>Q</em><sub>0</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>1</sup> +{" "}
+              <em>Q</em><sub>0</sub> = <strong style={{ color: "var(--accent)" }}>2</strong>·(<em>b</em><sub>3</sub>·2<sup>1</sup> +{" "}
               <em>b</em><sub>2</sub>) + <em>b</em><sub>1</sub> = 2·<em>Q</em><sub>1</sub> +{" "}
               <em>r</em><sub>1</sub>
             </>
@@ -88,7 +91,7 @@
           note: "Dividir Q₁ por 2 extrai b₂",
           math: (
             <>
-              <em>Q</em><sub>1</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(<em>b</em><sub>3</sub>) +{" "}
+              <em>Q</em><sub>1</sub> = <strong style={{ color: "var(--accent)" }}>2</strong>·(<em>b</em><sub>3</sub>) +{" "}
               <em>b</em><sub>2</sub> = 2·<em>Q</em><sub>2</sub> + <em>r</em><sub>2</sub>
             </>
           ),
@@ -97,7 +100,7 @@
           note: "Última divisão zera o quociente e extrai b₃",
           math: (
             <>
-              <em>Q</em><sub>2</sub> = <strong style={{ color: "#1b4f9c" }}>2</strong>·(0) +{" "}
+              <em>Q</em><sub>2</sub> = <strong style={{ color: "var(--accent)" }}>2</strong>·(0) +{" "}
               <em>b</em><sub>3</sub> → <em>r</em><sub>3</sub> = <em>b</em><sub>3</sub>
             </>
           ),
@@ -106,7 +109,7 @@
       conclusion={
         <>
           Ordem de obtenção: <code>b₀, b₁, b₂, b₃</code> (menor para maior peso). Ordem de escrita:{" "}
-          <strong><code>b₃ b₂ b₁ b₀</code></strong> (de baixo para cima).
+          <strong><code>b₃ b₂ b₁ b₀</code></strong> (do último resto obtido até o primeiro).
         </>
       }
     />
@@ -115,7 +118,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.1" title="Dois métodos aplicados a 73 e 213" />
+    <SectionHeading number="2.5.2" title="Dois métodos aplicados a 73 e 213" />
 
     Para converter <code>73₁₀</code> pela subtração de potências,{" "}
     <code>64 = 2⁶</code> cabe (<code>73 − 64 = 9</code>); pulamos{" "}
@@ -163,7 +166,7 @@
     ]}
     summary={
       <>
-        Em 8 bits: <code>73₁₀ = 01001001₂</code> e <code>213₁₀ = 11010101₂</code> (ler restos de baixo para cima).
+        Em 8 bits: <code>73₁₀ = 01001001₂</code> e <code>213₁₀ = 11010101₂</code> (ler os restos da direita para a esquerda, do último ao primeiro).
       </>
     }
   />
@@ -171,14 +174,15 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.2" title="Decimal direto para hex e pontes via binário" />
+    <SectionHeading number="2.5.3" title="Decimal direto para hex e pontes via binário" />
 
     A mesma lógica de divisões sucessivas funciona para qualquer base{" "}
     <code>b</code>. Quando queremos ir direto de <strong>decimal para
     hexadecimal</strong> sem passar por uma longa cadeia de divisões por 2,
     basta dividir repetidamente por <code>16</code>, convertendo restos entre{" "}
     <code>10</code> e <code>15</code> para as letras <code>A</code> a{" "}
-    <code>F</code> e lendo o resultado de baixo para cima.
+    <code>F</code> e lendo o resultado do último resto obtido até o primeiro
+    (da direita para a esquerda quando escritos em linha).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -279,13 +283,13 @@
       ["32 bits (4 bytes)", <code key="c32">2³² = 4.294.967.296</code>, <code key="r32">0 a 4.294.967.295</code>, <code key="h32">0x00000000 a 0xFFFFFFFF</code>],
       ["64 bits (8 bytes)", <code key="c64">2⁶⁴ = 18.446.744.073.709.551.616</code>, <code key="r64">0 a 18.446.744.073.709.551.615</code>, <code key="h64">0x0000000000000000 a 0xFFFFFFFFFFFFFFFF</code>],
     ]}
-    caption="Tabela 2.4: Capacidade e limites de inteiros sem sinal em larguras comuns de bits."
+    caption="Tabela 2.6: Capacidade e limites de inteiros sem sinal em larguras comuns de bits."
   />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.3" title="Largura fixa, capacidade e estouro por retorno" />
+    <SectionHeading number="2.5.4" title="Largura fixa, capacidade e estouro por retorno" />
 
     No papel, um número natural pode crescer indefinidamente: basta escrever
     mais um algarismo à esquerda. Em um sistema físico com armazenamento finito,
@@ -300,7 +304,7 @@
     <code>2ⁿ − 1</code> porque o <code>0</code> ocupa a primeira das{" "}
     <code>2ⁿ</code> posições. Em 8 bits há <code>256</code> padrões, de{" "}
     <code>00000000₂</code> (<code>0</code>) a <code>11111111₂</code> (
-    <code>255</code>). Como mostra a Tabela 2.4, dobrar a largura de 8 para 16
+    <code>255</code>). Como mostra a Tabela 2.6, dobrar a largura de 8 para 16
     bits eleva o total de combinações ao quadrado (de 256 para 65.536).
 
     O que acontece quando um contador de 8 bits está no seu valor máximo,{" "}
@@ -322,11 +326,14 @@
     <code>00000000₂</code> (<code>0</code>). É o mesmo comportamento de um
     hodômetro mecânico de cinco rodas ao passar de <code>99999</code> para{" "}
     <code>00000</code>: o sexto algarismo não existe no mostrador, e a contagem
-    retorna ao início.
+    retorna ao início. Em aritmética sem sinal, esse transporte para fora da
+    largura disponível chama-se <strong>carry-out</strong> (estouro sem sinal) e
+    não se confunde com o <strong>overflow com sinal</strong>, que depende da
+    interpretação de números negativos e será tratado no Capítulo 3.
 
-    <SectionHeading number="2.5.4" title="O limite entre o padrão e a convenção" />
+    <SectionHeading number="2.5.5" title="O limite entre o padrão e a convenção" />
 
-    A Tabela 2.4 e o exemplo de <code>255 + 1</code> encerram o ciclo básico da
+    A Tabela 2.6 e o exemplo de <code>255 + 1</code> encerram o ciclo básico da
     aritmética posicional sem sinal. Ao longo deste capítulo, partimos de um
     princípio simples, a posição determina o peso, e verificamos que trocar de
     base (binário, octal, decimal ou hexadecimal) reorganiza os mesmos dados sem
@@ -348,9 +355,11 @@
     representar dívidas e temperaturas negativas, valores com casas fracionárias
     ou os caracteres de uma frase escrita.
 
-    Nos capítulos seguintes, os mesmos bits receberão novas convenções para
-    números negativos, valores fracionários, texto, imagem e som. Separar a
-    representação física do acordo de leitura é a ideia central da Parte I.
+    Antes de avançarmos no Capítulo 3 às convenções para números negativos,
+    valores fracionários e caracteres de texto, encerraremos o Capítulo 2 na
+    próxima seção (<strong>2.6 · Paridade e checksums</strong>), estudando como
+    acrescentar redundância para detectar e localizar erros físicos em sequências
+    de bits.
   </BroadsheetCol>
 </BroadsheetColumns>
 
