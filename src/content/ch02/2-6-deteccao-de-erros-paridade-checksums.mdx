@@ -1,5 +1,5 @@
 <header className="masthead">
-  <div className="masthead-eyebrow">Capítulo 1 · Seção 1.6</div>
+  <div className="masthead-eyebrow">Capítulo 2 · Seção 2.6</div>
   <h1 className="masthead-title masthead-title--chapter">Paridade e <span className="accent-word">checksums</span></h1>
 </header>
 
@@ -44,11 +44,12 @@
     <strong>paridade ímpar</strong>, a meta é exatamente oposta: o total de uns
     no conjunto transmitido deve ser sempre ímpar (1, 3, 5 ou 7).
 
-    <SectionHeading number="1.6" title="Paridade simples: o que detecta e o que escapa" />
+    <SectionHeading number="2.6.1" title="Paridade simples: o que detecta e o que escapa" />
 
     Acompanhe o comportamento da paridade passo a passo sobre uma carga útil de
-    7 bits: <code>1001011</code>. Contando os dígitos acesos, encontramos quatro
-    bits <code>1</code>, o que já é um número par. Sob paridade par, o emissor
+    7 bits: <code>1001011</code>. Contando os bits iguais a <code>1</code>,
+    encontramos quatro bits <code>1</code>, o que já é um número par. Sob
+    paridade par, o emissor
     anexa <code>0</code> ao final e transmite o byte <code>10010110</code>. Sob
     paridade ímpar, o emissor precisaria tornar a soma ímpar, anexando{" "}
     <code>1</code> para formar <code>10010111</code> (cinco uns ao todo).
@@ -89,21 +90,43 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="1.6" title="Paridade bidimensional: localizar e corrigir" />
+    <SectionHeading number="2.6.2" title="Paridade bidimensional: localizar e corrigir" />
 
-    Um passo notável além da paridade simples consiste em organizar os bits em
-    uma grade retangular. Na <strong>paridade bidimensional</strong> (ou
-    paridade em bloco), distribuímos os dados em linhas e colunas e calculamos
-    dois conjuntos de verificações: um bit de paridade par ao final de cada
-    linha e uma linha adicional ao pé da tabela contendo a paridade par de cada
-    coluna. No canto inferior direito, coloca-se o bit de paridade das próprias
-    paridades.
+    A paridade simples de uma única linha só responde a uma pergunta: "algo deu
+    errado?". Ela não revela <strong>qual</strong> bit mudou, porque todos os
+    bits daquele grupo compartilham o mesmo único bit de verificação. Para
+    localizar e corrigir um erro sem pedir retransmissão, organizamos os dados em
+    uma grade retangular e verificamos cada bit por dois eixos independentes: a
+    sua <strong>linha</strong> e a sua <strong>coluna</strong>.
+
+    <strong>Passo 1 (montagem na origem):</strong> suponha um bloco original
+    de 16 bits úteis dispostos em 4 linhas por 4 colunas: <code>L1 = 1011</code>,{" "}
+    <code>L2 = 0100</code>, <code>L3 = 1101</code> e <code>L4 = 0010</code>.
+    Sob a regra de paridade par, o transmissor calcula primeiro a coluna extra{" "}
+    <code>P_linha</code> contando os uns de cada linha: <code>L1</code> tem três
+    uns (recebe <code>1</code> para fechar quatro), <code>L2</code> tem um
+    (recebe <code>1</code>), <code>L3</code> tem três (recebe <code>1</code>) e{" "}
+    <code>L4</code> tem um (recebe <code>1</code>). Assim,{" "}
+    <code>P_linha = 1, 1, 1, 1</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Considere um bloco pequeno de 16 bits de dados organizados em 4 linhas por 4
-    colunas. Ao todo, acrescentamos 4 bits de linha, 4 bits de coluna e 1 bit de
-    canto, totalizando 9 bits extras para proteger 16 bits úteis.
+    Em seguida, o transmissor repete exatamente a mesma conta na vertical para
+    montar a linha extra <code>P_col</code>: as colunas <code>C1</code> (
+    <code>1010</code>), <code>C2</code> (<code>0110</code>), <code>C3</code> (
+    <code>1001</code>) e <code>C4</code> (<code>1010</code>) já têm dois uns
+    cada uma (contagem par), logo todas recebem <code>0</code>, formando{" "}
+    <code>P_col = 0, 0, 0, 0</code>. No canto inferior direito entra o bit de
+    paridade das próprias paridades: tanto a coluna <code>P_linha</code> (quatro
+    uns) quanto a linha <code>P_col</code> (zero uns) são pares, então o canto
+    vale <code>0</code>. Ao todo, seguem 25 bits pelo canal (16 úteis e 9 de
+    controle).
+
+    <strong>Passo 2 (falha no canal):</strong> durante a transmissão, uma
+    interferência inverte apenas o bit na célula <code>(L2, C3)</code>, mudando
+    o valor original <code>0</code> para <code>1</code>. Todos os outros 24 bits
+    chegam intactos. É exatamente esse bloco recebido que aparece na figura
+    abaixo.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -113,25 +136,39 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    O resultado é surpreendente. Quando um único bit se inverte em qualquer
-    posição da matriz, exatamente uma linha e exatamente uma coluna perdem a
-    paridade ao mesmo tempo. No exemplo acima, a linha 2 acusa três uns (ímpar)
-    e a coluna 3 acusa três uns (ímpar). O cruzamento dessas duas coordenadas
-    aponta diretamente para o bit na linha 2, coluna 3. Como o sistema é
-    binário, corrigir o erro é trivial: basta inverter o bit suspeito de{" "}
-    <code>1</code> para <code>0</code>, restaurando o bloco original sem pedir
-    retransmissão.
+    <strong>Passo 3 (conferência e correção no destino):</strong> o receptor não
+    sabe qual bit falhou, mas conhece a regra da paridade par. Ele reconta os
+    uns de cada linha e de cada coluna, incluindo sempre o respectivo bit de
+    paridade recebido. As linhas <code>L1</code> (4 uns), <code>L3</code> (4 uns)
+    e <code>L4</code> (2 uns) continuam pares; apenas <code>L2</code> (
+    <code>0110</code> + <code>1</code> = 3 uns) virou ímpar. Na vertical,{" "}
+    <code>C1</code>, <code>C2</code> e <code>C4</code> continuam com 2 uns cada;
+    apenas <code>C3</code> (<code>1101</code> + <code>0</code> = 3 uns) virou
+    ímpar. O único ponto que pertence ao mesmo tempo à linha <code>L2</code> e à
+    coluna <code>C3</code> é a célula <code>(L2, C3)</code>. Como cada bit
+    admite somente dois estados, inverter o <code>1</code> recebido de volta
+    para <code>0</code> reconstrói o bloco original exato.
 
-    Ainda assim, a paridade bidimensional também possui um ponto cego conhecido.
-    Se quatro bits se inverterem ao mesmo tempo formando os quatro cantos de um
-    retângulo (por exemplo, L1C1, L1C3, L3C1 e L3C3), cada linha afetada e cada
-    coluna afetada sofrerão duas alterações simultâneas e continuarão exibindo
-    paridade par. Para proteger grandes volumes de dados contra rajadas de
-    erros, precisamos de esquemas capazes de misturar melhor os valores.
+    E se o ruído inverter um dos próprios bits de paridade em vez de um bit de
+    dados? Com o bit de canto presente, inverter um bit de <code>P_linha</code>{" "}
+    faz falharem <strong>duas</strong> verificações: a linha correspondente e a
+    coluna <code>P_linha</code> (conferida pelo bit de canto). De modo
+    simétrico, inverter um bit de <code>P_col</code> faz falharem a coluna
+    correspondente e a linha <code>P_col</code>; e inverter o próprio bit de
+    canto faz falharem apenas as duas linhas marginais de paridade (
+    <code>P_linha</code> e <code>P_col</code>). Como nenhuma célula de dados
+    cruza duas falhas, o receptor sabe que o dado está intacto e o erro atingiu
+    o controle. Por fim, a técnica tem dois limites claros: dois erros na mesma
+    linha mantêm a contagem dessa linha par, mas tornam ímpares duas colunas
+    (identificando <strong>exatamente quais duas colunas</strong> falharam,
+    apenas sem indicar em qual linha o par ocorreu), e quatro erros nos cantos
+    de um retângulo (como <code>L1C1</code>, <code>L1C3</code>,{" "}
+    <code>L3C1</code> e <code>L3C3</code>) mudam cada linha e coluna afetadas
+    duas vezes, mantendo todas as contagens pares e escapando sem detecção.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="1.6" title="Checksums e o limite da soma simples" />
+    <SectionHeading number="2.6.3" title="Checksums e o limite da soma simples" />
 
     Outra família amplamente utilizada em redes e arquivos é a dos{" "}
     <strong>checksums</strong> (somas de verificação). A ideia consiste em
@@ -192,7 +229,7 @@
       ["Checksum (mod 256)", "1 byte por pacote", "Mudanças que alterem a soma modular do bloco", "Erros compensatórios (+1 / -1) e trocas de ordem"],
       ["CRC (conceitual)", "Tipicamente 16 ou 32 bits", "Alta confiança contra rajadas e erros posicionais", "Exige cálculo polinomial; detecta, não corrige"],
     ]}
-    caption="Tabela 1.6: Comparação das principais estratégias de verificação e do custo de redundância."
+    caption="Tabela 2.7: Comparação das principais estratégias de verificação e do custo de redundância."
   />
 </BroadsheetSpan>
 
@@ -203,14 +240,15 @@
     que precisa acompanhar os dados úteis.
   </RuleBand>
 
-  Com esta seção, concluímos o percurso do Capítulo 1. Partimos do desafio
-  humano de enviar um sinal à distância, passamos pela codificação no tempo do
-  Morse e pela grade espacial do Braille, separamos com precisão sinal, código,
-  bit e byte e, por fim, aprendemos a proteger sequências binárias contra
-  falhas físicas por meio da redundância. No Capítulo 2, daremos um passo
-  decisivo: organizar esses grupos de <code>0</code> e <code>1</code> em
-  sistemas de numeração posicionais para contar, converter e calcular de maneira
-  sistemática.
+  Com esta seção, concluímos o percurso do Capítulo 2. Partimos das marcas de
+  contagem e da tábua de contar romana, atravessamos o salto do sistema
+  posicional com zero, comparamos as bases 10, 8, 2 e 16, aprendemos a converter
+  valores e a reconhecer os limites de largura fixa sem sinal e, por fim, vimos
+  como a redundância protege sequências binárias contra falhas físicas. No{" "}
+  <strong>Capítulo 3 (Representação de Dados)</strong>, esses mesmos grupos de{" "}
+  <code>0</code> e <code>1</code> receberão convenções para representar inteiros
+  com sinal, números fracionários em ponto fixo e flutuante e caracteres de
+  texto em ASCII e UTF-8.
 </BroadsheetSpan>
 
 <SourcesFooter
