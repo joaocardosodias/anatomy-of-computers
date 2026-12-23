@@ -1,0 +1,336 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 3 · Seção 3.3</div>
+  <h1 className="masthead-title masthead-title--chapter">Frações, ponto fixo e <span className="accent-word">ponto flutuante</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Com os inteiros sem sinal e o complemento de dois resolvidos, uma máquina
+      digital consegue contar objetos, indexar endereços de memória e registrar
+      dívidas ou temperaturas abaixo de zero com exatidão absoluta. O mundo
+      físico, porém, raramente se apresenta em múltiplos inteiros de uma unidade
+      indivisível. Tensões elétricas em um sensor, frequências de uma onda sonora,
+      coordenadas de um ponto em rotação ou alíquotas de juros exigem quantidades
+      fracionárias, números que se situam entre um inteiro e o seguinte. Estender
+      o sistema posicional binário para a direita da vírgula resolve o problema
+      conceitualmente em poucos passos, mas logo revela uma assimetria sutil
+      entre a base dez e a base dois que desafia intuições formadas durante anos
+      de aritmética escolar.
+    </DropCapParagraph>
+
+    À esquerda da vírgula binária (ou <em>ponto fracionário</em>, na notação
+    internacional), cada deslocamento de uma coluna multiplica o peso por{" "}
+    <code>2</code>: as posições valem <code>2⁰ = 1</code>, <code>2¹ = 2</code>,{" "}
+    <code>2² = 4</code>, e assim por diante. Pela própria simetria da notação
+    posicional, cada deslocamento para a <em>direita</em> da vírgula divide o
+    peso pela base. A primeira casa fracionária vale <code>2⁻¹ = 1/2 = 0,5</code>;
+    a segunda vale <code>2⁻² = 1/4 = 0,25</code>; a terceira vale{" "}
+    <code>2⁻³ = 1/8 = 0,125</code>; a quarta vale{" "}
+    <code>2⁻⁴ = 1/16 = 0,0625</code>. Essa definição permite ler qualquer número
+    fracionário em binário exatamente como fizemos com os inteiros, somando os
+    pesos das colunas ocupadas pelo algarismo <code>1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="3.3.1" title="Potências negativas de 2 e conversão fracionária" />
+
+    A conversão de um número fracionário da base dez para a base dois segue um
+    algoritmo dual ao das divisões sucessivas. Para a parte inteira, continuamos
+    dividindo por <code>2</code> e recolhendo os restos do último ao primeiro.
+    Para a parte fracionária <code>f</code> (com <code>0 ≤ f &lt; 1</code>), o
+    oposto natural é <strong>multiplicar sucessivamente por 2</strong>. Se{" "}
+    <code>f = b₋₁·2⁻¹ + b₋₂·2⁻² + b₋₃·2⁻³ + …</code>, então dobrar{" "}
+    <code>f</code> desloca toda a expansão uma casa para a esquerda:{" "}
+    <code>2·f = b₋₁ + (b₋₂·2⁻¹ + b₋₃·2⁻² + …)</code>. A parte inteira resultante
+    desse produto é exatamente o bit <code>b₋₁</code>, e a parte fracionária que
+    sobra está pronta para ser multiplicada por <code>2</code> novamente,
+    extraindo <code>b₋₂</code>, <code>b₋₃</code> e assim por diante.
+
+    Ao contrário dos inteiros, em que os restos são lidos do último para o
+    primeiro, os bits extraídos pelas multiplicações sucessivas surgem já na
+    ordem natural de escrita, <em>da esquerda para a direita</em>, do bit de
+    maior peso fracionário (<code>2⁻¹</code>) para os de menor peso. O processo
+    termina quando a parte fracionária restante se anula exatamente. Quando o
+    mesmo resto reaparece após alguns passos, o algoritmo entra em ciclo: os bits
+    passarão a repetir-se indefinidamente, gerando uma dízima periódica binária.
+
+    <RuleBand label="REGRA">
+      Para converter uma fração decimal em binário, multiplique a parte
+      fracionária por 2 repetidamente: cada parte inteira (0 ou 1) fornece o
+      próximo bit à direita da vírgula. Se um resto já visto reaparecer, a
+      expansão torna-se periódica e nunca termina.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CONVERSÃO DECIMAL → BINÁRIO: 13,625₁₀ (EXATO) E 0,1₁₀ (PERIÓDICO)"
+    rows={[
+      {
+        step: "13 (parte inteira)",
+        expr: "13 ÷ 2 = 6 (r=1) → 3 (r=0) → 1 (r=1) → 0 (r=1)",
+        result: "1101₂",
+      },
+      {
+        step: "0,625 × 2",
+        expr: "0,625 × 2 = 1,25 (bit 1, resto 0,25) → 0,50 (bit 0, resto 0,50) → 1,00 (bit 1, resto 0)",
+        result: "0,101₂",
+        highlight: true,
+      },
+      {
+        step: "13,625₁₀ completo",
+        expr: "8 + 4 + 1 + 1/2 + 1/8 = 13 + 0,5 + 0,125 = 13,625",
+        result: "1101,101₂",
+        highlight: true,
+      },
+      {
+        step: "0,1 × 2 (passos 1–3)",
+        expr: "0,1 → 0,2 (bit 0) → 0,4 (bit 0) → 0,8 (bit 0)",
+        result: "0,000…₂",
+      },
+      {
+        step: "0,1 × 2 (passos 4–5)",
+        expr: "0,8 → 1,6 (bit 1, resto 0,6) → 1,2 (bit 1, resto 0,2 = ciclo!)",
+        result: "0,0(0011)₂",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Enquanto <code>13,625₁₀ = 1101,101₂</code> é exato em apenas três casas
+        fracionárias porque <code>0,625 = 5/8 = 5/2³</code>, o número cotidiano{" "}
+        <code>0,1₁₀ = 1/10</code> repete para sempre o bloco <code>0011</code>{" "}
+        na base dois.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.3.2" title="Por que 0,1 é uma dízima periódica em binário" />
+
+    A descoberta de que <code>0,1</code> não possui representação finita em
+    binário costuma surpreender programadores iniciantes, pois a escrita decimal
+    desse valor parece elementar. Contudo, o fenômeno não é uma deficiência do
+    computador nem do sistema binário; trata-se de um teorema clássico da
+    aritmética elementar válido para qualquer base <code>b</code>. Uma fração
+    irredutível <code>p/q</code> tem expansão posicional finita na base{" "}
+    <code>b</code> se, e somente se, todos os fatores primos do denominador{" "}
+    <code>q</code> dividirem a base <code>b</code>.
+
+    Em base dez, cuja fatoração prima é <code>10 = 2 × 5</code>, qualquer fração
+    cujo denominador reduzido contenha apenas fatores <code>2</code> e{" "}
+    <code>5</code> termina: <code>1/2 = 0,5</code>, <code>1/4 = 0,25</code>,{" "}
+    <code>1/5 = 0,2</code> e <code>1/8 = 0,125</code>. Já <code>1/3</code> falha
+    porque o primo <code>3</code> não divide <code>10</code>; o resultado é a
+    dízima infinita <code>0,3333…₁₀</code>. Se você somar{" "}
+    <code>0,3333 + 0,3333 + 0,3333</code> em uma calculadora de quatro casas
+    decimais, obterá <code>0,9999</code>, e não <code>1,0000</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na base dois, o único fator primo da base é o próprio <code>2</code>. Por
+    isso, apenas frações diádicas (aquelas cujo denominador reduzido é uma
+    potência exata de 2, como <code>1/2</code>, <code>3/4</code>,{" "}
+    <code>5/8</code> ou <code>13/16</code>) terminam em binário. O decimal{" "}
+    <code>0,1</code> é a fração irredutível <code>1/10 = 1/(2 × 5)</code>. A
+    presença do fator primo <code>5</code> no denominador condena{" "}
+    <code>0,1</code> à mesma sorte de <code>1/3</code> no sistema decimal: em
+    binário, ele se estende sem fim como <code>0,0001100110011…₂</code>.
+
+    Em uma máquina com número finito de bits, não há alternativa senão cortar
+    essa sequência infinita em algum ponto e arredondar o resultado. O valor
+    armazenado deixa de ser exatamente um décimo e passa a ser a fração diádica
+    mais próxima que cabe na largura disponível. Essa diferença microscópica é a
+    raiz histórica de erros célebres em sistemas financeiros e medições digitais
+    que misturam contabilidade decimal com aritmética binária ingênua.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.3.3" title="Ponto fixo Qm.n: simplicidade e compromisso rígido" />
+
+    A maneira mais direta de guardar números fracionários em uma palavra de{" "}
+    <code>N</code> bits é simplesmente <em>imaginar</em> uma vírgula binária
+    cravada em uma posição imutável entre dois bits. Essa convenção é chamada
+    de <strong>aritmética de ponto fixo</strong> e costuma ser anotada como{" "}
+    <code>Qm.n</code>: aqui, seguimos a convenção em que <code>m</code> indica a
+    quantidade de bits da parte inteira (incluindo o bit de sinal em complemento
+    de dois) e <code>n</code> indica os bits da parte fracionária, totalizando{" "}
+    <code>m + n</code> bits armazenados.
+
+    Na prática, o hardware não precisa de nenhum circuito especial para operar
+    em ponto fixo. Um número <code>Qm.n</code> nada mais é do que um inteiro
+    comum escalado pelo fator constante <code>2⁻ⁿ</code>. A menor diferença entre
+    dois valores vizinhos (a <strong>resolução</strong> ou passo da grade) é
+    sempre uniforme em toda a faixa numérica e vale exatamente <code>2⁻ⁿ</code>.
+    Somar ou subtrair dois valores no mesmo formato usa exatamente o mesmo
+    somador inteiro da unidade lógica e aritmética (ULA) estudado no início do
+    capítulo, tornando o ponto fixo rápido, econômico em silício e perfeitamente
+    previsível.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Essa previsibilidade explica por que o ponto fixo nunca desapareceu da
+    engenharia. Processadores digitais de sinais (DSPs), filtros de áudio em
+    tempo real, controladores automotivos e microcontroladores sem unidade de
+    ponto flutuante empregam formatos como <code>Q1.15</code> e{" "}
+    <code>Q1.31</code> para representar amplitudes normalizadas entre{" "}
+    <code>−1</code> e <code>+1</code> com ruído de quantização constante. Em
+    sistemas financeiros, usa-se a mesma ideia em base dez (armazenando valores
+    como inteiros em centavos, ou com quatro casas decimais fixas) para evitar
+    que o arredondamento binário crie ou destrua frações de centavo em faturas e
+    balanços.
+
+    O preço da simplicidade é um <strong>conflito rígido entre alcance e
+    precisão</strong>. Dentro de 32 bits, cada bit cedido à parte fracionária{" "}
+    <code>n</code> dobra a resolução, mas corta pela metade o maior valor
+    inteiro representável em <code>m</code>. Se você escolher{" "}
+    <code>Q16.16</code> para medir distâncias em metros com resolução de cerca de{" "}
+    <code>15 µm</code>, não conseguirá representar nada além de{" "}
+    <code>32.767</code> metros. Para a astronomia, a física ou a computação
+    científica, onde um mesmo cálculo pode envolver tanto a massa de um elétron
+    quanto a distância entre galáxias, o ponto fixo exige escalas impraticáveis.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Formato Qm.n", "Total de bits", "Resolução (2⁻ⁿ)", "Faixa representável (com sinal)", "Uso típico"]}
+    rows={[
+      [
+        <code key="f1">Q8.8</code>,
+        "16 bits",
+        <code key="r1">2⁻⁸ = 0,00390625</code>,
+        <code key="x1">[−128 ; +127,996]</code>,
+        "Sensores simples e física de jogos antigos",
+      ],
+      [
+        <code key="f2">Q1.15</code>,
+        "16 bits",
+        <code key="r2">2⁻¹⁵ ≈ 3,05 × 10⁻⁵</code>,
+        <code key="x2">[−1 ; +0,99997]</code>,
+        "Áudio digital e DSP de baixo custo",
+      ],
+      [
+        <code key="f3">Q16.16</code>,
+        "32 bits",
+        <code key="r3">2⁻¹⁶ ≈ 1,53 × 10⁻⁵</code>,
+        <code key="x3">[−32.768 ; +32.767,99998]</code>,
+        "Gráficos 3D embarcados e controle industrial",
+      ],
+      [
+        <code key="f4">Q1.31</code>,
+        "32 bits",
+        <code key="r4">2⁻³¹ ≈ 4,66 × 10⁻¹⁰</code>,
+        <code key="x4">[−1 ; +1 − 2⁻³¹]</code>,
+        "Áudio profissional e filtros digitais de alta precisão",
+      ],
+    ]}
+    caption="Tabela 3.3: Compromisso entre alcance e resolução em formatos comuns de ponto fixo com sinal (convenção em que m inclui o bit de sinal)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-3-3-slide-rule.jpg"
+    figure="Prancha 3.1"
+    caption="Régua de cálculo logarítmica: ao substituir uma escala linear por intervalos que se comprimem à medida que os valores crescem, o instrumento permite multiplicar grandezas de ordens muito distintas mantendo precisão relativa aproximadamente constante."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.3.4" title="De Zuse ao ponto flutuante normalizado" />
+
+    A solução para quebrar a camisa de força do ponto fixo já era familiar aos
+    cientistas e engenheiros desde o século XVII, na forma da{" "}
+    <strong>notação científica</strong> e das réguas de cálculo mostradas na
+    Prancha 3.1. Em vez de escrever o raio médio da Terra como{" "}
+    <code>6.371.000</code> metros e a carga elementar como{" "}
+    <code>0,0000000000000000001602</code> coulombs, separamos cada número em uma{" "}
+    <em>mantissa</em> (ou <em>significando</em>), que concentra os algarismos
+    significativos, e um <em>expoente</em>, que desloca a vírgula para a
+    esquerda ou para a direita conforme a ordem de grandeza.
+
+    Em termos mecânicos e eletromecânicos, o primeiro a levar essa ideia ao
+    coração de um computador programável foi o engenheiro civil alemão Konrad
+    Zuse. Entre 1938 e 1941, em Berlim, Zuse projetou e construiu o{" "}
+    <strong>Z1</strong> (mecânico) e o <strong>Z3</strong> (eletromecânico, com
+    cerca de 2.600 relés). Frustrado pelos cálculos estruturais repetitivos da
+    engenharia aeronáutica, ele escolheu não o ponto fixo, mas o{" "}
+    <strong>ponto flutuante binário</strong> de 22 bits: 1 bit de sinal, 7 bits
+    para o expoente e 14 bits para o significando normalizado. Curiosamente, o
+    Z3 já aplicava a mesma engenhosidade que reapareceria quatro décadas depois
+    no padrão IEEE 754: como todo número binário normalizado não nulo começa com
+    o dígito <code>1</code> antes da vírgula, Zuse percebeu que não era preciso
+    armazenar esse bit inicial.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A forma <strong>normalizada</strong> de um número binário em ponto flutuante
+    escreve-se como <code>±1,f × 2ᵉ</code>. O deslocamento do expoente garante
+    que exatamente um algarismo não nulo preceda a vírgula. Como na base dois o
+    único algarismo não nulo é <code>1</code>, esse dígito à esquerda torna-se
+    um <strong>bit implícito</strong> (também chamado de <em>hidden bit</em>):
+    ele participa de todas as contas, mas não ocupa espaço físico no
+    registrador, oferecendo de graça um bit extra de precisão para o campo
+    fracionário <code>f</code>. Assim, <code>13,625₁₀ = 1101,101₂</code> é
+    normalizado como <code>1,101101₂ × 2³</code>, enquanto{" "}
+    <code>0,1₁₀ = 0,000110011…₂</code> desloca a vírgula quatro posições à
+    direita para tornar-se <code>1,100110011…₂ × 2⁻⁴</code>.
+
+    A consequência geométrica dessa escolha é profunda e altera radicalmente a
+    reta numérica do computador. No ponto fixo, os números representáveis formam
+    uma grade uniforme: a distância entre dois vizinhos é idêntica perto de zero
+    e perto do limite máximo. No ponto flutuante, o expoente <code>e</code>{" "}
+    divide a reta em faixas (<em>binades</em>) entre potências consecutivas de
+    dois, <code>[2ᵉ, 2ᵉ⁺¹)</code>, colocando sempre a mesma quantidade de
+    valores em cada faixa. Como o intervalo <code>[2, 4)</code> tem o dobro da
+    largura de <code>[1, 2)</code>, mas abriga exatamente os mesmos números
+    distintos, o <strong>espaçamento entre floats consecutivos dobra a cada
+    potência de 2</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <FloatingPointSpacingDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O diagrama acima ilustra a grande troca do ponto flutuante: em vez de uma
+    precisão absoluta fixa, ele oferece uma <strong>precisão relativa quase
+    constante</strong> em dezenas de ordens de grandeza. Perto de zero, os
+    números representáveis se aglomeram com densidade extraordinária, permitindo
+    expressar grandezas atômicas sem perder algarismos significativos. À medida
+    que nos afastamos de zero, os degraus entre valores adjacentes alargam-se
+    proporcionalmente, até o ponto em que a distância entre dois floats supera{" "}
+    <code>1</code> e os próprios inteiros começam a ficar pelo caminho.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Restava, porém, uma questão prática decisiva: como empacotar o sinal, o
+    expoente (que pode ser positivo ou negativo) e o campo fracionário{" "}
+    <code>f</code> dentro de palavras padronizadas de 32 e 64 bits? Como
+    arredondar resultados que caem entre dois degraus da reta numérica? E o que
+    a máquina deve fazer quando uma operação divide por zero, ultrapassa o maior
+    expoente ou mergulha abaixo do menor número normalizado? Responder a essas
+    perguntas exigiu um esforço internacional de padronização na década de 1980,
+    que é o tema da próxima seção (<strong>3.4 · IEEE 754: precisão, NaN e
+    subnormais</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Zuse, K. The Computer: My Life (Springer, 1993): projeto dos computadores Z1 (1938) e Z3 (1941) e uso pioneiro de ponto flutuante binário com bit implícito.",
+    "Bryant, R. E.; O'Hallaron, D. R. Computer Systems: A Programmer's Perspective, 3ª ed. (Pearson, 2016), cap. 2, seção 2.4: números fracionários em binário e notação de ponto flutuante.",
+    "Goldberg, D. \"What Every Computer Scientist Should Know About Floating-Point Arithmetic\", ACM Computing Surveys 23(1), 1991, pp. 5–48: dízimas binárias, erro relativo e fundamentos de arredondamento.",
+    "Knuth, D. E. The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3ª ed. (Addison-Wesley, 1997), seção 4.2: aritmética em ponto flutuante.",
+  ]}
+/>

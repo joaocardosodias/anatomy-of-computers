@@ -10,6 +10,11 @@ import Sec2_3 from "./ch02/2-3-contagem-bases-e-vai-um.mdx";
 import Sec2_4 from "./ch02/2-4-binario-nibbles-e-hex.mdx";
 import Sec2_5 from "./ch02/2-5-conversoes-e-limites.mdx";
 import Sec2_6 from "./ch02/2-6-deteccao-de-erros-paridade-checksums.mdx";
+import Sec3_1 from "./ch03/3-1-negativos-e-complemento-de-2.mdx";
+import Sec3_2 from "./ch03/3-2-aritmetica-extensao-e-overflow.mdx";
+import Sec3_3 from "./ch03/3-3-fracoes-ponto-fixo-e-flutuante.mdx";
+import Sec3_4 from "./ch03/3-4-ieee-754-precisao-nan-subnormais.mdx";
+import Sec3_5 from "./ch03/3-5-texto-ascii-unicode-utf8.mdx";
 
 export interface SubchapterMeta {
   slug: string;
@@ -135,11 +140,46 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
     title: "Representação de Dados",
     part: "Parte I · Códigos & Bits",
     subchapters: [
-      { slug: "3-1-negativos-e-complemento-de-2", number: "3.1", title: "Sinal-magnitude e complemento de 2", chapterNumber: "03", status: "planned" },
-      { slug: "3-2-aritmetica-extensao-e-overflow", number: "3.2", title: "Aritmética, extensão de sinal e overflow", chapterNumber: "03", status: "planned" },
-      { slug: "3-3-fracoes-ponto-fixo-e-flutuante", number: "3.3", title: "Ponto fixo e ponto flutuante", chapterNumber: "03", status: "planned" },
-      { slug: "3-4-ieee-754-precisao-nan-subnormais", number: "3.4", title: "IEEE 754: precisão, NaN e subnormais", chapterNumber: "03", status: "planned" },
-      { slug: "3-5-texto-ascii-unicode-utf8", number: "3.5", title: "ASCII, Unicode e UTF-8", chapterNumber: "03", status: "planned" },
+      {
+        slug: "3-1-negativos-e-complemento-de-2",
+        number: "3.1",
+        title: "Sinal-magnitude e complemento de 2",
+        chapterNumber: "03",
+        status: "published",
+        component: Sec3_1,
+      },
+      {
+        slug: "3-2-aritmetica-extensao-e-overflow",
+        number: "3.2",
+        title: "Aritmética, extensão de sinal e overflow",
+        chapterNumber: "03",
+        status: "published",
+        component: Sec3_2,
+      },
+      {
+        slug: "3-3-fracoes-ponto-fixo-e-flutuante",
+        number: "3.3",
+        title: "Ponto fixo e ponto flutuante",
+        chapterNumber: "03",
+        status: "published",
+        component: Sec3_3,
+      },
+      {
+        slug: "3-4-ieee-754-precisao-nan-subnormais",
+        number: "3.4",
+        title: "IEEE 754: precisão, NaN e subnormais",
+        chapterNumber: "03",
+        status: "published",
+        component: Sec3_4,
+      },
+      {
+        slug: "3-5-texto-ascii-unicode-utf8",
+        number: "3.5",
+        title: "ASCII, Unicode e UTF-8",
+        chapterNumber: "03",
+        status: "published",
+        component: Sec3_5,
+      },
     ],
   },
   {

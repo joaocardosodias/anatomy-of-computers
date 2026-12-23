@@ -1,0 +1,347 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 3 · Seção 3.4</div>
+  <h1 className="masthead-title masthead-title--chapter">IEEE 754: precisão, NaN e <span className="accent-word">subnormais</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Durante a década de 1970, programar em ponto flutuante era uma fonte
+      constante de surpresas amargas. Cada grande fabricante de computadores
+      adotava a sua própria convenção binária: a IBM usava base hexadecimal
+      (<code>16</code>) no System/360, a DEC empregava formatos distintos na
+      linha PDP-11 e VAX, e a Cray mantinha aritmética peculiar em seus
+      supercomputadores, muitas vezes sem arredondamento fiel e com critérios
+      incompatíveis para estouro ou divisão por zero. Um mesmo algoritmo numérico,
+      cuidadosamente validado em um laboratório, podia divergir silenciosamente
+      ou abortar quando compilado na máquina do departamento vizinho.
+    </DropCapParagraph>
+
+    O ponto de virada veio no final dos anos 1970, quando a Intel convidou o
+    matemático e cientista da computação canadense{" "}
+    <strong>William Kahan</strong>, da Universidade da Califórnia em Berkeley,
+    para projetar a unidade de ponto flutuante do coprocessador 8087. O esboço
+    técnico desenvolvido por Kahan, ao lado de Jerome Coonen e Harold Stone,
+    era tão coerente do ponto de vista matemático que rapidamente se tornou a
+    base de um comitê aberto do IEEE. Em 1985 foi aprovado o padrão{" "}
+    <strong>IEEE 754</strong>, posteriormente revisado em 2008 e 2019. Pela
+    primeira vez, arquiteturas rivais concordaram não apenas sobre o arranjo dos
+    bits na memória, mas sobre o resultado exato bit a bit das operações
+    básicas.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="3.4.1" title="Anatomia de binary32, binary64 e expoente com viés" />
+
+    O padrão IEEE 754 define dois formatos binários dominantes na computação
+    cotidiana: <code>binary32</code> (precisão simples, o <code>float</code> de
+    C e Java) e <code>binary64</code> (precisão dupla, o <code>double</code> de
+    C e o tipo numérico padrão de JavaScript e Python). Ambos organizam a
+    palavra em três campos contíguos da esquerda para a direita: um único bit de{" "}
+    <strong>sinal</strong> (<code>s</code>, onde <code>0</code> é positivo e{" "}
+    <code>1</code> é negativo), um campo de <strong>expoente</strong>{" "}
+    (<code>E</code>) e um campo de <strong>fração</strong> (<code>f</code>), que
+    armazena apenas os bits à direita da vírgula após o bit implícito{" "}
+    <code>1</code>.
+
+    Em vez de guardar o expoente real <code>e</code> em complemento de dois, o
+    padrão soma a ele um deslocamento fixo chamado <strong>viés</strong>{" "}
+    (<em>bias</em>): <code>127</code> em <code>binary32</code> e{" "}
+    <code>1023</code> em <code>binary64</code>. Assim, o valor armazenado é
+    sempre um inteiro sem sinal <code>E = e + bias</code>. Essa escolha traz uma
+    vantagem de projeto engenhosa: como o bit de sinal está no topo, seguido
+    pelo expoente deslocado (que cresce monotonicamente de valores muito pequenos
+    a muito grandes) e depois pela fração, dois floats positivos (ou dois floats
+    de mesmo sinal) podem ser <strong>comparados e ordenados exatamente como
+    inteiros sem sinal</strong> usando um comparador simples de hardware. Se o
+    expoente usasse complemento de dois, os números menores que <code>1,0</code>{" "}
+    (expoentes negativos) teriam o bit mais alto do expoente igual a{" "}
+    <code>1</code> e pareceriam maiores do que os números acima de{" "}
+    <code>1,0</code> aos olhos de um comparador inteiro comum. Com o viés,
+    <code>2⁻¹²⁶</code> recebe <code>E = 1</code> e <code>2⁺¹²⁷</code> recebe{" "}
+    <code>E = 254</code>: a ordem numérica coincide exatamente com a ordem
+    lexicográfica dos bits, economizando transistores e ciclos de relógio em
+    comparações e buscas binárias.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Formato", "Bits (s + E + f)", "Viés (bias)", "Menor normal", "Maior finito", "Dígitos decimais"]}
+    rows={[
+      [
+        <code key="n1">binary32</code>,
+        <code key="b1">1 + 8 + 23 = 32</code>,
+        <code key="v1">127</code>,
+        <code key="m1">≈ 1,175 × 10⁻³⁸</code>,
+        <code key="x1">≈ 3,403 × 10³⁸</code>,
+        "~7 dígitos significativos",
+      ],
+      [
+        <code key="n2">binary64</code>,
+        <code key="b2">1 + 11 + 52 = 64</code>,
+        <code key="v2">1023</code>,
+        <code key="m2">≈ 2,225 × 10⁻³⁰⁸</code>,
+        <code key="x2">≈ 1,798 × 10³⁰⁸</code>,
+        "~15 a 17 dígitos significativos",
+      ],
+    ]}
+    caption="Tabela 3.4: Estrutura e limites dos dois formatos binários principais do padrão IEEE 754."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <Ieee754AnatomyDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.4.2" title="Codificação passo a passo e o caso 0.1 + 0.2" />
+
+    Codificar um valor real em <code>binary32</code> exige quatro passos diretos:
+    determinar o bit de sinal <code>s</code>; escrever o módulo em binário e
+    normalizá-lo na forma <code>1,f × 2ᵉ</code>; calcular o expoente com viés{" "}
+    <code>E = e + 127</code> em 8 bits; e preencher os 23 bits de{" "}
+    <code>f</code> (descartando o bit implícito <code>1</code> à esquerda da
+    vírgula). Como vimos na Seção 3.3, o valor <code>−13,625</code> tem módulo{" "}
+    <code>1101,101₂ = 1,101101₂ × 2³</code> e cabe sem nenhuma perda em{" "}
+    <code>binary32</code>, produzindo a palavra hexadecimal exata{" "}
+    <code>0xC15A0000</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com <code>0,1</code>, o destino é diferente. Sua expansão normalizada é{" "}
+    <code>1,1001100110011…₂ × 2⁻⁴</code>, infinita. Ao truncar após 23 bits
+    fracionários em <code>binary32</code>, os próximos bits começam com{" "}
+    <code>1100…</code>, que passam da metade do passo; por isso arredondamos para
+    cima, transformando o último bit de <code>0</code> em <code>1</code> e
+    obtendo <code>0x3DCCCCCD</code> (que vale exatamente{" "}
+    <code>0,10000000149011611938…</code>). O mesmo fenômeno ocorre em{" "}
+    <code>binary64</code>, apenas com mais casas: os 52 bits dão a ilusão de
+    exatidão em impressões comuns, mas os erros microscópicos acumulam-se e
+    quebram a igualdade <code>0.1 + 0.2 === 0.3</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CODIFICAÇÃO IEEE 754 (binary32): −13,625 E 0,1"
+    rows={[
+      {
+        step: "−13,625 · sinal e norm.",
+        expr: "s = 1 (negativo) · |−13,625| = 1101,101₂ = 1,101101₂ × 2³ (e = 3)",
+        result: "f = 1011010…0₂",
+      },
+      {
+        step: "−13,625 · expoente",
+        expr: "E = e + 127 = 3 + 127 = 130 = 10000010₂",
+        result: "1 10000010 10110100…0",
+      },
+      {
+        step: "−13,625 · hex",
+        expr: "1100 0001 0101 1010 0000 0000 0000 0000₂",
+        result: "0xC15A0000",
+        highlight: true,
+      },
+      {
+        step: "0,1 · sinal e expoente",
+        expr: "s = 0 · 0,1₁₀ = 1,100110011…₂ × 2⁻⁴ → E = −4 + 127 = 123 = 01111011₂",
+        result: "0 01111011 …",
+      },
+      {
+        step: "0,1 · arredondamento",
+        expr: "f₂₃ = 10011001100110011001100 | 1100… → arredonda p/ cima → …1101",
+        result: "0x3DCCCCCD",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Em <code>binary64</code> (JavaScript/Python):{" "}
+        <code>0.1 ≈ 0,10000000000000000555</code>,{" "}
+        <code>0.2 ≈ 0,20000000000000001110</code> e{" "}
+        <code>0.3 ≈ 0,29999999999999998890</code>. A soma armazenada é{" "}
+        <code>0.1 + 0.2 ≈ 0,30000000000000004441</code>, ligeiramente maior que
+        o valor armazenado para <code>0.3</code>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <Float32ExplorerDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.4.3" title="ULP, arredondamento e valores especiais" />
+
+    O tamanho do degrau entre um float e seu vizinho mais próximo recebe o nome
+    de <strong>ULP</strong> (<em>Unit in the Last Place</em>, unidade na última
+    casa). Como vimos na seção anterior, ele cresce com o expoente: no intervalo{" "}
+    <code>[1, 2)</code>, o ULP vale <code>2⁻²³ ≈ 1,19 × 10⁻⁷</code> em{" "}
+    <code>binary32</code> e <code>2⁻⁵² ≈ 2,22 × 10⁻¹⁶</code> em{" "}
+    <code>binary64</code> (o famoso <em>epsilon de máquina</em>). Sempre que um
+    resultado exato cai entre dois floats representáveis, o IEEE 754 exige por
+    padrão o modo <strong>round-to-nearest, ties-to-even</strong> (arredondar
+    para o mais próximo; em caso de empate exato no meio do degrau, escolher o
+    vizinho cujo bit menos significativo é <code>0</code>, isto é, par). Na
+    prática, imagine que o último bit retido está seguido exatamente por{" "}
+    <code>1000…</code>: se o último bit retido for <code>0</code>, mantemos{" "}
+    <code>0</code>; se for <code>1</code>, somamos <code>1</code> para
+    alcançar o vizinho par. Essa regra, também conhecida como arredondamento de
+    banqueiro, elimina o viés estatístico sistemático de sempre arredondar
+    metades para cima em longas somas.
+
+    Para tornar a aritmética fechada e evitar que programas parem abruptamente
+    no primeiro problema numérico, o IEEE 754 reserva dois valores extremos do
+    campo expoente (<code>E = 0</code> e <code>E = 255</code> em{" "}
+    <code>binary32</code>, ou <code>E = 2047</code> em <code>binary64</code>)
+    para codificar <strong>zeros com sinal</strong>, <strong>infinitos</strong>,{" "}
+    <strong>NaN</strong> e <strong>subnormais</strong>. Os expoentes restantes
+    (<code>1</code> a <code>254</code> em precisão simples) formam a faixa dos
+    números normais, que abrangem expoentes reais de <code>−126</code> a{" "}
+    <code>+127</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O padrão distingue <code>+0</code> e <code>−0</code>: eles comparam como
+    iguais (<code>+0 === −0</code>), mas preservam a informação de direção em
+    limites como <code>1/+0 = +∞</code> e <code>1/−0 = −∞</code>. Quando uma
+    operação não possui resultado real bem definido, como <code>0/0</code>,{" "}
+    <code>∞ − ∞</code> ou <code>√(−1)</code>, o hardware produz{" "}
+    <strong>NaN</strong> (<em>Not a Number</em>). Existem duas variantes: o{" "}
+    <em>quiet NaN</em> (<code>qNaN</code>), que propaga silenciosamente por
+    expressões futuras sem interromper a execução, e o <em>signaling NaN</em>{" "}
+    (<code>sNaN</code>), destinado a disparar exceções de depuração. Como regra
+    famosa do padrão, <code>NaN</code> nunca é igual a nada, nem a si mesmo.
+
+    Já os <strong>números subnormais</strong> (antes chamados de{" "}
+    <em>desnormalizados</em>) ocupam <code>E = 0</code> com <code>f ≠ 0</code>.
+    Eles desativam o bit implícito <code>1</code> (passando a usar{" "}
+    <code>0,f × 2¹⁻ᵇⁱᵃˢ</code>) e preenchem suavemente a lacuna entre o menor
+    normal e o zero. Em <code>binary32</code>, o menor normal é{" "}
+    <code>2⁻¹²⁶ ≈ 1,175 × 10⁻³⁸</code>; sem os subnormais, haveria um salto
+    abrupto de zero diretamente até esse valor (o chamado <em>flush-to-zero</em>).
+    Com eles, os <code>2²³ − 1</code> padrões subnormais ficam espaçados
+    uniformemente pelo passo fixo <code>2⁻¹⁴⁹ ≈ 1,401 × 10⁻⁴⁵</code>,
+    encolhendo gradualmente a precisão relativa à medida que o valor se aproxima
+    de zero. Esse mecanismo, chamado de <strong>gradual underflow</strong>,
+    garante uma propriedade algébrica preciosa defendida por Kahan: para
+    quaisquer dois floats finitos <code>x</code> e <code>y</code>,{" "}
+    <code>x − y === 0</code> se, e somente se, <code>x === y</code>. Sem ele,
+    um programa poderia verificar <code>if (x !== y) return 1 / (x - y)</code>{" "}
+    e ainda assim sofrer uma divisão por zero inesperada.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Classe", "Campo E", "Campo f", "Fórmula / significado", "Exemplo (binary32)"]}
+    rows={[
+      [
+        "Zero com sinal",
+        <code key="e1">0</code>,
+        <code key="f1">0</code>,
+        <code key="m1">(−1)ˢ × 0</code>,
+        <code key="x1">0x00000000 (+0), 0x80000000 (−0)</code>,
+      ],
+      [
+        "Subnormal",
+        <code key="e2">0</code>,
+        <code key="f2">≠ 0</code>,
+        <code key="m2">(−1)ˢ × 0,f × 2¹⁻ᵇⁱᵃˢ (gradual underflow)</code>,
+        <code key="x2">0x00000001 (≈ 1,40 × 10⁻⁴⁵)</code>,
+      ],
+      [
+        "Normal",
+        <code key="e3">1 .. máx−1</code>,
+        <code key="f3">qualquer</code>,
+        <code key="m3">(−1)ˢ × 1,f × 2ᴱ⁻ᵇⁱᵃˢ</code>,
+        <code key="x3">0x3F800000 (+1,0)</code>,
+      ],
+      [
+        "Infinito",
+        <code key="e4">todos 1</code>,
+        <code key="f4">0</code>,
+        <code key="m4">(−1)ˢ × ∞ (overflow ou 1/±0)</code>,
+        <code key="x4">0x7F800000 (+∞), 0xFF800000 (−∞)</code>,
+      ],
+      [
+        "NaN (qNaN / sNaN)",
+        <code key="e5">todos 1</code>,
+        <code key="f5">≠ 0</code>,
+        <code key="m5">Indeterminado (0/0, ∞−∞); NaN ≠ NaN</code>,
+        <code key="x5">0x7FC00000 (qNaN típico)</code>,
+      ],
+    ]}
+    caption="Tabela 3.5: Classificação completa dos padrões de bits no padrão IEEE 754 (em binary32, máx = 255 e bias = 127; em binary64, máx = 2047 e bias = 1023)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.4.4" title="Absorção, cancelamento catastrófico e não associatividade" />
+
+    Mesmo com toda a elegância do IEEE 754, os floats não obedecem às leis
+    ideais do corpo dos números reais. O primeiro efeito prático é a{" "}
+    <strong>absorção</strong>: quando somamos um número muito pequeno a outro
+    muito grande cujo ULP supera a parcela menor, o alinhamento de expoentes
+    descarta os bits da parcela menor antes do arredondamento. Em{" "}
+    <code>binary64</code>, o ULP em torno de <code>10¹⁶</code> vale{" "}
+    <code>2</code>; por isso a expressão <code>1e16 + 1.0 === 1e16</code>{" "}
+    avalia como verdadeira, engolindo a unidade por completo.
+
+    O segundo efeito, ainda mais insidioso, é o{" "}
+    <strong>cancelamento catastrófico</strong>. Quando subtraímos dois números
+    próximos que já carregavam pequenos erros de arredondamento nos últimos bits,
+    os algarismos mais significativos (confiáveis) se anulam mutuamente, e o que
+    sobra é amplificado justamente pelo ruído residual. Um exemplo clássico
+    aparece na fórmula de Bhaskara para <code>x² − bx + c = 0</code> quando{" "}
+    <code>b</code> é muito grande e positivo em comparação com <code>c</code>:
+    calcular <code>√(b² − 4ac)</code> produz um número quase igual a{" "}
+    <code>b</code>, e a subtração <code>b − √(b² − 4ac)</code> na menor raiz
+    descarta quase todos os dígitos corretos. Em engenharia numérica, contorna-se
+    o problema reescrevendo a menor raiz como{" "}
+    <code>2c / (b + √(b² − 4ac))</code>, substituindo a subtração perigosa por
+    uma soma estável.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Juntos, arredondamento, absorção e cancelamento quebram uma das leis mais
+    básicas da escola: a <strong>associatividade</strong>. Em ponto flutuante,{" "}
+    <code>(a + b) + c</code> nem sempre coincide com <code>a + (b + c)</code>.
+    Basta testar com <code>a = 1e16</code>, <code>b = −1e16</code> e{" "}
+    <code>c = 1.0</code>: na primeira ordem, <code>(1e16 + (−1e16)) + 1.0</code>{" "}
+    resulta em <code>1.0</code>; na segunda, <code>1e16 + (−1e16 + 1.0)</code>{" "}
+    absorve o <code>1.0</code> e devolve <code>0.0</code>. Em computação
+    paralela e compilação otimizada, essa não associatividade obriga engenheiros
+    a escolher algoritmos numericamente estáveis, como a soma compensada de
+    Kahan.
+
+    <RuleBand label="AVISO">
+      Nunca compare resultados de ponto flutuante diretamente com{" "}
+      <code>===</code> quando houver arredondamentos envolvidos; avalie o erro
+      absoluto ou relativo dentro de uma tolerância adequada. Para dinheiro e
+      quantidades contáveis, prefira inteiros escalados ou decimal exato.
+    </RuleBand>
+
+    Encerramos aqui o percurso pelas representações numéricas fundamentais da
+    máquina moderna: naturais, inteiros negativos, frações em ponto fixo e reais
+    aproximados em ponto flutuante. Mas computadores não lidam apenas com
+    grandezas matemáticas. Na próxima seção (<strong>3.5 · Texto em bits: de
+    ASCII a UTF-8</strong>), voltaremos nossa atenção para outro acordo
+    essencial de codificação: como sequências de bytes representam letras,
+    acentos, símbolos de dezenas de sistemas de escrita e emojis em qualquer
+    parte do mundo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "IEEE Std 754-1985 / IEEE Std 754-2008 / IEEE Std 754-2019: IEEE Standard for Floating-Point Arithmetic (formatos binary32/binary64, arredondamento, subnormais, infinitos e NaN).",
+    "Goldberg, D. \"What Every Computer Scientist Should Know About Floating-Point Arithmetic\", ACM Computing Surveys 23(1), 1991, pp. 5–48: ULP, absorção, cancelamento catastrófico e não associatividade.",
+    "Kahan, W. \"IEEE Standard 754 for Binary Floating-Point Arithmetic\", notas de aula (UC Berkeley, 1996): histórico da padronização, gradual underflow e decisões de projeto do Intel 8087.",
+    "Bryant, R. E.; O'Hallaron, D. R. Computer Systems: A Programmer's Perspective, 3ª ed. (Pearson, 2016), cap. 2, seção 2.4: anatomia de floats, conversão e propriedades algébricas.",
+  ]}
+/>

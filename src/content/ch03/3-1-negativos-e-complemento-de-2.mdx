@@ -1,0 +1,419 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 3 · Seção 3.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Sinal-magnitude e <span className="accent-word">complemento de 2</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      No capítulo anterior, tratamos cada sequência de <code>n</code> bits como
+      uma contagem que parte do zero e avança até <code>2ⁿ − 1</code>. Em 8 bits,
+      um byte percorre os valores de <code>0</code> a <code>255</code> e, ao
+      receber mais uma unidade, volta silenciosamente para zero como um hodômetro
+      mecânico. Essa convenção resolve com perfeição a contagem de objetos, a
+      indexação de posições de memória e a medida de comprimentos. Mas o mundo
+      real exige muito mais do que grandezas não negativas: precisamos registrar
+      temperaturas abaixo de zero, variações de altitude, dívidas contábeis,
+      forças em sentidos opostos e diferenças entre duas medições quaisquer.
+    </DropCapParagraph>
+
+    O desafio parece trivial à primeira vista, mas esconde uma restrição
+    física implacável. Dentro de um computador, não existe um terceiro símbolo
+    para representar o sinal de menos. Há apenas <code>0</code> e <code>1</code>.
+    Se quisermos exprimir números negativos em uma largura fixa de{" "}
+    <code>n</code> bits, teremos de sacrificar parte das <code>2ⁿ</code>{" "}
+    combinações disponíveis e estabelecer uma convenção de leitura que diga ao
+    circuito, e ao programador, quais padrões valem menos que zero.
+
+    <RuleBand label="PRINCÍPIO">
+      Em largura fixa de <code>n</code> bits, o total de combinações distintas
+      permanece exatamente <code>2ⁿ</code>. Introduzir números negativos não
+      cria novos padrões binários: apenas redistribui os mesmos padrões sobre um
+      intervalo deslocado para baixo do zero.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="3.1.1" title="Das rodas dentadas aos primeiros computadores" />
+
+    A ideia de representar um número negativo usando a própria capacidade finita
+    de um contador não nasceu com a eletrônica digital. Em 1642, ao projetar a
+    Pascaline, uma calculadora mecânica movida por rodas de dez dentes, Blaise
+    Pascal enfrentou o problema de fazer a máquina subtrair sem girar as
+    engrenagens para trás, o que causava travamentos mecânicos. A solução foi
+    imprimir sobre cada tambor uma segunda fileira de algarismos invertidos, o{" "}
+    <strong>complemento de 9</strong> de cada dígito: onde havia{" "}
+    <code>0</code> aparecia <code>9</code>; onde havia <code>1</code> aparecia{" "}
+    <code>8</code>; e assim por diante.
+
+    Em uma calculadora decimal de quatro dígitos (capaz de ir de{" "}
+    <code>0000</code> a <code>9999</code>), subtrair <code>235</code> de{" "}
+    <code>600</code> equivale a somar o <strong>complemento de 10</strong> de{" "}
+    <code>235</code>, isto é, <code>10.000 − 235 = 9.765</code>. O resultado
+    exato da soma é <code>600 + 9.765 = 10.365</code>. Como a máquina só possui
+    quatro mostradores, o algarismo <code>1</code> da quinta casa se perde para
+    fora da janela e sobra exatamente <code>0365</code>. Repare no detalhe
+    notável dessa técnica: o complemento de 10 é apenas o complemento de 9
+    (<code>9.999 − 235 = 9.764</code>, obtido dígito a dígito sem nenhum
+    empréstimo) acrescido de uma única unidade (<code>9.764 + 1 = 9.765</code>).
+    A mesma astúcia sobreviveu nas máquinas de somar de escritório e na célebre
+    calculadora cilíndrica Curta, do século XX, provando que a subtração pode
+    ser disfarçada de adição em aritmética modular.
+
+    Quando os primeiros computadores eletrônicos foram construídos nas décadas de
+    1940 e 1950, a indústria não adotou de imediato uma única convenção para o
+    sinal em binário. Três soluções disputaram o espaço de silício, válvulas e
+    memória de núcleo magnético: <strong>sinal-magnitude</strong> (adotado em
+    máquinas como o IBM 704 e o IBM 7090), <strong>complemento de 1</strong>{" "}
+    (presente no UNIVAC 1107, no PDP-1 e nos supercomputadores CDC 6600) e{" "}
+    <strong>complemento de 2</strong> (empregado cedo no EDSAC de Cambridge, em
+    1949, e consagrado pelo IBM System/360 em 1964). Entender por que a terceira
+    convenção derrotou as outras duas revela o papel decisivo da simplicidade
+    algébrica no projeto de circuitos digitais.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.1.2" title="Sinal-magnitude e complemento de 1" />
+
+    A convenção mais próxima da escrita humana é o{" "}
+    <strong>sinal-magnitude</strong>. Ela reserva o bit mais significativo{" "}
+    <code>bₙ₋₁</code> exclusivamente para o sinal (<code>0</code> para positivo,{" "}
+    <code>1</code> para negativo) e interpreta os <code>n − 1</code> bits
+    restantes como a magnitude absoluta, exatamente como um inteiro sem sinal.
+    Em 8 bits, <code>+42</code> escreve-se <code>00101010₂</code>, enquanto{" "}
+    <code>−42</code> difere apenas no primeiro bit: <code>10101010₂</code>.
+
+    Apesar da leitura imediata, o sinal-magnitude carrega dois defeitos sérios
+    para o hardware. Primeiro, ele cria <strong>dois zeros distintos</strong>:{" "}
+    <code>00000000₂</code> (<code>+0</code>) e <code>10000000₂</code> (
+    <code>−0</code>), desperdiçando um padrão e forçando o software e o
+    processador a testar ambas as formas em comparações de igualdade. Segundo,
+    ele complica a aritmética: para somar dois números de sinais opostos, o
+    circuito precisa primeiro comparar qual magnitude é maior, subtrair a menor
+    da maior e copiar o sinal do operando dominante. A soma não pode ser feita
+    por um único somador cego ao sinal.
+
+    O <strong>complemento de 1</strong> tenta corrigir o problema aritmético
+    mantendo uma regra de negação elementar: para obter <code>−x</code>, basta
+    inverter todos os bits de <code>x</code> (operação denotada por{" "}
+    <code>~x</code>). Em 8 bits, <code>+42 = 00101010₂</code> torna-se{" "}
+    <code>−42 = 11010101₂</code>. Nessa convenção, o bit mais significativo{" "}
+    <code>bₙ₋₁</code> passa a carregar o peso negativo{" "}
+    <code>−(2ⁿ⁻¹ − 1)</code>, ou seja, <code>−127</code> em 8 bits.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Observe o ganho parcial e o preço persistente do complemento de 1. Se
+    somarmos <code>+42</code> e <code>−42</code>, obtemos{" "}
+    <code>00101010₂ + 11010101₂ = 11111111₂</code>. O padrão de todos os bits em{" "}
+    <code>1</code> representa <code>−0</code>, pois é o inverso exato de{" "}
+    <code>00000000₂</code> (<code>+0</code>). Assim, o complemento de 1{" "}
+    <em>ainda</em> desperdiça uma combinação com duplo zero. Além disso, para
+    que somas que ultrapassam a borda superior produzam o resultado correto (por
+    exemplo, <code>+5 + (−3) = 00000101₂ + 11111100₂ = 1 00000001₂</code>, cujo
+    resultado sem ajuste seria <code>1</code> em vez de <code>2</code>), o
+    hardware precisa realimentar o bit de transporte que saiu à esquerda de volta
+    à coluna menos significativa, uma manobra conhecida como{" "}
+    <strong>carry circular</strong> (<em>end-around carry</em>). Esse vai-um
+    adicional acrescenta atraso e lógica extra ao somador.
+
+    Tanto em sinal-magnitude quanto em complemento de 1, o intervalo em{" "}
+    <code>n</code> bits é perfeitamente simétrico em torno do zero: vai de{" "}
+    <code>−(2ⁿ⁻¹ − 1)</code> a <code>+(2ⁿ⁻¹ − 1)</code> (em 8 bits, de{" "}
+    <code>−127</code> a <code>+127</code>), mas sempre às custas de dois zeros
+    e de circuitos aritméticos mais elaborados.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Convenção (8 bits)", "Peso do MSB (b₇)", "Representação do zero", "Faixa representável", "Regra de negação (−x)"]}
+    rows={[
+      [
+        "Sem sinal",
+        <code key="u">{"+128 (+2⁷)"}</code>,
+        <code key="uz">{"00000000₂ (único)"}</code>,
+        <code key="ur">{"[0, +255]"}</code>,
+        "Não definida",
+      ],
+      [
+        "Sinal-magnitude",
+        <code key="sm">{"bit de sinal (±)"}</code>,
+        <code key="smz">{"00000000₂ e 10000000₂"}</code>,
+        <code key="smr">{"[−127, +127]"}</code>,
+        "Inverter apenas o MSB",
+      ],
+      [
+        "Complemento de 1",
+        <code key="c1">{"−127 (−(2⁷ − 1))"}</code>,
+        <code key="c1z">{"00000000₂ e 11111111₂"}</code>,
+        <code key="c1r">{"[−127, +127]"}</code>,
+        <code key="c1n">{"~x (inverter todos os bits)"}</code>,
+      ],
+      [
+        "Complemento de 2",
+        <code key="c2">{"−128 (−2⁷)"}</code>,
+        <code key="c2z">{"00000000₂ (único)"}</code>,
+        <code key="c2r">{"[−128, +127]"}</code>,
+        <code key="c2n">{"(~x) + 1 (mod 2⁸)"}</code>,
+      ],
+    ]}
+    caption="Tabela 3.1: Comparação das quatro convenções de interpretação de um byte (8 bits)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.1.3" title="Complemento de 2 e o peso negativo do MSB" />
+
+    A forma mais direta de entender o <strong>complemento de 2</strong> é
+    esquecer por um instante as regras anteriores e imaginar um hodômetro de
+    apenas <strong>4 bits</strong> andando para trás a partir do zero. Em{" "}
+    <code>0000₂</code> estamos em <code>0</code>. Se recuarmos uma unidade,
+    caímos em <code>1111₂</code>: faz sentido chamar esse padrão de{" "}
+    <code>−1</code> porque, ao somar <code>+1</code> (<code>0001₂</code>), o
+    contador dá a volta e entrega exatamente <code>(1)0000₂</code>, ou seja,{" "}
+    <code>0000₂</code> (<code>0</code>) depois de descartado o bit extra que
+    saiu da largura fixa.
+
+    Continuando a recuar uma unidade por vez, <code>1110₂</code> vale{" "}
+    <code>−2</code>, <code>1101₂</code> vale <code>−3</code>, e assim por diante
+    até <code>1001₂</code> (<code>−7</code>) e <code>1000₂</code> (
+    <code>−8</code>). Enquanto isso, partindo de <code>0000₂</code> para a
+    frente, os positivos ocupam <code>0001₂</code> (<code>+1</code>) até{" "}
+    <code>0111₂</code> (<code>+7</code>). Repare em como o problema do duplo
+    zero desaparece sozinho: <code>0000₂</code> é o único zero, e o padrão{" "}
+    <code>1000₂</code> (análogo a <code>10000000₂</code> em 8 bits, que era{" "}
+    <code>−0</code> em sinal-magnitude e <code>−127</code> no complemento de 1)
+    passa a ocupar o extremo negativo. Daí nasce a faixa assimétrica{" "}
+    <code>[−8, +7]</code> em 4 bits e{" "}
+    <code>[−128, +127]</code> em 8 bits.
+
+    O resultado surpreendente é que essa contagem circular coincide exatamente
+    com uma única mudança de peso no sistema posicional: em vez de valer{" "}
+    <code>+8</code>, a coluna mais à esquerda passa a valer <code>−8</code>. As
+    outras três colunas continuam valendo <code>+4</code>, <code>+2</code> e{" "}
+    <code>+1</code>. O diagrama abaixo mostra essa leitura em quatro casos:
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <TwosComplementWeightsDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em <strong>8 bits</strong> vale exatamente a mesma lógica: as sete colunas
+    da direita mantêm os pesos positivos habituais (
+    <code>+64, +32, +16, +8, +4, +2, +1</code>), e apenas o bit mais
+    significativo <code>b₇</code> recebe o peso negativo <code>−128</code>.
+    Generalizando para qualquer largura de <code>n</code> bits, o valor inteiro
+    em complemento de 2 é dado por:
+
+    <code>V(b) = −bₙ₋₁ · 2ⁿ⁻¹ + Σ(i=0 até n−2) bᵢ · 2ⁱ</code>
+
+    Essa fórmula explica de uma só vez as duas marcas registradas da convenção.
+    Primeiro, o zero tem representação <strong>única</strong>:{" "}
+    <code>00000000₂</code>. Segundo, o intervalo{" "}
+    <code>[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]</code> é sempre assimétrico por uma unidade, e{" "}
+    <code>bₙ₋₁</code> continua servindo como indicador imediato de sinal: toda
+    vez que <code>bₙ₋₁ = 1</code>, o número é estritamente negativo, pois a
+    soma máxima de todos os bits positivos (<code>2ⁿ⁻¹ − 1</code>) jamais alcança{" "}
+    <code>2ⁿ⁻¹</code> para cancelar a dívida de <code>−2ⁿ⁻¹</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Mas como encontrar o padrão de <code>−x</code> a partir de <code>+x</code>{" "}
+    sem montar a conta dos pesos? Acompanhe o exemplo de <code>+5</code> em 4
+    bits no diagrama a seguir. Quando invertemos todos os bits de um número,
+    cada coluna passa a ter um <code>0</code> e um <code>1</code>, então a soma
+    com o original acende todas as posições (<code>1111₂</code>), que vale{" "}
+    <code>−1</code>. Falta exatamente <code>+1</code> para fechar a volta em{" "}
+    <code>0000₂</code>. Por isso basta inverter todos os bits e somar{" "}
+    <code>1</code>. A demonstração formal dessa identidade para qualquer largura
+    de <code>n</code> bits aparece logo depois.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <TwosComplementNegationDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <ProofPlate
+    title="PROVA ALGÉBRICA: POR QUE −x = (~x) + 1 EM N BITS"
+    subtitle="Identidade modular em largura fixa de n bits (módulo 2ⁿ)."
+    steps={[
+      {
+        note: "Somar x com seu complemento bit a bit (~x) liga todas as colunas",
+        math: (
+          <>
+            <em>x</em> + (<code>~</code><em>x</em>) = <code>111…1₂</code> ={" "}
+            <strong style={{ color: "var(--accent)" }}>2<sup>n</sup> − 1</strong>
+          </>
+        ),
+      },
+      {
+        note: "Somar 1 aos dois lados da igualdade",
+        math: (
+          <>
+            <em>x</em> + (<code>~</code><em>x</em> + 1) ={" "}
+            <strong style={{ color: "var(--accent)" }}>2<sup>n</sup></strong>
+          </>
+        ),
+      },
+      {
+        note: "Reduzir módulo 2ⁿ (descartando o bit de transporte que sai da largura fixa)",
+        math: (
+          <>
+            <em>x</em> + (<code>~</code><em>x</em> + 1) ≡{" "}
+            <strong style={{ color: "var(--accent)" }}>0</strong> (mod 2<sup>n</sup>)
+          </>
+        ),
+      },
+    ]}
+    conclusion={
+      <>
+        Como o único inverso aditivo de <em>x</em> em aritmética módulo 2<sup>n</sup> é{" "}
+        <code>−x</code>, conclui-se que <strong><code>−x ≡ (~x) + 1 (mod 2ⁿ)</code></strong>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.1.4" title="O anel modular e casos práticos em 8 bits" />
+
+    A maneira mais esclarecedora de enxergar o complemento de 2 é abandonar a
+    reta numérica infinita e curvar os <code>2ⁿ</code> padrões em um{" "}
+    <strong>anel modular</strong>, como o mostrador de um relógio. No diagrama
+    abaixo, construído com 4 bits (16 posições) para caber com clareza na
+    página, o anel externo exibe a leitura sem sinal (<code>0</code> a{" "}
+    <code>15</code>) e o anel interno exibe a leitura em complemento de 2 (
+    <code>−8</code> a <code>+7</code>).
+
+    A geometria revela o que a álgebra já prometia. Avançar um passo no sentido
+    horário sempre equivale a somar <code>+1</code> em binário bruto, sem que o
+    contador precise saber qual interpretação está em uso. A única descontinuidade
+    do lado sem sinal ocorre entre <code>15</code> (<code>1111₂</code>) e{" "}
+    <code>0</code> (<code>0000₂</code>). No lado com sinal, essa junção é
+    completamente suave (<code>−1 + 1 = 0</code>), e a fronteira entre o maior e
+    o menor valor desloca-se exatamente para o ponto oposto do círculo, entre{" "}
+    <code>+7</code> (<code>0111₂</code>) e <code>−8</code> (<code>1000₂</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Esse comportamento circular também explica um caso peculiar que costuma
+    surpreender iniciantes ao aplicar a regra <code>(~x) + 1</code> ao menor
+    número representável, <code>−128</code> em 8 bits (<code>10000000₂</code>).
+    Como <code>+128</code> não existe em um byte com sinal, negar{" "}
+    <code>−128</code> devolve o próprio <code>−128</code>! Não se trata de um
+    erro de implementação, mas da consequência inevitável de{" "}
+    <code>128 ≡ −128 (mod 256)</code> no anel de 8 bits.
+
+    O mesmo fenômeno repete-se com o zero: inverter <code>00000000₂</code> produz{" "}
+    <code>11111111₂</code>, e somar <code>1</code> gera{" "}
+    <code>1 00000000₂</code>, que truncado para 8 bits devolve o único zero,{" "}
+    <code>00000000₂</code>. A regra funciona sem exceções especiais para{" "}
+    <code>0</code> e para todos os inteiros de <code>−127</code> a{" "}
+    <code>+127</code>.
+
+    Há ainda um atalho manual elegante para converter um negativo direto do
+    binário positivo sem passar por dois passos mentais separados: percorra os
+    bits da direita para a esquerda copiando cada <code>0</code> e também o{" "}
+    <strong>primeiro <code>1</code></strong> encontrado; a partir dali,
+    inverta todos os bits restantes. Teste em <code>+42 = 00101010₂</code>:
+    copiamos <code>10</code> à direita (até o primeiro <code>1</code>) e
+    invertemos <code>001010</code> para <code>110101</code>, chegando direto em{" "}
+    <code>11010110₂</code>. O truque funciona porque os zeros à direita viram
+    <code>1</code> na inversão e, ao receberem o <code>+1</code> final, propagam
+    o vai-um exatamente até o primeiro <code>1</code> original (que virou{" "}
+    <code>0</code> e passa a <code>1</code>), encerrando ali o transporte.
+
+    Em linguagens como C, C++, Rust e Go, e em arquiteturas modernas de
+    computadores (x86-64, ARM e RISC-V), o complemento de 2 deixou de ser uma
+    escolha de projeto entre várias para tornar-se o padrão universal dos
+    inteiros com sinal. As tabelas de bits mais conhecidas da computação
+    explicam essa onipresença: em 16 bits, <code>int16_t</code> cobre{" "}
+    <code>[−32.768, +32.767]</code>; em 32 bits, <code>int32_t</code> cobre{" "}
+    <code>[−2.147.483.648, +2.147.483.647]</code>; em 64 bits,{" "}
+    <code>int64_t</code> alcança mais de nove quintilhões para cada lado.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <TwosComplementWheelDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CODIFICAÇÃO E CONFERÊNCIA EM COMPLEMENTO DE 2 (8 BITS): −42 E −128"
+    rows={[
+      {
+        step: "+42 em 8 bits",
+        expr: "32 + 8 + 2 = 2⁵ + 2³ + 2¹",
+        result: "00101010₂ (0x2A)",
+      },
+      {
+        step: "Inverter (~42)",
+        expr: "Trocar cada 0 por 1 e cada 1 por 0",
+        result: "11010101₂ (0xD5)",
+      },
+      {
+        step: "Somar 1 (−42)",
+        expr: "11010101₂ + 00000001₂",
+        result: "11010110₂ (0xD6)",
+        highlight: true,
+      },
+      {
+        step: "Conferência (−42)",
+        expr: "−128 + 64 + 16 + 4 + 2 = −128 + 86",
+        result: "−42₁₀",
+      },
+      {
+        step: "−128 direto",
+        expr: "b₇ = 1 e b₆…b₀ = 0: peso −2⁷",
+        result: "10000000₂ (0x80)",
+        highlight: true,
+      },
+      {
+        step: "Negar −128",
+        expr: "~(10000000₂) + 1 = 01111111₂ + 00000001₂",
+        result: "10000000₂ (−128!)",
+      },
+    ]}
+    summary={
+      <>
+        Observe que em 8 bits <code>−128</code> é ponto fixo da negação:{" "}
+        <code>+128</code> não cabe na faixa <code>[−128, +127]</code>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <TwosComplementDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Experimente alternar os bits no laboratório acima e comparar as quatro
+  leituras simultâneas do mesmo byte. Note que, enquanto <code>b₇ = 0</code>,
+  todas as convenções coincidem no mesmo valor positivo. Basta ligar{" "}
+  <code>b₇ = 1</code> para que o mesmo padrão físico de oito zeros e uns se
+  divida em até quatro significados numéricos diferentes. Na próxima seção (
+  <strong>3.2 · Aritmética, extensão de sinal e overflow</strong>), veremos
+  como o hardware explora essa identidade modular para somar, subtrair e
+  alargar inteiros com sinal usando o mínimo de circuitos, e onde residem os
+  riscos silenciosos do estouro aritmético.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Bryant, R. E.; O'Hallaron, D. R. Computer Systems: A Programmer's Perspective, 3ª ed. (Pearson, 2016), cap. 2 (seção 2.2): representações de inteiros com sinal e aritmética modular em complemento de 2.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits and Gates to C and Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 2: sinal-magnitude, complemento de 1, complemento de 2 e conversão entre formatos.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 17: complemento de 9/10 em calculadoras mecânicas e números binários negativos.",
+  ]}
+/>

@@ -1,0 +1,355 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 3 · Seção 3.2</div>
+  <h1 className="masthead-title masthead-title--chapter">Aritmética, extensão de sinal e <span className="accent-word">overflow</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      A seção anterior deixou clara a razão pela qual o complemento de 2 venceu a
+      disputa histórica contra o sinal-magnitude e o complemento de 1: além de
+      eliminar o duplo zero, ele transforma a negação em uma operação modular
+      simples. Mas a verdadeira recompensa aparece quando olhamos para dentro da
+      unidade lógica e aritmética (ULA) de um processador. Em vez de construir
+      circuitos separados para números sem sinal, números com sinal e
+      subtrações, a arquitetura de computadores resolve os três problemas com um
+      único bloco somador de <code>n</code> bits.
+    </DropCapParagraph>
+
+    Essa economia explica uma característica que costuma intrigar quem lê código
+    em linguagem de montagem pela primeira vez: na maioria das arquiteturas
+    (como x86-64, ARM e RISC-V), existe apenas uma instrução{" "}
+    <code>ADD</code> para somar inteiros, sem versão "com sinal" nem versão "sem
+    sinal". O somador não pergunta qual é a convenção do programador. Ele
+    simplesmente executa a adição binária bit a bit da direita para a esquerda,
+    descartando o bit de transporte que ultrapassa a largura do registrador.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="3.2.1" title="Um único somador para somar e subtrair" />
+
+    Por que a mesma soma binária produz o resultado correto tanto para inteiros
+    sem sinal quanto para inteiros em complemento de 2? Porque a representação em
+    complemento de 2 preserva exatamente a congruência módulo <code>2ⁿ</code>.
+    Somar <code>+5</code> e <code>−3</code> em 8 bits significa somar{" "}
+    <code>00000101₂</code> e <code>11111101₂</code>. Em aritmética sem sinal,
+    isso equivale a <code>5 + 253 = 258</code>, que deixa resto <code>2</code> na
+    divisão por <code>256</code>. O byte armazenado é <code>00000010₂</code>,
+    que vale exatamente <code>+2</code> em complemento de 2.
+
+    A mesma propriedade estende-se à subtração. Como provamos na seção 3.1,{" "}
+    <code>−B ≡ (~B) + 1 (mod 2ⁿ)</code>. Portanto, para calcular{" "}
+    <code>A − B</code>, basta calcular <code>A + (~B) + 1</code>. Em termos de
+    hardware, o somador de <code>n</code> bits já possui uma entrada de
+    transporte inicial (<code>C_in</code>) na coluna menos significativa{" "}
+    <code>b₀</code>. Colocar um inversor controlado (uma porta XOR) em cada bit
+    de <code>B</code> permite alternar entre soma e subtração com um único fio
+    de controle <code>SUB</code>: quando <code>SUB = 0</code>, o circuito recebe{" "}
+    <code>B</code> intacto e <code>C_in = 0</code> (calcula{" "}
+    <code>A + B</code>); quando <code>SUB = 1</code>, os bits de <code>B</code>{" "}
+    são invertidos para <code>~B</code> e <code>C_in = 1</code> (calcula{" "}
+    <code>A + (~B) + 1</code>). Veremos a montagem lógica completa desse
+    circuito no Capítulo 5.
+
+    <RuleBand label="REGRA">
+      Para subtrair em complemento de 2, o hardware não precisa de um subtrator
+      dedicado: basta inverter todos os bits do segundo operando e injetar{" "}
+      <code>1</code> na entrada de carry-in da coluna menos significativa.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.2.2" title="Extensão de sinal, extensão por zero e truncamento" />
+
+    Programas reais manipulam inteiros de larguras diferentes a todo instante:
+    um byte lido de um arquivo precisa ser copiado para um registrador de 32 ou
+    64 bits; uma variável de 16 bits é somada a outra de 32 bits. Quando
+    aumentamos a largura de um inteiro sem sinal, a regra é óbvia: preenchemos
+    as novas posições mais à esquerda com zeros, procedimento chamado de{" "}
+    <strong>extensão por zero</strong> (<em>zero extension</em>). Em 8 bits,{" "}
+    <code>00001011₂</code> (<code>11</code>) vira <code>00000000 00001011₂</code>{" "}
+    em 16 bits, preservando o valor intacto.
+
+    Com números em complemento de 2, preencher com zeros um valor negativo seria
+    desastroso. Considere <code>11111011₂</code>, que vale <code>−5</code> em 8
+    bits (<code>−128 + 123 = −5</code>). Se acrescentarmos oito zeros à esquerda,
+    obtemos <code>00000000 11111011₂</code>, onde o novo bit de sinal (
+    <code>b₁₅</code>) vale <code>0</code> e o valor salta para{" "}
+    <code>+251</code>!
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A operação correta para inteiros com sinal é a{" "}
+    <strong>extensão de sinal</strong> (<em>sign extension</em>): copia-se o bit
+    de sinal original (<code>bₙ₋₁</code>) para todas as novas posições à
+    esquerda. Assim, se o número era positivo (<code>MSB = 0</code>), entram
+    zeros; se era negativo (<code>MSB = 1</code>), entram uns. O byte{" "}
+    <code>11111011₂</code> (<code>−5</code>) expandido para 16 bits torna-se{" "}
+    <code>11111111 11111011₂</code>, que continua valendo exatamente{" "}
+    <code>−5</code>.
+
+    O sentido inverso, copiar um valor largo para um recipiente mais estreito,
+    chama-se <strong>truncamento</strong>. O hardware simplesmente descarta os
+    bits mais significativos excedentes, mantendo os <code>k</code> bits da
+    direita. Como não há mágica capaz de enfiar <code>2¹⁶</code> combinações em{" "}
+    <code>2⁸</code> posições, o truncamento preserva o valor exato apenas se os
+    bits descartados coincidirem com a extensão de sinal (ou de zero) do
+    resultado; caso contrário, ocorre perda silenciosa de informação. Um exemplo
+    concreto ilustra o perigo: tome o inteiro de 16 bits <code>+300</code> (
+    <code>00000001 00101100₂</code>, ou <code>0x012C</code>) e trunque-o para 8
+    bits. Sobram apenas <code>00101100₂</code> (<code>0x2C</code>), que vale{" "}
+    <code>+44</code> (<code>300 mod 256 = 44</code>). Pior ainda é truncar{" "}
+    <code>+200</code> (<code>0x00C8</code>) para um byte com sinal: os 8 bits
+    inferiores formam <code>11001000₂</code>, que possui <code>MSB = 1</code> e
+    é lido como <code>−56</code>. O truncamento nunca aciona uma exceção no
+    somador; se o programador não verificar os limites antes da conversão, o
+    número simplesmente troca de valor e até de sinal.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <ProofPlate
+    title="PROVA ALGÉBRICA: POR QUE REPLICAR O BIT DE SINAL PRESERVA O VALOR"
+    subtitle="Expansão de um inteiro negativo em complemento de 2 de n para n+1 bits."
+    steps={[
+      {
+        note: "Valor original em n bits com bit de sinal bₙ₋₁ = 1",
+        math: (
+          <>
+            <em>V</em><sub>n</sub> ={" "}
+            <strong style={{ color: "var(--accent)" }}>−2<sup>n−1</sup></strong> +{" "}
+            <em>R</em>, onde <em>R</em> = Σ<sub>i=0..n−2</sub> <em>b</em><sub>i</sub>·2<sup>i</sup>
+          </>
+        ),
+      },
+      {
+        note: "Replicar bₙ = 1: o novo MSB vale −2ⁿ e o antigo MSB vira +2ⁿ⁻¹",
+        math: (
+          <>
+            <em>V</em><sub>n+1</sub> ={" "}
+            <strong style={{ color: "var(--accent)" }}>−2<sup>n</sup> + 2<sup>n−1</sup></strong> +{" "}
+            <em>R</em>
+          </>
+        ),
+      },
+      {
+        note: "Como 2ⁿ = 2·2ⁿ⁻¹, a combinação dos dois termos se simplifica",
+        math: (
+          <>
+            −2<sup>n</sup> + 2<sup>n−1</sup> = −2·2<sup>n−1</sup> + 2<sup>n−1</sup> ={" "}
+            <strong style={{ color: "var(--accent)" }}>−2<sup>n−1</sup></strong>
+          </>
+        ),
+      },
+    ]}
+    conclusion={
+      <>
+        Logo, <strong><code>Vₙ₊₁ = −2ⁿ⁻¹ + R = Vₙ</code></strong>. Repetindo o passo por
+        indução, copiar o MSB para qualquer largura <code>w &gt; n</code> preserva o
+        valor exato.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <SignExtensionDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.2.3" title="Carry-out (C) versus overflow com sinal (V)" />
+
+    Se o mesmo somador realiza adições sem sinal e com sinal, como o processador
+    sabe quando um resultado ultrapassou a capacidade do registrador? A resposta
+    reside em duas flags distintas gravadas no registrador de status após cada
+    operação aritmética: <strong>C</strong> (<em>carry-out</em>) e{" "}
+    <strong>V</strong> (<em>overflow</em> com sinal).
+
+    A flag <strong>C</strong> sinaliza estouro em aritmética{" "}
+    <strong>sem sinal</strong>: ela vale <code>1</code> quando a soma dos dois
+    operandos como inteiros não negativos atinge ou ultrapassa <code>2ⁿ</code>,
+    empurrando um bit de transporte para fora da coluna mais significativa (
+    <code>C_out(MSB)</code>). Em complemento de 2, porém,{" "}
+    <code>C_out = 1</code> é perfeitamente normal e não indica erro algum! Ao
+    somar <code>−5 + (+7) = +2</code> em 8 bits (<code>11111011₂ + 00000111₂</code>),
+    o somador gera <code>C_out = 1</code> e guarda <code>00000010₂</code> (
+    <code>+2</code>), que é a resposta matematicamente exata.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Já a flag <strong>V</strong> detecta o verdadeiro{" "}
+    <strong>overflow com sinal</strong>. Intuitivamente, uma soma de dois
+    números de <em>sinais opostos</em> nunca pode estourar em complemento de 2,
+    porque o resultado exato sempre fica entre os dois operandos. O estouro só
+    acontece quando somamos dois operandos de <em>mesmo sinal</em> e obtemos um
+    resultado de sinal contrário: positivo mais positivo dando negativo (como{" "}
+    <code>+100 + (+50) = −106</code> em 8 bits), ou negativo mais negativo dando
+    positivo (como <code>−100 + (−50) = +106</code>).
+
+    No circuito do somador, essa condição tem uma expressão espantosamente
+    compacta: basta comparar o vai-um que <em>entra</em> na coluna mais
+    significativa (<code>C_in(MSB)</code>) com o vai-um que <em>sai</em> dela (
+    <code>C_out(MSB)</code>). Se ambos forem iguais (<code>0</code> e{" "}
+    <code>0</code>, ou <code>1</code> e <code>1</code>), o resultado cabe na
+    faixa e <code>V = 0</code>. Se divergirem, houve overflow e{" "}
+    <code>V = 1</code>. Em notação booleana:{" "}
+    <code>V = C_in(MSB) ⊕ C_out(MSB)</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <SignedOverflowDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="TRÊS SOMAS E SUBTRAÇÕES EM 8 BITS (COM VERIFICAÇÃO DE C E V)"
+    rows={[
+      {
+        step: "−5 + (+7)",
+        expr: "11111011₂ + 00000111₂ (C_in(MSB)=1, C_out=1)",
+        result: "00000010₂ (+2) · C=1, V=0 ✓",
+      },
+      {
+        step: "+100 + (+50)",
+        expr: "01100100₂ + 00110010₂ (C_in(MSB)=1, C_out=0)",
+        result: "10010110₂ (−106) · C=0, V=1 ✗",
+        highlight: true,
+      },
+      {
+        step: "−42 − (+15)",
+        expr: "11010110₂ + ~(00001111₂) + 1 = 11010110₂ + 11110001₂ (C_in(MSB)=1, C_out=1)",
+        result: "11000111₂ (−57) · C=1, V=0 ✓",
+      },
+      {
+        step: "−100 + (−50)",
+        expr: "10011100₂ + 11001110₂ (C_in(MSB)=0, C_out=1)",
+        result: "01101010₂ (+106) · C=1, V=1 ✗",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        Regra rápida: <code>C = 1</code> sozinho não indica erro em complemento de 2.
+        Há overflow com sinal se, e somente se, <code>C_in(MSB) ≠ C_out(MSB)</code>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Cenário de 8 bits", "Operação (com sinal)", "C_in(MSB)", "C_out (C)", "V (C_in ⊕ C_out)", "Resultado válido em C2?"]}
+    rows={[
+      [
+        "Sinais opostos",
+        <code key="a">{"(−5) + (+7) = +2"}</code>,
+        <code key="a1">{"1"}</code>,
+        <code key="a2">{"1"}</code>,
+        <code key="a3">{"0"}</code>,
+        "Sim (C=1 é normal)",
+      ],
+      [
+        "Pos. + Pos. estoura",
+        <code key="b">{"(+100) + (+50) → −106"}</code>,
+        <code key="b1">{"1"}</code>,
+        <code key="b2">{"0"}</code>,
+        <code key="b3">{"1"}</code>,
+        "Não (overflow positivo)",
+      ],
+      [
+        "Subtração válida",
+        <code key="c">{"(−42) − (+15) = −57"}</code>,
+        <code key="c1">{"1"}</code>,
+        <code key="c2">{"1"}</code>,
+        <code key="c3">{"0"}</code>,
+        "Sim (virou soma c/ −15)",
+      ],
+      [
+        "Neg. + Neg. estoura",
+        <code key="d">{"(−100) + (−50) → +106"}</code>,
+        <code key="d1">{"0"}</code>,
+        <code key="d2">{"1"}</code>,
+        <code key="d3">{"1"}</code>,
+        "Não (overflow negativo)",
+      ],
+    ]}
+    caption="Tabela 3.2: Diagnóstico das flags C (carry-out) e V (overflow com sinal) em operações de 8 bits."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="3.2.4" title="Assimetria de INT_MIN e desastres reais" />
+
+    A faixa assimétrica <code>[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]</code> gera uma armadilha
+    clássica na programação de sistemas. Em um inteiro com sinal de 32 bits
+    (<code>int32_t</code>), o mínimo é <code>INT_MIN = −2.147.483.648</code> e o
+    máximo é <code>INT_MAX = +2.147.483.647</code>. Calcular o valor absoluto{" "}
+    <code>abs(INT_MIN)</code> exige negar <code>INT_MIN</code>, mas{" "}
+    <code>+2.147.483.648</code> não cabe em 32 bits com sinal. Na maioria das
+    linguagens de baixo nível, a tentativa devolve o próprio número negativo ou
+    dispara comportamento indefinido em compiladores otimizadores.
+
+    Quando o overflow de inteiros deixa os exercícios de sala de aula e invade
+    sistemas críticos, as consequências podem ser catastróficas. Em 4 de junho
+    de 1996, apenas 37 segundos após o lançamento inaugural, o foguete europeu{" "}
+    <strong>Ariane 5 (Voo 501)</strong> desviou-se violentamente da rota e foi
+    destruído em voo. O relatório oficial da comissão de inquérito revelou a
+    causa: o sistema de referência inercial herdou um trecho de código do
+    Ariane 4 que convertia um valor de velocidade horizontal em ponto flutuante
+    de 64 bits para um inteiro com sinal de 16 bits (faixa de{" "}
+    <code>−32.768</code> a <code>+32.767</code>). Como o Ariane 5 era muito mais
+    veloz, a variável ultrapassou <code>32.767</code>, disparou uma exceção de
+    overflow não tratada e derrubou tanto o computador principal quanto o de
+    reserva.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Outro caso célebre já tem data marcada: o{" "}
+    <strong>problema do ano 2038</strong>. Sistemas derivados do Unix
+    representavam originalmente o tempo (<code>time_t</code>) como um inteiro
+    com sinal de 32 bits contando os segundos transcorridos desde{" "}
+    <code>1º de janeiro de 1970, 00:00:00 UTC</code>. Esse contador atinge seu
+    teto <code>+2.147.483.647</code> às <code>03:14:07 UTC</code> de{" "}
+    <strong>19 de janeiro de 2038</strong>. No segundo seguinte, a soma de{" "}
+    <code>+1</code> inverte o bit de sinal para <code>1</code> e faz o relógio
+    saltar para <code>−2.147.483.648</code>, ou seja,{" "}
+    <code>13 de dezembro de 1901</code>. Sistemas operacionais modernos migraram{" "}
+    <code>time_t</code> para 64 bits com sinal, o que amplia o limite para cerca
+    de 292 bilhões de anos, mas dispositivos embarcados antigos ainda exigem
+    atenção.
+
+    Ambos os incidentes ensinam a mesma lição prática de engenharia: o silício
+    faz apenas aritmética modular de largura fixa com velocidade extraordinária.
+    Em linguagens que não verificam estouro automaticamente, cabe ao projetista
+    escolher larguras com folga suficiente, validar faixas em conversões
+    estreitadas (especialmente entre tipos de 64, 32 e 16 bits) e lembrar que
+    expressões aparentemente inocentes como <code>x + y &gt; 0</code> ou{" "}
+    <code>abs(x)</code> carregam pressupostos sobre os limites do anel modular.
+    A alternativa adotada em processadores de sinais digitais (DSPs) e áudio é a{" "}
+    <strong>aritmética saturada</strong>, na qual um resultado que ultrapassa{" "}
+    <code>INT_MAX</code> trava no teto em vez de dar a volta para{" "}
+    <code>INT_MIN</code>, evitando estalos brutais em ondas sonoras, mas isso
+    exige instruções e hardware específicos além do somador modular padrão.
+
+    Com esta seção, encerramos o estudo dos números inteiros. Sabemos agora
+    contar em largura fixa, negar valores, estender sinais e flagrar estouros
+    antes que virem falhas silenciosas. Resta uma lacuna evidente: os inteiros
+    pulam de <code>1</code> em <code>1</code> e ignoram tudo o que existe entre
+    eles. Na próxima seção (<strong>3.3 · Ponto fixo e ponto flutuante</strong>),
+    veremos como a engenharia estende o sistema binário para representar frações,
+    medidas contínuas e grandezas astronômicas ou subatômicas.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Bryant, R. E.; O'Hallaron, D. R. Computer Systems: A Programmer's Perspective, 3ª ed. (Pearson, 2016), cap. 2 (seções 2.2 e 2.3): extensão de sinal, truncamento, adição/subtração em complemento de 2 e detecção de overflow.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits and Gates to C and Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 2: aritmética em complemento de 2, extensão de sinal e overflow.",
+    "Lions, J. L. et al. Ariane 5 Flight 501 Failure: Report by the Inquiry Board (ESA/CNES, 19 de julho de 1996): análise técnica do overflow de conversão para inteiro de 16 bits.",
+  ]}
+/>

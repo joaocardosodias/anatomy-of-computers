@@ -26,12 +26,25 @@ import {
   HexColorAnatomyDiagram,
   OverflowOdometerDiagram,
 } from "../components/diagrams/Ch02Diagrams";
+import {
+  FloatingPointSpacingDiagram,
+  Ieee754AnatomyDiagram,
+  SignExtensionDiagram,
+  SignedOverflowDiagram,
+  TwosComplementNegationDiagram,
+  TwosComplementWeightsDiagram,
+  TwosComplementWheelDiagram,
+  Utf8BitLayoutDiagram,
+} from "../components/diagrams/Ch03Diagrams";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
 import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
+import { Float32ExplorerDemo } from "../components/interactive/Float32ExplorerDemo";
 import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
 import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
+import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
+import { TwosComplementDemo } from "../components/interactive/TwosComplementDemo";
 import { VonNeumannCycleDemo } from "../components/interactive/VonNeumannCycleDemo";
 import type { SubchapterMeta } from "../content/chapters";
 import { ALL_SUBCHAPTERS } from "../content/chapters";
@@ -58,10 +71,21 @@ const MDX_COMPONENTS = {
   AbacusBoardDiagram,
   HexColorAnatomyDiagram,
   OverflowOdometerDiagram,
+  TwosComplementWheelDiagram,
+  TwosComplementWeightsDiagram,
+  TwosComplementNegationDiagram,
+  SignExtensionDiagram,
+  SignedOverflowDiagram,
+  FloatingPointSpacingDiagram,
+  Ieee754AnatomyDiagram,
+  Utf8BitLayoutDiagram,
   MorseTreeDemo,
   BrailleCellDemo,
   PositionalCounterDemo,
   PositionalBaseDemo,
+  TwosComplementDemo,
+  Float32ExplorerDemo,
+  TextEncodingDemo,
   AbstractionLayersDemo,
   TriStateBusDemo,
   VonNeumannCycleDemo,
