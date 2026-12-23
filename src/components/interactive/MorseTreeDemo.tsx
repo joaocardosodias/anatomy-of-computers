@@ -148,7 +148,7 @@ export function MorseTreeDemo() {
   const flowSegments: FlowSegment[] = activeEdges.map((edge) => ({
     path: elbowPath(edge.from, edge.to),
     dur: 0.85,
-    color: "#1b4f9c",
+    color: "var(--accent)",
   }));
 
   const appendPulse = (p: Pulse) => {
@@ -201,7 +201,7 @@ export function MorseTreeDemo() {
               fontFamily="IBM Plex Mono, monospace"
               fontSize="8.8"
               letterSpacing="0.02em"
-              fill="#7c7c76"
+              fill="var(--ink-muted)"
             >
               {row.text}
             </text>
@@ -224,7 +224,7 @@ export function MorseTreeDemo() {
                 <path
                   d={elbowPath(parent, node)}
                   fill="none"
-                  stroke={isActive ? "#1b4f9c" : "#b0b0aa"}
+                  stroke={isActive ? "var(--accent)" : "var(--rule)"}
                   strokeWidth={isActive ? "1.9" : "1"}
                   strokeDasharray={node.unused && !isActive ? "2 2" : undefined}
                 />
@@ -233,7 +233,7 @@ export function MorseTreeDemo() {
                   y={midY - (node.depth === 4 ? 5.5 : 6.5)}
                   width={node.depth === 4 ? 11 : 14}
                   height={node.depth === 4 ? 10 : 12}
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
                 <text
                   x={labelX}
@@ -242,7 +242,7 @@ export function MorseTreeDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize={node.depth === 4 ? 9.5 : 10.5}
                   fontWeight={isActive ? "600" : "400"}
-                  fill={isActive ? "#1b4f9c" : "#5c5c58"}
+                  fill={isActive ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {isDot ? "·" : "—"}
                 </text>
@@ -271,6 +271,7 @@ export function MorseTreeDemo() {
                   style={{ cursor: "pointer" }}
                   role="button"
                   tabIndex={0}
+                  aria-pressed={code === ""}
                   aria-label="Reiniciar na raiz"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -284,8 +285,8 @@ export function MorseTreeDemo() {
                     y={node.y - h / 2}
                     width={w}
                     height={h}
-                    fill={code === "" ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                    stroke={isOnPath ? "#1b4f9c" : "#161616"}
+                    fill={code === "" ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                    stroke={isOnPath ? "var(--accent)" : "var(--ink)"}
                     strokeWidth={isOnPath ? "1.5" : "1.15"}
                   />
                   <rect
@@ -293,7 +294,7 @@ export function MorseTreeDemo() {
                     y={node.y - h / 2 + 5}
                     width={w - 10}
                     height={h - 10}
-                    fill="#fcfcfa"
+                    fill="var(--paper)"
                   />
                   <text
                     x={node.x}
@@ -303,7 +304,7 @@ export function MorseTreeDemo() {
                     fontSize={fontSize}
                     fontWeight="500"
                     letterSpacing="0.08em"
-                    fill={isOnPath ? "#133870" : "#161616"}
+                    fill={isOnPath ? "var(--accent-deep)" : "var(--ink)"}
                   >
                     INÍCIO
                   </text>
@@ -320,6 +321,7 @@ export function MorseTreeDemo() {
                 style={{ cursor: "pointer" }}
                 role="button"
                 tabIndex={0}
+                aria-pressed={isSelected}
                 aria-label={
                   isUnused
                     ? `Posição livre ${formatMorse(node.code)}`
@@ -341,17 +343,17 @@ export function MorseTreeDemo() {
                     isSelected
                       ? isUnused
                         ? `url(#${idPrefix}-red-hatch)`
-                        : "#1b4f9c"
+                        : "var(--accent)"
                       : isOnPath
                         ? `url(#${idPrefix}-red-hatch)`
-                        : "#fcfcfa"
+                        : "var(--paper)"
                   }
                   stroke={
                     isOnPath
-                      ? "#1b4f9c"
+                      ? "var(--accent)"
                       : isUnused
-                        ? "#9a9a94"
-                        : "#161616"
+                        ? "var(--ink-muted)"
+                        : "var(--ink)"
                   }
                   strokeWidth={isSelected ? "1.8" : isOnPath ? "1.4" : "1.05"}
                   strokeDasharray={isUnused && !isSelected ? "3 2" : undefined}
@@ -362,7 +364,7 @@ export function MorseTreeDemo() {
                     y={node.y - h / 2 + 4}
                     width={w - 8}
                     height={h - 8}
-                    fill="#fcfcfa"
+                    fill="var(--paper)"
                   />
                 )}
                 <text
@@ -374,12 +376,12 @@ export function MorseTreeDemo() {
                   fontWeight={isUnused ? 400 : 600}
                   fill={
                     isSelected && !isUnused
-                      ? "#fcfcfa"
+                      ? "var(--paper)"
                       : isOnPath
-                        ? "#133870"
+                        ? "var(--accent-deep)"
                         : isUnused
-                          ? "#8a8a84"
-                          : "#161616"
+                          ? "var(--ink-muted)"
+                          : "var(--ink)"
                   }
                 >
                   {node.label}
@@ -396,7 +398,7 @@ export function MorseTreeDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="10.2"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             2 + 4 + 8 + 16 = 30 posições: 26 letras e 4 espaços livres tracejados (—)
           </text>
@@ -407,17 +409,17 @@ export function MorseTreeDemo() {
             y="362"
             width="828"
             height="34"
-            fill={decoded ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={decoded ? "#1b4f9c" : "#80807a"}
+            fill={decoded ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={decoded ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth="1.2"
           />
-          <rect x="22" y="367" width="816" height="24" fill="#fcfcfa" />
+          <rect x="22" y="367" width="816" height="24" fill="var(--paper)" />
           <text
             x="32"
             y="383"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             SEQUÊNCIA:
           </text>
@@ -427,7 +429,7 @@ export function MorseTreeDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="12"
             fontWeight="500"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             {formatMorse(code)}
           </text>
@@ -439,7 +441,7 @@ export function MorseTreeDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
             fontStyle="italic"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {depth === 0
               ? "Escolha · (ponto) ou — (traço) para descer na árvore."
@@ -453,7 +455,7 @@ export function MorseTreeDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="11.5"
             fontWeight="500"
-            fill={decoded ? "#1b4f9c" : "#5c5c58"}
+            fill={decoded ? "var(--accent)" : "var(--ink-muted)"}
           >
             {depth === 0
               ? "LETRA: —"

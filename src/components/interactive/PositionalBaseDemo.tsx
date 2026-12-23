@@ -54,28 +54,28 @@ export function PositionalBaseDemo() {
     {
       path: hiToHexPath,
       dur: 0.9,
-      color: hiVal > 0 ? "#1b4f9c" : "#5c5c58",
+      color: hiVal > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
     {
       path: loToHexPath,
       dur: 1.8,
-      color: loVal > 0 ? "#1b4f9c" : "#5c5c58",
+      color: loVal > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
     {
       path: hiToDecPath,
       dur: 1.2,
-      color: value > 0 ? "#1b4f9c" : "#5c5c58",
+      color: value > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
     {
       path: loToOctPath,
       dur: 1.4,
-      color: value > 0 ? "#1b4f9c" : "#5c5c58",
+      color: value > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
   ];
 
-  const hiWireColor = hiVal > 0 ? "#1b4f9c" : "#80807a";
-  const loWireColor = loVal > 0 ? "#1b4f9c" : "#80807a";
-  const busColor = value > 0 ? "#1b4f9c" : "#80807a";
+  const hiWireColor = hiVal > 0 ? "var(--accent)" : "var(--ink-muted)";
+  const loWireColor = loVal > 0 ? "var(--accent)" : "var(--ink-muted)";
+  const busColor = value > 0 ? "var(--accent)" : "var(--ink-muted)";
 
   const binaryEquation =
     activeCount === 0
@@ -116,7 +116,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill={hiVal > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={hiVal > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             NIBBLE ALTO · b7–b4
           </text>
@@ -127,7 +127,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill={loVal > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={loVal > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             NIBBLE BAIXO · b3–b0
           </text>
@@ -138,8 +138,8 @@ export function PositionalBaseDemo() {
             y="28"
             width="320"
             height="106"
-            fill="#fcfcfa"
-            stroke={hiVal > 0 ? "#1b4f9c" : "#80807a"}
+            fill="var(--paper)"
+            stroke={hiVal > 0 ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={hiVal > 0 ? "1.3" : "1.1"}
             strokeDasharray="5 3"
           />
@@ -150,8 +150,8 @@ export function PositionalBaseDemo() {
             y="28"
             width="320"
             height="106"
-            fill="#fcfcfa"
-            stroke={loVal > 0 ? "#1b4f9c" : "#80807a"}
+            fill="var(--paper)"
+            stroke={loVal > 0 ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={loVal > 0 ? "1.3" : "1.1"}
             strokeDasharray="5 3"
           />
@@ -163,7 +163,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="11"
-            fill="#80807a"
+            fill="var(--ink-muted)"
           >
             ·
           </text>
@@ -190,7 +190,7 @@ export function PositionalBaseDemo() {
                     toggleBit(bitIdx);
                   }
                 }}
-                style={{ cursor: "pointer", outline: "none" }}
+                style={{ cursor: "pointer" }}
               >
                 <text
                   x={cx}
@@ -199,7 +199,7 @@ export function PositionalBaseDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.5"
                   fontWeight={isOne ? "500" : "400"}
-                  fill={isOne ? "#1b4f9c" : "#5c5c58"}
+                  fill={isOne ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   b{bitIdx}
                 </text>
@@ -208,8 +208,8 @@ export function PositionalBaseDemo() {
                   y="53"
                   width="64"
                   height="46"
-                  fill={isOne ? "#1b4f9c" : "#fcfcfa"}
-                  stroke={isOne ? "#1b4f9c" : "#161616"}
+                  fill={isOne ? "#1b4f9c" : "var(--paper)"}
+                  stroke={isOne ? "#1b4f9c" : "var(--ink)"}
                   strokeWidth={isOne ? "1.4" : "1.1"}
                 />
                 <text
@@ -219,7 +219,7 @@ export function PositionalBaseDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="22"
                   fontWeight="500"
-                  fill={isOne ? "#fcfcfa" : "#161616"}
+                  fill={isOne ? "#ffffff" : "var(--ink)"}
                 >
                   {bit}
                 </text>
@@ -230,7 +230,7 @@ export function PositionalBaseDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="10"
                   fontWeight={isOne ? "500" : "400"}
-                  fill={isOne ? "#133870" : "#5c5c58"}
+                  fill={isOne ? "var(--accent-deep)" : "var(--ink-muted)"}
                 >
                   {weight}
                 </text>
@@ -287,7 +287,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
-            fill={value > 0 ? "#133870" : "#5c5c58"}
+            fill={value > 0 ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             byte /8
           </text>
@@ -313,7 +313,7 @@ export function PositionalBaseDemo() {
             textAnchor="end"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
-            fill={hiVal > 0 ? "#133870" : "#5c5c58"}
+            fill={hiVal > 0 ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             hi: {hiBits}
           </text>
@@ -324,19 +324,19 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
             fontWeight="500"
-            fill={hiVal > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={hiVal > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             → {hiHex}
           </text>
 
-          <rect x="200" y="168" width="90" height="12" fill="#fcfcfa" />
+          <rect x="200" y="168" width="90" height="12" fill="var(--paper)" />
           <text
             x="202"
             y="178"
             textAnchor="start"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
-            fill={loVal > 0 ? "#133870" : "#5c5c58"}
+            fill={loVal > 0 ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             lo: {loBits} → {loHex}
           </text>
@@ -362,11 +362,11 @@ export function PositionalBaseDemo() {
             y="206"
             width="212"
             height="96"
-            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={value > 0 ? "#1b4f9c" : "#161616"}
+            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={value > 0 ? "var(--accent)" : "var(--ink)"}
             strokeWidth={value > 0 ? "1.4" : "1.1"}
           />
-          <rect x="44" y="212" width="200" height="84" fill="#fcfcfa" />
+          <rect x="44" y="212" width="200" height="84" fill="var(--paper)" />
           <text
             x="144"
             y="226"
@@ -374,7 +374,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.1em"
-            fill={value > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={value > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             HEXADECIMAL · BASE 16
           </text>
@@ -384,7 +384,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="18"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             0x
           </text>
@@ -393,8 +393,8 @@ export function PositionalBaseDemo() {
             y="236"
             width="48"
             height="42"
-            fill={hiVal > 0 ? "#1b4f9c" : "#fcfcfa"}
-            stroke={hiVal > 0 ? "#1b4f9c" : "#161616"}
+            fill={hiVal > 0 ? "#1b4f9c" : "var(--paper)"}
+            stroke={hiVal > 0 ? "#1b4f9c" : "var(--ink)"}
             strokeWidth="1.2"
           />
           <text
@@ -404,7 +404,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="22"
             fontWeight="500"
-            fill={hiVal > 0 ? "#fcfcfa" : "#161616"}
+            fill={hiVal > 0 ? "#ffffff" : "var(--ink)"}
           >
             {hiHex}
           </text>
@@ -413,8 +413,8 @@ export function PositionalBaseDemo() {
             y="236"
             width="48"
             height="42"
-            fill={loVal > 0 ? "#1b4f9c" : "#fcfcfa"}
-            stroke={loVal > 0 ? "#1b4f9c" : "#161616"}
+            fill={loVal > 0 ? "#1b4f9c" : "var(--paper)"}
+            stroke={loVal > 0 ? "#1b4f9c" : "var(--ink)"}
             strokeWidth="1.2"
           />
           <text
@@ -424,7 +424,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="22"
             fontWeight="500"
-            fill={loVal > 0 ? "#fcfcfa" : "#161616"}
+            fill={loVal > 0 ? "#ffffff" : "var(--ink)"}
           >
             {loHex}
           </text>
@@ -434,7 +434,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {hiVal}×16
           </text>
@@ -444,7 +444,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             + {loVal}
           </text>
@@ -455,11 +455,11 @@ export function PositionalBaseDemo() {
             y="206"
             width="204"
             height="96"
-            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={value > 0 ? "#1b4f9c" : "#161616"}
+            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={value > 0 ? "var(--accent)" : "var(--ink)"}
             strokeWidth={value > 0 ? "1.4" : "1.1"}
           />
-          <rect x="284" y="212" width="192" height="84" fill="#fcfcfa" />
+          <rect x="284" y="212" width="192" height="84" fill="var(--paper)" />
           <text
             x="380"
             y="226"
@@ -467,7 +467,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.1em"
-            fill={value > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={value > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             DECIMAL · BASE 10
           </text>
@@ -478,7 +478,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="28"
             fontWeight="500"
-            fill={value > 0 ? "#133870" : "#161616"}
+            fill={value > 0 ? "var(--accent-deep)" : "var(--ink)"}
           >
             {value}
           </text>
@@ -488,7 +488,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {activeCount} {activeCount === 1 ? "bit ativo" : "bits ativos"} ·
             soma dos pesos
@@ -500,11 +500,11 @@ export function PositionalBaseDemo() {
             y="206"
             width="212"
             height="96"
-            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={value > 0 ? "#1b4f9c" : "#161616"}
+            fill={value > 0 ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={value > 0 ? "var(--accent)" : "var(--ink)"}
             strokeWidth={value > 0 ? "1.4" : "1.1"}
           />
-          <rect x="516" y="212" width="200" height="84" fill="#fcfcfa" />
+          <rect x="516" y="212" width="200" height="84" fill="var(--paper)" />
           <text
             x="616"
             y="226"
@@ -512,7 +512,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.1em"
-            fill={value > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={value > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             OCTAL · BASE 8
           </text>
@@ -523,7 +523,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="24"
             fontWeight="500"
-            fill={value > 0 ? "#133870" : "#161616"}
+            fill={value > 0 ? "var(--accent-deep)" : "var(--ink)"}
           >
             0o{octStr}
           </text>
@@ -533,7 +533,7 @@ export function PositionalBaseDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             grupos de 3: {octGroups}
           </text>

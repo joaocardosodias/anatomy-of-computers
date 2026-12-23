@@ -1,13 +1,13 @@
 import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
 
-const PAPER = "#fcfcfa";
-const INK = "#161616";
-const COBALT = "#1b4f9c";
-const COBALT_DARK = "#133870";
-const COBALT_WASH = "#e8effa";
-const MUTED = "#5c5c58";
-const RULE = "#c9c6bc";
+const PAPER = "var(--paper)";
+const INK = "var(--ink)";
+const COBALT = "var(--accent)";
+const COBALT_DARK = "var(--accent-deep)";
+const COBALT_WASH = "var(--accent-wash)";
+const MUTED = "var(--ink-muted)";
+const RULE = "var(--rule)";
 
 const SERIF = "Newsreader, Georgia, serif";
 const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
@@ -367,7 +367,7 @@ export function HexColorAnatomyDiagram({
           fontFamily={MONO}
           fontSize="14"
           fontWeight="600"
-          fill={PAPER}
+          fill="#ffffff"
         >
           #1B4F9C
         </text>
@@ -378,7 +378,7 @@ export function HexColorAnatomyDiagram({
           fontFamily={SERIF}
           fontSize="11"
           fontStyle="italic"
-          fill={COBALT_WASH}
+          fill="#e8effa"
         >
           azul-cobalto
         </text>
@@ -388,7 +388,7 @@ export function HexColorAnatomyDiagram({
           textAnchor="middle"
           fontFamily={MONO}
           fontSize="8.5"
-          fill={COBALT_WASH}
+          fill="#e8effa"
         >
           24 bits · 3 bytes
         </text>
@@ -447,7 +447,7 @@ export function HexColorAnatomyDiagram({
               <line
                 x1="144"
                 y1={cy}
-                x2="160"
+                x2="158"
                 y2={cy}
                 stroke={INK}
                 strokeWidth="1.2"
@@ -456,16 +456,16 @@ export function HexColorAnatomyDiagram({
 
               {/* Crachá do canal */}
               <rect
-                x="162"
+                x="160"
                 y={boxY}
-                width="62"
+                width="70"
                 height={boxH}
                 fill={idx === 2 ? COBALT_WASH : PAPER}
                 stroke={idx === 2 ? COBALT : INK}
                 strokeWidth="1.1"
               />
               <text
-                x="176"
+                x="172"
                 y={cy + 4.5}
                 textAnchor="middle"
                 fontFamily={MONO}
@@ -476,15 +476,15 @@ export function HexColorAnatomyDiagram({
                 {ch.key}
               </text>
               <text
-                x="202"
+                x="204"
                 y={cy + 3.5}
                 textAnchor="middle"
                 fontFamily={SERIF}
-                fontSize="9.5"
+                fontSize="9"
                 fontStyle="italic"
                 fill={MUTED}
               >
-                {ch.name.slice(0, 5)}
+                {ch.name}
               </text>
 
               {/* Dois nibbles de 4 bits */}
@@ -718,9 +718,9 @@ export function OverflowOdometerDiagram({
   const cellH = 34;
   const regW = 8 * cellW; // 336
 
-  const yRowA = 76;
-  const yRowB = 114;
-  const yResult = 166;
+  const yRowA = 90;
+  const yRowB = 128;
+  const yResult = 180;
 
   const cellX = (idx: number) => startX + idx * cellW; // idx 0 = b7 (MSB), idx 7 = b0 (LSB)
   const cellCx = (idx: number) => cellX(idx) + cellW / 2;
@@ -728,20 +728,19 @@ export function OverflowOdometerDiagram({
   return (
     <figure className="diagram-figure">
       <svg
-        viewBox="0 0 600 250"
+        viewBox="0 0 600 264"
         role="img"
         aria-label={caption}
       >
         <RedHatchDefs prefix={idPrefix} />
-        <rect x="0" y="0" width="600" height="250" fill={PAPER} />
+        <rect x="0" y="0" width="600" height="264" fill={PAPER} />
 
-        {/* Rótulo da faixa de vai-um */}
+        {/* Rótulo da faixa de vai-um (à direita, sem sobrepor o arco de estouro) */}
         <text
-          x={startX - 10}
+          x={startX + regW + 12}
           y="46"
-          textAnchor="end"
           fontFamily={MONO}
-          fontSize="9"
+          fontSize="10"
           fontWeight="600"
           fill={COBALT_DARK}
         >
@@ -755,7 +754,7 @@ export function OverflowOdometerDiagram({
             <text
               key={idx}
               x={cellCx(idx)}
-              y={yRowA - 9}
+              y={yRowA - 10}
               textAnchor="middle"
               fontFamily={MONO}
               fontSize="8.8"
@@ -766,34 +765,33 @@ export function OverflowOdometerDiagram({
           );
         })}
 
-        {/* Setas de transporte em cascata da direita para a esquerda */}
+        {/* Arcos de transporte em cascata da direita para a esquerda */}
         {Array.from({ length: 8 }, (_, idx) => {
-          // Para idx = 7 (b0)→6 (b1) ... 1 (b6)→0 (b7), e de 0 (b7) para fora (carry out)
-          const fromX = cellCx(idx) - 6;
-          const toX = idx === 0 ? 75 : cellCx(idx - 1) + 6;
+          const fromX = cellCx(idx) - 5;
+          const toX = idx === 0 ? 75 : cellCx(idx - 1) + 5;
           const midX = (fromX + toX) / 2;
           return (
             <g key={`carry-${idx}`}>
               <path
-                d={`M ${fromX} 54 Q ${midX} 26 ${toX} 51`}
+                d={`M ${fromX} 62 Q ${midX} 24 ${toX} 59`}
                 fill="none"
                 stroke={COBALT}
-                strokeWidth="1.25"
+                strokeWidth="1.3"
               />
               <polygon
-                points={`${toX},${54} ${toX - 2.6},${49.2} ${toX + 2.8},${49.8}`}
+                points={`${toX},62 ${toX - 2.6},57.2 ${toX + 2.8},57.8`}
                 fill={COBALT}
               />
               <rect
                 x={midX - 6}
-                y={22}
+                y="34"
                 width="12"
                 height="13"
                 fill={PAPER}
               />
               <text
                 x={midX}
-                y={32}
+                y="44"
                 textAnchor="middle"
                 fontFamily={MONO}
                 fontSize="9.5"
@@ -805,24 +803,6 @@ export function OverflowOdometerDiagram({
             </g>
           );
         })}
-
-        {/* Moldura vertical do limite de 8 bits */}
-        <line
-          x1={startX}
-          y1="66"
-          x2={startX}
-          y2={yResult + cellH + 8}
-          stroke={COBALT}
-          strokeWidth="1.8"
-        />
-        <line
-          x1={startX + regW}
-          y1="66"
-          x2={startX + regW}
-          y2={yResult + cellH + 8}
-          stroke={INK}
-          strokeWidth="1.2"
-        />
 
         {/* Sinal de + */}
         <text
@@ -913,9 +893,9 @@ export function OverflowOdometerDiagram({
         {/* Traço horizontal da soma */}
         <line
           x1={startX - 4}
-          y1="157"
+          y1="171"
           x2={startX + regW + 4}
-          y2="157"
+          y2="171"
           stroke={INK}
           strokeWidth="1.6"
         />
@@ -923,13 +903,16 @@ export function OverflowOdometerDiagram({
         {/* Seta do 9º bit caindo para a caixa DESCARTADO */}
         <line
           x1="75"
-          y1="54"
+          y1="64"
           x2="75"
-          y2="162"
+          y2={yResult - 5}
           stroke={COBALT}
-          strokeWidth="1.6"
+          strokeWidth="1.5"
           strokeDasharray="4 2"
-          markerEnd={`url(#${idPrefix}-arrow-red)`}
+        />
+        <polygon
+          points={`75,${yResult - 1} 71.8,${yResult - 6} 78.2,${yResult - 6}`}
+          fill={COBALT}
         />
 
         {/* Caixa DESCARTADO (9º bit) */}

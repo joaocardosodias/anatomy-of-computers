@@ -36,10 +36,13 @@ export function PositionalCounterDemo() {
   const [prevCount, setPrevCount] = useState<number>(INITIAL_COUNT);
 
   const stepCount = (delta: number) => {
-    const next = Math.max(MIN_COUNT, Math.min(MAX_COUNT, count + delta));
-    if (next === count) return;
-    setPrevCount(count);
-    setCount(next);
+    setCount((curr) => {
+      const next = Math.max(MIN_COUNT, Math.min(MAX_COUNT, curr + delta));
+      if (next !== curr) {
+        setPrevCount(curr);
+      }
+      return next;
+    });
   };
 
   const resetCount = () => {
@@ -76,22 +79,22 @@ export function PositionalCounterDemo() {
     {
       path: decWirePath,
       dur: 1.05,
-      color: decRollover || count > 0 ? "#1b4f9c" : "#80807a",
+      color: decRollover || count > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
     {
       path: octWirePath,
       dur: 0.75,
-      color: octRollover || count > 0 ? "#1b4f9c" : "#80807a",
+      color: octRollover || count > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
     {
       path: binWirePath,
       dur: 1.05,
-      color: binRollover || count > 0 ? "#1b4f9c" : "#80807a",
+      color: binRollover || count > 0 ? "var(--accent)" : "var(--ink-muted)",
     },
   ];
 
   const decExpansion = `${decDigits[0]}×10 + ${decDigits[1]}×1 = ${count}`;
-  const octExpansion = `${octDigits[0]}×8 + ${octDigits[1]}×1 = ${octDigits.join("")}`;
+  const octExpansion = `${octDigits[0]}×8 + ${octDigits[1]}×1 = ${count.toString(8)}₈`;
   const binExpansion = `${BIN_WEIGHTS.map((w, i) => `${binDigits[i]}×${w}`).join(" + ")} = ${binDigits.join("")}`;
 
   const baseCards: {
@@ -168,7 +171,7 @@ export function PositionalCounterDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             QUANTIDADE
           </text>
@@ -179,7 +182,7 @@ export function PositionalCounterDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill={rolledBases.length > 0 ? "#1b4f9c" : "#5c5c58"}
+            fill={rolledBases.length > 0 ? "var(--accent)" : "var(--ink-muted)"}
           >
             ODÔMETROS POSICIONAIS
           </text>
@@ -188,19 +191,19 @@ export function PositionalCounterDemo() {
           <path
             d={decWirePath}
             fill="none"
-            stroke={decRollover ? "#1b4f9c" : "#80807a"}
+            stroke={decRollover ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={decRollover ? "1.6" : "1.15"}
           />
           <path
             d={octWirePath}
             fill="none"
-            stroke={octRollover ? "#1b4f9c" : "#80807a"}
+            stroke={octRollover ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={octRollover ? "1.6" : "1.15"}
           />
           <path
             d={binWirePath}
             fill="none"
-            stroke={binRollover ? "#1b4f9c" : "#80807a"}
+            stroke={binRollover ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={binRollover ? "1.6" : "1.15"}
           />
 
@@ -209,31 +212,31 @@ export function PositionalCounterDemo() {
             cx="240"
             cy="168"
             r="2.8"
-            fill={count > 0 ? "#1b4f9c" : "#80807a"}
+            fill={count > 0 ? "var(--accent)" : "var(--ink-muted)"}
           />
           <circle
             cx="274"
             cy="168"
             r="2.8"
-            fill={count > 0 ? "#1b4f9c" : "#80807a"}
+            fill={count > 0 ? "var(--accent)" : "var(--ink-muted)"}
           />
           <circle
             cx="306"
             cy="77"
             r="2.8"
-            fill={decRollover ? "#1b4f9c" : "#80807a"}
+            fill={decRollover ? "var(--accent)" : "var(--ink-muted)"}
           />
           <circle
             cx="306"
             cy="168"
             r="2.8"
-            fill={octRollover ? "#1b4f9c" : "#80807a"}
+            fill={octRollover ? "var(--accent)" : "var(--ink-muted)"}
           />
           <circle
             cx="306"
             cy="259"
             r="2.8"
-            fill={binRollover ? "#1b4f9c" : "#80807a"}
+            fill={binRollover ? "var(--accent)" : "var(--ink-muted)"}
           />
 
           {/* Fluxo sequencial animado */}
@@ -245,8 +248,8 @@ export function PositionalCounterDemo() {
             y="38"
             width="212"
             height="260"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <text
@@ -256,7 +259,7 @@ export function PositionalCounterDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.1em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             GRADE DE 31 POSIÇÕES
           </text>
@@ -267,7 +270,7 @@ export function PositionalCounterDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.5"
             fontStyle="italic"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             o total físico não muda
           </text>
@@ -276,7 +279,7 @@ export function PositionalCounterDemo() {
             y1="91"
             x2="224"
             y2="91"
-            stroke="#d8d7cf"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
 
@@ -288,8 +291,8 @@ export function PositionalCounterDemo() {
                 cx={slot.cx}
                 cy={slot.cy}
                 r={active ? 6.2 : 5.4}
-                fill={active ? "#1b4f9c" : "#fcfcfa"}
-                stroke={active ? "#1b4f9c" : "#d0cfc7"}
+                fill={active ? "var(--accent)" : "var(--paper)"}
+                stroke={active ? "var(--accent)" : "var(--rule)"}
                 strokeWidth="1"
               />
             );
@@ -300,7 +303,7 @@ export function PositionalCounterDemo() {
             y1="220"
             x2="224"
             y2="220"
-            stroke="#d8d7cf"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -310,7 +313,7 @@ export function PositionalCounterDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="28"
             fontWeight="500"
-            fill={count > 0 ? "#133870" : "#161616"}
+            fill={count > 0 ? "var(--accent-deep)" : "var(--ink)"}
           >
             {count}
           </text>
@@ -320,7 +323,7 @@ export function PositionalCounterDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.5"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {count === 1 ? "1 objeto" : `${count} objetos`}
           </text>
@@ -343,9 +346,9 @@ export function PositionalCounterDemo() {
                   width="426"
                   height="78"
                   fill={
-                    card.rolled ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"
+                    card.rolled ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"
                   }
-                  stroke={card.rolled ? "#1b4f9c" : "#161616"}
+                  stroke={card.rolled ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={card.rolled ? "1.5" : "1.15"}
                 />
                 <rect
@@ -353,7 +356,7 @@ export function PositionalCounterDemo() {
                   y={card.y + 5}
                   width="416"
                   height="68"
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
 
                 {/* Identificação da base */}
@@ -365,7 +368,7 @@ export function PositionalCounterDemo() {
                   fontSize="9.2"
                   fontWeight="500"
                   letterSpacing="0.09em"
-                  fill={card.rolled ? "#133870" : "#161616"}
+                  fill={card.rolled ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {card.title}
                 </text>
@@ -376,8 +379,8 @@ export function PositionalCounterDemo() {
                   y={card.y + 40}
                   width="40"
                   height="18"
-                  fill="#fcfcfa"
-                  stroke="#80807a"
+                  fill="var(--paper)"
+                  stroke="var(--ink-muted)"
                   strokeWidth="0.9"
                 />
                 <text
@@ -386,32 +389,32 @@ export function PositionalCounterDemo() {
                   textAnchor="middle"
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="8.8"
-                  fill="#5c5c58"
+                  fill="var(--ink-muted)"
                 >
                   {card.range}
                 </text>
 
-                {/* Selo VAI-UM quando uma coluna superior vira */}
+                {/* Selo VAI-UM / EMPRÉSTIMO quando uma coluna superior vira */}
                 {card.rolled && (
                   <g>
                     <rect
                       x="372"
                       y={card.y + 40}
-                      width="56"
+                      width={isIncrement ? "56" : "76"}
                       height="18"
-                      fill="#1b4f9c"
+                      fill="var(--accent)"
                     />
                     <text
-                      x="400"
+                      x={isIncrement ? "400" : "410"}
                       y={card.y + 52.5}
                       textAnchor="middle"
                       fontFamily="IBM Plex Mono, monospace"
                       fontSize="8.2"
                       fontWeight="500"
                       letterSpacing="0.08em"
-                      fill="#fcfcfa"
+                      fill="var(--paper)"
                     >
-                      VAI-UM
+                      {isIncrement ? "VAI-UM" : "EMPRÉSTIMO"}
                     </text>
                   </g>
                 )}
@@ -434,15 +437,15 @@ export function PositionalCounterDemo() {
                         height={cellH}
                         fill={
                           isChangedHigherCol
-                            ? "#1b4f9c"
+                            ? "var(--accent)"
                             : isNonZero
-                              ? "#e8effa"
-                              : "#fcfcfa"
+                              ? "var(--accent-wash)"
+                              : "var(--paper)"
                         }
                         stroke={
                           isChangedHigherCol || isNonZero
-                            ? "#1b4f9c"
-                            : "#161616"
+                            ? "var(--accent)"
+                            : "var(--ink)"
                         }
                         strokeWidth={isChangedHigherCol ? "1.5" : "1.1"}
                       />
@@ -455,10 +458,10 @@ export function PositionalCounterDemo() {
                         fontWeight="500"
                         fill={
                           isChangedHigherCol
-                            ? "#fcfcfa"
+                            ? "var(--paper)"
                             : isNonZero
-                              ? "#133870"
-                              : "#5c5c58"
+                              ? "var(--accent-deep)"
+                              : "var(--ink-muted)"
                         }
                       >
                         {digit}
@@ -469,7 +472,7 @@ export function PositionalCounterDemo() {
                         textAnchor="middle"
                         fontFamily="IBM Plex Mono, monospace"
                         fontSize="8.2"
-                        fill={isChangedHigherCol ? "#1b4f9c" : "#5c5c58"}
+                        fill={isChangedHigherCol ? "var(--accent)" : "var(--ink-muted)"}
                       >
                         {card.weights[i]}
                       </text>
@@ -520,7 +523,7 @@ export function PositionalCounterDemo() {
           {rolledBases.length > 0 && (
             <>
               {" "}
-              <strong>Vai-um:</strong> ao passar de <code>{prevCount}</code>{" "}
+              <strong>{isIncrement ? "Vai-um:" : "Empréstimo:"}</strong> ao passar de <code>{prevCount}</code>{" "}
               para <code>{count}</code> ({isIncrement ? "soma" : "recuo"}), a
               coluna superior mudou na base{" "}
               <strong>{rolledBases.join(", ")}</strong>.

@@ -186,7 +186,7 @@ function LayerExampleGraphic({
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="14.5"
-            fill="#161616"
+            fill="var(--ink)"
           >
             “Somar dois inteiros e guardar
           </text>
@@ -196,7 +196,7 @@ function LayerExampleGraphic({
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="14.5"
-            fill="#161616"
+            fill="var(--ink)"
           >
             o resultado.”
           </text>
@@ -205,7 +205,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 72}
             x2={STAGE_X + STAGE_W - 16}
             y2={STAGE_Y + 72}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -213,7 +213,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 96}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.8"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             entrada
           </text>
@@ -222,7 +222,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 96}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
-            fill="#161616"
+            fill="var(--ink)"
           >
             dois números inteiros (5 e 3)
           </text>
@@ -231,7 +231,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 118}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.8"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             ação
           </text>
@@ -240,7 +240,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 118}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
-            fill="#161616"
+            fill="var(--ink)"
           >
             calcular a soma aritmética
           </text>
@@ -249,7 +249,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 140}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.8"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             saída
           </text>
@@ -258,7 +258,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 140}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
-            fill="#161616"
+            fill="var(--ink)"
           >
             armazenar o resultado (8)
           </text>
@@ -284,8 +284,8 @@ function LayerExampleGraphic({
                     y={ry - 14}
                     width={STAGE_W - 24}
                     height="22"
-                    fill="#e8effa"
-                    stroke="#1b4f9c"
+                    fill="var(--accent-wash)"
+                    stroke="var(--accent)"
                     strokeWidth="0.9"
                   />
                 )}
@@ -294,7 +294,7 @@ function LayerExampleGraphic({
                   y={ry}
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.4"
-                  fill="#5c5c58"
+                  fill="var(--ink-muted)"
                 >
                   {s.num}
                 </text>
@@ -304,7 +304,7 @@ function LayerExampleGraphic({
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="11"
                   fontWeight={s.accent ? "500" : "400"}
-                  fill={s.accent ? "#133870" : "#161616"}
+                  fill={s.accent ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {s.code}
                 </text>
@@ -315,7 +315,7 @@ function LayerExampleGraphic({
                   fontFamily="Newsreader, Georgia, serif"
                   fontStyle="italic"
                   fontSize="10.2"
-                  fill="#5c5c58"
+                  fill="var(--ink-muted)"
                 >
                   {s.note}
                 </text>
@@ -327,7 +327,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 128}
             x2={STAGE_X + STAGE_W - 16}
             y2={STAGE_Y + 128}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -336,7 +336,7 @@ function LayerExampleGraphic({
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="10.8"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             Sequência lógica independente de linguagem e de hardware.
           </text>
@@ -352,9 +352,9 @@ function LayerExampleGraphic({
             y={STAGE_Y + 34}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="11.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
-            <tspan fill="#1b4f9c" fontWeight="500">
+            <tspan fill="var(--accent)" fontWeight="500">
               int
             </tspan>{" "}
             a = 5, b = 3;
@@ -364,9 +364,9 @@ function LayerExampleGraphic({
             y={STAGE_Y + 56}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="11.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
-            <tspan fill="#1b4f9c" fontWeight="500">
+            <tspan fill="var(--accent)" fontWeight="500">
               int
             </tspan>{" "}
             c = a + b;
@@ -376,7 +376,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 76}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.2"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             /* c recebe 8 em tempo de execução */
           </text>
@@ -386,7 +386,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 92}
             x2={STAGE_X + STAGE_W - 16}
             y2={STAGE_Y + 92}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
 
@@ -401,8 +401,8 @@ function LayerExampleGraphic({
                 y={STAGE_Y + 106}
                 width="84"
                 height="36"
-                fill={v.hi ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                stroke={v.hi ? "#1b4f9c" : "#161616"}
+                fill={v.hi ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                stroke={v.hi ? "var(--accent)" : "var(--ink)"}
                 strokeWidth={v.hi ? "1.3" : "1"}
               />
               {v.hi && (
@@ -411,7 +411,7 @@ function LayerExampleGraphic({
                   y={STAGE_Y + 110}
                   width="76"
                   height="28"
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
               )}
               <text
@@ -420,7 +420,7 @@ function LayerExampleGraphic({
                 textAnchor="middle"
                 fontFamily="IBM Plex Mono, monospace"
                 fontSize="8.5"
-                fill={v.hi ? "#1b4f9c" : "#5c5c58"}
+                fill={v.hi ? "var(--accent)" : "var(--ink-muted)"}
               >
                 var {v.name}
               </text>
@@ -431,7 +431,7 @@ function LayerExampleGraphic({
                 fontFamily="IBM Plex Mono, monospace"
                 fontSize="11.5"
                 fontWeight="500"
-                fill={v.hi ? "#133870" : "#161616"}
+                fill={v.hi ? "var(--accent-deep)" : "var(--ink)"}
               >
                 {v.val}
               </text>
@@ -457,7 +457,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="12.5"
             fontWeight="500"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             ADD R0, R0, R1
           </text>
@@ -467,7 +467,7 @@ function LayerExampleGraphic({
             textAnchor="end"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             LC-3 · 16 bits
           </text>
@@ -477,7 +477,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 42}
             x2={STAGE_X + STAGE_W - 14}
             y2={STAGE_Y + 42}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
 
@@ -486,7 +486,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 58}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="7.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             15..12
           </text>
@@ -496,7 +496,7 @@ function LayerExampleGraphic({
             textAnchor="end"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="7.6"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             2..0
           </text>
@@ -508,8 +508,8 @@ function LayerExampleGraphic({
                 y={STAGE_Y + 64}
                 width={f.w}
                 height="34"
-                fill={f.hi ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                stroke={f.hi ? "#1b4f9c" : "#161616"}
+                fill={f.hi ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                stroke={f.hi ? "var(--accent)" : "var(--ink)"}
                 strokeWidth={f.hi ? "1.3" : "1"}
               />
               {f.hi && (
@@ -518,7 +518,7 @@ function LayerExampleGraphic({
                   y={STAGE_Y + 68}
                   width={f.w - 6}
                   height="26"
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
               )}
               <text
@@ -528,7 +528,7 @@ function LayerExampleGraphic({
                 fontFamily="IBM Plex Mono, monospace"
                 fontSize="10.2"
                 fontWeight="500"
-                fill={f.hi ? "#133870" : "#161616"}
+                fill={f.hi ? "var(--accent-deep)" : "var(--ink)"}
               >
                 {f.bits}
               </text>
@@ -538,7 +538,7 @@ function LayerExampleGraphic({
                 textAnchor="middle"
                 fontFamily="IBM Plex Mono, monospace"
                 fontSize="7.8"
-                fill={f.hi ? "#1b4f9c" : "#5c5c58"}
+                fill={f.hi ? "var(--accent)" : "var(--ink-muted)"}
               >
                 {f.label}
               </text>
@@ -550,7 +550,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 126}
             x2={STAGE_X + STAGE_W - 14}
             y2={STAGE_Y + 126}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -558,10 +558,10 @@ function LayerExampleGraphic({
             y={STAGE_Y + 145}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.4"
-            fill="#161616"
+            fill="var(--ink)"
           >
             0001 000 000 0 00 001{" "}
-            <tspan fill="#1b4f9c" fontWeight="500">
+            <tspan fill="var(--accent)" fontWeight="500">
               (0x1001)
             </tspan>
           </text>
@@ -580,7 +580,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             fontWeight="500"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             ALU=ADD
           </text>
@@ -589,7 +589,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 24}
             x2={STAGE_X + 176}
             y2={STAGE_Y + 38}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.2"
             strokeDasharray="3 2"
           />
@@ -601,7 +601,7 @@ function LayerExampleGraphic({
             width="74"
             height="28"
             fill={`url(#${idPrefix}-red-hatch)`}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.3"
           />
           <rect
@@ -609,7 +609,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 38}
             width="66"
             height="20"
-            fill="#fcfcfa"
+            fill="var(--paper)"
           />
           <text
             x={STAGE_X + 57}
@@ -618,7 +618,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
             fontWeight="500"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             R0 = 5
           </text>
@@ -628,8 +628,8 @@ function LayerExampleGraphic({
             y={STAGE_Y + 80}
             width="74"
             height="28"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.1"
           />
           <text
@@ -639,7 +639,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
             fontWeight="500"
-            fill="#161616"
+            fill="var(--ink)"
           >
             R1 = 3
           </text>
@@ -650,7 +650,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 48}
             x2={STAGE_X + 136}
             y2={STAGE_Y + 48}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <MidArrow x={STAGE_X + 115} y={STAGE_Y + 48} dir="right" />
@@ -659,7 +659,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 94}
             x2={STAGE_X + 136}
             y2={STAGE_Y + 94}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <MidArrow x={STAGE_X + 115} y={STAGE_Y + 94} dir="right" />
@@ -668,7 +668,7 @@ function LayerExampleGraphic({
           <polygon
             points={`${STAGE_X + 136},${STAGE_Y + 28} ${STAGE_X + 216},${STAGE_Y + 48} ${STAGE_X + 216},${STAGE_Y + 94} ${STAGE_X + 136},${STAGE_Y + 114} ${STAGE_X + 136},${STAGE_Y + 81} ${STAGE_X + 150},${STAGE_Y + 71} ${STAGE_X + 136},${STAGE_Y + 61}`}
             fill={`url(#${idPrefix}-red-hatch)`}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.4"
           />
           <rect
@@ -676,7 +676,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 55}
             width="48"
             height="32"
-            fill="#fcfcfa"
+            fill="var(--paper)"
           />
           <text
             x={STAGE_X + 180}
@@ -685,7 +685,7 @@ function LayerExampleGraphic({
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
             fontWeight="600"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             ULA
           </text>
@@ -695,7 +695,7 @@ function LayerExampleGraphic({
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.2"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             5+3=8
           </text>
@@ -706,22 +706,22 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 71}
             x2={STAGE_X + 258}
             y2={STAGE_Y + 71}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.4"
           />
           <MidArrow
             x={STAGE_X + 237}
             y={STAGE_Y + 71}
             dir="right"
-            color="#1b4f9c"
+            color="var(--accent)"
           />
           <rect
             x={STAGE_X + 258}
             y={STAGE_Y + 57}
             width="68"
             height="28"
-            fill="#e8effa"
-            stroke="#1b4f9c"
+            fill="var(--accent-wash)"
+            stroke="var(--accent)"
             strokeWidth="1.2"
           />
           <text
@@ -731,7 +731,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
             fontWeight="500"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             res = 8
           </text>
@@ -740,7 +740,7 @@ function LayerExampleGraphic({
           <path
             d={`M ${STAGE_X + 292} ${STAGE_Y + 85} L ${STAGE_X + 292} ${STAGE_Y + 124} L ${STAGE_X + 12} ${STAGE_Y + 124} L ${STAGE_X + 12} ${STAGE_Y + 48} L ${STAGE_X + 20} ${STAGE_Y + 48}`}
             fill="none"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.2"
             strokeDasharray="4 2"
           />
@@ -748,7 +748,7 @@ function LayerExampleGraphic({
             x={STAGE_X + 152}
             y={STAGE_Y + 124}
             dir="left"
-            color="#1b4f9c"
+            color="var(--accent)"
           />
 
           <text
@@ -757,7 +757,7 @@ function LayerExampleGraphic({
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             barramento grava 8 de volta em R0
           </text>
@@ -782,7 +782,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 20}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             somadores completos (ripple-carry)
           </text>
@@ -792,7 +792,7 @@ function LayerExampleGraphic({
             textAnchor="end"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             XOR / AND / OR
           </text>
@@ -808,7 +808,7 @@ function LayerExampleGraphic({
                   textAnchor="middle"
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.2"
-                  fill="#161616"
+                  fill="var(--ink)"
                 >
                   {c.a} + {c.b}
                 </text>
@@ -817,8 +817,8 @@ function LayerExampleGraphic({
                   y={boxY}
                   width={boxW}
                   height={boxH}
-                  fill={c.s === "1" ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                  stroke={hasCarryIn && c.cout === "1" ? "#1b4f9c" : "#161616"}
+                  fill={c.s === "1" ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                  stroke={hasCarryIn && c.cout === "1" ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={c.cout === "1" ? "1.3" : "1"}
                 />
                 {c.s === "1" && (
@@ -827,7 +827,7 @@ function LayerExampleGraphic({
                     y={boxY + 4}
                     width={boxW - 8}
                     height={boxH - 8}
-                    fill="#fcfcfa"
+                    fill="var(--paper)"
                   />
                 )}
                 <text
@@ -837,7 +837,7 @@ function LayerExampleGraphic({
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.5"
                   fontWeight="500"
-                  fill="#161616"
+                  fill="var(--ink)"
                 >
                   FA{3 - i}
                 </text>
@@ -847,7 +847,7 @@ function LayerExampleGraphic({
                   textAnchor="middle"
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="7"
-                  fill="#5c5c58"
+                  fill="var(--ink-muted)"
                 >
                   XOR·AND
                 </text>
@@ -860,14 +860,14 @@ function LayerExampleGraphic({
                       y1={boxY + boxH / 2}
                       x2={cols[i - 1].x + boxW}
                       y2={boxY + boxH / 2}
-                      stroke={c.cout === "1" ? "#1b4f9c" : "#888882"}
+                      stroke={c.cout === "1" ? "var(--accent)" : "var(--ink-muted)"}
                       strokeWidth={c.cout === "1" ? "1.4" : "1"}
                     />
                     <MidArrow
                       x={(c.x + cols[i - 1].x + boxW) / 2}
                       y={boxY + boxH / 2}
                       dir="left"
-                      color={c.cout === "1" ? "#1b4f9c" : "#888882"}
+                      color={c.cout === "1" ? "var(--accent)" : "var(--ink-muted)"}
                     />
                     <text
                       x={(c.x + cols[i - 1].x + boxW) / 2}
@@ -875,7 +875,7 @@ function LayerExampleGraphic({
                       textAnchor="middle"
                       fontFamily="IBM Plex Mono, monospace"
                       fontSize="7.8"
-                      fill={c.cout === "1" ? "#1b4f9c" : "#5c5c58"}
+                      fill={c.cout === "1" ? "var(--accent)" : "var(--ink-muted)"}
                     >
                       c={c.cout}
                     </text>
@@ -888,7 +888,7 @@ function LayerExampleGraphic({
                   y1={boxY + boxH}
                   x2={cx}
                   y2={STAGE_Y + 104}
-                  stroke="#161616"
+                  stroke="var(--ink)"
                   strokeWidth="1.1"
                 />
                 <text
@@ -898,7 +898,7 @@ function LayerExampleGraphic({
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="11.5"
                   fontWeight="500"
-                  fill={c.s === "1" ? "#133870" : "#161616"}
+                  fill={c.s === "1" ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {c.s}
                 </text>
@@ -911,7 +911,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 128}
             x2={STAGE_X + STAGE_W - 16}
             y2={STAGE_Y + 128}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -920,10 +920,10 @@ function LayerExampleGraphic({
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.6"
-            fill="#161616"
+            fill="var(--ink)"
           >
             0101 (5) + 0011 (3) ={" "}
-            <tspan fill="#1b4f9c" fontWeight="500">
+            <tspan fill="var(--accent)" fontWeight="500">
               1000 (8)
             </tspan>
           </text>
@@ -941,7 +941,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 24}
             x2={STAGE_X + 108}
             y2={STAGE_Y + 24}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.6"
           />
           <text
@@ -951,7 +951,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
             fontWeight="500"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             Vdd (1)
           </text>
@@ -962,7 +962,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 24}
             x2={STAGE_X + 78}
             y2={STAGE_Y + 38}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <rect
@@ -970,8 +970,8 @@ function LayerExampleGraphic({
             y={STAGE_Y + 38}
             width="28"
             height="22"
-            fill="#e8effa"
-            stroke="#1b4f9c"
+            fill="var(--accent-wash)"
+            stroke="var(--accent)"
             strokeWidth="1.1"
           />
           <text
@@ -979,7 +979,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 52}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.2"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             pMOS
           </text>
@@ -987,8 +987,8 @@ function LayerExampleGraphic({
             cx={STAGE_X + 60}
             cy={STAGE_Y + 49}
             r="3"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.1"
           />
 
@@ -998,16 +998,16 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 60}
             x2={STAGE_X + 78}
             y2={STAGE_Y + 88}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
-          <circle cx={STAGE_X + 78} cy={STAGE_Y + 74} r="2.8" fill="#161616" />
+          <circle cx={STAGE_X + 78} cy={STAGE_Y + 74} r="2.8" fill="var(--ink)" />
           <line
             x1={STAGE_X + 78}
             y1={STAGE_Y + 74}
             x2={STAGE_X + 132}
             y2={STAGE_Y + 74}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <text
@@ -1016,7 +1016,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             fontWeight="500"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Vout
           </text>
@@ -1027,8 +1027,8 @@ function LayerExampleGraphic({
             y={STAGE_Y + 88}
             width="28"
             height="22"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.1"
           />
           <text
@@ -1036,7 +1036,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 102}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
             nMOS
           </text>
@@ -1045,7 +1045,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 110}
             x2={STAGE_X + 78}
             y2={STAGE_Y + 124}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
 
@@ -1055,7 +1055,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 124}
             x2={STAGE_X + 102}
             y2={STAGE_Y + 124}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.6"
           />
           <text
@@ -1064,7 +1064,7 @@ function LayerExampleGraphic({
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.4"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             0 V (GND)
           </text>
@@ -1075,13 +1075,13 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 74}
             x2={STAGE_X + 48}
             y2={STAGE_Y + 74}
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <polyline
             points={`${STAGE_X + 57},${STAGE_Y + 49} ${STAGE_X + 48},${STAGE_Y + 49} ${STAGE_X + 48},${STAGE_Y + 99} ${STAGE_X + 64},${STAGE_Y + 99}`}
             fill="none"
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <text
@@ -1089,7 +1089,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 77}
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.6"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Vin
           </text>
@@ -1100,7 +1100,7 @@ function LayerExampleGraphic({
             y1={STAGE_Y + 16}
             x2={STAGE_X + 174}
             y2={STAGE_Y + 142}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
 
@@ -1111,7 +1111,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.4"
             letterSpacing="0.06em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             TENSÃO NO SILÍCIO
           </text>
@@ -1121,8 +1121,8 @@ function LayerExampleGraphic({
             y={STAGE_Y + 38}
             width="152"
             height="42"
-            fill="#e8effa"
-            stroke="#1b4f9c"
+            fill="var(--accent-wash)"
+            stroke="var(--accent)"
             strokeWidth="1"
           />
           <text
@@ -1131,7 +1131,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.2"
             fontWeight="500"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             Vdd → 1 (Vin = 0 V)
           </text>
@@ -1140,7 +1140,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 70}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="9.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
             pMOS conduz · nMOS corta
           </text>
@@ -1150,8 +1150,8 @@ function LayerExampleGraphic({
             y={STAGE_Y + 88}
             width="152"
             height="42"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1"
           />
           <text
@@ -1160,7 +1160,7 @@ function LayerExampleGraphic({
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.2"
             fontWeight="500"
-            fill="#161616"
+            fill="var(--ink)"
           >
             0 V → 0 (Vin = Vdd)
           </text>
@@ -1169,7 +1169,7 @@ function LayerExampleGraphic({
             y={STAGE_Y + 120}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="9.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
             pMOS corta · nMOS conduz
           </text>
@@ -1180,7 +1180,7 @@ function LayerExampleGraphic({
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="10"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             Chaveamento define 0 e 1 acima.
           </text>
@@ -1251,13 +1251,13 @@ export function AbstractionLayersDemo() {
     flowSegments.push({
       path: `M ${BOX_CX} ${y0} L ${BOX_CX} ${y1}`,
       dur: 0.45,
-      color: "#1b4f9c",
+      color: "var(--accent)",
     });
   }
   flowSegments.push({
     path: `M ${BOX_RIGHT} ${BOX_CY[layerIdx]} L ${PANEL_X} ${BOX_CY[layerIdx]}`,
     dur: 0.9,
-    color: "#1b4f9c",
+    color: "var(--accent)",
   });
 
   const isBoundary = layer.domain === "FRONTEIRA ISA";
@@ -1267,7 +1267,7 @@ export function AbstractionLayersDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 1.2 · PILHA DE ABSTRAÇÃO
+            FIGURA 8.7 · PILHA DE ABSTRAÇÃO
           </div>
           <h3 className="interactive-lab-title">
             As 7 camadas de transformação (Patt &amp; Patel)
@@ -1275,7 +1275,7 @@ export function AbstractionLayersDemo() {
         </div>
         <span className="interactive-lab-hint">
           Camada {layerIdx + 1} de {LAYERS.length} ·{" "}
-          <strong style={{ color: "#1b4f9c" }}>{layer.domain}</strong>
+          <strong style={{ color: "var(--accent)" }}>{layer.domain}</strong>
         </span>
       </div>
 
@@ -1293,11 +1293,11 @@ export function AbstractionLayersDemo() {
             y1="165"
             x2="310"
             y2="165"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1"
             strokeDasharray="4 3"
           />
-          <rect x="218" y="158" width="80" height="14" fill="#fcfcfa" />
+          <rect x="218" y="158" width="80" height="14" fill="var(--paper)" />
           <text
             x="294"
             y="168"
@@ -1306,7 +1306,7 @@ export function AbstractionLayersDemo() {
             fontSize="7.8"
             fontWeight="500"
             letterSpacing="0.08em"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             SOFTWARE ↑
           </text>
@@ -1316,11 +1316,11 @@ export function AbstractionLayersDemo() {
             y1="223"
             x2="310"
             y2="223"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1"
             strokeDasharray="4 3"
           />
-          <rect x="218" y="216" width="80" height="14" fill="#fcfcfa" />
+          <rect x="218" y="216" width="80" height="14" fill="var(--paper)" />
           <text
             x="294"
             y="226"
@@ -1329,7 +1329,7 @@ export function AbstractionLayersDemo() {
             fontSize="7.8"
             fontWeight="500"
             letterSpacing="0.08em"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             HARDWARE ↓
           </text>
@@ -1346,7 +1346,7 @@ export function AbstractionLayersDemo() {
                   y1={y0}
                   x2={BOX_CX}
                   y2={y1}
-                  stroke={activeWire ? "#1b4f9c" : "#161616"}
+                  stroke={activeWire ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={activeWire ? "1.6" : "1.1"}
                 />
                 {!activeWire && (
@@ -1354,7 +1354,7 @@ export function AbstractionLayersDemo() {
                     x={BOX_CX}
                     y={(y0 + y1) / 2}
                     dir="down"
-                    color="#5c5c58"
+                    color="var(--ink-muted)"
                   />
                 )}
               </g>
@@ -1367,7 +1367,7 @@ export function AbstractionLayersDemo() {
             y1={BOX_CY[layerIdx]}
             x2={PANEL_X}
             y2={BOX_CY[layerIdx]}
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.6"
           />
 
@@ -1398,13 +1398,13 @@ export function AbstractionLayersDemo() {
                   y={y}
                   width={BOX_W}
                   height={BOX_H}
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
                   stroke={
                     active || isIsa
-                      ? "#1b4f9c"
+                      ? "var(--accent)"
                       : visited
-                        ? "#133870"
-                        : "#161616"
+                        ? "var(--accent-deep)"
+                        : "var(--ink)"
                   }
                   strokeWidth={active ? "1.5" : isIsa ? "1.25" : "1.1"}
                   strokeDasharray={isIsa && !active ? "4 2" : undefined}
@@ -1415,7 +1415,7 @@ export function AbstractionLayersDemo() {
                     y={y + 4}
                     width={BOX_W - 8}
                     height={BOX_H - 8}
-                    fill="#fcfcfa"
+                    fill="var(--paper)"
                   />
                 )}
                 <text
@@ -1424,7 +1424,7 @@ export function AbstractionLayersDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.4"
                   fontWeight={active || visited ? "500" : "400"}
-                  fill={active || isIsa ? "#1b4f9c" : "#5c5c58"}
+                  fill={active || isIsa ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {item.shortTag}
                 </text>
@@ -1434,7 +1434,7 @@ export function AbstractionLayersDemo() {
                   fontFamily="Newsreader, Georgia, serif"
                   fontSize="13.2"
                   fontWeight={active ? "600" : "500"}
-                  fill={active ? "#133870" : "#161616"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {item.name}
                 </text>
@@ -1445,7 +1445,7 @@ export function AbstractionLayersDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="7.4"
                   letterSpacing="0.06em"
-                  fill={active || isIsa ? "#1b4f9c" : "#5c5c58"}
+                  fill={active || isIsa ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {isIsa ? "CONTRATO" : active ? "ATIVA" : ""}
                 </text>
@@ -1459,8 +1459,8 @@ export function AbstractionLayersDemo() {
             y={PANEL_Y}
             width={PANEL_W}
             height={PANEL_H}
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.25"
           />
           <rect
@@ -1468,7 +1468,7 @@ export function AbstractionLayersDemo() {
             y={PANEL_Y}
             width={PANEL_W}
             height="3"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           />
 
           {/* Cabeçalho do inspetor */}
@@ -1478,7 +1478,7 @@ export function AbstractionLayersDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             CAMADA {layerIdx + 1} DE {LAYERS.length}
           </text>
@@ -1488,8 +1488,8 @@ export function AbstractionLayersDemo() {
             y={PANEL_Y + 13}
             width="102"
             height="18"
-            fill={isBoundary ? "#e8effa" : "#fcfcfa"}
-            stroke={isBoundary ? "#1b4f9c" : "#5c5c58"}
+            fill={isBoundary ? "var(--accent-wash)" : "var(--paper)"}
+            stroke={isBoundary ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth="1"
           />
           <text
@@ -1500,7 +1500,7 @@ export function AbstractionLayersDemo() {
             fontSize="7.8"
             fontWeight="500"
             letterSpacing="0.08em"
-            fill={isBoundary ? "#133870" : "#161616"}
+            fill={isBoundary ? "var(--accent-deep)" : "var(--ink)"}
           >
             {layer.domain}
           </text>
@@ -1511,7 +1511,7 @@ export function AbstractionLayersDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="18.5"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             {layer.name}
           </text>
@@ -1521,7 +1521,7 @@ export function AbstractionLayersDemo() {
             y1={PANEL_Y + 64}
             x2={PANEL_X + PANEL_W - 20}
             y2={PANEL_Y + 64}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
 
@@ -1532,7 +1532,7 @@ export function AbstractionLayersDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.3"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             EXEMPLO CONCRETO · 5 + 3 = 8
           </text>
@@ -1542,8 +1542,8 @@ export function AbstractionLayersDemo() {
             y={STAGE_Y}
             width={STAGE_W}
             height={STAGE_H}
-            fill="#f5f4ef"
-            stroke="#1f1f1f"
+            fill="var(--paper-subtle)"
+            stroke="var(--rule-strong)"
             strokeWidth="1"
           />
           <LayerExampleGraphic layerIdx={layerIdx} idPrefix={idPrefix} />
@@ -1554,7 +1554,7 @@ export function AbstractionLayersDemo() {
             y1={PANEL_Y + 266}
             x2={PANEL_X + PANEL_W - 20}
             y2={PANEL_Y + 266}
-            stroke="#cfcfcb"
+            stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
@@ -1563,7 +1563,7 @@ export function AbstractionLayersDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.1"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {layerIdx < LAYERS.length - 1
               ? "TRADUÇÃO PARA A CAMADA INFERIOR"
@@ -1575,7 +1575,7 @@ export function AbstractionLayersDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10"
             fontWeight="500"
-            fill="#1b4f9c"
+            fill="var(--accent)"
           >
             {layer.translatorTitle}
           </text>
@@ -1584,7 +1584,7 @@ export function AbstractionLayersDemo() {
             y={PANEL_Y + 318}
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.2"
-            fill="#161616"
+            fill="var(--ink)"
           >
             {layer.translatorLines[0]}
           </text>
@@ -1594,7 +1594,7 @@ export function AbstractionLayersDemo() {
               y={PANEL_Y + 333}
               fontFamily="Newsreader, Georgia, serif"
               fontSize="11.2"
-              fill="#161616"
+              fill="var(--ink)"
             >
               {layer.translatorLines[1]}
             </text>

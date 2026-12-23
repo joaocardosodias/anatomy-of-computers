@@ -1,13 +1,13 @@
 import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
 
-const PAPER = "#fcfcfa";
-const INK = "#161616";
-const COBALT = "#1b4f9c";
-const COBALT_DARK = "#133870";
-const COBALT_WASH = "#e8effa";
-const MUTED = "#5c5c58";
-const RULE = "#c9c6bc";
+const PAPER = "var(--paper)";
+const INK = "var(--ink)";
+const COBALT = "var(--accent)";
+const COBALT_DARK = "var(--accent-deep)";
+const COBALT_WASH = "var(--accent-wash)";
+const MUTED = "var(--ink-muted)";
+const RULE = "var(--rule)";
 
 const SERIF = "Newsreader, Georgia, serif";
 const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
@@ -196,9 +196,9 @@ export function TelegraphCircuitDiagram({
           −
         </text>
         <text
-          x="66"
+          x="76"
           y="142"
-          textAnchor="middle"
+          textAnchor="start"
           fontFamily={SERIF}
           fontSize="11.5"
           fill={INK}
@@ -286,9 +286,9 @@ export function TelegraphCircuitDiagram({
           strokeWidth="1.4"
         />
         <text
-          x="412"
+          x="422"
           y="156"
-          textAnchor="middle"
+          textAnchor="start"
           fontFamily={SERIF}
           fontSize="11"
           fill={INK}
@@ -666,7 +666,7 @@ export function MorsePartitionsDiagram({
  * 1.5 — Comparação de margem de ruído em um barramento de 0 a 5 V.
  */
 export function NoiseMarginDiagram({
-  caption = "Em 0–5 V, um ruído de +0,3 V permanece dentro da faixa lógica 0 no esquema binário, mas empurra o dígito 3 para dentro do 4 no esquema decimal de dez níveis.",
+  caption = "Em 0–5 V, um ruído de +0,6 V permanece dentro da faixa lógica 0 no esquema binário, mas empurra o dígito 3 para dentro do 4 no esquema decimal de dez níveis.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("noise");
 
@@ -826,57 +826,57 @@ export function NoiseMarginDiagram({
           0
         </text>
 
-        {/* Pico de ruído +0,3 V dentro da faixa 0 (0,2 V → 0,5 V) */}
+        {/* Pico de ruído +0,6 V dentro da faixa 0 (0,1 V → 0,7 V) */}
         <line
           x1={binX + 54}
-          y1={vy(0.2)}
+          y1={vy(0.1)}
           x2={binX + binW + 14}
-          y2={vy(0.2)}
+          y2={vy(0.1)}
           stroke={COBALT}
           strokeWidth="0.8"
           strokeDasharray="2.5 2"
         />
         <line
           x1={binX + 54}
-          y1={vy(0.5)}
+          y1={vy(0.7)}
           x2={binX + binW + 14}
-          y2={vy(0.5)}
+          y2={vy(0.7)}
           stroke={COBALT}
           strokeWidth="0.8"
           strokeDasharray="2.5 2"
         />
-        <circle cx={binX + binW + 12} cy={vy(0.2)} r="2.1" fill={INK} />
+        <circle cx={binX + binW + 12} cy={vy(0.1)} r="2.2" fill={INK} />
         <line
           x1={binX + binW + 12}
-          y1={vy(0.2)}
+          y1={vy(0.1)}
           x2={binX + binW + 12}
-          y2={vy(0.5) + 4}
+          y2={vy(0.7) + 4.5}
           stroke={COBALT}
-          strokeWidth="1.4"
+          strokeWidth="1.5"
         />
         <polygon
-          points={`${binX + binW + 12},${vy(0.5) - 0.5} ${binX + binW + 8.8},${vy(0.5) + 4.8} ${binX + binW + 15.2},${vy(0.5) + 4.8}`}
+          points={`${binX + binW + 12},${vy(0.7) - 0.5} ${binX + binW + 8.6},${vy(0.7) + 5.2} ${binX + binW + 15.4},${vy(0.7) + 5.2}`}
           fill={COBALT}
         />
         <text
-          x={binX + binW + 24}
-          y={vy(0.52)}
+          x={binX + binW + 20}
+          y={vy(0.56)}
           fontFamily={MONO}
           fontSize="9"
           fontWeight="600"
           fill={COBALT_DARK}
         >
-          pico +0,3 V
+          pico +0,6 V
         </text>
         <text
-          x={binX + binW + 24}
-          y={vy(0.22)}
+          x={binX + binW + 20}
+          y={vy(0.24)}
           fontFamily={SERIF}
-          fontSize="11"
+          fontSize="10"
           fontStyle="italic"
           fill={INK}
         >
-          0,2 → 0,5 V (ainda é 0)
+          0,1 → 0,7 V (ainda é 0)
         </text>
 
         {/* Marcações de tensão do lado esquerdo */}
@@ -929,7 +929,7 @@ export function NoiseMarginDiagram({
                       ? COBALT_WASH
                       : d % 2 === 0
                         ? PAPER
-                        : "#f4f3ef"
+                        : "var(--paper-subtle)"
                 }
                 stroke={isFour || isThree ? COBALT : INK}
                 strokeWidth={isFour || isThree ? "1.3" : "0.9"}
@@ -949,12 +949,12 @@ export function NoiseMarginDiagram({
           );
         })}
 
-        {/* Pico de ruído +0,3 V cruzando a fronteira 3 → 4 (1,75 V → 2,05 V) */}
+        {/* Pico de ruído +0,6 V cruzando a fronteira 3 → 4 (1,7 V → 2,3 V) */}
         <line
           x1={decX + 54}
-          y1={vy(1.75)}
+          y1={vy(1.7)}
           x2={decX + decW + 14}
-          y2={vy(1.75)}
+          y2={vy(1.7)}
           stroke={COBALT}
           strokeWidth="0.8"
           strokeDasharray="2.5 2"
@@ -970,51 +970,51 @@ export function NoiseMarginDiagram({
         />
         <line
           x1={decX + 54}
-          y1={vy(2.05)}
+          y1={vy(2.3)}
           x2={decX + decW + 14}
-          y2={vy(2.05)}
+          y2={vy(2.3)}
           stroke={COBALT}
           strokeWidth="0.8"
           strokeDasharray="2.5 2"
         />
-        <circle cx={decX + decW + 12} cy={vy(1.75)} r="2.1" fill={INK} />
+        <circle cx={decX + decW + 12} cy={vy(1.7)} r="2.2" fill={INK} />
         <line
           x1={decX + decW + 12}
-          y1={vy(1.75)}
+          y1={vy(1.7)}
           x2={decX + decW + 12}
-          y2={vy(2.05) + 4}
+          y2={vy(2.3) + 4.5}
           stroke={COBALT}
-          strokeWidth="1.4"
+          strokeWidth="1.5"
         />
         <polygon
-          points={`${decX + decW + 12},${vy(2.05) - 0.5} ${decX + decW + 8.8},${vy(2.05) + 4.8} ${decX + decW + 15.2},${vy(2.05) + 4.8}`}
+          points={`${decX + decW + 12},${vy(2.3) - 0.5} ${decX + decW + 8.6},${vy(2.3) + 5.2} ${decX + decW + 15.4},${vy(2.3) + 5.2}`}
           fill={COBALT}
         />
 
         {/* Anotação do erro à direita */}
         <text
           x={decX + decW + 24}
-          y={vy(2.26)}
+          y={vy(2.32)}
           fontFamily={MONO}
           fontSize="9"
           fontWeight="600"
           fill={COBALT_DARK}
         >
-          pico +0,3 V
+          pico +0,6 V
         </text>
         <text
           x={decX + decW + 24}
-          y={vy(1.94)}
+          y={vy(2.0)}
           fontFamily={SERIF}
           fontSize="11"
           fontStyle="italic"
           fill={INK}
         >
-          1,75 → 2,05 V
+          1,7 → 2,3 V
         </text>
         <text
           x={decX + decW + 24}
-          y={vy(1.62)}
+          y={vy(1.68)}
           fontFamily={MONO}
           fontSize="9"
           fontWeight="600"
@@ -1075,7 +1075,7 @@ export function NoiseMarginDiagram({
   );
 }
 
-// Matriz exata da seção 1.6 (bloco recebido com inversão em L2, C3: 0 → 1)
+// Matriz exata da seção 2.6 (bloco recebido com inversão em L2, C3: 0 → 1)
 const PARITY_DATA = [
   [1, 0, 1, 1], // L1: P_linha = 1 (4 uns: ok)
   [0, 1, 1, 0], // L2: P_linha = 1 (3 uns: ERRO! bit C3 era 0)
@@ -1087,7 +1087,7 @@ const COL_PARITY = [0, 0, 0, 0];
 const CORNER_PARITY = 0;
 
 /**
- * 1.6 — Grade 4×4 com paridade par bidimensional (5×5) localizando o erro em L2 × C3.
+ * 2.6 — Grade 4×4 com paridade par bidimensional (5×5) localizando o erro em L2 × C3.
  */
 export function ParityGrid2DDiagram({
   caption = "Paridade par bidimensional sobre o bloco recebido: somente a linha L2 e a coluna C3 ficam ímpares, apontando a célula (L2, C3) para correção de 1 para 0.",
@@ -1109,12 +1109,12 @@ export function ParityGrid2DDiagram({
   return (
     <figure className="diagram-figure">
       <svg
-        viewBox="0 0 560 308"
+        viewBox="0 0 560 328"
         role="img"
         aria-label={caption}
       >
         <RedHatchDefs prefix={idPrefix} />
-        <rect x="0" y="0" width="560" height="308" fill={PAPER} />
+        <rect x="0" y="0" width="560" height="328" fill={PAPER} />
 
         {/* Rótulos de coluna */}
         {["C1", "C2", "C3", "C4"].map((label, c) => (
@@ -1268,7 +1268,7 @@ export function ParityGrid2DDiagram({
                 y={y}
                 width={cellW}
                 height={cellH}
-                fill={isErr ? COBALT_WASH : "#f4f3ef"}
+                fill={isErr ? COBALT_WASH : "var(--paper-subtle)"}
                 stroke={isErr ? COBALT : INK}
                 strokeWidth={isErr ? "1.4" : "1"}
               />
@@ -1299,7 +1299,7 @@ export function ParityGrid2DDiagram({
                 y={y}
                 width={cellW}
                 height={cellH}
-                fill={isErr ? COBALT_WASH : "#f4f3ef"}
+                fill={isErr ? COBALT_WASH : "var(--paper-subtle)"}
                 stroke={isErr ? COBALT : INK}
                 strokeWidth={isErr ? "1.4" : "1"}
               />
@@ -1324,7 +1324,7 @@ export function ParityGrid2DDiagram({
           y={rowY(4)}
           width={cellW}
           height={cellH}
-          fill="#f4f3ef"
+          fill="var(--paper-subtle)"
           stroke={INK}
           strokeWidth="1"
         />
@@ -1389,7 +1389,7 @@ export function ParityGrid2DDiagram({
         {/* Faixa final de diagnóstico */}
         <rect
           x="32"
-          y="272"
+          y="290"
           width="496"
           height="26"
           fill={COBALT_WASH}
@@ -1398,7 +1398,7 @@ export function ParityGrid2DDiagram({
         />
         <text
           x="280"
-          y="289"
+          y="307"
           textAnchor="middle"
           fontFamily={MONO}
           fontSize="10"

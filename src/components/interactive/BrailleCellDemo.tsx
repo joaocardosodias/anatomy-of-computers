@@ -100,8 +100,8 @@ export function BrailleCellDemo() {
   };
 
   const flowSegments: FlowSegment[] = [
-    { path: "M 220 162 L 270 162", dur: 0.9, color: "#1b4f9c" },
-    { path: "M 470 162 L 520 162", dur: 0.9, color: "#1b4f9c" },
+    { path: "M 220 162 L 270 162", dur: 0.9, color: "var(--accent)" },
+    { path: "M 470 162 L 520 162", dur: 0.9, color: "var(--accent)" },
   ];
 
   const outputSubtitle = isNumberPrefix
@@ -124,7 +124,7 @@ export function BrailleCellDemo() {
             FIGURA 1.2 · CÉLULA DE 6 BITS
           </div>
           <h3 className="interactive-lab-title">
-            Grade Braille (2 × 3 pontos) e código de escape
+            Grade Braille (3×2 pontos) e código de escape
           </h3>
         </div>
         <span className="interactive-lab-hint">
@@ -148,7 +148,7 @@ export function BrailleCellDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             CÉLULA TÁTIL (6 PONTOS)
           </text>
@@ -159,7 +159,7 @@ export function BrailleCellDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill={numberMode || isNumberPrefix ? "#1b4f9c" : "#5c5c58"}
+            fill={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink-muted)"}
           >
             CONTEXTO / ESCAPE
           </text>
@@ -170,7 +170,7 @@ export function BrailleCellDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             INTERPRETAÇÃO
           </text>
@@ -181,7 +181,7 @@ export function BrailleCellDemo() {
             y1="162"
             x2="270"
             y2="162"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.6"
           />
           <line
@@ -189,7 +189,7 @@ export function BrailleCellDemo() {
             y1="162"
             x2="520"
             y2="162"
-            stroke="#1b4f9c"
+            stroke="var(--accent)"
             strokeWidth="1.6"
           />
 
@@ -199,14 +199,14 @@ export function BrailleCellDemo() {
             segments={flowSegments}
           />
 
-          {/* Bloco esquerdo: célula Braille 2x3 */}
+          {/* Bloco esquerdo: célula Braille 3×2 */}
           <rect
             x="32"
             y="54"
             width="188"
             height="216"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.25"
           />
           <text
@@ -216,7 +216,7 @@ export function BrailleCellDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.5"
             fontStyle="italic"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             liso = 0 · relevo = 1
           </text>
@@ -230,6 +230,7 @@ export function BrailleCellDemo() {
                 style={{ cursor: "pointer" }}
                 role="button"
                 tabIndex={0}
+                aria-pressed={raised}
                 aria-label={`Alternar ponto ${pos.num} (${raised ? "relevo" : "liso"})`}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -242,8 +243,8 @@ export function BrailleCellDemo() {
                   cx={pos.cx}
                   cy={pos.cy}
                   r="19"
-                  fill={raised ? "#1b4f9c" : "#fcfcfa"}
-                  stroke={raised ? "#1b4f9c" : "#161616"}
+                  fill={raised ? "var(--accent)" : "var(--paper)"}
+                  stroke={raised ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={raised ? "1.6" : "1.2"}
                 />
                 {raised && (
@@ -252,7 +253,7 @@ export function BrailleCellDemo() {
                     cy={pos.cy}
                     r="23"
                     fill="none"
-                    stroke="#1b4f9c"
+                    stroke="var(--accent)"
                     strokeWidth="0.9"
                     strokeDasharray="2 2"
                   />
@@ -264,7 +265,7 @@ export function BrailleCellDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="12"
                   fontWeight="500"
-                  fill={raised ? "#fcfcfa" : "#161616"}
+                  fill={raised ? "var(--paper)" : "var(--ink)"}
                 >
                   {pos.num}
                 </text>
@@ -278,7 +279,7 @@ export function BrailleCellDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {activeDotNums.length > 0
               ? `pontos: ${activeDotNums.join(", ")}`
@@ -294,12 +295,12 @@ export function BrailleCellDemo() {
             fill={
               numberMode || isNumberPrefix
                 ? `url(#${idPrefix}-red-hatch)`
-                : "#fcfcfa"
+                : "var(--paper)"
             }
-            stroke={numberMode || isNumberPrefix ? "#1b4f9c" : "#161616"}
+            stroke={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink)"}
             strokeWidth={numberMode || isNumberPrefix ? "1.4" : "1.2"}
           />
-          <rect x="276" y="78" width="188" height="168" fill="#fcfcfa" />
+          <rect x="276" y="78" width="188" height="168" fill="var(--paper)" />
 
           {/* Chave clicável de modo */}
           <g
@@ -307,6 +308,7 @@ export function BrailleCellDemo() {
             style={{ cursor: "pointer" }}
             role="button"
             tabIndex={0}
+            aria-pressed={numberMode}
             aria-label="Alternar modo letras e números"
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -320,8 +322,8 @@ export function BrailleCellDemo() {
               y="92"
               width="164"
               height="38"
-              fill={numberMode ? "#1b4f9c" : "#fcfcfa"}
-              stroke={numberMode ? "#1b4f9c" : "#161616"}
+              fill={numberMode ? "var(--accent)" : "var(--paper)"}
+              stroke={numberMode ? "var(--accent)" : "var(--ink)"}
               strokeWidth="1.2"
             />
             <text
@@ -331,7 +333,7 @@ export function BrailleCellDemo() {
               fontFamily="IBM Plex Mono, monospace"
               fontSize="8.8"
               letterSpacing="0.08em"
-              fill={numberMode ? "#e8effa" : "#5c5c58"}
+              fill={numberMode ? "var(--accent-wash)" : "var(--ink-muted)"}
             >
               MODO ATUAL (CLIQUE)
             </text>
@@ -342,7 +344,7 @@ export function BrailleCellDemo() {
               fontFamily="IBM Plex Mono, monospace"
               fontSize="10.5"
               fontWeight="500"
-              fill={numberMode ? "#fcfcfa" : "#161616"}
+              fill={numberMode ? "var(--paper)" : "var(--ink)"}
             >
               {numberMode ? "NÚMEROS (prefixo ⠼)" : "LETRAS (padrão)"}
             </text>
@@ -355,7 +357,7 @@ export function BrailleCellDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.4"
             letterSpacing="0.08em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             PADRÃO DE 6 BITS (p1 → p6)
           </text>
@@ -370,8 +372,8 @@ export function BrailleCellDemo() {
                   y="166"
                   width="22"
                   height="26"
-                  fill={raised ? "#1b4f9c" : "#fcfcfa"}
-                  stroke={raised ? "#1b4f9c" : "#161616"}
+                  fill={raised ? "var(--accent)" : "var(--paper)"}
+                  stroke={raised ? "var(--accent)" : "var(--ink)"}
                   strokeWidth="1"
                 />
                 <text
@@ -381,7 +383,7 @@ export function BrailleCellDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="12"
                   fontWeight="500"
-                  fill={raised ? "#fcfcfa" : "#161616"}
+                  fill={raised ? "var(--paper)" : "var(--ink)"}
                 >
                   {raised ? "1" : "0"}
                 </text>
@@ -391,7 +393,7 @@ export function BrailleCellDemo() {
                   textAnchor="middle"
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="8"
-                  fill="#7c7c76"
+                  fill="var(--ink-muted)"
                 >
                   p{idx + 1}
                 </text>
@@ -405,7 +407,7 @@ export function BrailleCellDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.5"
-            fill="#133870"
+            fill="var(--accent-deep)"
           >
             padrão #{patternNum} de 64 (2⁶)
           </text>
@@ -416,11 +418,11 @@ export function BrailleCellDemo() {
             y="72"
             width="208"
             height="180"
-            fill={decoded ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={decoded ? "#1b4f9c" : "#80807a"}
+            fill={decoded ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={decoded ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={decoded ? "1.5" : "1.15"}
           />
-          <rect x="528" y="80" width="192" height="164" fill="#fcfcfa" />
+          <rect x="528" y="80" width="192" height="164" fill="var(--paper)" />
           <text
             x="624"
             y="108"
@@ -428,7 +430,7 @@ export function BrailleCellDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
             letterSpacing="0.1em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             SÍMBOLO LIDO
           </text>
@@ -439,7 +441,7 @@ export function BrailleCellDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize={decoded ? "68" : "46"}
             fontWeight="500"
-            fill={decoded ? "#133870" : "#80807a"}
+            fill={decoded ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             {decoded ?? "—"}
           </text>
@@ -450,7 +452,7 @@ export function BrailleCellDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="11.5"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             {outputSubtitle}
           </text>
@@ -481,7 +483,7 @@ export function BrailleCellDemo() {
 
         <div className="lab-readout" aria-live="polite">
           <span className="lab-readout-tag">
-            {`PADRÃO ${patternNum}/63`}
+            {`PADRÃO ${patternNum} de 64`}
           </span>
           Os seis pontos formam a sequência <code>{bitKey}</code> (
           <strong>padrão #{patternNum}</strong> entre os{" "}
@@ -498,8 +500,9 @@ export function BrailleCellDemo() {
             </>
           ) : numberMode ? (
             <>
-              Com o modo <strong>números</strong> ativo, o mesmo relevo ganha
-              outro significado sem mudar um único ponto no papel (
+              Com o modo <strong>números</strong> ativo (
+              <code>A–I = 1–9, J = 0</code>), o mesmo relevo ganha outro
+              significado sem mudar um único ponto no papel (
               {decoded ? (
                 <>
                   aqui vira <strong>{decoded}</strong>

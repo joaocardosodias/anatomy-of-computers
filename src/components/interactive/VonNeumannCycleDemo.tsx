@@ -232,8 +232,32 @@ const STEPS: CycleStep[] = [
   },
   {
     instruction: "STORE R0, [0x0B]",
+    phase: "DECODE",
+    title: "8. Decode de STORE R0, [0x0B]",
+    explanation:
+      "O decodificador lê o opcode em IR e prepara o controle de escrita (WRITE) do registrador R0 para o endereço 0x0B.",
+    activeTargets: ["ir", "decoder"],
+    pcToMarActive: false,
+    dataSpan: null,
+    dataDir: null,
+    ctrlToAluActive: false,
+    activeRamAddr: null,
+    rwMode: "IDLE",
+    mem11Value: "0",
+    changedRegs: ["IR"],
+    regs: {
+      PC: "0x03",
+      MAR: "0x02",
+      MDR: "STORE 0B",
+      IR: "STORE 0B",
+      R0: "8",
+      R1: "3",
+    },
+  },
+  {
+    instruction: "STORE R0, [0x0B]",
     phase: "EXECUTE",
-    title: "8. Execute STORE (R0 → MDR → RAM[0x0B])",
+    title: "9. Execute STORE (R0 → MDR → RAM[0x0B])",
     explanation:
       "MAR recebe o endereço 0x0B (de IR), R0 envia o valor 8 para MDR pelo barramento de dados e o controle aciona WRITE na célula 0x0B da RAM.",
     activeTargets: ["mar", "mdr", "r0"],
@@ -284,8 +308,8 @@ export function VonNeumannCycleDemo() {
   const anyCtrlActive = step.ctrlToAluActive || step.rwMode !== "IDLE";
 
   const boxProps = (target: ActiveTarget) => ({
-    fill: isTarget(target) ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa",
-    stroke: isTarget(target) ? "#1b4f9c" : "#161616",
+    fill: isTarget(target) ? `url(#${idPrefix}-red-hatch)` : "var(--paper)",
+    stroke: isTarget(target) ? "var(--accent)" : "var(--ink)",
     strokeWidth: isTarget(target) ? "1.5" : "1.1",
   });
 
@@ -352,6 +376,8 @@ export function VonNeumannCycleDemo() {
         dur: 1.3,
       }
     );
+  } else if (step.phase === "DECODE" && step.instruction.startsWith("STORE")) {
+    stepSegments.push({ path: "M 307 130 L 307 146", dur: 1.0 });
   } else if (step.phase === "EXECUTE" && step.instruction.startsWith("LOAD")) {
     stepSegments.push(
       { path: "M 276 355 L 312 355", dur: 0.7 },
@@ -394,7 +420,7 @@ export function VonNeumannCycleDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.2 · ESQUEMA DE EXECUÇÃO
+            FIGURA 7.2 · ESQUEMA DE EXECUÇÃO
           </div>
           <h3 className="interactive-lab-title">
             Arquitetura de von Neumann: Fetch → Decode → Execute
@@ -402,7 +428,7 @@ export function VonNeumannCycleDemo() {
         </div>
         <span className="interactive-lab-hint">
           Passo {stepIdx + 1} de {STEPS.length} ·{" "}
-          <strong style={{ color: "#1b4f9c" }}>{step.phase}</strong>
+          <strong style={{ color: "var(--accent)" }}>{step.phase}</strong>
         </span>
       </div>
 
@@ -425,8 +451,8 @@ export function VonNeumannCycleDemo() {
                   y="8"
                   width="112"
                   height="24"
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                  stroke={active ? "#1b4f9c" : "#a0a09a"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                  stroke={active ? "var(--accent)" : "var(--rule-strong)"}
                   strokeWidth={active ? "1.4" : "1"}
                 />
                 <text
@@ -437,7 +463,7 @@ export function VonNeumannCycleDemo() {
                   fontSize="10"
                   fontWeight={active ? "500" : "400"}
                   letterSpacing="0.08em"
-                  fill={active ? "#133870" : "#5c5c58"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink-muted)"}
                 >
                   {phase}
                 </text>
@@ -452,7 +478,7 @@ export function VonNeumannCycleDemo() {
             width="496"
             height="156"
             fill="none"
-            stroke="#b8b8b2"
+            stroke="var(--rule-strong)"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
@@ -462,7 +488,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.14em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             CPU
           </text>
@@ -473,8 +499,8 @@ export function VonNeumannCycleDemo() {
             y="68"
             width="216"
             height="122"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <text
@@ -484,21 +510,21 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Unidade de Controle
           </text>
 
           {/* PC */}
           <rect x="164" y="94" width="84" height="36" {...boxProps("pc")} />
-          <rect x="169" y="98" width="74" height="28" fill="#fcfcfa" />
+          <rect x="169" y="98" width="74" height="28" fill="var(--paper)" />
           <text
             x="206"
             y="109"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
-            fill={isTarget("pc") ? "#1b4f9c" : "#5c5c58"}
+            fill={isTarget("pc") ? "var(--accent)" : "var(--ink-muted)"}
           >
             PC
           </text>
@@ -509,21 +535,21 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="11"
             fontWeight="500"
-            fill="#161616"
+            fill="var(--ink)"
           >
             {step.regs.PC}
           </text>
 
           {/* IR */}
           <rect x="262" y="94" width="90" height="36" {...boxProps("ir")} />
-          <rect x="267" y="98" width="80" height="28" fill="#fcfcfa" />
+          <rect x="267" y="98" width="80" height="28" fill="var(--paper)" />
           <text
             x="307"
             y="109"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.5"
-            fill={isTarget("ir") ? "#1b4f9c" : "#5c5c58"}
+            fill={isTarget("ir") ? "var(--accent)" : "var(--ink-muted)"}
           >
             IR
           </text>
@@ -534,14 +560,14 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10.2"
             fontWeight="500"
-            fill="#161616"
+            fill="var(--ink)"
           >
             {step.regs.IR}
           </text>
 
           {/* Decodificador */}
           <rect x="164" y="146" width="188" height="32" {...boxProps("decoder")} />
-          <rect x="170" y="150" width="176" height="24" fill="#fcfcfa" />
+          <rect x="170" y="150" width="176" height="24" fill="var(--paper)" />
           <text
             x="258"
             y="166"
@@ -549,7 +575,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.5"
             fontWeight="500"
-            fill={isTarget("decoder") ? "#133870" : "#161616"}
+            fill={isTarget("decoder") ? "var(--accent-deep)" : "var(--ink)"}
           >
             Decodificador de Instrução
           </text>
@@ -560,11 +586,11 @@ export function VonNeumannCycleDemo() {
             y1="130"
             x2="307"
             y2="146"
-            stroke={isTarget("decoder") ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("decoder") ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("decoder") ? "1.6" : "1.1"}
           />
           {!isTarget("decoder") && (
-            <MidArrow x={307} y={138} dir="down" color="#161616" />
+            <MidArrow x={307} y={138} dir="down" color="var(--ink)" />
           )}
 
           {/* ================= PROCESSAMENTO & ULA ================= */}
@@ -573,8 +599,8 @@ export function VonNeumannCycleDemo() {
             y="68"
             width="216"
             height="122"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <text
@@ -584,14 +610,14 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Processamento &amp; ULA
           </text>
 
           {/* R0 */}
           <rect x="414" y="96" width="74" height="30" {...boxProps("r0")} />
-          <rect x="419" y="100" width="64" height="22" fill="#fcfcfa" />
+          <rect x="419" y="100" width="64" height="22" fill="var(--paper)" />
           <text
             x="451"
             y="115"
@@ -599,14 +625,14 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10.5"
             fontWeight="500"
-            fill={isTarget("r0") ? "#133870" : "#161616"}
+            fill={isTarget("r0") ? "var(--accent-deep)" : "var(--ink)"}
           >
             R0 = {step.regs.R0}
           </text>
 
           {/* R1 */}
           <rect x="414" y="138" width="74" height="30" {...boxProps("r1")} />
-          <rect x="419" y="142" width="64" height="22" fill="#fcfcfa" />
+          <rect x="419" y="142" width="64" height="22" fill="var(--paper)" />
           <text
             x="451"
             y="157"
@@ -614,7 +640,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10.5"
             fontWeight="500"
-            fill={isTarget("r1") ? "#133870" : "#161616"}
+            fill={isTarget("r1") ? "var(--accent-deep)" : "var(--ink)"}
           >
             R1 = {step.regs.R1}
           </text>
@@ -624,7 +650,7 @@ export function VonNeumannCycleDemo() {
             points="516,92 588,110 588,154 516,172 516,142 530,132 516,122"
             {...boxProps("alu")}
           />
-          <rect x="536" y="117" width="44" height="30" fill="#fcfcfa" />
+          <rect x="536" y="117" width="44" height="30" fill="var(--paper)" />
           <text
             x="558"
             y="130"
@@ -632,7 +658,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12.5"
             fontWeight="600"
-            fill={isTarget("alu") ? "#133870" : "#161616"}
+            fill={isTarget("alu") ? "var(--accent-deep)" : "var(--ink)"}
           >
             ULA
           </text>
@@ -642,7 +668,7 @@ export function VonNeumannCycleDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.2"
-            fill={isTarget("alu") ? "#1b4f9c" : "#5c5c58"}
+            fill={isTarget("alu") ? "var(--accent)" : "var(--ink-muted)"}
           >
             {step.instruction.startsWith("ADD") && step.phase === "EXECUTE"
               ? "5+3=8"
@@ -655,22 +681,22 @@ export function VonNeumannCycleDemo() {
             y1="111"
             x2="516"
             y2="111"
-            stroke={isTarget("alu") && isTarget("r0") ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("alu") && isTarget("r0") ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("alu") && isTarget("r0") ? "1.6" : "1.1"}
           />
           {!(isTarget("alu") && isTarget("r0")) && (
-            <MidArrow x={502} y={111} dir="right" color="#161616" />
+            <MidArrow x={502} y={111} dir="right" color="var(--ink)" />
           )}
           <line
             x1="488"
             y1="153"
             x2="516"
             y2="153"
-            stroke={isTarget("alu") && isTarget("r1") ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("alu") && isTarget("r1") ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("alu") && isTarget("r1") ? "1.6" : "1.1"}
           />
           {!(isTarget("alu") && isTarget("r1")) && (
-            <MidArrow x={502} y={153} dir="right" color="#161616" />
+            <MidArrow x={502} y={153} dir="right" color="var(--ink)" />
           )}
 
           {/* ================= BARRAMENTOS ORTOGONAIS ================= */}
@@ -680,7 +706,7 @@ export function VonNeumannCycleDemo() {
             y1="236"
             x2="654"
             y2="236"
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.6"
           />
           {step.dataSpan && (
@@ -689,11 +715,11 @@ export function VonNeumannCycleDemo() {
               y1="236"
               x2={step.dataSpan[1]}
               y2="236"
-              stroke="#1b4f9c"
+              stroke="var(--accent)"
               strokeWidth="2.4"
             />
           )}
-          <rect x="148" y="218" width="40" height="12" fill="#fcfcfa" />
+          <rect x="148" y="218" width="40" height="12" fill="var(--paper)" />
           <text
             x="168"
             y="227"
@@ -701,7 +727,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.3"
             fontWeight={dataActive ? "500" : "400"}
-            fill={dataActive ? "#1b4f9c" : "#5c5c58"}
+            fill={dataActive ? "var(--accent)" : "var(--ink-muted)"}
           >
             DADOS
           </text>
@@ -710,28 +736,28 @@ export function VonNeumannCycleDemo() {
           <polyline
             points="352,112 372,112 372,236"
             fill="none"
-            stroke={isTarget("ir") && dataActive ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("ir") && dataActive ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("ir") && dataActive ? "1.9" : "1.2"}
           />
           <circle
             cx="372"
             cy="236"
             r={isTarget("ir") && dataActive ? "3.8" : "2.8"}
-            fill={isTarget("ir") && dataActive ? "#1b4f9c" : "#161616"}
+            fill={isTarget("ir") && dataActive ? "var(--accent)" : "var(--ink)"}
           />
 
           {/* 1. LINHA DE CONTROLE (tracejada com arco de pulo sobre IR x=372 e sobre DADOS y=236) */}
           <path
             d="M 352 162 L 366 162 A 6 6 0 0 1 378 162 L 382 162 L 382 182 L 556 182 L 556 164"
             fill="none"
-            stroke={step.ctrlToAluActive ? "#1b4f9c" : "#888882"}
+            stroke={step.ctrlToAluActive ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={step.ctrlToAluActive ? "1.4" : "1"}
             strokeDasharray="4 3"
           />
           <path
             d="M 382 182 L 382 230 A 6 6 0 0 1 382 242 L 382 274"
             fill="none"
-            stroke={step.rwMode !== "IDLE" ? "#1b4f9c" : "#888882"}
+            stroke={step.rwMode !== "IDLE" ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth={step.rwMode !== "IDLE" ? "1.4" : "1"}
             strokeDasharray="4 3"
           />
@@ -739,16 +765,16 @@ export function VonNeumannCycleDemo() {
             cx="382"
             cy="182"
             r="2.6"
-            fill={anyCtrlActive ? "#1b4f9c" : "#888882"}
+            fill={anyCtrlActive ? "var(--accent)" : "var(--ink-muted)"}
           />
-          <rect x="412" y="185" width="76" height="12" fill="#fcfcfa" />
+          <rect x="412" y="185" width="76" height="12" fill="var(--paper)" />
           <text
             x="450"
             y="194"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8"
-            fill={anyCtrlActive ? "#1b4f9c" : "#5c5c58"}
+            fill={anyCtrlActive ? "var(--accent)" : "var(--ink-muted)"}
           >
             {step.rwMode === "IDLE" ? "CONTROLE" : `CTRL: ${step.rwMode}`}
           </text>
@@ -757,7 +783,7 @@ export function VonNeumannCycleDemo() {
           <polyline
             points="402,236 402,111 414,111"
             fill="none"
-            stroke={r0OnData ? "#1b4f9c" : "#161616"}
+            stroke={r0OnData ? "var(--accent)" : "var(--ink)"}
             strokeWidth={r0OnData ? "1.9" : "1.2"}
           />
           <line
@@ -765,34 +791,34 @@ export function VonNeumannCycleDemo() {
             y1="153"
             x2="414"
             y2="153"
-            stroke="#161616"
+            stroke="var(--ink)"
             strokeWidth="1.2"
           />
           <circle
             cx="402"
             cy="153"
             r="2.4"
-            fill={r0OnData ? "#1b4f9c" : "#161616"}
+            fill={r0OnData ? "var(--accent)" : "var(--ink)"}
           />
           <circle
             cx="402"
             cy="236"
             r={r0OnData ? "3.8" : "2.8"}
-            fill={r0OnData ? "#1b4f9c" : "#161616"}
+            fill={r0OnData ? "var(--accent)" : "var(--ink)"}
           />
 
           {/* Tap vertical: Saída da ULA -> Barramento de Dados */}
           <polyline
             points="588,132 602,132 602,236"
             fill="none"
-            stroke={aluToBus ? "#1b4f9c" : "#161616"}
+            stroke={aluToBus ? "var(--accent)" : "var(--ink)"}
             strokeWidth={aluToBus ? "1.9" : "1.2"}
           />
           <circle
             cx="602"
             cy="236"
             r={aluToBus ? "3.8" : "2.8"}
-            fill={aluToBus ? "#1b4f9c" : "#161616"}
+            fill={aluToBus ? "var(--accent)" : "var(--ink)"}
           />
 
           {/* Tap vertical direto: Barramento de Dados <-> topo direito do MDR (x=256) */}
@@ -801,25 +827,25 @@ export function VonNeumannCycleDemo() {
             y1="236"
             x2="256"
             y2="296"
-            stroke={isTarget("mdr") && dataActive ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("mdr") && dataActive ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("mdr") && dataActive ? "1.9" : "1.2"}
           />
           <circle
             cx="256"
             cy="236"
             r={isTarget("mdr") && dataActive ? "3.8" : "2.8"}
-            fill={isTarget("mdr") && dataActive ? "#1b4f9c" : "#161616"}
+            fill={isTarget("mdr") && dataActive ? "var(--accent)" : "var(--ink)"}
           />
 
           {/* 3. BARRAMENTO DE ENDEREÇOS (PC -> MAR) */}
           <path
             d="M 164 112 L 122 112 L 122 230 A 6 6 0 0 1 122 242 L 122 355 L 156 355"
             fill="none"
-            stroke={step.pcToMarActive ? "#1b4f9c" : "#161616"}
+            stroke={step.pcToMarActive ? "var(--accent)" : "var(--ink)"}
             strokeWidth={step.pcToMarActive ? "1.9" : "1.2"}
           />
           {!step.pcToMarActive && (
-            <MidArrow x={122} y={304} dir="down" color="#161616" />
+            <MidArrow x={122} y={304} dir="down" color="var(--ink)" />
           )}
           <text
             x="114"
@@ -828,7 +854,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.3"
             fontWeight={step.pcToMarActive ? "500" : "400"}
-            fill={step.pcToMarActive ? "#1b4f9c" : "#5c5c58"}
+            fill={step.pcToMarActive ? "var(--accent)" : "var(--ink-muted)"}
           >
             ENDER.
           </text>
@@ -839,8 +865,8 @@ export function VonNeumannCycleDemo() {
             y="212"
             width="90"
             height="48"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.15"
           />
           <text
@@ -850,7 +876,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12.5"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Entrada
           </text>
@@ -861,7 +887,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="9.8"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             teclado / rede
           </text>
@@ -871,8 +897,8 @@ export function VonNeumannCycleDemo() {
             y="212"
             width="90"
             height="48"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.15"
           />
           <text
@@ -882,7 +908,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12.5"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Saída
           </text>
@@ -893,7 +919,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="9.8"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             tela / disco
           </text>
@@ -904,8 +930,8 @@ export function VonNeumannCycleDemo() {
             y="274"
             width="496"
             height="112"
-            fill="#fcfcfa"
-            stroke="#161616"
+            fill="var(--paper)"
+            stroke="var(--ink)"
             strokeWidth="1.25"
           />
           {/* Rótulo alinhado à esquerda, completamente livre do fio vertical em x=256 */}
@@ -915,7 +941,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.5"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Interface da RAM
           </text>
@@ -926,14 +952,14 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12"
             fontWeight="600"
-            fill="#161616"
+            fill="var(--ink)"
           >
             Memória Principal (Instruções + Dados)
           </text>
 
           {/* MDR (topo, conectado direto ao Barramento de Dados em x=256) */}
           <rect x="156" y="296" width="120" height="34" {...boxProps("mdr")} />
-          <rect x="162" y="300" width="108" height="26" fill="#fcfcfa" />
+          <rect x="162" y="300" width="108" height="26" fill="var(--paper)" />
           <text
             x="216"
             y="317"
@@ -941,14 +967,14 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.8"
             fontWeight="500"
-            fill={isTarget("mdr") ? "#133870" : "#161616"}
+            fill={isTarget("mdr") ? "var(--accent-deep)" : "var(--ink)"}
           >
             MDR: {step.regs.MDR}
           </text>
 
           {/* MAR (base, conectado direto ao Barramento de Endereços em y=355) */}
           <rect x="156" y="338" width="120" height="34" {...boxProps("mar")} />
-          <rect x="162" y="342" width="108" height="26" fill="#fcfcfa" />
+          <rect x="162" y="342" width="108" height="26" fill="var(--paper)" />
           <text
             x="216"
             y="359"
@@ -956,7 +982,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="10.2"
             fontWeight="500"
-            fill={isTarget("mar") ? "#133870" : "#161616"}
+            fill={isTarget("mar") ? "var(--accent-deep)" : "var(--ink)"}
           >
             MAR: {step.regs.MAR}
           </text>
@@ -967,7 +993,7 @@ export function VonNeumannCycleDemo() {
             y1="313"
             x2="312"
             y2="313"
-            stroke={isTarget("mdr") ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("mdr") ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("mdr") ? "1.6" : "1.1"}
           />
           <line
@@ -975,11 +1001,11 @@ export function VonNeumannCycleDemo() {
             y1="355"
             x2="312"
             y2="355"
-            stroke={isTarget("mar") ? "#1b4f9c" : "#161616"}
+            stroke={isTarget("mar") ? "var(--accent)" : "var(--ink)"}
             strokeWidth={isTarget("mar") ? "1.6" : "1.1"}
           />
           {!isTarget("mar") && (
-            <MidArrow x={294} y={355} dir="right" color="#161616" />
+            <MidArrow x={294} y={355} dir="right" color="var(--ink)" />
           )}
 
           {/* Borda da matriz de células da RAM */}
@@ -989,7 +1015,7 @@ export function VonNeumannCycleDemo() {
             width="306"
             height="84"
             fill="none"
-            stroke="#c8c8c2"
+            stroke="var(--rule)"
             strokeWidth="1"
             strokeDasharray="3 2"
           />
@@ -1004,12 +1030,12 @@ export function VonNeumannCycleDemo() {
                   y={ry}
                   width="156"
                   height="21"
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                  stroke={active ? "#1b4f9c" : "#b8b8b2"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                  stroke={active ? "var(--accent)" : "var(--rule-strong)"}
                   strokeWidth={active ? "1.4" : "0.9"}
                 />
                 {active && (
-                  <rect x="323" y={ry + 3} width="150" height="15" fill="#fcfcfa" />
+                  <rect x="323" y={ry + 3} width="150" height="15" fill="var(--paper)" />
                 )}
                 <text
                   x="328"
@@ -1017,7 +1043,7 @@ export function VonNeumannCycleDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.3"
                   fontWeight={active ? "500" : "400"}
-                  fill={active ? "#1b4f9c" : "#5c5c58"}
+                  fill={active ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {row.addr}
                 </text>
@@ -1027,7 +1053,7 @@ export function VonNeumannCycleDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.5"
                   fontWeight={active ? "500" : "400"}
-                  fill={active ? "#133870" : "#161616"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {row.val}
                 </text>
@@ -1045,12 +1071,12 @@ export function VonNeumannCycleDemo() {
                   y={ry}
                   width="122"
                   height="21"
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                  stroke={active ? "#1b4f9c" : "#b8b8b2"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                  stroke={active ? "var(--accent)" : "var(--rule-strong)"}
                   strokeWidth={active ? "1.4" : "0.9"}
                 />
                 {active && (
-                  <rect x="491" y={ry + 3} width="116" height="15" fill="#fcfcfa" />
+                  <rect x="491" y={ry + 3} width="116" height="15" fill="var(--paper)" />
                 )}
                 <text
                   x="498"
@@ -1058,7 +1084,7 @@ export function VonNeumannCycleDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.3"
                   fontWeight={active ? "500" : "400"}
-                  fill={active ? "#1b4f9c" : "#5c5c58"}
+                  fill={active ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {row.addr}
                 </text>
@@ -1069,7 +1095,7 @@ export function VonNeumannCycleDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="10"
                   fontWeight="500"
-                  fill={active ? "#133870" : "#161616"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {row.val}
                 </text>
@@ -1083,7 +1109,7 @@ export function VonNeumannCycleDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontStyle="italic"
             fontSize="9.8"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             seção de dados
           </text>

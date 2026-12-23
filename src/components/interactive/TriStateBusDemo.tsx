@@ -32,7 +32,7 @@ function BusSlash({
   x,
   y,
   label = "4",
-  color = "#5c5c58",
+  color = "var(--ink-muted)",
 }: {
   x: number;
   y: number;
@@ -104,7 +104,7 @@ export function TriStateBusDemo() {
   const busX = 468;
   const destY = 146;
   const busActive = isContention || Boolean(singleActive);
-  const busStroke = busActive ? "#1b4f9c" : "#80807a";
+  const busStroke = busActive ? "var(--accent)" : "var(--ink-muted)";
 
   // Corredor limpo de saída dos sinais Enable ANTES dos buffers tri-state
   const ctrlXs = [218, 242, 266];
@@ -125,12 +125,12 @@ export function TriStateBusDemo() {
     const activeIdx = devices.findIndex((d) => d.id === singleActive.id);
     const cy = rowCenters[activeIdx];
     flowSegments.push(
-      { path: ctrlPaths[activeIdx], dur: 1.3, color: "#1b4f9c" },
-      { path: `M 186 ${cy} L 286 ${cy}`, dur: 0.9, color: "#1b4f9c" },
+      { path: ctrlPaths[activeIdx], dur: 1.3, color: "var(--accent)" },
+      { path: `M 186 ${cy} L 286 ${cy}`, dur: 0.9, color: "var(--accent)" },
       {
         path: `M 336 ${cy} L ${busX} ${cy} L ${busX} ${destY} L 548 ${destY}`,
         dur: 1.6,
-        color: "#1b4f9c",
+        color: "var(--accent)",
       }
     );
   } else if (isContention) {
@@ -138,14 +138,14 @@ export function TriStateBusDemo() {
       if (!d.enabled) return;
       const cy = rowCenters[idx];
       flowSegments.push(
-        { path: ctrlPaths[idx], dur: 1.0, color: "#1b4f9c" },
-        { path: `M 336 ${cy} L ${busX - 6} ${cy}`, dur: 0.9, color: "#1b4f9c" }
+        { path: ctrlPaths[idx], dur: 1.0, color: "var(--accent)" },
+        { path: `M 336 ${cy} L ${busX - 6} ${cy}`, dur: 0.9, color: "var(--accent)" }
       );
     });
     flowSegments.push({
       path: `M ${busX + 6} ${destY} L 548 ${destY}`,
       dur: 0.8,
-      color: "#1b4f9c",
+      color: "var(--accent)",
     });
   }
   const flowKey = devices.map((d) => (d.enabled ? "1" : "0")).join("");
@@ -155,7 +155,7 @@ export function TriStateBusDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.1 · ESQUEMA INTERATIVO
+            FIGURA 7.1 · ESQUEMA INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Barramento compartilhado com buffers tri-state
@@ -182,7 +182,7 @@ export function TriStateBusDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             FONTES (4 BITS)
           </text>
@@ -193,7 +193,7 @@ export function TriStateBusDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             BUFFERS TRI-STATE
           </text>
@@ -204,7 +204,7 @@ export function TriStateBusDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill={busActive ? "#1b4f9c" : "#5c5c58"}
+            fill={busActive ? "var(--accent)" : "var(--ink-muted)"}
           >
             BARRAMENTO /4
           </text>
@@ -215,7 +215,7 @@ export function TriStateBusDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9"
             letterSpacing="0.12em"
-            fill="#5c5c58"
+            fill="var(--ink-muted)"
           >
             DESTINO
           </text>
@@ -226,11 +226,11 @@ export function TriStateBusDemo() {
             y="288"
             width="260"
             height="36"
-            fill={busActive ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-            stroke={busActive ? "#1b4f9c" : "#161616"}
+            fill={busActive ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+            stroke={busActive ? "var(--accent)" : "var(--ink)"}
             strokeWidth={busActive ? "1.4" : "1.15"}
           />
-          <rect x="30" y="294" width="248" height="24" fill="#fcfcfa" />
+          <rect x="30" y="294" width="248" height="24" fill="var(--paper)" />
           <text
             x="154"
             y="310"
@@ -238,7 +238,7 @@ export function TriStateBusDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="12.5"
             fontWeight="600"
-            fill={busActive ? "#133870" : "#161616"}
+            fill={busActive ? "var(--accent-deep)" : "var(--ink)"}
           >
             Unidade de Controle (sinais Enable)
           </text>
@@ -254,7 +254,7 @@ export function TriStateBusDemo() {
                 ? `url(#${idPrefix}-red-hatch-dense)`
                 : singleActive
                   ? `url(#${idPrefix}-red-hatch)`
-                  : "#fcfcfa"
+                  : "var(--paper)"
             }
             stroke={busStroke}
             strokeWidth={isContention ? "1.8" : singleActive ? "1.4" : "1.1"}
@@ -266,7 +266,7 @@ export function TriStateBusDemo() {
               y1="42"
               x2={busX}
               y2="250"
-              stroke="#1b4f9c"
+              stroke="var(--accent)"
               strokeWidth="2"
             />
           )}
@@ -279,7 +279,7 @@ export function TriStateBusDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.5"
             fontWeight={busActive ? "500" : "400"}
-            fill={busActive ? "#133870" : "#5c5c58"}
+            fill={busActive ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             {isContention
               ? "CONFLITO: XXXX"
@@ -292,8 +292,8 @@ export function TriStateBusDemo() {
           {devices.map((dev, idx) => {
             const cy = rowCenters[idx];
             const active = dev.enabled;
-            const bufferStroke = active ? "#1b4f9c" : "#161616";
-            const wireStroke = active ? "#1b4f9c" : "#888882";
+            const bufferStroke = active ? "var(--accent)" : "var(--ink)";
+            const wireStroke = active ? "var(--accent)" : "var(--ink-muted)";
 
             return (
               <g key={dev.id}>
@@ -303,11 +303,11 @@ export function TriStateBusDemo() {
                   y={cy - 28}
                   width="162"
                   height="56"
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
-                  stroke={active ? "#1b4f9c" : "#161616"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+                  stroke={active ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={active ? "1.5" : "1.15"}
                 />
-                <rect x="30" y={cy - 22} width="150" height="44" fill="#fcfcfa" />
+                <rect x="30" y={cy - 22} width="150" height="44" fill="var(--paper)" />
                 <text
                   x="56"
                   y={cy + 4}
@@ -315,7 +315,7 @@ export function TriStateBusDemo() {
                   fontFamily="Newsreader, Georgia, serif"
                   fontSize="14.5"
                   fontWeight="600"
-                  fill={active ? "#133870" : "#161616"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink)"}
                 >
                   {dev.label}
                 </text>
@@ -333,11 +333,11 @@ export function TriStateBusDemo() {
                         fill={
                           bit === 1
                             ? active
-                              ? "#1b4f9c"
-                              : "#161616"
-                            : "#fcfcfa"
+                              ? "var(--accent)"
+                              : "var(--ink)"
+                            : "var(--paper)"
                         }
-                        stroke={active ? "#1b4f9c" : "#161616"}
+                        stroke={active ? "var(--accent)" : "var(--ink)"}
                         strokeWidth="1"
                       />
                       <text
@@ -347,7 +347,7 @@ export function TriStateBusDemo() {
                         fontFamily="IBM Plex Mono, monospace"
                         fontSize="11.5"
                         fontWeight="500"
-                        fill={bit === 1 ? "#fcfcfa" : "#161616"}
+                        fill={bit === 1 ? "var(--paper)" : "var(--ink)"}
                       >
                         {bit}
                       </text>
@@ -361,19 +361,19 @@ export function TriStateBusDemo() {
                   y1={cy}
                   x2="286"
                   y2={cy}
-                  stroke={active ? "#1b4f9c" : "#161616"}
+                  stroke={active ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={active ? "1.8" : "1.25"}
                 />
                 <BusSlash
                   x={198}
                   y={cy}
-                  color={active ? "#1b4f9c" : "#5c5c58"}
+                  color={active ? "var(--accent)" : "var(--ink-muted)"}
                 />
 
                 {/* Símbolo do Buffer Tri-State (apontando para a direita) */}
                 <polygon
                   points={`286,${cy - 22} 286,${cy + 22} 336,${cy}`}
-                  fill={active ? `url(#${idPrefix}-red-hatch)` : "#fcfcfa"}
+                  fill={active ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
                   stroke={bufferStroke}
                   strokeWidth={active ? "1.6" : "1.2"}
                 />
@@ -382,7 +382,7 @@ export function TriStateBusDemo() {
                   y={cy - 6.5}
                   width="22"
                   height="13"
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
                 <text
                   x="302"
@@ -391,7 +391,7 @@ export function TriStateBusDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="9.2"
                   fontWeight="500"
-                  fill={active ? "#133870" : "#5c5c58"}
+                  fill={active ? "var(--accent-deep)" : "var(--ink-muted)"}
                 >
                   {active ? "ON" : "Z"}
                 </text>
@@ -412,7 +412,7 @@ export function TriStateBusDemo() {
                   textAnchor="middle"
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="8.8"
-                  fill={active ? "#1b4f9c" : "#777772"}
+                  fill={active ? "var(--accent)" : "var(--ink-muted)"}
                 >
                   {active ? formatBits(dev.bits) : "Hi-Z"}
                 </text>
@@ -422,8 +422,8 @@ export function TriStateBusDemo() {
                   cx={busX - 6}
                   cy={cy}
                   r={active ? "3.8" : "2.8"}
-                  fill={active ? "#1b4f9c" : "#fcfcfa"}
-                  stroke={active ? "#1b4f9c" : "#777772"}
+                  fill={active ? "var(--accent)" : "var(--paper)"}
+                  stroke={active ? "var(--accent)" : "var(--ink-muted)"}
                   strokeWidth="1.2"
                 />
               </g>
@@ -434,7 +434,7 @@ export function TriStateBusDemo() {
           {devices.map((dev, idx) => {
             const cy = rowCenters[idx];
             const active = dev.enabled;
-            const ctrlColor = active ? "#1b4f9c" : "#7c7c76";
+            const ctrlColor = active ? "var(--accent)" : "var(--ink-muted)";
             const horizY = cy + 30;
             const startX = ctrlXs[idx];
             const labelX = (startX + gateX) / 2;
@@ -453,7 +453,7 @@ export function TriStateBusDemo() {
                   cx={startX}
                   cy="288"
                   r="2.4"
-                  fill={active ? "#1b4f9c" : "#fcfcfa"}
+                  fill={active ? "var(--accent)" : "var(--paper)"}
                   stroke={ctrlColor}
                   strokeWidth="1.2"
                 />
@@ -462,7 +462,7 @@ export function TriStateBusDemo() {
                   cx={gateX}
                   cy={cy + 11.5}
                   r="2.4"
-                  fill={active ? "#1b4f9c" : "#fcfcfa"}
+                  fill={active ? "var(--accent)" : "var(--paper)"}
                   stroke={ctrlColor}
                   strokeWidth="1.2"
                 />
@@ -472,7 +472,7 @@ export function TriStateBusDemo() {
                   y={horizY - 12}
                   width="54"
                   height="10"
-                  fill="#fcfcfa"
+                  fill="var(--paper)"
                 />
                 <text
                   x={labelX + 3}
@@ -494,8 +494,8 @@ export function TriStateBusDemo() {
             cx={busX + 6}
             cy={destY}
             r={busActive ? "3.8" : "2.8"}
-            fill={busActive ? "#1b4f9c" : "#fcfcfa"}
-            stroke={busActive ? "#1b4f9c" : "#777772"}
+            fill={busActive ? "var(--accent)" : "var(--paper)"}
+            stroke={busActive ? "var(--accent)" : "var(--ink-muted)"}
             strokeWidth="1.2"
           />
           <line
@@ -510,7 +510,7 @@ export function TriStateBusDemo() {
           <BusSlash
             x={490}
             y={destY}
-            color={busActive ? "#1b4f9c" : "#5c5c58"}
+            color={busActive ? "var(--accent)" : "var(--ink-muted)"}
           />
           <SequentialPathFlow key={flowKey} segments={flowSegments} />
 
@@ -525,12 +525,12 @@ export function TriStateBusDemo() {
                 ? `url(#${idPrefix}-red-hatch-dense)`
                 : singleActive
                   ? `url(#${idPrefix}-red-hatch)`
-                  : "#fcfcfa"
+                  : "var(--paper)"
             }
-            stroke={busActive ? "#1b4f9c" : "#161616"}
+            stroke={busActive ? "var(--accent)" : "var(--ink)"}
             strokeWidth={busActive ? "1.6" : "1.15"}
           />
-          <rect x="556" y={destY - 40} width="168" height="80" fill="#fcfcfa" />
+          <rect x="556" y={destY - 40} width="168" height="80" fill="var(--paper)" />
           <text
             x="640"
             y={destY - 19}
@@ -538,7 +538,7 @@ export function TriStateBusDemo() {
             fontFamily="Newsreader, Georgia, serif"
             fontSize="13.5"
             fontWeight="600"
-            fill={busActive ? "#133870" : "#161616"}
+            fill={busActive ? "var(--accent-deep)" : "var(--ink)"}
           >
             Registrador de Destino
           </text>
@@ -558,8 +558,8 @@ export function TriStateBusDemo() {
                   y={destY - 6}
                   width="21"
                   height="26"
-                  fill={isOne ? "#1b4f9c" : "#fcfcfa"}
-                  stroke={busActive ? "#1b4f9c" : "#80807a"}
+                  fill={isOne ? "var(--accent)" : "var(--paper)"}
+                  stroke={busActive ? "var(--accent)" : "var(--ink-muted)"}
                   strokeWidth="1.1"
                   strokeDasharray={isIdle ? "3 2" : undefined}
                 />
@@ -570,7 +570,7 @@ export function TriStateBusDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="12"
                   fontWeight="500"
-                  fill={isOne ? "#fcfcfa" : isContention ? "#133870" : "#5c5c58"}
+                  fill={isOne ? "var(--paper)" : isContention ? "var(--accent-deep)" : "var(--ink-muted)"}
                 >
                   {char}
                 </text>
@@ -584,7 +584,7 @@ export function TriStateBusDemo() {
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.5"
-            fill={busActive ? "#133870" : "#5c5c58"}
+            fill={busActive ? "var(--accent-deep)" : "var(--ink-muted)"}
           >
             {isContention
               ? "valor corrompido (curto)"
@@ -642,6 +642,8 @@ export function TriStateBusDemo() {
                           : "bit-toggle"
                       }
                       onClick={() => toggleBit(dev.id, bitIdx)}
+                      aria-pressed={dev.bits[bitIdx] === 1}
+                      aria-label={`Alternar bit ${3 - bitIdx} de ${dev.label} (valor atual ${dev.bits[bitIdx]})`}
                       title={`Alternar bit ${3 - bitIdx} de ${dev.label}`}
                     >
                       {dev.bits[bitIdx]}
