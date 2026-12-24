@@ -68,8 +68,8 @@
     <SectionHeading number="4.4.2" title="Construindo NOT, AND, OR e XOR com NAND" />
 
     Nesta seção, medimos o custo de cada construção em <strong>blocos</strong>:
-    cada bloco é uma porta <code>NAND</code> (ou, mais adiante,{" "}
-    <code>NOR</code>) de duas entradas. Para provar a universalidade do{" "}
+    cada bloco é uma porta <code>NAND</code> ou <code>NOR</code> de duas
+    entradas. Para provar a universalidade do{" "}
     <code>NAND</code>, basta mostrar como montar com ele as três operações
     fundamentais e, como exemplo de função composta, o <code>XOR</code>:
 
@@ -205,8 +205,8 @@
     <code>NOR</code> inverte a contagem relativa de blocos para{" "}
     <code>AND</code> e <code>OR</code>, mantendo ambas as famílias capazes de
     construir qualquer função lógica. Essa tabela mede o custo apenas como
-    contagem abstrata de operadores binários de duas entradas, ainda sem
-    considerar a área ou o número de transistores em silício CMOS (Capítulo 5).
+    contagem abstrata de operadores de duas entradas, sem considerar o custo
+    físico de construir cada porta.
 
     Assim como a disjunção se estende a mais variáveis, uma porta{" "}
     <code>NOR</code> de três entradas calcula{" "}
@@ -231,7 +231,7 @@
       [<code>OR(A, B)</code>, "3", "2", "Dual exato de AND: para obter OR, inverte-se a saída da NOR"],
       [<code>XOR(A, B)</code>, "4", "5", "4 NANDs geram XOR; 4 NORs geram XNOR (mais 1 inversor)"],
     ]}
-    caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado de forma abstrata, sem refletir ainda o custo físico em transistores CMOS (Capítulo 5)."
+    caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado de forma abstrata, sem considerar o custo físico de construir cada porta."
   />
 </BroadsheetSpan>
 
@@ -248,7 +248,7 @@
       <code>NAND</code>, seja <code>NOR</code>, poderemos montar somadores e
       comparadores apenas replicando e interligando esse mesmo bloco. Com o
       acréscimo de realimentação, em que a saída de um circuito volta à sua
-      entrada (Capítulo 7), o mesmo bloco também constrói memórias e,
+      entrada, o mesmo bloco também constrói memórias e,
       finalmente, processadores inteiros.
     </RuleBand>
   </BroadsheetCol>
@@ -257,13 +257,10 @@
     Com isso, encerramos a camada puramente algébrica do Capítulo 4. Partimos
     dos valores verdadeiros e falsos, percorremos as identidades de Boole e as
     leis de De Morgan, aprendemos a extrair expressões de qualquer tabela-verdade e
-    provamos que um único bloco lógico basta para tudo. Resta agora responder à
-    pergunta material: como tirar esses zeros, uns e portas <code>NAND</code>{" "}
-    ou <code>NOR</code> do papel e realizá-los no mundo físico? No{" "}
-    <strong>Capítulo 5 (Eletricidade, Relés e CMOS)</strong>, cruzaremos essa
-    fronteira para descobrir como interruptores elétricos e transistores de
-    silício materializam exatamente as operações booleanas que acabamos de
-    demonstrar.
+    provamos que um único bloco lógico basta para tudo. Tudo isso vale no papel, sem
+    depender de nenhuma tecnologia: qualquer mecanismo capaz de realizar uma
+    única porta <code>NAND</code> ou <code>NOR</code> confiável realiza, por
+    consequência, toda a lógica booleana.
   </BroadsheetCol>
 </BroadsheetColumns>
 

@@ -13,9 +13,8 @@
       oferecem poucas opções bem distintas, quase sempre duas: aceso ou
       apagado, curto ou longo, liso ou em relevo. A exceção instrutiva é o
       silêncio: como vimos na Seção 1.3, a lanterna e o telégrafo dependem
-      dele como terceiro símbolo para separar as letras. Para encerrar o capítulo e preparar o terreno
-      para os sistemas numéricos do Capítulo 2, precisamos organizar esse
-      vocabulário com precisão, separando cinco ideias que a conversa cotidiana
+      dele como terceiro símbolo para separar as letras. Para encerrar o capítulo, precisamos
+      organizar esse vocabulário com precisão, separando cinco ideias que a conversa cotidiana
       costuma misturar: sinal, código, representação, bit e byte.
     </DropCapParagraph>
 
@@ -51,8 +50,7 @@
 
     A essa altura, surge uma pergunta natural. Em um circuito digital, o sinal
     é uma <strong>tensão elétrica</strong>, medida em volts: por ora, basta
-    pensá-la como a "pressão" que empurra a corrente pelo fio (o Capítulo 5
-    trata disso com rigor). Se um fio pode carregar qualquer valor contínuo de
+    pensá-la como a "pressão" que empurra a corrente pelo fio. Se um fio pode carregar qualquer valor contínuo de
     tensão entre 0 e 5 volts, por que os engenheiros
     desperdiçam quase todo esse intervalo para representar apenas dois estados,
     <code>0</code> e <code>1</code>? Não seria muito mais econômico dividir os 5
@@ -101,7 +99,7 @@
       ["Lanterna", "Luz acesa ou apagada", "Protocolo combinado", "1 clarão = sim", "1 bit (0 ou 1)"],
       ["Telégrafo", "Pulso curto ou longo", "Morse internacional", "S = · · ·", "Inclui o silêncio (não é só 2 estados)"],
       ["Braille", "Ponto liso ou em relevo", "Grade tátil 3×2", "S = ⠎", "Analogia limitada de 6 escolhas"],
-      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (S em ASCII, Seção 3.5)", "8 bits agrupados"],
+      ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (S em um código de 8 bits)", "8 bits agrupados"],
     ]}
     caption="Tabela 1.6: Separação entre sinal físico, código, representação e abstração binária."
   />
@@ -172,7 +170,8 @@
     <strong>IBM System/360</strong>. Ao unificar uma família inteira de
     computadores compatíveis em torno de blocos de 8 bits, a arquitetura criou
     um recipiente com folga para os códigos de caracteres da época: o ASCII,
-    de 7 bits, que estudaremos na Seção 3.5, cabia nele com um bit de sobra.
+    código americano de caracteres de 7 bits publicado em 1963, cabia nele
+    com um bit de sobra.
     Além disso, 8 é uma potência exata de dois (<code>2³ = 8</code>), o que
     simplificava o endereçamento da memória. Com a chegada dos
     microprocessadores na década de 1970, o byte de 8 bits (capaz de assumir{" "}
@@ -218,11 +217,7 @@
   número de combinações de 256 para 512: eleva o total ao quadrado, passando
   para 65.536. Dobrar novamente para 32 bits ultrapassa quatro bilhões de
   padrões únicos. Com os conceitos de sinal, código, representação, bit e byte
-  bem estabelecidos, encerramos este primeiro capítulo. No{" "}
-  <strong>Capítulo 2 (Sistemas Numéricos)</strong>, veremos como essas
-  sequências de <code>0</code> e <code>1</code> ganham valor numérico exato e
-  como podemos passar com segurança entre decimal, binário e outras bases de
-  numeração.
+  bem estabelecidos, encerramos este primeiro capítulo.
 </BroadsheetSpan>
 
 <SourcesFooter

@@ -111,7 +111,7 @@
     quatro pulsos geram apenas <code>2⁴ = 16</code> combinações (insuficientes
     para as 26 letras do alfabeto latino), um código fixo precisa de pelo menos{" "}
     <strong>cinco pulsos</strong> por letra (<code>2⁵ = 32 ≥ 26</code>, solução
-    adotada mais tarde pelo código Baudot, que veremos na Seção 3.5). Embora organizado, esse critério
+    que os teletipos adotariam décadas depois, no código de Émile Baudot). Embora organizado, esse critério
     ignora uma característica marcante das línguas naturais: algumas letras
     aparecem o tempo todo, enquanto outras são raras.
 
@@ -124,8 +124,8 @@
     empírica, Morse e Vail concederam sequências mínimas às letras frequentes,
     como <code>E</code> (<code>·</code>) e <code>T</code> (<code>—</code>), e
     reservaram combinações mais longas para letras raras. Na versão usada hoje
-    no mundo inteiro (o <strong>Morse internacional</strong>, cujas origens e
-    diferenças em relação ao modelo americano veremos na subseção 1.2.4), letras
+    no mundo inteiro (o <strong>Morse internacional</strong>, uma revisão europeia do
+    código americano original), letras
     raras como <code>Q</code> (<code>— — · —</code>), <code>X</code> (
     <code>— · · —</code>), <code>Y</code> (<code>— · — —</code>) e{" "}
     <code>Z</code> (<code>— — · ·</code>) ocupam quatro pulsos.
@@ -208,11 +208,9 @@
       de tempo para extrair o máximo desempenho de um único fio de cobre.
     </RuleBand>
 
-    Vimos que variar o tamanho das letras economiza tempo valioso no fio. Essa
-    mesma escolha, porém, traz duas questões fundamentais que merecem análise
-    cuidadosa na próxima seção: como provar que a falta de pausa gera leituras
-    conflitantes e quantas sequências distintas realmente cabem em cada
-    comprimento.
+    Variar o tamanho das letras economiza tempo no fio, mas tem um custo:
+    como as letras curtas coincidem com o início das longas, o receptor
+    depende das pausas para saber onde cada letra termina.
   </BroadsheetCol>
 </BroadsheetColumns>
 

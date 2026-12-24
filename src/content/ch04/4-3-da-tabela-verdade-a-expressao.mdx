@@ -28,11 +28,11 @@
   <BroadsheetCol>
     <SectionHeading number="4.3.1" title="O problema inverso e os mintermos" />
 
-    Usaremos dois exemplos ao longo da seção, e eles não foram escolhidos por
-    acaso: na <strong>Seção 6.2</strong>, os dois juntos formarão o{" "}
-    <strong>somador completo</strong>, o circuito que soma uma coluna de bits.
-    O primeiro é o <strong>voto majoritário de três entradas</strong>, que
-    denotaremos por <code>Maj(A, B, C)</code>. Imagine três entradas binárias{" "}
+    Usaremos dois exemplos ao longo da seção. O primeiro é o{" "}
+    <strong>voto majoritário de três entradas</strong>, que denotaremos por{" "}
+    <code>Maj(A, B, C)</code>. Ele aparece, por exemplo, em sistemas que
+    repetem o mesmo cálculo em três máquinas e aceitam o resultado da
+    maioria, para que uma única falha não decida sozinha. Imagine três entradas binárias{" "}
     <code>A</code>, <code>B</code> e <code>C</code> representando votos. A saída{" "}
     <code>Maj</code> deve valer <code>1</code> se, e somente se, pelo menos duas
     das três entradas forem iguais a <code>1</code>; caso contrário, deve valer{" "}
@@ -130,7 +130,8 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  O segundo exemplo é a paridade de três bits, <code>A ⊕ B ⊕ C</code>. Na
+  O segundo exemplo é a paridade de três bits, <code>A ⊕ B ⊕ C</code>, a
+  mesma ideia do bit de paridade da Seção 2.6. Na
   Seção 4.1, o <code>XOR</code> foi definido para duas entradas; com três, é
   preciso conferir que a ordem das operações não importa. Uma tabela de oito
   linhas mostra que <code>(A ⊕ B) ⊕ C</code> e <code>A ⊕ (B ⊕ C)</code>{" "}
@@ -139,7 +140,7 @@
   resultado acumulado quando a nova entrada vale <code>1</code> e o mantém
   quando ela vale <code>0</code>. Assim, a saída final vale <code>1</code>{" "}
   exatamente quando há uma quantidade ímpar de entradas iguais a{" "}
-  <code>1</code>, a mesma regra do bit de paridade da Seção 2.6.
+  <code>1</code>.
 </BroadsheetSpan>
 
 <BroadsheetSpan>
@@ -225,24 +226,10 @@
     <RuleBand label="NOTA">
       Fazer essa simplificação algebricamente funciona bem para duas ou três
       variáveis, mas torna-se trabalhoso e sujeito a falhas quando a função tem
-      quatro, cinco ou mais entradas. Na <strong>Seção 6.1</strong>, veremos
-      como os <strong>mapas de Karnaugh</strong> transformam essa busca por
-      termos adjacentes em um método visual imediato para minimizar expressões
-      booleanas de forma sistemática.
+      quatro, cinco ou mais entradas. Para esses casos, existem métodos
+      sistemáticos, como os <strong>mapas de Karnaugh</strong>, que organizam a
+      busca por termos que diferem em uma única variável em uma grade visual.
     </RuleBand>
-
-    Como anunciamos no início da seção, as duas funções voltam na{" "}
-    <strong>Seção 6.2</strong>: a paridade <code>A ⊕ B ⊕ C</code> dará o bit
-    de soma de uma coluna, e o voto majoritário{" "}
-    <code>Maj(A, B, C) = A·B + A·C + B·C</code> dará o vai-um para a coluna
-    seguinte.
-
-    Antes de otimizar expressões maiores ou levá-las ao hardware, resta uma
-    pergunta teórica:
-    precisamos realmente carregar três operações distintas (<code>NOT</code>,{" "}
-    <code>AND</code> e <code>OR</code>) na nossa caixa de ferramentas, ou existe
-    uma única operação capaz de gerar todas as outras? Esse é o tema da próxima
-    seção.
   </BroadsheetCol>
 </BroadsheetColumns>
 

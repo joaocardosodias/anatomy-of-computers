@@ -20,15 +20,14 @@
     Essa economia explica uma característica que costuma intrigar quem lê código
     em
     linguagem de montagem (<em>assembly</em>, a forma textual das instruções
-    da máquina, tema do Capítulo 10) pela primeira vez: na maioria das arquiteturas
+    da máquina) pela primeira vez: na maioria das arquiteturas
     (como x86-64, ARM e RISC-V), existe apenas uma instrução{" "}
     <code>ADD</code> para somar inteiros, sem versão "com sinal" nem versão "sem
     sinal". O somador não pergunta qual é a convenção do programador. Ele
     simplesmente executa a adição binária bit a bit da direita para a esquerda,
     descartando o bit de transporte que ultrapassa a largura do{" "}
     <strong>registrador</strong> (a pequena caixa de <code>n</code> bits,
-    dentro do processador, que guarda operandos e resultados; o Capítulo 7
-    mostra como ela é construída).
+    dentro do processador, que guarda operandos e resultados).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -51,8 +50,7 @@
     as entradas: para somar, somamos <code>A</code> com <code>B</code> e{" "}
     <code>0</code> na coluna inicial; para subtrair, invertemos cada bit de{" "}
     <code>B</code> (<code>~B</code>) e somamos <code>1</code> extra nessa
-    primeira coluna. Como transformar essa troca de bits em circuitos reais
-    veremos na Parte II (Capítulos 5 e 6).
+    primeira coluna.
 
     <RuleBand label="REGRA">
       Para subtrair em complemento de 2, o hardware não precisa de um subtrator
@@ -208,8 +206,7 @@
     onde entra <code>1</code> na coluna do sinal e sai <code>0</code>, ou em{" "}
     <code>10100₂ + 11010₂</code>, onde entra <code>0</code> e sai{" "}
     <code>1</code>), o sinal foi invertido indevidamente e houve overflow (
-    <code>V = 1</code>). Como o hardware da ALU calcula e registra esses dois
-    avisos automaticamente será visto no Capítulo 6.
+    <code>V = 1</code>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -317,8 +314,7 @@
     destruído em voo. O relatório oficial da comissão de inquérito revelou a
     causa: o sistema de referência inercial herdou um trecho de código do
     Ariane 4 que convertia um valor de velocidade horizontal em ponto flutuante
-    de 64 bits (formato para números fracionários que veremos nas Seções 3.3 e
-    3.4) para um inteiro com sinal de 16 bits (faixa de{" "}
+    de 64 bits (um formato binário para números fracionários) para um inteiro com sinal de 16 bits (faixa de{" "}
     <code>−32.768</code> a <code>+32.767</code>). Como o Ariane 5 era muito mais
     veloz, a variável ultrapassou <code>32.767</code>, disparou uma exceção de
     overflow não tratada e derrubou tanto o computador principal quanto o de
@@ -357,9 +353,8 @@
     contar em largura fixa, negar valores, estender sinais e flagrar estouros
     antes que virem falhas silenciosas. Resta uma lacuna evidente: os inteiros
     pulam de <code>1</code> em <code>1</code> e ignoram tudo o que existe entre
-    eles. Na próxima seção (<strong>3.3 · Ponto fixo e ponto flutuante</strong>),
-    veremos como a engenharia estende o sistema binário para representar frações,
-    medidas contínuas e grandezas astronômicas ou subatômicas.
+    eles, como as frações, as medidas contínuas e as grandezas astronômicas ou
+    subatômicas.
   </BroadsheetCol>
 </BroadsheetColumns>
 

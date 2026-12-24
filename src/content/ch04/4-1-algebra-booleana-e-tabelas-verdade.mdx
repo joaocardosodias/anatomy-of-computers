@@ -29,8 +29,8 @@
     estiver armado, ou quando alguém apertar o botão de pânico. Cada condição é
     uma afirmação que pode ser verdadeira ou falsa: <code>P</code> (a porta
     está aberta), <code>S</code> (o sistema está armado) e <code>B</code> (o
-    botão foi apertado). Ao final da Seção 4.1.2, a regra inteira caberá em uma
-    linha de álgebra.
+    botão foi apertado). Com os operadores desta seção, a regra inteira cabe
+    em uma linha de álgebra.
 
     <RuleBand label="PRINCÍPIO">
       Na álgebra booleana, o conjunto de valores possíveis reduz-se a{" "}
@@ -62,8 +62,8 @@
     <strong>William Stanley Jevons</strong>, na década de 1860, quem propôs a
     soma lógica inclusiva, com <code>1 + 1 = 1</code>, depois adotada por
     Charles Sanders Peirce e Ernst Schröder. É essa versão refinada, fechada
-    em <code>{"{0, 1}"}</code>, que hoje chamamos de álgebra booleana e que
-    estudaremos neste capítulo.
+    em <code>{"{0, 1}"}</code>, que hoje chamamos de álgebra booleana e que é
+    o assunto deste capítulo.
 
     Por quase um século, essa álgebra permaneceu como um ramo da filosofia e
     da matemática pura. A ligação com a engenharia veio em 1938, quando{" "}
@@ -75,8 +75,8 @@
     <code>AND</code> (a corrente só passa se todas estiverem fechadas) e que
     chaves em paralelo se comportam como um <code>OR</code> (basta uma estar
     fechada). A partir daí, um circuito podia ser projetado e simplificado no
-    papel, com as leis de Boole, antes de ser montado. As chaves e os circuitos
-    ficam para o Capítulo 5; neste capítulo, estudamos a álgebra.
+    papel, com as leis de Boole, antes de ser montado. Este capítulo trata
+    apenas da álgebra.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -153,7 +153,7 @@
 
     Assim, <code>¬A · B + C</code> lê-se <code>((¬A) · B) + C</code>, e nunca{" "}
     <code>¬(A · (B + C))</code>. Como nem todos os textos concordam sobre a
-    posição do XOR, neste livro sempre escreveremos parênteses ao misturar{" "}
+    posição do XOR, neste livro usamos sempre parênteses ao misturar{" "}
     <code>⊕</code> com outros operadores, como em <code>A ⊕ (B · C)</code>.
 
     Agora o alarme cabe em uma linha: <code>T = P · S + B</code>, em que{" "}
@@ -209,9 +209,8 @@
   <code>NOT</code> é um triângulo. O pequeno círculo na saída do{" "}
   <code>NOT</code>, chamado <strong>bolha</strong>, indica inversão; ele pode
   aparecer na saída ou nas entradas de qualquer porta, invertendo o bit que
-  passa por ali. Por enquanto, uma porta é só o desenho de
-  uma operação; como construí-la com chaves e transistores é o assunto do
-  Capítulo 5.
+  passa por ali. Neste capítulo, uma porta é apenas o
+  desenho de uma operação, sem compromisso com a forma de construí-la.
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -298,10 +297,7 @@
   Explore o avaliador da Figura 4.1 selecionando diferentes expressões
   compostas e operadores e clicando nas entradas <code>A</code>, <code>B</code>{" "}
   e <code>C</code> para acompanhar as colunas intermediárias e a linha ativa na
-  tabela-verdade completa de 8 linhas. Na próxima seção (<strong>Seção 4.2</strong>),
-  veremos como manipular e simplificar essas expressões usando apenas
-  identidades algébricas, sem precisar expandir todas as <code>2ⁿ</code> linhas
-  da tabela a cada passo.
+  tabela-verdade completa de 8 linhas.
 </BroadsheetSpan>
 
 <SourcesFooter
