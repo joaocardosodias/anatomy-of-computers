@@ -36,12 +36,22 @@ import {
   TwosComplementWheelDiagram,
   Utf8BitLayoutDiagram,
 } from "../components/diagrams/Ch03Diagrams";
+import {
+  BooleanOperatorsDiagram,
+  DeMorganDualityDiagram,
+  MintermsSopDiagram,
+  NandUniversalityDiagram,
+} from "../components/diagrams/Ch04Diagrams";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
+import { BooleanTruthTableDemo } from "../components/interactive/BooleanTruthTableDemo";
 import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
+import { DeMorganDemo } from "../components/interactive/DeMorganDemo";
 import { Float32ExplorerDemo } from "../components/interactive/Float32ExplorerDemo";
 import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
+import { NandBuilderDemo } from "../components/interactive/NandBuilderDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
 import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
+import { SopSynthesizerDemo } from "../components/interactive/SopSynthesizerDemo";
 import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
 import { TwosComplementDemo } from "../components/interactive/TwosComplementDemo";
@@ -79,6 +89,14 @@ const MDX_COMPONENTS = {
   FloatingPointSpacingDiagram,
   Ieee754AnatomyDiagram,
   Utf8BitLayoutDiagram,
+  BooleanOperatorsDiagram,
+  DeMorganDualityDiagram,
+  MintermsSopDiagram,
+  NandUniversalityDiagram,
+  BooleanTruthTableDemo,
+  DeMorganDemo,
+  SopSynthesizerDemo,
+  NandBuilderDemo,
   MorseTreeDemo,
   BrailleCellDemo,
   PositionalCounterDemo,

@@ -1,0 +1,234 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 4 · Seção 4.3</div>
+  <h1 className="masthead-title masthead-title--chapter">Da tabela-verdade à <span className="accent-word">expressão</span> (soma de produtos)</h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Nas duas seções anteriores, seguimos a direção direta da álgebra booleana:
+      partimos de uma fórmula pronta e preenchemos sua tabela-verdade, ou
+      reduzimos uma expressão já escrita usando axiomas e as leis de De Morgan.
+      Na síntese de funções lógicas, porém, raramente recebemos a fórmula pronta.
+      O ponto de partida costuma ser uma especificação de comportamento: uma
+      lista exata de todas as combinações possíveis de entradas e do valor
+      lógico (<code>0</code> ou <code>1</code>) que a saída deve produzir em
+      cada caso.
+    </DropCapParagraph>
+
+    Esse caminho reverso é conhecido como o <strong>problema inverso da lógica
+    combinacional</strong>: dada uma tabela-verdade arbitrária, como construir
+    sistematicamente uma expressão booleana que a satisfaça sem depender de
+    palpites ou tentativa e erro? A resposta é um procedimento mecânico e
+    universal que transforma qualquer tabela finita em uma soma lógica de
+    termos elementares.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="4.3.1" title="O problema inverso e os mintermos" />
+
+    Considere um exemplo clássico de decisão confiável: o{" "}
+    <strong>voto majoritário de três entradas</strong>, que denotaremos por{" "}
+    <code>M(A, B, C)</code>. Imagine três entradas binárias{" "}
+    <code>A</code>, <code>B</code> e <code>C</code> representando votos. A saída{" "}
+    <code>M</code> deve valer <code>1</code> se, e somente se, pelo menos duas
+    das três entradas forem iguais a <code>1</code>; caso contrário, deve valer{" "}
+    <code>0</code>. Com três variáveis binárias, existem{" "}
+    <code>2³ = 8</code> linhas possíveis, numeradas pelo índice decimal{" "}
+    <code>i</code> de <code>0</code> a <code>7</code> conforme a leitura
+    binária de <code>ABC</code>.
+
+    Para capturar cada linha em que a saída é <code>1</code>, definimos um{" "}
+    <strong>mintermo</strong> (<em>minterm</em>), denotado por{" "}
+    <code>mᵢ</code>. Um mintermo de <code>n</code> variáveis é um produto lógico
+    (operação <code>AND</code>) em que todas as <code>n</code> variáveis
+    aparecem exatamente uma vez: na forma normal (<code>X</code>) se o bit da
+    variável naquela linha vale <code>1</code>, ou na forma negada (
+    <code>¬X</code>) se o bit vale <code>0</code>. Assim, cada mintermo é um
+    detector cirúrgico de uma única linha da tabela: ele avalia para{" "}
+    <code>1</code> exclusivamente na linha <code>i</code> e para{" "}
+    <code>0</code> nas outras sete linhas.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Índice (i)", "A", "B", "C", "M(A, B, C)", "Mintermo (mᵢ)"]}
+    rows={[
+      ["0", "0", "0", "0", "0", <code>m₀ = ¬A · ¬B · ¬C</code>],
+      ["1", "0", "0", "1", "0", <code>m₁ = ¬A · ¬B · C</code>],
+      ["2", "0", "1", "0", "0", <code>m₂ = ¬A · B · ¬C</code>],
+      ["3", "0", "1", "1", <strong>1</strong>, <code>m₃ = ¬A · B · C</code>],
+      ["4", "1", "0", "0", "0", <code>m₄ = A · ¬B · ¬C</code>],
+      ["5", "1", "0", "1", <strong>1</strong>, <code>m₅ = A · ¬B · C</code>],
+      ["6", "1", "1", "0", <strong>1</strong>, <code>m₆ = A · B · ¬C</code>],
+      ["7", "1", "1", "1", <strong>1</strong>, <code>m₇ = A · B · C</code>],
+    ]}
+    caption="Tabela 4.3: Tabela-verdade da função majoritária M(A, B, C) com o mintermo correspondente a cada linha."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.3.2" title="Soma de Produtos (SOP) e notação Σm" />
+
+    Se cada mintermo <code>mᵢ</code> vale <code>1</code> apenas na sua
+    respectiva linha <code>i</code>, construir a função completa torna-se
+    imediato: basta unir por meio de somas lógicas (operação <code>OR</code>)
+    todos os mintermos cujas linhas possuem saída igual a <code>1</code>. Como a
+    operação <code>OR</code> resulta em <code>1</code> sempre que pelo menos um
+    de seus termos vale <code>1</code>, a expressão resultante devolverá{" "}
+    <code>1</code> exatamente nas linhas selecionadas e <code>0</code> em todas
+    as demais.
+
+    Essa estrutura recebe o nome de{" "}
+    <strong>Soma de Produtos Canônica</strong> (<strong>SOP</strong>, do inglês{" "}
+    <em>Sum of Products</em>): uma camada de produtos <code>AND</code>{" "}
+    (os mintermos) alimentando uma única soma <code>OR</code> final. Por
+    economia de escrita, abrevia-se essa soma listando apenas os índices
+    decimais das linhas verdadeiras na notação <code>Σm(...)</code>. Para o voto
+    majoritário de três entradas, as linhas ativas são <code>3</code>,{" "}
+    <code>5</code>, <code>6</code> e <code>7</code>; logo, escrevemos
+    simplesmente <code>M(A, B, C) = Σm(3, 5, 6, 7)</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O método funciona para qualquer função booleana, independentemente do número
+    de entradas ou da irregularidade da tabela. Há apenas dois casos de borda
+    que merecem registro: se nenhuma linha produzir <code>1</code>, a soma é
+    vazia e a função é a constante <code>0</code>; se todas as{" "}
+    <code>2ⁿ</code> linhas produzirem <code>1</code>, a soma de todos os
+    mintermos equivale à constante <code>1</code>.
+
+    Existe também uma construção dual chamada{" "}
+    <strong>Produto de Somas</strong> (<strong>POS</strong>, <em>Product of
+    Sums</em>), que agrupa os zeros da tabela por meio de{" "}
+    <strong>maxtermos</strong> (<code>ΠM(...)</code>). Nos maxtermos, a
+    polaridade dos literais se inverte em relação aos mintermos: o bit{" "}
+    <code>0</code> aparece na forma normal (<code>X</code>) e o bit{" "}
+    <code>1</code> aparece negado (<code>¬X</code>), de modo que cada soma valha{" "}
+    <code>0</code> exclusivamente na sua linha. Por exemplo, na linha{" "}
+    <code>000</code>, o maxtermo é <code>M₀ = A + B + C</code>, que se anula
+    apenas quando <code>A = B = C = 0</code>. Embora seja igualmente completa, a
+    forma SOP costuma ser o ponto de partida mais natural por traduzir
+    diretamente o raciocínio positivo: "a saída vale <code>1</code> quando
+    ocorre este caso, ou este outro, ou aquele".
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MintermsSopDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="EXTRAÇÃO SOP: MAJORITÁRIO M(A, B, C) E PARIDADE ÍMPAR (A ⊕ B ⊕ C)"
+    rows={[
+      {
+        step: "M · linhas ativas",
+        expr: "Saída 1 nas linhas 011 (3), 101 (5), 110 (6) e 111 (7)",
+        result: "M(A, B, C) = Σm(3, 5, 6, 7)",
+      },
+      {
+        step: "M · mintermos",
+        expr: "m₃ = ¬A·B·C,  m₅ = A·¬B·C,  m₆ = A·B·¬C,  m₇ = A·B·C",
+        result: "4 produtos completos",
+      },
+      {
+        step: "M · forma SOP",
+        expr: "m₃ + m₅ + m₆ + m₇",
+        result: "¬A·B·C + A·¬B·C + A·B·¬C + A·B·C",
+        highlight: true,
+      },
+      {
+        step: "Paridade · linhas ativas",
+        expr: "A ⊕ B ⊕ C vale 1 com número ímpar de 1s (Seção 2.6): 001 (1), 010 (2), 100 (4) e 111 (7)",
+        result: "Paridade(A, B, C) = Σm(1, 2, 4, 7)",
+      },
+      {
+        step: "Paridade · mintermos",
+        expr: "m₁ = ¬A·¬B·C,  m₂ = ¬A·B·¬C,  m₄ = A·¬B·¬C,  m₇ = A·B·C",
+        result: "4 produtos completos",
+      },
+      {
+        step: "Paridade · forma SOP",
+        expr: "m₁ + m₂ + m₄ + m₇",
+        result: "¬A·¬B·C + ¬A·B·¬C + A·¬B·¬C + A·B·C",
+        highlight: true,
+      },
+    ]}
+    summary="Todo mintermo inclui todas as variáveis da função (normais para bit 1, negadas para bit 0), garantindo que apenas uma linha da tabela o ative."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <SopSynthesizerDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.3.3" title="Da forma canônica à minimização" />
+
+    A forma SOP canônica resolve integralmente o problema inverso: ela prova que{" "}
+    <strong>toda tabela-verdade finita pode ser expressa</strong> apenas com os
+    três operadores básicos <code>NOT</code>, <code>AND</code> e{" "}
+    <code>OR</code>. Contudo, a expressão gerada diretamente pelos mintermos
+    raramente é a mais enxuta. No próprio exemplo do voto majoritário, usamos
+    quatro termos de três literais cada (12 literais no total).
+
+    Aplicando as leis distributiva, de complemento e identidade vistas na
+    Seção 4.2, é possível fatorar pares de mintermos adjacentes que diferem em
+    apenas uma variável. Pela idempotência, replicamos <code>m₇</code> em três
+    cópias (<code>m₇ = m₇ + m₇ + m₇</code>) e combinamos cada uma com um dos
+    outros mintermos:
+
+    <ul>
+      <li>
+        <code>m₃ + m₇ = ¬A·B·C + A·B·C = (¬A + A)·B·C = 1·B·C = B·C</code>;
+      </li>
+      <li>
+        <code>m₅ + m₇ = A·¬B·C + A·B·C = A·(¬B + B)·C = A·1·C = A·C</code>;
+      </li>
+      <li>
+        <code>m₆ + m₇ = A·B·¬C + A·B·C = A·B·(¬C + C) = A·B·1 = A·B</code>.
+      </li>
+    </ul>
+
+    Unindo os três resultados, a expressão inteira cai de 12 para 6 literais:{" "}
+    <code>M(A, B, C) = A·B + A·C + B·C</code> (apenas três produtos de duas
+    variáveis).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="NOTA">
+      Fazer essa simplificação algebricamente funciona bem para duas ou três
+      variáveis, mas torna-se trabalhoso e sujeito a falhas quando a função tem
+      quatro, cinco ou mais entradas. Na <strong>Seção 6.1</strong>, veremos
+      como os <strong>mapas de Karnaugh</strong> transformam essa busca por
+      termos adjacentes em um método visual imediato para minimizar expressões
+      booleanas de forma sistemática.
+    </RuleBand>
+
+    Note também que as duas funções sintetizadas nesta seção não são exemplos
+    isolados: na <strong>Seção 6.2</strong>, a paridade de três entradas (
+    <code>A ⊕ B ⊕ C</code>, encadeamento do <code>XOR</code>) e o voto
+    majoritário (<code>M(A, B, C) = A·B + A·C + B·C</code>) formarão juntas a
+    soma e o vai-um do <strong>somador completo</strong>, o núcleo lógico da
+    adição binária.
+
+    Antes mesmo de otimizar expressões maiores ou levá-las para realizações
+    materiais, há uma pergunta teórica ainda mais profunda à nossa frente:
+    precisamos realmente carregar três operações distintas (<code>NOT</code>,{" "}
+    <code>AND</code> e <code>OR</code>) na nossa caixa de ferramentas, ou existe
+    uma única operação capaz de gerar todas as outras? Esse é o tema da próxima
+    seção.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Mano, M. M.; Ciletti, M. D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6ª ed. (Pearson, 2018), cap. 2, seções 2.5–2.6: mintermos, maxtermos, forma canônica SOP e notação Σm.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture (Morgan Kaufmann, 2012), cap. 2, seção 2.2: síntese da tabela-verdade para Soma de Produtos e função majoritária.",
+    "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits & Gates to C & Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 3: derivação sistemática de expressões lógicas a partir de tabelas-verdade.",
+  ]}
+/>

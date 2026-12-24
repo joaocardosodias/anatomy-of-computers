@@ -1,0 +1,339 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 4 · Seção 4.2</div>
+  <h1 className="masthead-title masthead-title--chapter">Identidades algébricas e <span className="accent-word">leis de De Morgan</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Construir a tabela-verdade de uma expressão funciona perfeitamente quando
+      temos duas ou três variáveis. Com dez variáveis, porém, a tabela já exige{" "}
+      <code>1.024</code> linhas; com vinte, ultrapassa um milhão. Para trabalhar
+      com expressões lógicas complexas sem sucumbir à explosão combinatória,
+      precisamos de leis algébricas que permitam transformar e simplificar uma
+      fórmula diretamente na sua forma simbólica, preservando exatamente o mesmo
+      comportamento em todas as linhas da tabela-verdade.
+    </DropCapParagraph>
+
+    Essas regras de transformação são as <strong>identidades booleanas</strong>.
+    Muitas delas lembram propriedades familiares da aritmética comum, como a
+    comutatividade e a associatividade. Outras, contudo, rompem completamente com
+    a intuição dos números reais e constituem a assinatura própria da álgebra de
+    dois valores.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="4.2.1" title="Leis fundamentais e dualidade booleana" />
+
+    Na aritmética dos números reais, somar um número a ele mesmo dobra seu
+    valor (<code>x + x = 2x</code>), e multiplicá-lo por ele mesmo eleva ao
+    quadrado (<code>x · x = x²</code>). Na álgebra booleana, não existe coeficiente{" "}
+    <code>2</code> nem expoente significativo, pois o único universo disponível
+    é <code>{"{0, 1}"}</code>. Por isso vale a <strong>lei da idempotência</strong>:
+    <code>A + A = A</code> e <code>A · A = A</code>. Repetir a mesma condição
+    em uma conjunção ou disjunção não acrescenta informação alguma.
+
+    Outra diferença marcante aparece na <strong>distributividade</strong>. Nos
+    números reais, a multiplicação distribui-se sobre a soma (<code>a·(b + c) = a·b + a·c</code>),
+    mas a soma nunca se distribui sobre a multiplicação. Na álgebra booleana,
+    ambas as direções são válidas: além de <code>A · (B + C) = A · B + A · C</code>,
+    também vale <code>A + (B · C) = (A + B) · (A + C)</code>. Essa segunda
+    forma é uma ferramenta poderosa para fatorar expressões aparentemente
+    irredutíveis.
+
+    Todas essas leis organizam-se em pares perfeitamente simétricos graças ao{" "}
+    <strong>princípio da dualidade</strong>: dada qualquer identidade booleana
+    válida, obtemos outra identidade igualmente válida ao trocar cada operador{" "}
+    <code>·</code> por <code>+</code>, cada <code>+</code> por <code>·</code>,
+    cada constante <code>0</code> por <code>1</code> e cada <code>1</code> por{" "}
+    <code>0</code>.
+
+    Combinando identidade, distributividade e nulidade, deduz-se de imediato a
+    lei da <strong>absorção</strong>:{" "}
+    <code>A + A · B = A · 1 + A · B = A · (1 + B) = A · 1 = A</code>. Pelo
+    princípio da dualidade, segue diretamente a forma dual{" "}
+    <code>A · (A + B) = A</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Propriedade", "Forma AND (produto lógico)", "Forma OR (soma lógica / dual)"]}
+    rows={[
+      [
+        "Identidade",
+        <code key="id-a">{"A · 1 = A"}</code>,
+        <code key="id-o">{"A + 0 = A"}</code>,
+      ],
+      [
+        "Nulidade (elemento absorvente)",
+        <code key="nul-a">{"A · 0 = 0"}</code>,
+        <code key="nul-o">{"A + 1 = 1"}</code>,
+      ],
+      [
+        "Idempotência",
+        <code key="idp-a">{"A · A = A"}</code>,
+        <code key="idp-o">{"A + A = A"}</code>,
+      ],
+      [
+        "Complemento",
+        <code key="cmp-a">{"A · ¬A = 0"}</code>,
+        <code key="cmp-o">{"A + ¬A = 1"}</code>,
+      ],
+      [
+        "Dupla negação (involução)",
+        <code key="dn-a">{"¬(¬A) = A"}</code>,
+        <span key="dn-o">
+          <code>{"¬(¬A) = A"}</code> (autodual; independe de <code>·</code> e{" "}
+          <code>+</code>)
+        </span>,
+      ],
+      [
+        "Comutatividade",
+        <code key="com-a">{"A · B = B · A"}</code>,
+        <code key="com-o">{"A + B = B + A"}</code>,
+      ],
+      [
+        "Associatividade",
+        <code key="ass-a">{"(A · B) · C = A · (B · C)"}</code>,
+        <code key="ass-o">{"(A + B) + C = A + (B + C)"}</code>,
+      ],
+      [
+        "Distributividade",
+        <code key="dis-a">{"A · (B + C) = A · B + A · C"}</code>,
+        <code key="dis-o">{"A + (B · C) = (A + B) · (A + C)"}</code>,
+      ],
+      [
+        "Absorção",
+        <code key="abs-a">{"A · (A + B) = A"}</code>,
+        <code key="abs-o">{"A + (A · B) = A"}</code>,
+      ],
+    ]}
+    caption="Tabela 4.2: Quadro das identidades fundamentais da álgebra booleana e seus pares duais."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.2.2" title="As duas leis de De Morgan" />
+
+    A Tabela 4.2 mostra como combinar variáveis e desfazer redundâncias, mas
+    ainda deixa uma pergunta crucial sem resposta: o que acontece quando a
+    negação recai sobre uma expressão inteira entre parênteses, como{" "}
+    <code>¬(A · B)</code> ou <code>¬(A + B)</code>? Um erro clássico de
+    iniciantes é distribuir o sinal de negação mantendo o operador interno,
+    escrevendo <code>¬A · ¬B</code> no lugar de <code>¬(A · B)</code>.
+
+    Em 1847, em sua obra <em>Formal Logic</em>, o matemático britânico{" "}
+    <strong>Augustus De Morgan</strong> (contemporâneo e amigo próximo de
+    George Boole) formulou as duas identidades exatas que governam a negação de
+    expressões compostas. A primeira lei estabelece que a negação de uma
+    conjunção equivale à disjunção das negações:{" "}
+    <code>¬(A · B) = ¬A + ¬B</code>. A segunda, seu par dual, afirma que a
+    negação de uma disjunção equivale à conjunção das negações:{" "}
+    <code>¬(A + B) = ¬A · ¬B</code>.
+
+    <RuleBand label="LEIS DE DE MORGAN">
+      Para quaisquer variáveis booleanas <code>A</code> e <code>B</code>:
+      <br />
+      1ª Lei: <code>¬(A · B) = ¬A + ¬B</code> (negar o produto troca <code>·</code> por <code>+</code>).
+      <br />
+      2ª Lei: <code>¬(A + B) = ¬A · ¬B</code> (negar a soma troca <code>+</code> por <code>·</code>).
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O sentido intuitivo dessas duas leis fica claro com um exemplo cotidiano.
+    Suponha que a afirmação <code>A · B</code> signifique "o arquivo existe e eu
+    tenho permissão de leitura". Em que situação essa condição conjunta falha,
+    isto é, <code>¬(A · B) = 1</code>? Basta que o arquivo não exista (
+    <code>¬A</code>) <strong>ou</strong> que falte permissão (<code>¬B</code>).
+    Não é preciso que ambas as falhas ocorram juntas; qualquer uma delas já
+    invalida o "e".
+
+    De modo simétrico, suponha que <code>A + B</code> signifique "o número é
+    zero ou o número é negativo". Para que essa disjunção seja falsa, isto é,{" "}
+    <code>¬(A + B) = 1</code>, é obrigatório que o número não seja zero (
+    <code>¬A</code>) <strong>e</strong> também não seja negativo (<code>¬B</code>).
+    Negar um "ou" exige que todas as alternativas falhem simultaneamente.
+
+    As leis de De Morgan também se generalizam de imediato para qualquer número
+    de variáveis: <code>¬(A · B · C) = ¬A + ¬B + ¬C</code> e{" "}
+    <code>¬(A + B + C) = ¬A · ¬B · ¬C</code>. Na prática, aplicar De Morgan
+    significa quebrar a barra superior (ou distribuir o operador <code>¬</code>{" "}
+    sobre os parênteses), negar cada termo interno e inverter o operador que os
+    ligava.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <DeMorganDualityDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <ProofPlate
+    title="PROVA EXAUSTIVA: VERIFICAÇÃO DAS DUAS LEIS DE DE MORGAN"
+    subtitle="Comparação coluna a coluna nas quatro combinações possíveis de (A, B)."
+    steps={[
+      {
+        note: "(A=0, B=0): A·B = 0 e A+B = 0; ¬A = 1 e ¬B = 1",
+        math: (
+          <>
+            <code>¬(0·0)</code> = <strong style={{ color: "var(--accent)" }}>1</strong> = <code>1+1</code>{" "}
+            &nbsp;|&nbsp;{" "}
+            <code>¬(0+0)</code> = <strong style={{ color: "var(--accent)" }}>1</strong> = <code>1·1</code>
+          </>
+        ),
+      },
+      {
+        note: "(A=0, B=1): A·B = 0 e A+B = 1; ¬A = 1 e ¬B = 0",
+        math: (
+          <>
+            <code>¬(0·1)</code> = <strong style={{ color: "var(--accent)" }}>1</strong> = <code>1+0</code>{" "}
+            &nbsp;|&nbsp;{" "}
+            <code>¬(0+1)</code> = <strong style={{ color: "var(--accent)" }}>0</strong> = <code>1·0</code>
+          </>
+        ),
+      },
+      {
+        note: "(A=1, B=0): A·B = 0 e A+B = 1; ¬A = 0 e ¬B = 1",
+        math: (
+          <>
+            <code>¬(1·0)</code> = <strong style={{ color: "var(--accent)" }}>1</strong> = <code>0+1</code>{" "}
+            &nbsp;|&nbsp;{" "}
+            <code>¬(1+0)</code> = <strong style={{ color: "var(--accent)" }}>0</strong> = <code>0·1</code>
+          </>
+        ),
+      },
+      {
+        note: "(A=1, B=1): A·B = 1 e A+B = 1; ¬A = 0 e ¬B = 0",
+        math: (
+          <>
+            <code>¬(1·1)</code> = <strong style={{ color: "var(--accent)" }}>0</strong> = <code>0+0</code>{" "}
+            &nbsp;|&nbsp;{" "}
+            <code>¬(1+1)</code> = <strong style={{ color: "var(--accent)" }}>0</strong> = <code>0·0</code>
+          </>
+        ),
+      },
+    ]}
+    conclusion={
+      <>
+        Como os dois lados coincidem nas quatro linhas possíveis da tabela-verdade,
+        ficam provadas exaustivamente <strong><code>¬(A · B) = ¬A + ¬B</code></strong>{" "}
+        e <strong><code>¬(A + B) = ¬A · ¬B</code></strong>.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <DeMorganDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.2.3" title="Simplificação algébrica de expressões" />
+
+    Combinando as leis de De Morgan com as identidades da Tabela 4.2, podemos
+    reduzir expressões booleanas extensas a formas mínimas equivalentes. O
+    objetivo da simplificação algébrica é eliminar literais repetidos, termos
+    redundantes e negações aninhadas, mantendo rigorosamente intacta a
+    tabela-verdade original.
+
+    Uma estratégia sistemática segue três movimentos básicos. Primeiro,
+    empurramos todas as negações compostas para dentro dos parênteses usando as{" "}
+    <strong>leis de De Morgan</strong> e eliminamos pares de negações com a{" "}
+    <strong>dupla negação</strong> (<code>¬(¬X) = X</code>). Segundo, aplicamos
+    a <strong>distributividade</strong> para colocar variáveis comuns em
+    evidência ou expandir produtos. Terceiro, usamos o <strong>complemento</strong>{" "}
+    (<code>X + ¬X = 1</code>, <code>X · ¬X = 0</code>), a{" "}
+    <strong>identidade</strong> e a <strong>absorção</strong> para cancelar os
+    termos que se neutralizam.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Considere a expressão <code>F = ¬(¬A + B) + A · (B + ¬B) + ¬A · B</code>,
+    que à primeira vista parece depender de combinações intricadas. Ao aplicar
+    De Morgan no primeiro termo e a lei do complemento no segundo, os termos se
+    colapsam em cadeia até revelar que toda a fórmula se reduz simplesmente a{" "}
+    <code>A + B</code>.
+
+    O cálculo abaixo acompanha essa simplificação linha a linha, indicando a
+    identidade exata aplicada em cada transição. Embora a manipulação algébrica
+    exija atenção na escolha do próximo passo, ela nos libera de construir
+    tabelas gigantescas. Na próxima seção (<strong>4.3 · Da tabela-verdade à
+    expressão</strong>), veremos como converter diretamente qualquer
+    tabela-verdade em uma fórmula canônica sistemática; os mapas de Karnaugh,
+    que automatizam visualmente essa redução quando o número de termos cresce,
+    serão estudados na <strong>Seção 6.1</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="SIMPLIFICAÇÃO ALGÉBRICA: F = ¬(¬A + B) + A · (B + ¬B) + ¬A · B"
+    rows={[
+      {
+        step: "1. Expressão inicial",
+        expr: "¬(¬A + B) + A · (B + ¬B) + ¬A · B",
+        result: "Forma original",
+      },
+      {
+        step: "2. De Morgan (2ª lei)",
+        expr: "(¬(¬A) · ¬B) + A · (B + ¬B) + ¬A · B",
+        result: "Quebra da negação",
+      },
+      {
+        step: "3. Dupla negação (¬(¬A) = A)",
+        expr: "A · ¬B + A · (B + ¬B) + ¬A · B",
+        result: "¬(¬A) = A",
+      },
+      {
+        step: "4. Complemento (B + ¬B = 1)",
+        expr: "A · ¬B + A · 1 + ¬A · B",
+        result: "B + ¬B = 1",
+      },
+      {
+        step: "5. Identidade (A · 1 = A)",
+        expr: "A · ¬B + A + ¬A · B",
+        result: "Termo A isolado",
+      },
+      {
+        step: "6. Absorção (A + A · ¬B = A)",
+        expr: "A + ¬A · B",
+        result: "Eliminação de A · ¬B",
+      },
+      {
+        step: "7. Distributividade (+ sobre ·)",
+        expr: "(A + ¬A) · (A + B)",
+        result: "Fatoração de A",
+      },
+      {
+        step: "8. Complemento (A + ¬A = 1)",
+        expr: "1 · (A + B)",
+        result: "A + ¬A = 1",
+      },
+      {
+        step: "9. Identidade (1 · X = X)",
+        expr: "A + B",
+        result: "F = A + B",
+        highlight: true,
+      },
+    ]}
+    summary={
+      <>
+        A expressão original, com sete ocorrências de variáveis e quatro negações,
+        é estritamente equivalente à disjunção simples <code>A + B</code> em
+        todas as combinações de entrada.
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "De Morgan, A. Formal Logic: or, The Calculus of Inference, Necessary and Probable (Taylor and Walton, 1847): formulação original da dualidade entre negação de conjunções e disjunções.",
+    "Mano, M. M.; Ciletti, M. D. Digital Design, 6ª ed. (Pearson, 2018), cap. 2: axiomas da álgebra booleana, teoremas básicos, princípio da dualidade e simplificação algébrica.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 2: álgebra booleana, leis de De Morgan e redução de expressões.",
+  ]}
+/>

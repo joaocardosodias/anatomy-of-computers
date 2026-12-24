@@ -1,0 +1,303 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 4 · Seção 4.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Álgebra booleana e <span className="accent-word">tabelas-verdade</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Nos capítulos anteriores, aprendemos a empacotar números inteiros,
+      frações e caracteres em sequências de zeros e uns. Até aqui, porém, esses
+      bits permaneceram inertes, como fichas organizadas em um arquivo morto.
+      Para que uma máquina consiga tomar decisões, comparar valores ou combinar
+      condições, precisamos de uma matemática dedicada exclusivamente aos dois
+      estados possíveis de um bit: uma álgebra em que não existem frações,
+      números negativos nem resultados infinitos, apenas <code>0</code> (falso) e{" "}
+      <code>1</code> (verdadeiro).
+    </DropCapParagraph>
+
+    Essa matemática chama-se <strong>álgebra booleana</strong>. Ao contrário da
+    aritmética escolar, em que somar e multiplicar produzem números cada vez
+    maiores, a álgebra booleana opera dentro de um universo fechado de apenas
+    dois valores. Toda variável assume <code>0</code> ou <code>1</code>, e toda
+    operação devolve obrigatoriamente <code>0</code> ou <code>1</code>. Em vez
+    de perguntar "quanto vale?", passamos a perguntar "esta afirmação é
+    verdadeira ou falsa?".
+
+    <RuleBand label="PRINCÍPIO">
+      Na álgebra booleana, o conjunto de valores possíveis reduz-se a{" "}
+      <code>{"{0, 1}"}</code>. Cada variável representa uma proposição lógica:
+      <code>0</code> indica falsidade e <code>1</code> indica veracidade.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="4.1.1" title="Da lógica aristotélica à álgebra de dois valores" />
+
+    Durante mais de dois milênios, o raciocínio dedutivo foi estudado com
+    palavras. Desde os silogismos de Aristóteles, na Grécia Antiga, filósofos e
+    matemáticos analisavam proposições por meio de frases em linguagem natural,
+    o que tornava argumentos longos vulneráveis a ambiguidades. Em meados do
+    século XIX, o matemático inglês <strong>George Boole</strong> propôs uma
+    ruptura radical: transformar a lógica em um cálculo simbólico tão rigoroso
+    quanto a álgebra numérica.
+
+    Em sua obra seminal <em>An Investigation of the Laws of Thought</em> (1854),
+    Boole demonstrou que premissas lógicas podem ser escritas como símbolos e
+    combinadas por equações algébricas. A equação característica{" "}
+    <code>x² = x</code> reescreve-se de modo equivalente como{" "}
+    <code>x(1 − x) = 0</code> (destacada na <strong>Prancha 4.1</strong>), cujas
+    únicas soluções reais são <code>x = 0</code> e <code>x = 1</code>. Contudo,
+    apenas restringir o domínio a <code>{"{0, 1}"}</code> não basta: na
+    aritmética comum, <code>1 + 1 = 2</code> escapa desse conjunto. Para fechar
+    a disjunção dentro do universo binário, a álgebra booleana redefine a soma
+    lógica com <code>1 + 1 = 1</code>, construindo um sistema fechado capaz de
+    provar ou refutar deduções inteiras por manipulações puramente formais, sem
+    recorrer ao significado cotidiano das palavras.
+
+    Por quase um século, a álgebra de Boole permaneceu como um ramo abstrato da
+    filosofia e da matemática pura. A ponte definitiva para a engenharia
+    aconteceu em 1938, quando o então mestrando <strong>Claude Shannon</strong>{" "}
+    (o mesmo autor que formalizaria o bit e a teoria da informação uma década
+    depois, como vimos na <strong>Seção 1.5.2</strong>) publicou sua dissertação{" "}
+    <em>A Symbolic Analysis of Relay and Switching Circuits</em>. Shannon
+    percebeu que qualquer sistema binário de estados dicotômicos obedece
+    exatamente às mesmas leis simbólicas formuladas por Boole, estabelecendo a
+    linguagem matemática universal para descrever e simplificar expressões
+    lógicas antes mesmo de construí-las.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-4-1-boole.jpg"
+    figure="Prancha 4.1"
+    caption="Composição simbólica da formalização booleana (1854): o tratado aberto na equação x(1 − x) = 0, o tinteiro com pena e a folha com a grade binária de zeros e uns condensam a passagem da lógica verbal para o cálculo algébrico no universo {0, 1}."
+    callouts={[
+      {
+        x: 560,
+        y: 270,
+        labelX: 110,
+        labelY: 140,
+        label: "Tratado simbólico",
+        sublabel: "x(1 − x) = 0 (Boole, 1854)",
+        align: "left",
+      },
+      {
+        x: 1215,
+        y: 405,
+        labelX: 1490,
+        labelY: 170,
+        label: "Tabela-verdade (A · B)",
+        sublabel: "4 combinações em ordem binária",
+        align: "right",
+        accent: true,
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.1.2" title="Operadores fundamentais e precedência" />
+
+    Assim como a aritmética comum organiza os números por meio de soma,
+    subtração e multiplicação, a álgebra booleana apoia-se em um conjunto
+    enxuto de operadores fundamentais. O único operador <strong>unário</strong>{" "}
+    (que atua sobre uma única variável) é a negação, ou <strong>NOT</strong>,
+    denotada por <code>¬A</code> ou <code>A'</code> (também grafada com uma
+    barra superior, <code>Ā</code>). Sua função é imediata: inverter o estado
+    lógico da variável, transformando <code>0</code> em <code>1</code> e{" "}
+    <code>1</code> em <code>0</code>. Trata-se exatamente da mesma inversão bit
+    a bit grafada como <code>~x</code> nos complementos de um e de dois das{" "}
+    <strong>Seções 3.1 e 3.2</strong>.
+
+    Entre os operadores <strong>binários</strong> (que combinam duas variáveis),
+    os dois pilares são a conjunção <strong>AND</strong> e a disjunção{" "}
+    <strong>OR</strong>. O operador <strong>AND</strong>, escrito como produto
+    lógico <code>A · B</code> (ou simplesmente <code>AB</code>, ou ainda{" "}
+    <code>A ∧ B</code> na notação lógica), comporta-se como uma exigência
+    simultânea: o resultado é <code>1</code> somente quando <code>A = 1</code> e{" "}
+    <code>B = 1</code> ao mesmo tempo. Se qualquer uma das variáveis valer{" "}
+    <code>0</code>, o produto inteiro anula-se em <code>0</code>.
+
+    Já o operador <strong>OR</strong>, escrito como soma lógica{" "}
+    <code>A + B</code> (ou <code>A ∨ B</code>), representa uma alternativa
+    inclusiva: basta que pelo menos uma das entradas seja <code>1</code> para
+    que a expressão inteira resulte em <code>1</code>. Atenção a uma armadilha
+    frequente: na linguagem cotidiana, "ou" às vezes significa exclusão ("café ou
+    chá, não ambos"). Na álgebra booleana, <code>1 + 1 = 1</code>; quando ambos
+    os termos são verdadeiros, a disjunção inclusiva permanece verdadeira.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para exprimir a escolha estrita ("um ou outro, mas não ambos"), definimos o
+    operador <strong>XOR</strong> (<em>exclusive OR</em>, ou disjunção exclusiva),
+    simbolizado por <code>A ⊕ B</code>. Ele devolve <code>1</code> apenas quando
+    as duas variáveis possuem valores distintos (<code>0</code> e <code>1</code>,
+    ou <code>1</code> e <code>0</code>), e devolve <code>0</code> sempre que
+    são iguais. Algebricamente, o XOR pode ser escrito em termos dos três
+    operadores básicos como <code>A ⊕ B = A · ¬B + ¬A · B</code>. Esse operador
+    já apareceu nos bastidores de capítulos anteriores: ele é a operação
+    elementar do cálculo de paridade (<strong>Seção 2.6</strong>) e do critério
+    de detecção de <em>overflow</em> <code>V</code> na soma com sinal (
+    <strong>Seção 3.2.3</strong>).
+
+    Quando vários operadores aparecem na mesma expressão sem parênteses, é
+    indispensável seguir uma <strong>ordem de precedência</strong> estrita para
+    evitar interpretações ambíguas. Da maior para a menor prioridade, a regra
+    padrão divide-se em cinco níveis:
+    <br />
+    1. <strong>Parênteses</strong> <code>( )</code>: avaliam-se sempre de dentro
+    para fora.
+    <br />
+    2. <strong>NOT</strong> (<code>¬</code>): aplica-se imediatamente à
+    variável ou subexpressão seguinte.
+    <br />
+    3. <strong>AND</strong> (<code>·</code>): tem precedência sobre as
+    disjunções, exatamente como a multiplicação na aritmética comum.
+    <br />
+    4. <strong>XOR</strong> (<code>⊕</code>): avalia-se depois de{" "}
+    <code>AND</code> e antes de <code>OR</code>. Como essa convenção varia em
+    algumas notações, exija sempre parênteses ao misturar <code>⊕</code> e{" "}
+    <code>+</code> na mesma fórmula.
+    <br />
+    5. <strong>OR</strong> (<code>+</code>): operador de menor precedência,
+    avaliado por último.
+
+    Assim, a expressão <code>¬A · B + C</code> deve ser lida estritamente como{" "}
+    <code>((¬A) · B) + C</code>, e jamais como <code>¬(A · (B + C))</code>; da
+    mesma forma, <code>A ⊕ B · C</code> equivale a <code>A ⊕ (B · C)</code>.
+    Sempre que misturar <code>⊕</code> e <code>+</code> ou houver risco de
+    dúvida visual, o uso explícito de parênteses é indispensável.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Operador", "Notação usual", "Leitura lógica", "Comportamento (saída = 1 quando…)"]}
+    rows={[
+      [
+        <strong>NOT</strong>,
+        <code key="not-s">{"¬A, A', Ā"}</code>,
+        "Não A (negação)",
+        "A entrada A vale 0 (inverte o valor lógico).",
+      ],
+      [
+        <strong>AND</strong>,
+        <code key="and-s">{"A · B, AB, A ∧ B"}</code>,
+        "A e B (conjunção)",
+        "Ambas as entradas A e B valem 1 simultaneamente.",
+      ],
+      [
+        <strong>OR</strong>,
+        <code key="or-s">{"A + B, A ∨ B"}</code>,
+        "A ou B (disjunção inclusiva)",
+        "Pelo menos uma das entradas (A ou B, ou ambas) vale 1.",
+      ],
+      [
+        <strong>XOR</strong>,
+        <code key="xor-s">{"A ⊕ B"}</code>,
+        "A ou exclusivo B",
+        "As entradas A e B têm valores opostos (uma é 1 e a outra é 0).",
+      ],
+    ]}
+    caption="Tabela 4.1: Resumo dos operadores booleanos fundamentais, suas notações simbólicas e regras de avaliação."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <BooleanOperatorsDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="4.1.3" title="Expressões compostas e tabelas-verdade" />
+
+    Como os valores booleanos formam um conjunto finito de apenas dois
+    elementos, qualquer expressão lógica com <code>n</code> variáveis admite um
+    número finito e exato de combinações de entrada: <code>2ⁿ</code> casos. Para
+    duas variáveis (<code>A</code> e <code>B</code>), existem{" "}
+    <code>2² = 4</code> combinações; para três variáveis (<code>A</code>,{" "}
+    <code>B</code> e <code>C</code>), são <code>2³ = 8</code> combinações; para
+    quatro variáveis, <code>2⁴ = 16</code>.
+
+    Uma <strong>tabela-verdade</strong> é o registro sistemático do valor de uma
+    expressão para todas essas <code>2ⁿ</code> combinações. Por convenção, as
+    linhas são listadas na ordem crescente dos números binários de{" "}
+    <code>0</code> até <code>2ⁿ − 1</code>: com três variáveis, começamos em{" "}
+    <code>000</code> e avançamos linha a linha até <code>111</code>. Essa
+    organização mecânica garante que nenhum caso seja esquecido ou duplicado.
+
+    Para preencher a tabela de uma expressão composta sem cometer erros,
+    decompomos a fórmula em colunas intermediárias seguindo a ordem de
+    precedência. Primeiro calculamos as negações individuais (como{" "}
+    <code>¬A</code> ou <code>¬C</code>), depois os produtos lógicos (<code>AND</code>)
+    e, na coluna final, combinamos os termos parciais com a soma lógica (
+    <code>OR</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A tabela-verdade cumpre um papel mais profundo do que apenas organizar
+    contas: ela fornece a <strong>definição extensional</strong> completa de uma
+    função booleana. Duas expressões escritas de maneiras totalmente diferentes
+    são consideradas <strong>logicamente equivalentes</strong> se, e somente se,
+    suas colunas finais na tabela-verdade forem idênticas em todas as{" "}
+    <code>2ⁿ</code> linhas.
+
+    Considere a expressão <code>F(A, B, C) = ¬A · B + A · ¬C</code>. A partir
+    da fórmula, sabemos exatamente quando <code>F</code> resulta em{" "}
+    <code>1</code>: ou quando <code>A = 0</code> e <code>B = 1</code>{" "}
+    (independentemente de <code>C</code>), ou quando <code>A = 1</code> e{" "}
+    <code>C = 0</code> (independentemente de <code>B</code>). Em termos
+    práticos, cada linha da tabela-verdade responde a uma combinação exata de
+    condições, permitindo verificar de imediato se duas especificações lógicas
+    dizem a mesma coisa.
+
+    <RuleBand label="REGRA">
+      Uma função booleana de <code>n</code> variáveis fica completamente
+      determinada por uma tabela-verdade com <code>2ⁿ</code> linhas. Duas
+      expressões são equivalentes quando produzem exatamente a mesma coluna de
+      saída para todas as <code>2ⁿ</code> combinações.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["A", "B", "C", "¬A", "¬C", "¬A · B", "A · ¬C", "F"]}
+    rows={[
+      ["0", "0", "0", "1", "1", "0", "0", <code key="f0">0</code>],
+      ["0", "0", "1", "1", "0", "0", "0", <code key="f1">0</code>],
+      ["0", "1", "0", "1", "1", "1", "0", <strong key="f2" style={{ color: "var(--accent)" }}>1</strong>],
+      ["0", "1", "1", "1", "0", "1", "0", <strong key="f3" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0", "0", "0", "1", "0", "1", <strong key="f4" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0", "1", "0", "0", "0", "0", <code key="f5">0</code>],
+      ["1", "1", "0", "0", "1", "0", "1", <strong key="f6" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "1", "1", "0", "0", "0", "0", <code key="f7">0</code>],
+    ]}
+    caption="Tabela-verdade completa de F(A, B, C) = ¬A · B + A · ¬C nas 8 combinações de entrada, com as colunas intermediárias ¬A, ¬C, ¬A · B e A · ¬C calculadas na ordem de precedência (NOT, depois AND e, por último, OR)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <BooleanTruthTableDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Explore o avaliador interativo acima selecionando diferentes expressões
+  compostas e operadores e clicando nas entradas <code>A</code>, <code>B</code>{" "}
+  e <code>C</code> para acompanhar as colunas intermediárias e a linha ativa na
+  tabela-verdade completa de 8 linhas. Na próxima seção (<strong>Seção 4.2</strong>),
+  veremos como manipular e simplificar essas expressões usando apenas
+  identidades algébricas, sem precisar expandir todas as <code>2ⁿ</code> linhas
+  da tabela a cada passo.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Boole, G. An Investigation of the Laws of Thought on Which Are Founded the Mathematical Theories of Logic and Probabilities (Walton and Maberly, 1854): formalização algébrica das proposições lógicas no conjunto {0, 1}.",
+    "Shannon, C. E. \"A Symbolic Analysis of Relay and Switching Circuits\", Transactions of the American Institute of Electrical Engineers, vol. 57, n. 12 (1938), pp. 713–723: aplicação da álgebra booleana à análise e simplificação simbólica.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 10: lógica simbólica, operadores fundamentais e tabelas-verdade.",
+  ]}
+/>
