@@ -122,6 +122,15 @@ export function BooleanOperatorsDiagram({
 
   const renderHeader = (x: number, title: string, expr: string, accent: boolean) => (
     <g>
+      <rect
+        x={x}
+        y="18"
+        width={panelW}
+        height="208"
+        fill="none"
+        stroke={accent ? COBALT : RULE_STRONG}
+        strokeWidth={accent ? "1.2" : "1"}
+      />
       <line
         x1={x}
         y1="18"
@@ -131,7 +140,7 @@ export function BooleanOperatorsDiagram({
         strokeWidth="1.2"
       />
       <text
-        x={x}
+        x={x + 8}
         y="36"
         fontFamily={MONO}
         fontSize="11"
@@ -141,7 +150,7 @@ export function BooleanOperatorsDiagram({
         {title}
       </text>
       <text
-        x={x + panelW}
+        x={x + panelW - 8}
         y="36"
         textAnchor="end"
         fontFamily={MONO}
@@ -272,7 +281,7 @@ export function BooleanOperatorsDiagram({
     return (
       <g>
         <rect x={x} y="112" width={panelW} height="22" fill={PAPER_SUBTLE} />
-        <line x1={x} y1="112" x2={x + panelW} y2="112" stroke={RULE_STRONG} strokeWidth="0.9" />
+        <rect x={x} y="112" width={panelW} height="68" fill="none" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={x} y1="134" x2={x + panelW} y2="134" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={x + 76} y1="112" x2={x + 76} y2="180" stroke={RULE} strokeWidth="0.8" />
         <text x={colA} y="126.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={MUTED}>
@@ -303,7 +312,7 @@ export function BooleanOperatorsDiagram({
             </g>
           );
         })}
-        <text x={x + panelW / 2} y="202" textAnchor="middle" fontFamily={SERIF} fontSize="10" fontStyle="italic" fill={MUTED}>
+        <text x={x + panelW / 2} y="206" textAnchor="middle" fontFamily={SERIF} fontSize="10" fontStyle="italic" fill={MUTED}>
           Operador unário (1 entrada)
         </text>
       </g>
@@ -329,7 +338,7 @@ export function BooleanOperatorsDiagram({
     return (
       <g>
         <rect x={x} y="112" width={panelW} height="22" fill={PAPER_SUBTLE} />
-        <line x1={x} y1="112" x2={x + panelW} y2="112" stroke={RULE_STRONG} strokeWidth="0.9" />
+        <rect x={x} y="112" width={panelW} height="114" fill="none" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={x} y1="134" x2={x + panelW} y2="134" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={x + 94} y1="112" x2={x + 94} y2="226" stroke={RULE} strokeWidth="0.8" />
         <text x={colA} y="126.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={MUTED}>
@@ -612,8 +621,8 @@ export function DeMorganDualityDiagram({
         <rect x={tx} y="114" width="304" height="23" fill={PAPER_SUBTLE} />
         <rect x={lhsX} y="114" width={cw[3]} height="119" fill={COBALT_WASH} />
         <rect x={rhsX} y="114" width={cw[7]} height="119" fill={COBALT_WASH} />
+        <rect x={tx} y="114" width="304" height="119" fill="none" stroke={RULE_STRONG} strokeWidth="0.9" />
 
-        <line x1={tx} y1="114" x2={tx + 304} y2="114" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={tx} y1="137" x2={tx + 304} y2="137" stroke={RULE_STRONG} strokeWidth="0.9" />
 
         {[
@@ -786,6 +795,7 @@ export function MintermsSopDiagram({
 
         {/* Cabeçalho da tabela */}
         <rect x={tx} y={tableTop} width={tw} height="22" fill={PAPER_SUBTLE} />
+        <rect x={tx} y={tableTop} width={tw} height={22 + 8 * rowH} fill="none" stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={tx} y1={tableTop} x2={tx + tw} y2={tableTop} stroke={INK} strokeWidth="1.2" />
         <line x1={tx} y1={tableTop + 22} x2={tx + tw} y2={tableTop + 22} stroke={RULE_STRONG} strokeWidth="0.9" />
         <line x1={tx + 132} y1={tableTop} x2={tx + 132} y2={tableTop + 22 + 8 * rowH} stroke={RULE} strokeWidth="0.8" />

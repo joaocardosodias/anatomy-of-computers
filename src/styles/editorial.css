@@ -493,12 +493,14 @@ pre code {
   font-variant-numeric: tabular-nums;
   border-top: 1.25px solid var(--rule-strong);
   border-bottom: 1.25px solid var(--rule-strong);
+  border-left: 1px solid var(--rule-strong);
+  border-right: 1px solid var(--rule-strong);
 }
 
 .academic-table th {
   font-weight: 600;
   text-align: left;
-  padding: 0.5rem 0.6rem 0.45rem 0;
+  padding: 0.5rem 0.85rem 0.45rem;
   border-bottom: 1px solid var(--rule-strong);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -507,7 +509,7 @@ pre code {
 }
 
 .academic-table td {
-  padding: 0.48rem 0.6rem 0.48rem 0;
+  padding: 0.48rem 0.85rem;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
   color: var(--ink-secondary);
@@ -519,7 +521,7 @@ pre code {
 
 .academic-table th:last-child,
 .academic-table td:last-child {
-  padding-right: 0;
+  padding-right: 0.85rem;
 }
 
 .academic-table--align-right th:last-child,
@@ -1855,11 +1857,11 @@ a.sidebar-subitem--active:hover {
 }
 
 .broadsheet-span .academic-table th {
-  padding: 0.58rem 0.9rem 0.5rem 0;
+  padding: 0.58rem 0.95rem 0.5rem;
 }
 
 .broadsheet-span .academic-table td {
-  padding: 0.62rem 0.9rem 0.58rem 0;
+  padding: 0.62rem 0.95rem 0.58rem;
 }
 
 .broadsheet-span .worked-calc {

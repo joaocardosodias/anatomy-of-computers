@@ -73,27 +73,6 @@
     src="plate-4-1-boole.jpg"
     figure="Prancha 4.1"
     caption="Composição simbólica da formalização booleana (1854): o tratado aberto na equação x(1 − x) = 0, o tinteiro com pena e a folha com a grade binária de zeros e uns condensam a passagem da lógica verbal para o cálculo algébrico no universo {0, 1}."
-    callouts={[
-      {
-        x: 560,
-        y: 270,
-        labelX: 110,
-        labelY: 140,
-        label: "Tratado simbólico",
-        sublabel: "x(1 − x) = 0 (Boole, 1854)",
-        align: "left",
-      },
-      {
-        x: 1215,
-        y: 405,
-        labelX: 1490,
-        labelY: 170,
-        label: "Tabela-verdade (A · B)",
-        sublabel: "4 combinações em ordem binária",
-        align: "right",
-        accent: true,
-      },
-    ]}
   />
 </BroadsheetSpan>
 
@@ -137,11 +116,13 @@
     as duas variáveis possuem valores distintos (<code>0</code> e <code>1</code>,
     ou <code>1</code> e <code>0</code>), e devolve <code>0</code> sempre que
     são iguais. Algebricamente, o XOR pode ser escrito em termos dos três
-    operadores básicos como <code>A ⊕ B = A · ¬B + ¬A · B</code>. Esse operador
+    operadores básicos como <code>{"A\u00A0⊕\u00A0B\u00A0=\u00A0A\u00A0·\u00A0¬B\u00A0+\u00A0¬A\u00A0·\u00A0B"}</code>. Esse operador
     já apareceu nos bastidores de capítulos anteriores: ele é a operação
-    elementar do cálculo de paridade (<strong>Seção 2.6</strong>) e do critério
-    de detecção de <em>overflow</em> <code>V</code> na soma com sinal (
-    <strong>Seção 3.2.3</strong>).
+    elementar do cálculo de paridade (<strong>Seção 2.6</strong>, que verifica
+    se o total de bits <code>1</code> é ímpar) e do critério de detecção de{" "}
+    <em>overflow</em> <code>V</code> na soma com sinal (<strong>Seção
+    3.2.3</strong>, que verificava se o vai-um que entra e o que sai da coluna
+    do sinal eram iguais ou diferentes).
 
     Quando vários operadores aparecem na mesma expressão sem parênteses, é
     indispensável seguir uma <strong>ordem de precedência</strong> estrita para
