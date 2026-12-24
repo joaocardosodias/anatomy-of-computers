@@ -129,37 +129,44 @@ export function AbacusBoardDiagram({
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="344" fill={PAPER} />
 
-        {/* Cabeçalho das colunas */}
-        <rect
-          x="16"
-          y="10"
-          width={labelW + tableW - 16}
-          height="32"
-          fill={COBALT_WASH}
+        {/* Cabeçalho aberto das colunas (apenas filete inferior) */}
+        <line
+          x1="16"
+          y1="10"
+          x2={labelW + tableW}
+          y2="10"
           stroke={INK}
           strokeWidth="1.2"
         />
+        <line
+          x1="16"
+          y1="42"
+          x2={labelW + tableW}
+          y2="42"
+          stroke={INK}
+          strokeWidth="1.1"
+        />
         <text
-          x="26"
+          x="24"
           y="30"
-          fontFamily={MONO}
-          fontSize="9.5"
+          fontFamily={SERIF}
+          fontSize="11"
           fontWeight="600"
-          letterSpacing="0.06em"
           fill={COBALT_DARK}
         >
-          ETAPA
+          Etapa
         </text>
 
         {ABACUS_COLS.map((col, c) => (
           <g key={col.sym}>
             <line
               x1={colLeft(c)}
-              y1="10"
+              y1="42"
               x2={colLeft(c)}
               y2={startY + ABACUS_ROWS.length * rowH}
               stroke={RULE}
-              strokeWidth="0.9"
+              strokeWidth="0.7"
+              strokeDasharray="2 3"
             />
             <text
               x={colCenter(c)}
@@ -185,18 +192,7 @@ export function AbacusBoardDiagram({
           </g>
         ))}
 
-        {/* Borda externa direita da tábua */}
-        <rect
-          x="16"
-          y="42"
-          width={labelW + tableW - 16}
-          height={ABACUS_ROWS.length * rowH}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-
-        {/* Linhas da tábua */}
+        {/* Linhas da tábua (sem borda externa pesada) */}
         {ABACUS_ROWS.map((row, rIdx) => {
           const yTop = startY + rIdx * rowH;
           const cy = yTop + rowH / 2 - 2;
@@ -207,9 +203,9 @@ export function AbacusBoardDiagram({
               {/* Fundo suave na linha de resultado */}
               {row.isResult && (
                 <rect
-                  x="17"
+                  x="16"
                   y={yTop}
-                  width={labelW + tableW - 18}
+                  width={labelW + tableW - 16}
                   height={rowH - 2}
                   fill={COBALT_WASH}
                 />
@@ -223,7 +219,7 @@ export function AbacusBoardDiagram({
                   x2={labelW + tableW}
                   y2={yTop - 1}
                   stroke={isDividerStrong ? INK : RULE}
-                  strokeWidth={isDividerStrong ? "1.2" : "0.8"}
+                  strokeWidth={isDividerStrong ? "1.1" : "0.75"}
                 />
               )}
 
@@ -250,6 +246,26 @@ export function AbacusBoardDiagram({
                 </text>
               )}
 
+              {/* Seta ortogonal de 90° de vai-um (origem -> destino) */}
+              {row.group && (() => {
+                const x1 = colCenter(row.group.col);
+                const x2 = colCenter(row.group.targetCol);
+                const yStart = yTop + 4;
+                const yRail = yTop - 4;
+                const yEnd = yTop + 5;
+                return (
+                  <g>
+                    <path
+                      d={`M ${x1} ${yStart} L ${x1} ${yRail} L ${x2} ${yRail} L ${x2} ${yEnd}`}
+                      fill="none"
+                      stroke={COBALT}
+                      strokeWidth="1.4"
+                      markerEnd={`url(#${idPrefix}-arrow-red)`}
+                    />
+                  </g>
+                );
+              })()}
+
               {/* Fichas (calculi) */}
               {row.counts.map((cnt, cIdx) => {
                 const isTarget = row.group?.targetCol === cIdx;
@@ -263,19 +279,18 @@ export function AbacusBoardDiagram({
           );
         })}
 
-        {/* Faixa de resultado final */}
-        <rect
-          x="16"
-          y="306"
-          width={labelW + tableW - 16}
-          height="28"
-          fill={PAPER}
-          stroke={COBALT}
-          strokeWidth="1.3"
+        {/* Filete e linha tipográfica aberta de resultado final */}
+        <line
+          x1="16"
+          y1={startY + ABACUS_ROWS.length * rowH + 2}
+          x2={labelW + tableW}
+          y2={startY + ABACUS_ROWS.length * rowH + 2}
+          stroke={INK}
+          strokeWidth="1.2"
         />
         <text
           x={(16 + labelW + tableW) / 2}
-          y="324"
+          y="326"
           textAnchor="middle"
           fontFamily={MONO}
           fontSize="11"
@@ -765,7 +780,7 @@ export function OverflowOdometerDiagram({
           );
         })}
 
-        {/* Arcos de transporte em cascata da direita para a esquerda */}
+        {/* Setas ortogonais de 90° de transporte em cascata da direita para a esquerda */}
         {Array.from({ length: 8 }, (_, idx) => {
           const fromX = cellCx(idx) - 5;
           const toX = idx === 0 ? 75 : cellCx(idx - 1) + 5;
@@ -773,25 +788,25 @@ export function OverflowOdometerDiagram({
           return (
             <g key={`carry-${idx}`}>
               <path
-                d={`M ${fromX} 62 Q ${midX} 24 ${toX} 59`}
+                d={`M ${fromX} 62 L ${fromX} 38 L ${toX} 38 L ${toX} 57`}
                 fill="none"
                 stroke={COBALT}
                 strokeWidth="1.3"
               />
               <polygon
-                points={`${toX},62 ${toX - 2.6},57.2 ${toX + 2.8},57.8`}
+                points={`${toX},62 ${toX - 2.6},57 ${toX + 2.6},57`}
                 fill={COBALT}
               />
               <rect
                 x={midX - 6}
-                y="34"
+                y="31"
                 width="12"
                 height="13"
                 fill={PAPER}
               />
               <text
                 x={midX}
-                y="44"
+                y="41"
                 textAnchor="middle"
                 fontFamily={MONO}
                 fontSize="9.5"

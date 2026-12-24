@@ -154,7 +154,7 @@ export function Float32ExplorerDemo() {
           style={{
             display: "flex",
             flexWrap: "wrap",
-            gap: "0.7rem",
+            gap: "0.55rem",
             alignItems: "flex-start",
             paddingBottom: "0.85rem",
             borderBottom: "1px solid var(--rule)",
@@ -170,9 +170,10 @@ export function Float32ExplorerDemo() {
                 textTransform: "uppercase",
                 color: "var(--accent)",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
               }}
             >
-              S · Sinal (1)
+              S (1)
             </span>
             <button
               type="button"
@@ -182,10 +183,10 @@ export function Float32ExplorerDemo() {
               style={{
                 appearance: "none",
                 fontFamily: "var(--font-mono)",
-                fontSize: "0.85rem",
+                fontSize: "0.8rem",
                 fontWeight: 500,
-                width: "1.65rem",
-                height: "1.85rem",
+                width: "1.35rem",
+                height: "1.8rem",
                 padding: 0,
                 borderRadius: 0,
                 cursor: "pointer",
@@ -221,7 +222,7 @@ export function Float32ExplorerDemo() {
             >
               E · Expoente (8) = {exp}
             </span>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "2px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5px" }}>
               {expBits.map((bit, i) => {
                 const bitPos = 30 - i;
                 const isOne = bit === 1;
@@ -236,10 +237,10 @@ export function Float32ExplorerDemo() {
                     style={{
                       appearance: "none",
                       fontFamily: "var(--font-mono)",
-                      fontSize: "0.78rem",
+                      fontSize: "0.74rem",
                       fontWeight: 500,
-                      width: "1.4rem",
-                      height: "1.85rem",
+                      width: "1.12rem",
+                      height: "1.8rem",
                       padding: 0,
                       borderRadius: 0,
                       cursor: "pointer",
@@ -278,7 +279,7 @@ export function Float32ExplorerDemo() {
             >
               F · Fração / Mantissa (23)
             </span>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "2px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5px" }}>
               {fracBits.map((bit, i) => {
                 const bitPos = 22 - i;
                 const isOne = bit === 1;
@@ -295,8 +296,8 @@ export function Float32ExplorerDemo() {
                       fontFamily: "var(--font-mono)",
                       fontSize: "0.72rem",
                       fontWeight: 500,
-                      width: "1.28rem",
-                      height: "1.85rem",
+                      width: "1.12rem",
+                      height: "1.8rem",
                       padding: 0,
                       borderRadius: 0,
                       cursor: "pointer",

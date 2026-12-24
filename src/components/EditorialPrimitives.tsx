@@ -840,27 +840,137 @@ export function SourcesFooter({ items }: { items: React.ReactNode[] }) {
   );
 }
 
+export interface EditorialPlateCallout {
+  /** Coordenada X do ponto-alvo na prancha (viewBox 1600×900) */
+  x: number;
+  /** Coordenada Y do ponto-alvo na prancha (viewBox 1600×900) */
+  y: number;
+  /** Coordenada X da âncora do rótulo na margem aberta (0..1600) */
+  labelX: number;
+  /** Coordenada Y da linha de base do rótulo (0..900) */
+  labelY: number;
+  /** Rótulo principal curto (sentence case) */
+  label: string;
+  /** Subtítulo opcional curto */
+  sublabel?: string;
+  /** Alinhamento do texto em relação a labelX */
+  align?: "left" | "right" | "center";
+  /** Destacar ponto e linha-guia com var(--accent) */
+  accent?: boolean;
+}
+
 export function EditorialPlate({
   src,
   figure,
   caption,
   alt,
+  callouts,
 }: {
   src: string;
   figure?: string;
   caption: string;
   alt?: string;
+  callouts?: EditorialPlateCallout[];
 }) {
   const imageUrl = `${import.meta.env.BASE_URL}images/${src}`;
   return (
     <figure className="editorial-plate">
       <div className="editorial-plate-frame">
-        <img
-          className="editorial-plate-img"
-          src={imageUrl}
-          alt={alt ?? caption}
-          loading="lazy"
-        />
+        <div className="editorial-plate-stage">
+          <img
+            className="editorial-plate-img"
+            src={imageUrl}
+            alt={alt ?? caption}
+            loading="lazy"
+          />
+          {callouts && callouts.length > 0 && (
+            <svg
+              className="editorial-plate-overlay"
+              viewBox="0 0 1600 900"
+              aria-hidden="true"
+            >
+              {callouts.map((c, idx) => {
+                const align = c.align ?? "left";
+                const textAnchor =
+                  align === "right"
+                    ? "end"
+                    : align === "center"
+                      ? "middle"
+                      : "start";
+                const lineColor = c.accent
+                  ? "var(--accent)"
+                  : "var(--ink-muted)";
+                const dotColor = c.accent ? "var(--accent)" : "var(--ink)";
+                const targetLineY = c.labelY - 6;
+                const points =
+                  Math.abs(c.labelY - c.y) < 12 || Math.abs(c.labelX - c.x) < 12
+                    ? `${c.x},${c.y} ${c.labelX},${targetLineY}`
+                    : `${c.x},${c.y} ${c.x},${targetLineY} ${c.labelX},${targetLineY}`;
+
+                return (
+                  <g key={idx}>
+                    <polyline
+                      points={points}
+                      fill="none"
+                      stroke="var(--paper)"
+                      strokeWidth="5"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                    />
+                    <polyline
+                      points={points}
+                      fill="none"
+                      stroke={lineColor}
+                      strokeWidth="2.2"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                    />
+                    <circle
+                      cx={c.x}
+                      cy={c.y}
+                      r="6.5"
+                      fill="var(--paper)"
+                      stroke="var(--paper)"
+                      strokeWidth="2.5"
+                    />
+                    <circle cx={c.x} cy={c.y} r="4.5" fill={dotColor} />
+                    <text
+                      x={c.labelX}
+                      y={c.labelY}
+                      textAnchor={textAnchor}
+                      fontFamily="var(--font-serif)"
+                      fontSize="24"
+                      fontWeight="600"
+                      fill={c.accent ? "var(--accent)" : "var(--ink)"}
+                      paintOrder="stroke"
+                      stroke="var(--paper)"
+                      strokeWidth="6"
+                      strokeLinejoin="round"
+                    >
+                      {c.label}
+                    </text>
+                    {c.sublabel && (
+                      <text
+                        x={c.labelX}
+                        y={c.labelY + 24}
+                        textAnchor={textAnchor}
+                        fontFamily="var(--font-mono)"
+                        fontSize="16"
+                        fill="var(--ink-muted)"
+                        paintOrder="stroke"
+                        stroke="var(--paper)"
+                        strokeWidth="5"
+                        strokeLinejoin="round"
+                      >
+                        {c.sublabel}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+          )}
+        </div>
       </div>
       <figcaption className="editorial-plate-caption">
         {figure && <span className="editorial-plate-fig">{figure}</span>}

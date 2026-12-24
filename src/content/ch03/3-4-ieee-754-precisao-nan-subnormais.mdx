@@ -51,9 +51,10 @@
     sempre um inteiro sem sinal <code>E = e + bias</code>. Essa escolha traz uma
     vantagem de projeto engenhosa: como o bit de sinal está no topo, seguido
     pelo expoente deslocado (que cresce monotonicamente de valores muito pequenos
-    a muito grandes) e depois pela fração, dois floats positivos (ou dois floats
-    de mesmo sinal) podem ser <strong>comparados e ordenados exatamente como
-    inteiros sem sinal</strong> usando um comparador simples de hardware. Se o
+    a muito grandes) e depois pela fração, dois floats não negativos podem ser{" "}
+    <strong>comparados e ordenados exatamente como inteiros sem sinal</strong>{" "}
+    usando um comparador simples de hardware (em floats negativos, o bit de
+    sinal vale <code>1</code> e a ordem numérica fica invertida). Se o
     expoente usasse complemento de 2, os números menores que <code>1,0</code>{" "}
     (expoentes negativos) teriam o bit mais alto do expoente igual a{" "}
     <code>1</code> e pareceriam maiores do que os números acima de{" "}
@@ -225,7 +226,8 @@
     normal e o zero. Em <code>binary32</code>, o menor normal é{" "}
     <code>2⁻¹²⁶ ≈ 1,175 × 10⁻³⁸</code>; sem os subnormais, haveria um salto
     abrupto de zero diretamente até esse valor (o chamado <em>flush-to-zero</em>).
-    Com eles, os <code>2²³ − 1</code> padrões subnormais ficam espaçados
+    Com eles, os <code>2²³ − 1</code> padrões subnormais positivos (e outros
+    tantos negativos) ficam espaçados
     uniformemente pelo passo fixo <code>2⁻¹⁴⁹ ≈ 1,401 × 10⁻⁴⁵</code>,
     encolhendo gradualmente a precisão relativa à medida que o valor se aproxima
     de zero. Esse mecanismo, chamado de <strong>gradual underflow</strong>,
@@ -299,13 +301,13 @@
     próximos que já carregavam pequenos erros de arredondamento nos últimos bits,
     os algarismos mais significativos (confiáveis) se anulam mutuamente, e o que
     sobra é amplificado justamente pelo ruído residual. Um exemplo clássico
-    aparece na fórmula de Bhaskara para <code>ax² − bx + c = 0</code> quando{" "}
+    aparece na fórmula de Bhaskara para <code>{"ax²\u00A0−\u00A0bx\u00A0+\u00A0c\u00A0=\u00A00"}</code> quando{" "}
     <code>b</code> é muito grande e positivo em comparação com <code>a</code> e <code>c</code>:
-    calcular <code>√(b² − 4ac)</code> produz um número quase igual a{" "}
-    <code>b</code>, e a subtração <code>b − √(b² − 4ac)</code> na menor raiz
+    calcular <code>{"√(b²\u00A0−\u00A04ac)"}</code> produz um número quase igual a{" "}
+    <code>b</code>, e a subtração <code>{"b\u00A0−\u00A0√(b²\u00A0−\u00A04ac)"}</code> na menor raiz
     descarta quase todos os dígitos corretos. Em engenharia numérica, contorna-se
     o problema reescrevendo a menor raiz como{" "}
-    <code>2c / (b + √(b² − 4ac))</code>, substituindo a subtração perigosa por
+    <code>{"2c / (b + √(b²\u00A0−\u00A04ac))"}</code>, substituindo a subtração perigosa por
     uma soma estável.
   </BroadsheetCol>
 

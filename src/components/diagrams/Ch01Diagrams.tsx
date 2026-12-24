@@ -38,127 +38,129 @@ export function TelegraphCircuitDiagram({
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="232" fill={PAPER} />
 
-        {/* Molduras das estações */}
-        <rect
-          x="18"
-          y="26"
-          width="196"
-          height="136"
-          fill={PAPER}
-          stroke={MUTED}
-          strokeWidth="1"
-          strokeDasharray="4 3"
-        />
-        <text
-          x="26"
-          y="18"
-          fontFamily={MONO}
-          fontSize="9.5"
-          fontWeight="600"
-          letterSpacing="0.06em"
-          fill={MUTED}
-        >
-          ESTAÇÃO A · TRANSMISSOR
-        </text>
+        {/* Divisórias sutis entre transmissor, linha e receptor (sem caixas fechadas) */}
+        <line x1="220" y1="24" x2="220" y2="162" stroke={RULE} strokeWidth="0.9" />
+        <line x1="364" y1="24" x2="364" y2="162" stroke={RULE} strokeWidth="0.9" />
 
-        <rect
-          x="370"
-          y="26"
-          width="212"
-          height="136"
-          fill={PAPER}
-          stroke={MUTED}
-          strokeWidth="1"
-          strokeDasharray="4 3"
-        />
         <text
-          x="378"
-          y="18"
-          fontFamily={MONO}
-          fontSize="9.5"
+          x="24"
+          y="20"
+          fontFamily={SERIF}
+          fontSize="12"
           fontWeight="600"
-          letterSpacing="0.06em"
-          fill={MUTED}
+          fill={INK}
         >
-          ESTAÇÃO B · RECEPTOR
-        </text>
-
-        {/* Fio aéreo de cobre (topo) */}
-        <line x1="184" y1="62" x2="412" y2="62" stroke={INK} strokeWidth="1.6" />
-        {/* Seta de corrente em cobalto */}
-        <line
-          x1="248"
-          y1="50"
-          x2="334"
-          y2="50"
-          stroke={COBALT}
-          strokeWidth="1.5"
-          markerEnd={`url(#${idPrefix}-arrow-red)`}
-        />
-        <text
-          x="291"
-          y="42"
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="9.5"
-          fontWeight="500"
-          fill={COBALT_DARK}
-        >
-          corrente elétrica (i)
+          Estação A · Transmissor
         </text>
         <text
-          x="291"
-          y="78"
+          x="292"
+          y="20"
           textAnchor="middle"
           fontFamily={SERIF}
           fontSize="11.5"
           fontStyle="italic"
           fill={MUTED}
         >
-          fio aéreo de cobre
+          Linha aérea
+        </text>
+        <text
+          x="378"
+          y="20"
+          fontFamily={SERIF}
+          fontSize="12"
+          fontWeight="600"
+          fill={INK}
+        >
+          Estação B · Receptor
         </text>
 
-        {/* Legenda visual de ponto e traço no vão central */}
-        <rect
-          x="236"
-          y="102"
-          width="112"
-          height="46"
-          fill={COBALT_WASH}
+        {/* Fio aéreo de cobre (topo) */}
+        <line x1="184" y1="62" x2="412" y2="62" stroke={INK} strokeWidth="1.6" />
+        {/* Seta de corrente em cobalto */}
+        <line
+          x1="244"
+          y1="50"
+          x2="340"
+          y2="50"
           stroke={COBALT}
-          strokeWidth="0.9"
+          strokeWidth="1.5"
+          markerEnd={`url(#${idPrefix}-arrow-red)`}
         />
         <text
           x="292"
-          y="117"
+          y="42"
           textAnchor="middle"
           fontFamily={MONO}
-          fontSize="8.5"
-          fontWeight="600"
+          fontSize="9.5"
+          fontWeight="500"
           fill={COBALT_DARK}
+          paintOrder="stroke"
+          stroke={PAPER}
+          strokeWidth="3.5"
         >
-          PULSOS NO FIO
+          corrente elétrica (i)
         </text>
-        <circle cx="256" cy="133" r="3.4" fill={INK} />
         <text
-          x="266"
-          y="136.5"
-          fontFamily={MONO}
-          fontSize="9.5"
-          fill={INK}
+          x="292"
+          y="78"
+          textAnchor="middle"
+          fontFamily={SERIF}
+          fontSize="11"
+          fontStyle="italic"
+          fill={MUTED}
+          paintOrder="stroke"
+          stroke={PAPER}
+          strokeWidth="3.5"
         >
-          curto
+          fio de cobre
         </text>
-        <rect x="304" y="130" width="16" height="5.5" fill={INK} />
-        <text
-          x="324"
-          y="136.5"
-          fontFamily={MONO}
-          fontSize="9.5"
-          fill={INK}
-        >
-          longo
-        </text>
+
+        {/* Pulsos no fio (inline, sem caixa fechada) */}
+        <g transform="translate(292, 118)">
+          <line x1="-54" y1="0" x2="54" y2="0" stroke={RULE} strokeWidth="0.9" />
+          <circle cx="-38" cy="0" r="3.4" fill={COBALT} />
+          <text
+            x="-30"
+            y="15"
+            textAnchor="middle"
+            fontFamily={MONO}
+            fontSize="8.8"
+            fill={MUTED}
+            paintOrder="stroke"
+            stroke={PAPER}
+            strokeWidth="3"
+          >
+            curto
+          </text>
+          <rect x="6" y="-2.8" width="18" height="5.6" fill={COBALT} />
+          <text
+            x="15"
+            y="15"
+            textAnchor="middle"
+            fontFamily={MONO}
+            fontSize="8.8"
+            fill={MUTED}
+            paintOrder="stroke"
+            stroke={PAPER}
+            strokeWidth="3"
+          >
+            longo
+          </text>
+          <text
+            x="0"
+            y="-10"
+            textAnchor="middle"
+            fontFamily={SERIF}
+            fontSize="10.2"
+            fontStyle="italic"
+            fill={COBALT_DARK}
+            paintOrder="stroke"
+            stroke={PAPER}
+            strokeWidth="3"
+          >
+            pulsos no fio
+          </text>
+        </g>
 
         {/* ===== ESTAÇÃO A: Bateria + Chave ===== */}
         {/* Fio da bateria até a chave */}

@@ -346,16 +346,14 @@ export function SignExtensionDiagram({
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("sign-ext");
   const lowBits = ["1", "1", "1", "1", "1", "0", "1", "1"];
-  const cellW = 24;
-  const cellH = 28;
-  const gap = 8;
+  const cellW = 26;
+  const cellH = 30;
+  const highX = 28;
+  const lowX = 250; // highX + 8 * 26 + 14
 
-  const origX = 198;
-  const origY = 34;
-
-  const extStartX = 28;
-  const zeroY = 122;
-  const signY = 198;
+  const origY = 52;
+  const zeroY = 144;
+  const signY = 248;
 
   const renderByte = (
     x: number,
@@ -393,174 +391,248 @@ export function SignExtensionDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 286" role="img" aria-label={caption}>
+      <svg
+        viewBox="0 0 680 350"
+        className="diagram-svg"
+        role="img"
+        aria-label={caption}
+      >
         <RedHatchDefs prefix={idPrefix} />
-        <rect x="0" y="0" width="600" height="286" fill={PAPER} />
+        <rect x="0" y="0" width="680" height="350" fill={PAPER} />
 
-        {/* Origem: 8 bits */}
+        {/* Guias verticais discretas mantendo os 8 bits originais alinhados */}
+        <line
+          x1={lowX}
+          y1={origY + cellH}
+          x2={lowX}
+          y2={signY + cellH + 8}
+          stroke={RULE}
+          strokeWidth="0.9"
+          strokeDasharray="3 3"
+        />
+        <line
+          x1={lowX + 8 * cellW}
+          y1={origY + cellH}
+          x2={lowX + 8 * cellW}
+          y2={signY + cellH + 8}
+          stroke={RULE}
+          strokeWidth="0.9"
+          strokeDasharray="3 3"
+        />
+
+        {/* Cabeçalhos de bits do byte original */}
         <text
-          x={origX - 14}
-          y={origY + 18}
-          textAnchor="end"
+          x={lowX + cellW / 2}
+          y={origY - 12}
+          textAnchor="middle"
           fontFamily={MONO}
           fontSize="9"
           fontWeight="600"
+          fill={COBALT_DARK}
+        >
+          b₇ (sinal)
+        </text>
+        <text
+          x={lowX + 7 * cellW + cellW / 2}
+          y={origY - 12}
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="9"
           fill={MUTED}
         >
-          8 BITS
+          b₀
         </text>
-        {renderByte(origX, origY, lowBits, {
+
+        {/* ===== Linha 1: Original (8 bits) ===== */}
+        <text
+          x={lowX - 14}
+          y={origY + 13}
+          textAnchor="end"
+          fontFamily={SERIF}
+          fontSize="12.5"
+          fontWeight="600"
+          fill={INK}
+        >
+          Original (8 bits)
+        </text>
+        <text
+          x={lowX - 14}
+          y={origY + 27}
+          textAnchor="end"
+          fontFamily={MONO}
+          fontSize="8.8"
+          fill={MUTED}
+        >
+          peso de b₇ = −128
+        </text>
+        {renderByte(lowX, origY, lowBits, {
           fill: PAPER,
           stroke: INK,
           textFill: INK,
           highlightFirst: true,
         })}
         <text
-          x={origX + cellW / 2}
-          y={origY - 8}
-          textAnchor="middle"
+          x={lowX + 8 * cellW + 16}
+          y={origY + 13}
           fontFamily={MONO}
-          fontSize="8.2"
-          fontWeight="600"
-          fill={COBALT_DARK}
+          fontSize="11.5"
+          fontWeight="700"
+          fill={INK}
         >
-          sinal = 1
+          0xFB = −5
         </text>
         <text
-          x={origX + 8 * cellW + 14}
-          y={origY + 18}
-          fontFamily={MONO}
-          fontSize="10"
+          x={lowX + 8 * cellW + 16}
+          y={origY + 27}
+          fontFamily={SERIF}
+          fontSize="10.8"
+          fontStyle="italic"
+          fill={MUTED}
+        >
+          em complemento de 2
+        </text>
+
+        {/* ===== Linha 2: A · Extensão por zero ===== */}
+        <text
+          x={highX}
+          y={zeroY - 12}
+          fontFamily={SERIF}
+          fontSize="12"
           fontWeight="600"
           fill={INK}
         >
-          0xFB = −5 (C2)
+          A · Extensão por zero{" "}
+          <tspan fontFamily={MONO} fontSize="8.8" fontWeight="400" fill={MUTED}>
+            preenche os 8 novos bits com 0
+          </tspan>
         </text>
-
-        {/* Conectores verticais suaves */}
-        <path
-          d={`M ${origX + 4 * cellW} ${origY + cellH} L ${origX + 4 * cellW} ${origY + cellH + 14} L ${extStartX + 12 * cellW + gap} ${origY + cellH + 14} L ${extStartX + 12 * cellW + gap} ${zeroY - 18}`}
-          fill="none"
-          stroke={RULE_STRONG}
-          strokeWidth="1"
-          markerEnd={`url(#${idPrefix}-arrow)`}
-        />
-        <line
-          x1={origX + cellW / 2}
-          y1={origY + cellH}
-          x2={origX + cellW / 2}
-          y2={origY + cellH + 22}
-          stroke={COBALT}
-          strokeWidth="1.2"
-          strokeDasharray="3 2"
-        />
-        <path
-          d={`M ${origX + cellW / 2} ${origY + cellH + 22} L ${extStartX + 4 * cellW} ${origY + cellH + 22} L ${extStartX + 4 * cellW} ${signY - 18}`}
-          fill="none"
-          stroke={COBALT}
-          strokeWidth="1.2"
-          strokeDasharray="3 2"
-        />
-
-        {/* Caso A: Extensão por zero */}
         <text
-          x={extStartX}
-          y={zeroY - 9}
+          x={highX + 8 * cellW + 7}
+          y={zeroY + 20}
+          textAnchor="middle"
           fontFamily={MONO}
-          fontSize="8.8"
-          fontWeight="600"
-          letterSpacing="0.04em"
-          fill={MUTED}
+          fontSize="8"
+          fill={RULE_STRONG}
         >
-          A. ZERO EXTENSION (preenche com 0)
+          │
         </text>
-        {renderByte(extStartX, zeroY, Array(8).fill("0"), {
+        {renderByte(highX, zeroY, Array(8).fill("0"), {
           fill: PAPER_SUBTLE,
           stroke: RULE,
           textFill: MUTED,
         })}
-        {renderByte(extStartX + 8 * cellW + gap, zeroY, lowBits, {
+        {renderByte(lowX, zeroY, lowBits, {
           fill: PAPER,
           stroke: INK,
           textFill: INK,
         })}
         <text
-          x={extStartX + 16 * cellW + gap + 14}
-          y={zeroY + 12}
+          x={lowX + 8 * cellW + 16}
+          y={zeroY + 13}
           fontFamily={MONO}
-          fontSize="10.5"
+          fontSize="11.5"
           fontWeight="700"
           fill={INK}
         >
           0x00FB = +251
         </text>
         <text
-          x={extStartX + 16 * cellW + gap + 14}
-          y={zeroY + 25}
+          x={lowX + 8 * cellW + 16}
+          y={zeroY + 27}
           fontFamily={SERIF}
-          fontSize="10.5"
+          fontSize="10.8"
           fontStyle="italic"
           fill={MUTED}
         >
-          valor alterado
+          valor alterado (+256)
         </text>
 
-        {/* Caso B: Extensão de sinal */}
+        {/* ===== Linha 3: B · Extensão de sinal ===== */}
         <text
-          x={extStartX}
-          y={signY - 9}
-          fontFamily={MONO}
-          fontSize="8.8"
+          x={highX}
+          y={signY - 36}
+          fontFamily={SERIF}
+          fontSize="12"
           fontWeight="600"
-          letterSpacing="0.04em"
           fill={COBALT_DARK}
         >
-          B. SIGN EXTENSION (replica o bit de sinal 1)
+          B · Extensão de sinal{" "}
+          <tspan fontFamily={MONO} fontSize="8.8" fontWeight="500" fill={COBALT}>
+            replica o bit de sinal (1)
+          </tspan>
         </text>
-        {renderByte(extStartX, signY, Array(8).fill("1"), {
+        {/* Barramento ortogonal de 90° saindo de b7 com halo sobre a guia e 8 setas individuais */}
+        <path
+          d={`M ${lowX + cellW / 2} ${signY - 2} L ${lowX + cellW / 2} ${signY - 22} L ${highX + cellW / 2} ${signY - 22}`}
+          fill="none"
+          stroke={PAPER}
+          strokeWidth="4.5"
+        />
+        <path
+          d={`M ${lowX + cellW / 2} ${signY - 2} L ${lowX + cellW / 2} ${signY - 22} L ${highX + cellW / 2} ${signY - 22}`}
+          fill="none"
+          stroke={COBALT}
+          strokeWidth="1.4"
+        />
+        {Array.from({ length: 8 }, (_, idx) => {
+          const cx = highX + idx * cellW + cellW / 2;
+          return (
+            <line
+              key={`ext-arrow-${idx}`}
+              x1={cx}
+              y1={signY - 22}
+              x2={cx}
+              y2={signY - 5}
+              stroke={COBALT}
+              strokeWidth="1.3"
+              markerEnd={`url(#${idPrefix}-arrow-red)`}
+            />
+          );
+        })}
+        {renderByte(highX, signY, Array(8).fill("1"), {
           fill: COBALT_WASH,
           stroke: COBALT,
           textFill: COBALT_DARK,
           bold: true,
         })}
-        {renderByte(extStartX + 8 * cellW + gap, signY, lowBits, {
+        {renderByte(lowX, signY, lowBits, {
           fill: PAPER,
           stroke: INK,
           textFill: INK,
           highlightFirst: true,
         })}
         <text
-          x={extStartX + 16 * cellW + gap + 14}
-          y={signY + 12}
+          x={lowX + 8 * cellW + 16}
+          y={signY + 13}
           fontFamily={MONO}
-          fontSize="10.5"
+          fontSize="11.5"
           fontWeight="700"
           fill={COBALT_DARK}
         >
           0xFFFB = −5
         </text>
         <text
-          x={extStartX + 16 * cellW + gap + 14}
-          y={signY + 25}
+          x={lowX + 8 * cellW + 16}
+          y={signY + 27}
           fontFamily={SERIF}
-          fontSize="10.5"
+          fontSize="10.8"
           fontStyle="italic"
           fill={COBALT_DARK}
         >
           valor preservado
         </text>
 
-        {/* Chaves inferiores / nota algébrica */}
-        <line x1="28" y1="246" x2="572" y2="246" stroke={RULE} strokeWidth="0.9" />
+        {/* Faixa de síntese algébrica */}
+        <line x1="28" y1="302" x2="652" y2="302" stroke={RULE} strokeWidth="0.9" />
         <text
-          x="300"
-          y="268"
+          x="340"
+          y="326"
           textAnchor="middle"
           fontFamily={MONO}
-          fontSize="9.2"
+          fontSize="9.6"
           fill={INK}
         >
-          −2⁸ + 2⁷ = −256 + 128 = −128   ·   replicar o MSB compensa a mudança de peso
+          −2¹⁵ + 2¹⁴ + … + 2⁷ = −32768 + 32640 = −128   ·   mesmo peso do b₇ original
         </text>
       </svg>
       {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
@@ -569,165 +641,136 @@ export function SignExtensionDiagram({
 }
 
 /**
- * 3.3 — Carry-out vs overflow com sinal em 8 bits.
+ * 3.2 — Vai-um final (C) vs overflow com sinal (V) em 8 bits.
  */
 export function SignedOverflowDiagram({
-  caption = "Comparação lado a lado em 8 bits (C2): em (−5) + (+7) = +2 há vai-um externo (C_out = 1), mas C_in(MSB) = C_out(MSB), logo V = 0 (resultado válido). Em (+100) + (+50) = −106 não há vai-um externo (C_out = 0), mas C_in(MSB) ≠ C_out(MSB), logo V = 1 (overflow).",
+  caption = "Comparação lado a lado em 8 bits (complemento de 2): em (−5) + (+7) = +2 o vai-um que entra em b₇ (1) é igual ao que sai de b₇ (1), logo V = 0 (resultado válido). Em (+100) + (+50) = −106 entra 1 em b₇ mas sai 0, logo V = 1 (overflow).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("signed-ovf");
 
   const renderPanel = (opts: {
     x: number;
     title: string;
+    statusLabel: string;
     aBits: string;
     aLabel: string;
     bBits: string;
     bLabel: string;
     sumBits: string;
     sumLabel: string;
-    carries: string; // 9 chars: index 0 = C_out(MSB), index 1 = C_in(MSB) ... index 8 = C_in(LSB)
+    carries: string; // 7 carries internos para b6..b0
     cOut: number;
     cInMsb: number;
     vFlag: number;
-    badge: string;
     isOverflow: boolean;
   }) => {
-    const cellW = 24;
+    const cellW = 26;
     const cellH = 26;
-    const startX = opts.x + 28;
-    const yCarry = 74;
-    const yA = 96;
-    const yB = 128;
-    const ySum = 170;
+    const startX = opts.x + 56;
+    const yCarry = 92;
+    const yA = 104;
+    const yB = 136;
+    const ySum = 178;
 
     return (
       <g>
-        <rect
-          x={opts.x}
-          y="14"
-          width="276"
-          height="240"
-          fill={opts.isOverflow ? PAPER : PAPER}
+        {/* Cabeçalho aberto com filete */}
+        <line
+          x1={opts.x}
+          y1="18"
+          x2={opts.x + 300}
+          y2="18"
           stroke={opts.isOverflow ? COBALT : INK}
-          strokeWidth={opts.isOverflow ? "1.4" : "1.1"}
-        />
-        {/* Cabeçalho do painel */}
-        <rect
-          x={opts.x}
-          y="14"
-          width="276"
-          height="28"
-          fill={opts.isOverflow ? COBALT_WASH : PAPER_SUBTLE}
-          stroke={opts.isOverflow ? COBALT : INK}
-          strokeWidth={opts.isOverflow ? "1.2" : "0.9"}
+          strokeWidth="1.2"
         />
         <text
-          x={opts.x + 138}
-          y="32"
-          textAnchor="middle"
+          x={opts.x}
+          y="37"
           fontFamily={MONO}
-          fontSize="10.2"
+          fontSize="11"
           fontWeight="700"
           fill={opts.isOverflow ? COBALT_DARK : INK}
         >
           {opts.title}
         </text>
-
-        {/* Rótulos C_out e C_in do MSB */}
         <text
-          x={startX - 4}
-          y="60"
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.8"
-          fontWeight="700"
-          fill={opts.cOut !== opts.cInMsb ? COBALT_DARK : MUTED}
-        >
-          C_out
-        </text>
-        <text
-          x={startX + cellW}
-          y="60"
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.8"
-          fontWeight="700"
-          fill={opts.cOut !== opts.cInMsb ? COBALT_DARK : INK}
-        >
-          C_in
-        </text>
-        <line
-          x1={startX - 4}
-          y1="63"
-          x2={startX - 4}
-          y2="68"
-          stroke={opts.cOut !== opts.cInMsb ? COBALT : MUTED}
-          strokeWidth="1"
-        />
-        <line
-          x1={startX + cellW}
-          y1="63"
-          x2={startX + cellW}
-          y2="68"
-          stroke={opts.cOut !== opts.cInMsb ? COBALT : INK}
-          strokeWidth="1"
-        />
-
-        {/* Carries acima das colunas */}
-        <text
-          x={startX - 4}
-          y={yCarry + 7}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="10"
-          fontWeight="700"
-          fill={COBALT_DARK}
-        >
-          {opts.cOut}
-        </text>
-        {opts.carries
-          .slice(1, 9)
-          .split("")
-          .map((c, idx) => (
-            <text
-              key={idx}
-              x={startX + idx * cellW + cellW / 2}
-              y={yCarry + 7}
-              textAnchor="middle"
-              fontFamily={MONO}
-              fontSize="9.2"
-              fontWeight={idx === 0 ? "700" : "400"}
-              fill={idx === 0 ? COBALT_DARK : c === "1" ? MUTED : RULE}
-            >
-              {idx === 0 ? "" : c}
-            </text>
-          ))}
-        {/* C_in(MSB) exatamente sobre a fronteira entre b6 e b7 */}
-        <rect
-          x={startX + cellW - 7}
-          y={yCarry - 3}
-          width="14"
-          height="14"
-          fill={COBALT_WASH}
-          stroke={COBALT}
-          strokeWidth="1"
-        />
-        <text
-          x={startX + cellW}
-          y={yCarry + 7}
-          textAnchor="middle"
+          x={opts.x + 300}
+          y="37"
+          textAnchor="end"
           fontFamily={MONO}
           fontSize="9.5"
           fontWeight="700"
+          fill={opts.isOverflow ? COBALT_DARK : MUTED}
+        >
+          {opts.statusLabel}
+        </text>
+        <line
+          x1={opts.x}
+          y1="45"
+          x2={opts.x + 300}
+          y2="45"
+          stroke={RULE}
+          strokeWidth="0.9"
+        />
+
+        {/* Rótulos e setas ortogonais para "sai de b₇" e "entra em b₇" */}
+        <text
+          x={startX - 18}
+          y="64"
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="8.5"
+          fontWeight="700"
+          fill={opts.isOverflow ? COBALT_DARK : INK}
+        >
+          {`sai: ${opts.cOut}`}
+        </text>
+        <path
+          d={`M ${startX + 4} ${yCarry - 4} L ${startX + 4} 70 L ${startX - 18} 70 L ${startX - 18} 78`}
+          fill="none"
+          stroke={opts.isOverflow ? COBALT : INK}
+          strokeWidth="1.2"
+          markerEnd={`url(#${idPrefix}-${opts.isOverflow ? "arrow-red" : "arrow"})`}
+        />
+
+        <text
+          x={startX + cellW + 18}
+          y="64"
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="8.5"
+          fontWeight="700"
           fill={COBALT_DARK}
         >
-          {opts.cInMsb}
+          {`entra em b₇: ${opts.cInMsb}`}
         </text>
+        <path
+          d={`M ${startX + cellW + 10} 84 L ${startX + cellW + 10} 72 L ${startX + cellW / 2} 72 L ${startX + cellW / 2} ${yA - 5}`}
+          fill="none"
+          stroke={COBALT}
+          strokeWidth="1.2"
+          markerEnd={`url(#${idPrefix}-arrow-red)`}
+        />
+
+        {/* Carries discretos das colunas b6..b0 */}
+        {opts.carries.split("").map((c, idx) => (
+          <text
+            key={idx}
+            x={startX + (idx + 1) * cellW + cellW / 2}
+            y={yCarry + 6}
+            textAnchor="middle"
+            fontFamily={MONO}
+            fontSize="8.5"
+            fill={c === "1" ? MUTED : RULE}
+          >
+            {c === "1" ? "1" : "·"}
+          </text>
+        ))}
 
         {/* Sinal + */}
         <text
-          x={opts.x + 14}
-          y={yB + 18}
+          x={startX - 18}
+          y={yB + 17}
           textAnchor="middle"
           fontFamily={MONO}
           fontSize="14"
@@ -762,7 +805,7 @@ export function SignedOverflowDiagram({
             </text>
           </g>
         ))}
-        <text x={startX + 8 * cellW + 8} y={yA + 17} fontFamily={MONO} fontSize="9.5" fill={MUTED}>
+        <text x={startX + 8 * cellW + 8} y={yA + 17} fontFamily={MONO} fontSize="9.8" fill={MUTED}>
           {opts.aLabel}
         </text>
 
@@ -791,18 +834,18 @@ export function SignedOverflowDiagram({
             </text>
           </g>
         ))}
-        <text x={startX + 8 * cellW + 8} y={yB + 17} fontFamily={MONO} fontSize="9.5" fill={MUTED}>
+        <text x={startX + 8 * cellW + 8} y={yB + 17} fontFamily={MONO} fontSize="9.8" fill={MUTED}>
           {opts.bLabel}
         </text>
 
         {/* Traço da soma */}
         <line
           x1={startX - 4}
-          y1="162"
+          y1="170"
           x2={startX + 8 * cellW + 4}
-          y2="162"
+          y2="170"
           stroke={INK}
-          strokeWidth="1.5"
+          strokeWidth="1.4"
         />
 
         {/* Resultado */}
@@ -813,7 +856,7 @@ export function SignedOverflowDiagram({
               y={ySum}
               width={cellW}
               height={cellH}
-              fill={idx === 0 && opts.isOverflow ? `url(#${idPrefix}-red-hatch)` : PAPER_SUBTLE}
+              fill={idx === 0 && opts.isOverflow ? COBALT_WASH : PAPER_SUBTLE}
               stroke={idx === 0 && opts.isOverflow ? COBALT : INK}
               strokeWidth={idx === 0 && opts.isOverflow ? "1.4" : "0.9"}
             />
@@ -834,33 +877,33 @@ export function SignedOverflowDiagram({
           x={startX + 8 * cellW + 8}
           y={ySum + 17}
           fontFamily={MONO}
-          fontSize="9.8"
+          fontSize="10"
           fontWeight="700"
           fill={opts.isOverflow ? COBALT_DARK : INK}
         >
           {opts.sumLabel}
         </text>
 
-        {/* Faixa de status */}
+        {/* Comparação aberta abaixo da conta */}
         <rect
-          x={opts.x + 14}
-          y="212"
-          width="248"
+          x={opts.x}
+          y="222"
+          width="300"
           height="28"
           fill={opts.isOverflow ? COBALT_WASH : PAPER_SUBTLE}
-          stroke={opts.isOverflow ? COBALT : INK}
-          strokeWidth="1.1"
         />
         <text
-          x={opts.x + 138}
-          y="230"
+          x={opts.x + 150}
+          y="240"
           textAnchor="middle"
           fontFamily={MONO}
-          fontSize="9"
+          fontSize="9.4"
           fontWeight="700"
           fill={opts.isOverflow ? COBALT_DARK : INK}
         >
-          {`C_out=${opts.cOut} · C_in=${opts.cInMsb} · V=${opts.vFlag} — ${opts.badge}`}
+          {opts.isOverflow
+            ? `entra (${opts.cInMsb}) ≠ sai (${opts.cOut})  →  V = ${opts.vFlag} (overflow)`
+            : `entra (${opts.cInMsb}) = sai (${opts.cOut})  →  V = ${opts.vFlag} (válido)`}
         </text>
       </g>
     );
@@ -868,56 +911,59 @@ export function SignedOverflowDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 300" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 302" className="diagram-svg" role="img" aria-label={caption}>
         <RedHatchDefs prefix={idPrefix} />
-        <rect x="0" y="0" width="600" height="300" fill={PAPER} />
+        <rect x="0" y="0" width="680" height="302" fill={PAPER} />
+
+        {/* Divisória vertical sutil entre os dois casos */}
+        <line x1="340" y1="18" x2="340" y2="254" stroke={RULE} strokeWidth="0.9" />
 
         {renderPanel({
-          x: 14,
+          x: 18,
           title: "(−5) + (+7) = +2",
+          statusLabel: "C = 1 · V = 0",
           aBits: "11111011",
           aLabel: "−5",
           bBits: "00000111",
           bLabel: "+7",
           sumBits: "00000010",
           sumLabel: "+2",
-          carries: "111111110",
+          carries: "1111110",
           cOut: 1,
           cInMsb: 1,
           vFlag: 0,
-          badge: "VÁLIDO",
           isOverflow: false,
         })}
 
         {renderPanel({
-          x: 310,
+          x: 362,
           title: "(+100) + (+50) = −106",
+          statusLabel: "C = 0 · V = 1",
           aBits: "01100100",
           aLabel: "+100",
           bBits: "00110010",
           bLabel: "+50",
           sumBits: "10010110",
           sumLabel: "−106",
-          carries: "011000000",
+          carries: "1000000",
           cOut: 0,
           cInMsb: 1,
           vFlag: 1,
-          badge: "OVERFLOW",
           isOverflow: true,
         })}
 
-        {/* Regra geral */}
-        <rect x="14" y="264" width="572" height="24" fill={PAPER_SUBTLE} stroke={RULE} strokeWidth="0.9" />
+        {/* Regra geral aberta no rodapé */}
+        <line x1="18" y1="268" x2="662" y2="268" stroke={RULE} strokeWidth="0.9" />
         <text
-          x="300"
-          y="280"
+          x="340"
+          y="289"
           textAnchor="middle"
           fontFamily={MONO}
-          fontSize="9.2"
+          fontSize="9.4"
           fontWeight="600"
           fill={INK}
         >
-          V = C_in(MSB) ⊕ C_out(MSB)   ·   overflow ocorre quando dois operandos de mesmo sinal produzem sinal oposto
+          Regra: há overflow com sinal (V = 1) quando o vai-um que entra em b₇ difere do que sai de b₇
         </text>
       </svg>
       {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
@@ -1140,9 +1186,9 @@ export function Ieee754AnatomyDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 248" role="img" aria-label={caption}>
+      <svg viewBox="0 0 600 258" role="img" aria-label={caption}>
         <RedHatchDefs prefix={idPrefix} />
-        <rect x="0" y="0" width="600" height="248" fill={PAPER} />
+        <rect x="0" y="0" width="600" height="258" fill={PAPER} />
 
         {/* Cabeçalho */}
         <text x="28" y="26" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={INK}>
@@ -1300,73 +1346,93 @@ export function Ieee754AnatomyDiagram({
           0
         </text>
 
-        {/* Conectores para os 3 cartões */}
-        <line
-          x1={xS + cellW / 2}
-          y1={yBits + cellH + 14}
-          x2={xS + cellW / 2}
-          y2="118"
+        {/* Chaves ortogonais de ponta a ponta (|_____| -> v) para os 3 campos */}
+        {/* Campo S */}
+        <path
+          d={`M ${xS} 97 L ${xS} 104 L ${xS + cellW} 104 L ${xS + cellW} 97`}
+          fill="none"
           stroke={COBALT}
           strokeWidth="1.2"
         />
-        <line
-          x1={xE + 4 * cellW}
-          y1={yBits + cellH + 14}
-          x2={xE + 4 * cellW}
-          y2="118"
-          stroke={INK}
-          strokeWidth="1.1"
-        />
-        <line
-          x1={xF + 11.5 * cellW}
-          y1={yBits + cellH + 14}
-          x2={xF + 11.5 * cellW}
-          y2="118"
+        <path
+          d={`M ${xS + cellW / 2} 104 L ${xS + cellW / 2} 114 L 83 114 L 83 123`}
+          fill="none"
           stroke={COBALT}
-          strokeWidth="1.1"
+          strokeWidth="1.2"
+          markerEnd={`url(#${idPrefix}-arrow-red)`}
+        />
+
+        {/* Campo E */}
+        <path
+          d={`M ${xE} 97 L ${xE} 104 L ${xE + 8 * cellW} 104 L ${xE + 8 * cellW} 97`}
+          fill="none"
+          stroke={INK}
+          strokeWidth="1.15"
+        />
+        <path
+          d={`M ${xE + 4 * cellW} 104 L ${xE + 4 * cellW} 114 L 248 114 L 248 123`}
+          fill="none"
+          stroke={INK}
+          strokeWidth="1.15"
+          markerEnd={`url(#${idPrefix}-arrow)`}
+        />
+
+        {/* Campo F */}
+        <path
+          d={`M ${xF} 97 L ${xF} 104 L ${xF + 23 * cellW} 104 L ${xF + 23 * cellW} 97`}
+          fill="none"
+          stroke={COBALT}
+          strokeWidth="1.2"
+        />
+        <path
+          d={`M ${xF + 11.5 * cellW} 104 L ${xF + 11.5 * cellW} 114 L 465 114 L 465 123`}
+          fill="none"
+          stroke={COBALT}
+          strokeWidth="1.2"
+          markerEnd={`url(#${idPrefix}-arrow-red)`}
         />
 
         {/* Cartão S */}
-        <rect x="28" y="118" width="110" height="62" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.1" />
-        <text x="83" y="135" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+        <rect x="28" y="128" width="110" height="62" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.1" />
+        <text x="83" y="145" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
           SINAL (S = 1)
         </text>
-        <text x="83" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
+        <text x="83" y="162" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
           (−1)¹ = −1
         </text>
-        <text x="83" y="168" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
+        <text x="83" y="178" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
           negativo
         </text>
 
         {/* Cartão E */}
-        <rect x="150" y="118" width="196" height="62" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.1" />
-        <text x="248" y="135" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+        <rect x="150" y="128" width="196" height="62" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.1" />
+        <text x="248" y="145" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
           EXPOENTE (E = 130)
         </text>
-        <text x="248" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
+        <text x="248" y="162" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
           e = 130 − 127 = +3
         </text>
-        <text x="248" y="168" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
+        <text x="248" y="178" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
           viés 127 → fator × 2³ = 8
         </text>
 
         {/* Cartão F */}
-        <rect x="358" y="118" width="214" height="62" fill={PAPER} stroke={COBALT} strokeWidth="1.1" />
-        <text x="465" y="135" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+        <rect x="358" y="128" width="214" height="62" fill={PAPER} stroke={COBALT} strokeWidth="1.1" />
+        <text x="465" y="145" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
           MANTISSA (bit implícito 1,)
         </text>
-        <text x="465" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
+        <text x="465" y="162" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fill={INK}>
           1,101101₂ = 1,703125
         </text>
-        <text x="465" y="168" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
+        <text x="465" y="178" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
           1 + 1/2 + 1/8 + 1/16 + 1/64
         </text>
 
         {/* Faixa de reconstrução */}
-        <rect x="28" y="198" width="544" height="32" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
+        <rect x="28" y="208" width="544" height="32" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
         <text
           x="300"
-          y="218"
+          y="228"
           textAnchor="middle"
           fontFamily={MONO}
           fontSize="10.5"

@@ -15,7 +15,7 @@ interface DeviceState {
 
 const INITIAL_DEVICES: DeviceState[] = [
   { id: "pc", label: "PC", gateLabel: "GatePC", enabled: false, bits: [0, 1, 0, 1] },
-  { id: "ula", label: "ULA", gateLabel: "GateALU", enabled: true, bits: [1, 0, 1, 0] },
+  { id: "ula", label: "ALU", gateLabel: "GateALU", enabled: true, bits: [1, 0, 1, 0] },
   { id: "ram", label: "RAM", gateLabel: "GateMDR", enabled: false, bits: [1, 1, 0, 0] },
 ];
 

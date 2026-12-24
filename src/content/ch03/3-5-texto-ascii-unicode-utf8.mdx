@@ -64,6 +64,36 @@
     src="plate-3-5-teletype.jpg"
     figure="Prancha 3.2"
     caption="Terminal teletipo eletromecânico com teclado alfabético e leitor lateral de fita de papel perfurada, herdeiro direto da codificação fixa de Baudot e peça central na difusão do padrão ASCII."
+    callouts={[
+      {
+        x: 475,
+        y: 455,
+        labelX: 95,
+        labelY: 165,
+        label: "Perfurador lateral",
+        sublabel: "grava furos por caractere",
+        align: "left",
+      },
+      {
+        x: 350,
+        y: 635,
+        labelX: 95,
+        labelY: 345,
+        label: "Fita perfurada",
+        sublabel: "trilhas de bits e arraste",
+        align: "left",
+        accent: true,
+      },
+      {
+        x: 1095,
+        y: 550,
+        labelX: 1180,
+        labelY: 210,
+        label: "Teclado eletromecânico",
+        sublabel: "codifica cada tecla em pulsos",
+        align: "left",
+      },
+    ]}
   />
 </BroadsheetSpan>
 
@@ -176,8 +206,8 @@
     palavra portuguesa <code>"ação"</code>, gravada em ISO-8859-1 como os
     quatro bytes <code>61 E7 E3 6F</code>, transforma-se em{" "}
     <code>"aτπo"</code> se for aberta com a página de código 437 dos PCs com
-    MS-DOS, que coloca letras gregas nas posições <code>0xE7</code> (
-    <code>τ</code>) e <code>0xE3</code> (<code>π</code>). O erro não destruía os dados no
+    MS-DOS, que coloca letras gregas nas posições
+    <code>0xE7</code> (<code>τ</code>) e <code>0xE3</code> (<code>π</code>). O erro não destruía os dados no
     disco: ele nascia exclusivamente do desacordo entre o contrato de escrita e
     o contrato de leitura.
   </BroadsheetCol>
@@ -228,7 +258,7 @@
     Primeiro, quebram a compatibilidade com softwares antigos que tratam o byte{" "}
     <code>0x00</code> como marca de fim de texto (convenção das <em>strings</em>,
     as sequências de caracteres, da linguagem C), porque caracteres ASCII comuns como <code>'A'</code> passam a
-    conter zeros (<code>00 41</code>). Segundo, sofrem com a ambiguidade de{" "}
+    conter zeros (<code>00 41</code> em <em>big-endian</em> ou <code>41 00</code> em <em>little-endian</em>). Segundo, sofrem com a ambiguidade de{" "}
     <strong>endianness</strong> (ordem dos bytes): em uma unidade de 16 ou 32
     bits, gravar primeiro o byte mais significativo (<em>big-endian</em>) ou o
     menos significativo (<em>little-endian</em>) inverte a leitura caso o
@@ -265,8 +295,8 @@
     Segundo, como é um fluxo orientado a bytes individuais, o UTF-8{" "}
     <strong>não tem problema de endianness</strong>: não existe ambiguidade
     entre byte alto e byte baixo. Terceiro, e talvez mais engenhoso, o UTF-8
-    forma um <strong>código de prefixo autossincronizante</strong>, aplicação
-    direta da ideia de código livre de prefixo vista na Seção 1.3: ao
+    é um <strong>código livre de prefixo e autossincronizante</strong>,
+    aplicação direta da ideia vista na Seção 1.3: ao
     contrário do Morse, nenhuma sequência válida é o início de outra, e por
     isso nenhuma pausa é necessária. Em vez de usar um
     indicador de modo global que pode ser perdido, cada byte anuncia o próprio
@@ -339,33 +369,37 @@
       ["Páginas 8 bits (Latin-1 / Win-1252)", "1 byte", "256 caracteres por tabela regional", "Sim (0x00–0x7F)", "Sim (largura fixa)", "Não se aplica"],
       ["Shift-JIS", "1 ou 2 bytes", "ASCII + alfabeto japonês e kanji", "Apenas 0x00–0x7F", "Não (ambíguo no 2º byte)", "Não se aplica"],
       ["UTF-32", "4 bytes fixos", "Todo o Unicode (U+0000..U+10FFFF)", "Não (contém 0x00)", "Sim (múltiplo de 4)", "Sim (BE/LE)"],
-      ["UTF-16", "2 ou 4 bytes", "Todo o Unicode (surrogate pairs)", "Não (contém 0x00)", "Parcial (faixas D8–DF)", "Sim (BE/LE)"],
+      ["UTF-16", "2 ou 4 bytes", "Todo o Unicode (surrogate pairs)", "Não (contém 0x00)", "Parcial (unidades D800–DFFF, se alinhado)", "Sim (BE/LE)"],
       ["UTF-8", "1 a 4 bytes", "Todo o Unicode (U+0000..U+10FFFF)", "Sim (100%)", "Sim (prefixos 0/10/11x)", "Não se aplica"],
     ]}
     caption="Tabela 3.7: Comparação técnica entre as principais codificações históricas e modernas de texto."
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <RuleBand label="REGRA">
-    Bits não possuem significado intrínseco: o texto só existe quando escritor e
-    leitor concordam sobre o mesmo contrato de codificação. O UTF-8 venceu na
-    Web e nos sistemas modernos por unir cobertura universal, compatibilidade
-    total com ASCII e sincronização automática em um fluxo livre de endianness.
-  </RuleBand>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="REGRA">
+      Bits não possuem significado intrínseco: o texto só existe quando escritor e
+      leitor concordam sobre o mesmo contrato de codificação. O UTF-8 venceu na
+      Web e nos sistemas modernos por unir cobertura universal, compatibilidade
+      total com ASCII e sincronização automática em um fluxo sem ambiguidade na
+      ordem dos bytes.
+    </RuleBand>
 
-  Com o UTF-8, encerramos tanto o Capítulo 3 quanto toda a <strong>Parte I
-  (Códigos e Bits)</strong>. Ao longo destes três primeiros capítulos,
-  construímos a camada abstrata da computação: vimos como sinais físicos viram
-  bits em códigos de largura variável ou fixa (Capítulo 1), como os sistemas
-  posicionais organizam e protegem esses bits contra erros (Capítulo 2) e como
-  os mesmos bytes representam inteiros com sinal, números reais em IEEE 754 e
-  textos em qualquer idioma do planeta (Capítulo 3). Até aqui, porém, todos os
-  bits viveram como símbolos sobre o papel. Na <strong>Parte II, Capítulo 4
-  (Eletricidade, Relés e CMOS)</strong>, desceremos para o mundo físico: tensão
-  elétrica, corrente, chaves eletromecânicas e transistores de silício que
-  transformam essas abstrações em circuitos capazes de calcular.
-</BroadsheetSpan>
+    Com o UTF-8, encerramos tanto o Capítulo 3 quanto toda a <strong>Parte I ·
+    Códigos &amp; Bits</strong>. Ao longo destes três primeiros capítulos,
+    construímos a camada abstrata da computação: vimos como sinais físicos viram
+    bits em códigos de largura variável ou fixa (Capítulo 1), como os sistemas
+    posicionais organizam e protegem esses bits contra erros (Capítulo 2) e como
+    os mesmos bytes representam inteiros com sinal, números reais em IEEE 754 e
+    textos em qualquer idioma do planeta (Capítulo 3). Até aqui, porém, tratamos
+    apenas de símbolos e regras sobre o papel. Na <strong>Parte II, Capítulo 4
+    (Lógica Booleana)</strong>, daremos o primeiro passo rumo ao hardware:
+    formularemos a álgebra das operações verdadeiras e falsas que, a partir do
+    Capítulo 5, descerão ao mundo físico por meio de relés eletromecânicos e
+    transistores de silício.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

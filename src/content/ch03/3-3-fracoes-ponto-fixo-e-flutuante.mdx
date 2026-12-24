@@ -168,10 +168,10 @@
     comum escalado pelo fator constante <code>2⁻ⁿ</code>. A menor diferença entre
     dois valores vizinhos (a <strong>resolução</strong> ou passo da grade) é
     sempre uniforme em toda a faixa numérica e vale exatamente <code>2⁻ⁿ</code>.
-    Somar ou subtrair dois valores no mesmo formato usa exatamente o mesmo
-    somador inteiro da unidade lógica e aritmética (ULA) estudado no início do
-    capítulo, tornando o ponto fixo rápido, econômico em silício e perfeitamente
-    previsível.
+    Somar ou subtrair dois valores no mesmo formato usa exatamente a mesma
+    adição de inteiros em complemento de 2 vista na Seção 3.2 (como se a
+    vírgula não existisse durante a conta), tornando o ponto fixo simples,
+    rápido e perfeitamente previsível.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -180,7 +180,9 @@
     tempo real, controladores automotivos e microcontroladores sem unidade de
     ponto flutuante empregam formatos como <code>Q1.15</code> e{" "}
     <code>Q1.31</code> para representar amplitudes normalizadas entre{" "}
-    <code>−1</code> e <code>+1</code> com ruído de quantização constante. Em
+    <code>−1</code> e <code>+1</code> com ruído de quantização (o erro de
+    arredondamento introduzido ao encaixar cada medida na grade discreta)
+    constante. Em
     sistemas financeiros, usa-se a mesma ideia em base dez (armazenando valores
     como inteiros em centavos, ou com quatro casas decimais fixas) para evitar
     que o arredondamento binário crie ou destrua frações de centavo em faturas e
@@ -240,6 +242,36 @@
     src="plate-3-3-slide-rule.jpg"
     figure="Prancha 3.1"
     caption="Régua de cálculo logarítmica: ao substituir uma escala linear por intervalos que se comprimem à medida que os valores crescem, o instrumento permite multiplicar grandezas de ordens muito distintas mantendo precisão relativa aproximadamente constante."
+    callouts={[
+      {
+        x: 610,
+        y: 450,
+        labelX: 115,
+        labelY: 140,
+        label: "Escala logarítmica",
+        sublabel: "espaçamento encolhe à direita",
+        align: "left",
+        accent: true,
+      },
+      {
+        x: 1015,
+        y: 270,
+        labelX: 960,
+        labelY: 95,
+        label: "Cursor de leitura",
+        sublabel: "alinha as duas escalas",
+        align: "left",
+      },
+      {
+        x: 780,
+        y: 560,
+        labelX: 1140,
+        labelY: 790,
+        label: "Escala linear",
+        sublabel: "intervalos idênticos (ponto fixo)",
+        align: "left",
+      },
+    ]}
   />
 </BroadsheetSpan>
 
@@ -253,8 +285,8 @@
     Prancha 3.1. Em vez de escrever o raio médio da Terra como{" "}
     <code>6.371.000</code> metros e a carga elementar como{" "}
     <code>0,0000000000000000001602</code> coulombs, separamos cada número em uma{" "}
-    <em>mantissa</em> (ou <em>significando</em>), que concentra os algarismos
-    significativos, e um <em>expoente</em>, que desloca a vírgula para a
+    <em>significando</em> (ou <em>mantissa</em>, isto é, o número com seus
+    algarismos significativos normalizados), e um <em>expoente</em>, que desloca a vírgula para a
     esquerda ou para a direita conforme a ordem de grandeza.
 
     Em termos mecânicos e eletromecânicos, o primeiro a levar essa ideia ao
@@ -277,9 +309,10 @@
     que exatamente um algarismo não nulo preceda a vírgula. Como na base dois o
     único algarismo não nulo é <code>1</code>, esse dígito à esquerda torna-se
     um <strong>bit implícito</strong> (também chamado de <em>hidden bit</em>):
-    ele participa de todas as contas, mas não ocupa espaço físico no
-    registrador, oferecendo de graça um bit extra de precisão para o campo
-    fracionário <code>f</code>. Assim, <code>13,625₁₀ = 1101,101₂</code> é
+    ele participa de todas as contas formando o significando completo{" "}
+    <code>1,f</code>, mas não ocupa espaço físico no registrador, oferecendo de
+    graça um bit extra de precisão ao armazenar apenas o campo fracionário{" "}
+    <code>f</code>. Assim, <code>13,625₁₀ = 1101,101₂</code> é
     normalizado como <code>1,101101₂ × 2³</code>, enquanto{" "}
     <code>0,1₁₀ = 0,000110011…₂</code> desloca a vírgula quatro posições à
     direita para tornar-se <code>1,100110011…₂ × 2⁻⁴</code>.

@@ -97,16 +97,16 @@ const LAYERS: LayerDef[] = [
     shortTag: "05",
     domain: "HARDWARE",
     exampleSummary:
-      "R0 (5) e R1 (3) entram na ULA; ALU=ADD gera 8 no barramento de volta a R0.",
+      "R0 (5) e R1 (3) entram na ALU; ALU=ADD gera 8 no barramento de volta a R0.",
     translatorTitle: "Síntese em lógica digital (portas e flip-flops)",
     translatorLines: [
-      "Cada bloco (ULA, registradores, multiplexadores)",
+      "Cada bloco (ALU, registradores, multiplexadores)",
       "é construído com redes combinacionais e sequenciais.",
     ],
     abstractsText:
-      "Trata barramentos, registradores e ULA como blocos funcionais sem expor portas lógicas individuais.",
+      "Trata barramentos, registradores e ALU como blocos funcionais sem expor portas lógicas individuais.",
     translatesText:
-      "Cada operação da ULA é implementada por circuitos digitais com portas XOR, AND e OR.",
+      "Cada operação da ALU é implementada por circuitos digitais com portas XOR, AND e OR.",
   },
   {
     id: "logica",
@@ -687,7 +687,7 @@ function LayerExampleGraphic({
             fontWeight="600"
             fill="var(--accent-deep)"
           >
-            ULA
+            ALU
           </text>
           <text
             x={STAGE_X + 180}

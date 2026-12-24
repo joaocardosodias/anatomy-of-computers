@@ -10,7 +10,8 @@
       disputa histórica contra o sinal-magnitude e o complemento de 1: além de
       eliminar o duplo zero, ele transforma a negação em uma operação modular
       simples. Mas a verdadeira recompensa aparece quando olhamos para dentro da
-      unidade lógica e aritmética (ULA) de um processador. Em vez de construir
+      <strong>ALU</strong> (<em>Arithmetic Logic Unit</em>, a unidade lógica e
+      aritmética) de um processador. Em vez de construir
       circuitos separados para números sem sinal, números com sinal e
       subtrações, a arquitetura de computadores resolve os três problemas com um
       único bloco somador de <code>n</code> bits.
@@ -19,14 +20,14 @@
     Essa economia explica uma característica que costuma intrigar quem lê código
     em
     linguagem de montagem (<em>assembly</em>, a forma textual das instruções
-    da máquina, tema do Capítulo 9) pela primeira vez: na maioria das arquiteturas
+    da máquina, tema do Capítulo 10) pela primeira vez: na maioria das arquiteturas
     (como x86-64, ARM e RISC-V), existe apenas uma instrução{" "}
     <code>ADD</code> para somar inteiros, sem versão "com sinal" nem versão "sem
     sinal". O somador não pergunta qual é a convenção do programador. Ele
     simplesmente executa a adição binária bit a bit da direita para a esquerda,
     descartando o bit de transporte que ultrapassa a largura do{" "}
     <strong>registrador</strong> (a pequena caixa de <code>n</code> bits,
-    dentro do processador, que guarda operandos e resultados; o Capítulo 6
+    dentro do processador, que guarda operandos e resultados; o Capítulo 7
     mostra como ela é construída).
   </BroadsheetCol>
 
@@ -42,25 +43,21 @@
     divisão por <code>256</code>. O byte armazenado é <code>00000010₂</code>,
     que vale exatamente <code>+2</code> em complemento de 2.
 
-    A mesma propriedade estende-se à subtração. Como provamos na seção 3.1,{" "}
+    A mesma propriedade estende-se à subtração. Como vimos na Seção 3.1,{" "}
     <code>−B ≡ (~B) + 1 (mod 2ⁿ)</code>. Portanto, para calcular{" "}
-    <code>A − B</code>, basta calcular <code>A + (~B) + 1</code>. Em termos de
-    hardware, o somador de <code>n</code> bits já possui uma entrada de
-    transporte inicial (<code>C_in</code>) na coluna menos significativa{" "}
-    <code>b₀</code>. Colocar um inversor controlado em cada bit de <code>B</code> (na
-    prática, uma porta XOR, circuito do Capítulo 4 cuja saída vale{" "}
-    <code>1</code> quando suas duas entradas diferem) permite alternar entre soma e subtração com um único fio
-    de controle <code>SUB</code>: quando <code>SUB = 0</code>, o circuito recebe{" "}
-    <code>B</code> intacto e <code>C_in = 0</code> (calcula{" "}
-    <code>A + B</code>); quando <code>SUB = 1</code>, os bits de <code>B</code>{" "}
-    são invertidos para <code>~B</code> e <code>C_in = 1</code> (calcula{" "}
-    <code>A + (~B) + 1</code>). Veremos a montagem lógica completa desse
-    circuito no Capítulo 5.
+    <code>A − B</code>, basta calcular <code>A + (~B) + 1</code>. Em vez de
+    precisar de um algoritmo ou circuito separado para subtrair, basta repetir
+    a mesma soma binária bit a bit da direita para a esquerda, trocando apenas
+    as entradas: para somar, somamos <code>A</code> com <code>B</code> e{" "}
+    <code>0</code> na coluna inicial; para subtrair, invertemos cada bit de{" "}
+    <code>B</code> (<code>~B</code>) e somamos <code>1</code> extra nessa
+    primeira coluna. Como transformar essa troca de bits em circuitos reais
+    veremos na Parte II (Capítulos 5 e 6).
 
     <RuleBand label="REGRA">
       Para subtrair em complemento de 2, o hardware não precisa de um subtrator
       dedicado: basta inverter todos os bits do segundo operando e injetar{" "}
-      <code>1</code> na entrada de carry-in da coluna menos significativa.
+      <code>1</code> na entrada de vai-um (<em>carry-in</em>) da coluna menos significativa.
     </RuleBand>
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -93,7 +90,7 @@
     esquerda. Assim, se o número era positivo (<code>MSB = 0</code>), entram
     zeros; se era negativo (<code>MSB = 1</code>), entram uns. O byte{" "}
     <code>11111011₂</code> (<code>−5</code>) expandido para 16 bits torna-se{" "}
-    <code>11111111 11111011₂</code>, que continua valendo exatamente{" "}
+    <code>11111111 11111011₂</code> (<code>0xFFFB</code>), que continua valendo exatamente{" "}
     <code>−5</code>.
 
     O sentido inverso, copiar um valor largo para um recipiente mais estreito,
@@ -166,44 +163,53 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="3.2.3" title="Carry-out (C) versus overflow com sinal (V)" />
+    <SectionHeading number="3.2.3" title="Vai-um final (C) versus overflow com sinal (V)" />
 
-    Se o mesmo somador realiza adições sem sinal e com sinal, como o processador
-    sabe quando um resultado ultrapassou a capacidade do registrador? A resposta
-    reside em duas <strong>flags</strong>, bits de sinalização que o
-    processador grava em um registrador de status após cada operação
-    aritmética (a Seção 5.7 mostra como o circuito os produz): <strong>C</strong> (<em>carry-out</em>) e{" "}
-    <strong>V</strong> (<em>overflow</em> com sinal).
+    Até aqui, sempre supusemos que a soma de dois inteiros cabe nos bits
+    disponíveis. O que acontece quando não cabe? Pense no odômetro de cinco
+    dígitos de um carro antigo: se ele marca <code>99.992</code> e você roda
+    mais <code>100</code> quilômetros, o visor não mostra <code>100.092</code>,
+    e sim <code>00.092</code>. O transporte que saiu da coluna mais à esquerda
+    perdeu-se. Como a quilometragem só cresce para cima, esse transbordo é um
+    exemplo direto de estouro <strong>sem sinal</strong>: em binário, ele é
+    sinalizado pelo aviso <strong>C</strong> (<em>carry-out</em>, o vai-um
+    final que escapa além de <code>bₙ₋₁</code>).
 
-    A flag <strong>C</strong> sinaliza estouro em aritmética{" "}
-    <strong>sem sinal</strong>: ela vale <code>1</code> quando a soma dos dois
-    operandos como inteiros não negativos atinge ou ultrapassa <code>2ⁿ</code>,
-    empurrando um bit de transporte para fora da coluna mais significativa (
-    <code>C_out(MSB)</code>). Em complemento de 2, porém,{" "}
-    <code>C_out = 1</code> é perfeitamente normal e não indica erro algum! Ao
-    somar <code>−5 + (+7) = +2</code> em 8 bits (<code>11111011₂ + 00000111₂</code>),
-    o somador gera <code>C_out = 1</code> e guarda <code>00000010₂</code> (
-    <code>+2</code>), que é a resposta matematicamente exata.
+    Em complemento de 2, porém, esse vai-um que sobra fora dos <code>n</code>{" "}
+    bits <strong>não indica erro por si só</strong>. Ao somar{" "}
+    <code>−5 + (+7) = +2</code> em 8 bits (<code>11111011₂ + 00000111₂</code>),
+    sobra um <code>1</code> além da oitava coluna (<code>C = 1</code>), mas os
+    oito bits restantes formam <code>00000010₂</code> (<code>+2</code>),
+    perfeitamente exato.
+
+    O verdadeiro <strong>overflow com sinal</strong> (<strong>V</strong>) é
+    mais sutil. Imagine um tipo de apenas <strong>5 bits</strong> em complemento
+    de 2, capaz de guardar inteiros de <code>−16</code> a <code>+15</code>. Se
+    somarmos dois positivos cujo resultado passa de <code>+15</code>, como{" "}
+    <code>+9 + (+11)</code> (<code>01001₂ + 01011₂</code>), obtemos{" "}
+    <code>10100₂</code>, que vale <code>−12</code>: a soma invadiu o bit de
+    sinal e dois positivos produziram um negativo.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Já a flag <strong>V</strong> detecta o verdadeiro{" "}
-    <strong>overflow com sinal</strong>. Intuitivamente, uma soma de dois
-    números de <em>sinais opostos</em> nunca pode estourar em complemento de 2,
-    porque o resultado exato sempre fica entre os dois operandos. O estouro só
-    acontece quando somamos dois operandos de <em>mesmo sinal</em> e obtemos um
-    resultado de sinal contrário: positivo mais positivo dando negativo (como{" "}
-    <code>+100 + (+50) = −106</code> em 8 bits), ou negativo mais negativo dando
-    positivo (como <code>−100 + (−50) = +106</code>).
+    O mesmo acontece na direção oposta com dois negativos: somar{" "}
+    <code>−12 + (−6)</code> em 5 bits (<code>10100₂ + 11010₂</code>) produz{" "}
+    <code>01110₂</code> (<code>+14</code>, descartando o vai-um final), porque{" "}
+    <code>−18</code> é menor que o limite <code>−16</code>. Já a soma de dois
+    números de <em>sinais opostos</em> nunca estoura, porque o resultado exato
+    sempre fica entre os dois operandos.
 
-    No circuito do somador, essa condição tem uma expressão compacta: basta comparar o vai-um que <em>entra</em> na coluna mais
-    significativa (<code>C_in(MSB)</code>) com o vai-um que <em>sai</em> dela (
-    <code>C_out(MSB)</code>). Se ambos forem iguais (<code>0</code> e{" "}
-    <code>0</code>, ou <code>1</code> e <code>1</code>), o resultado cabe na
-    faixa e <code>V = 0</code>. Se divergirem, houve overflow e{" "}
-    <code>V = 1</code>. Com o símbolo <code>⊕</code> para a operação XOR (que vale{" "}
-    <code>1</code> quando as entradas diferem; ver Capítulo 4), escreve-se:{" "}
-    <code>V = C_in(MSB) ⊕ C_out(MSB)</code>.
+    Daí sai a regra prática para detectar <strong>V</strong> diretamente nos
+    bits da conta: basta comparar o vai-um que <em>entra</em> na coluna do
+    sinal (<code>b₇</code> em 8 bits) com o vai-um que <em>sai</em> dela para
+    fora do byte. Se os dois forem iguais (<code>0</code> e <code>0</code>, ou{" "}
+    <code>1</code> e <code>1</code>), o resultado cabe na faixa e{" "}
+    <code>V = 0</code>. Se forem diferentes (como em <code>01001₂ + 01011₂</code>,
+    onde entra <code>1</code> na coluna do sinal e sai <code>0</code>, ou em{" "}
+    <code>10100₂ + 11010₂</code>, onde entra <code>0</code> e sai{" "}
+    <code>1</code>), o sinal foi invertido indevidamente e houve overflow (
+    <code>V = 1</code>). Como o hardware da ALU calcula e registra esses dois
+    avisos automaticamente será visto no Capítulo 6.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -213,27 +219,27 @@
 
 <BroadsheetSpan>
   <WorkedCalculation
-    title="TRÊS SOMAS E SUBTRAÇÕES EM 8 BITS (COM VERIFICAÇÃO DE C E V)"
+    title="QUATRO CONTAS EM 8 BITS (CONFERÊNCIA DE C E V)"
     rows={[
       {
         step: "−5 + (+7)",
-        expr: "11111011₂ + 00000111₂ (C_in(MSB)=1, C_out=1)",
+        expr: "11111011₂ + 00000111₂ (entra em b₇ = 1, sai de b₇ = 1)",
         result: "00000010₂ (+2) · C=1, V=0 ✓",
       },
       {
         step: "+100 + (+50)",
-        expr: "01100100₂ + 00110010₂ (C_in(MSB)=1, C_out=0)",
+        expr: "01100100₂ + 00110010₂ (entra em b₇ = 1, sai de b₇ = 0)",
         result: "10010110₂ (−106) · C=0, V=1 ✗",
         highlight: true,
       },
       {
         step: "−42 − (+15)",
-        expr: "11010110₂ + ~(00001111₂) + 1 = 11010110₂ + 11110001₂ (C_in(MSB)=1, C_out=1)",
+        expr: "11010110₂ + ~(00001111₂) + 1 = 11010110₂ + 11110001₂ (entra = 1, sai = 1)",
         result: "11000111₂ (−57) · C=1, V=0 ✓",
       },
       {
         step: "−100 + (−50)",
-        expr: "10011100₂ + 11001110₂ (C_in(MSB)=0, C_out=1)",
+        expr: "10011100₂ + 11001110₂ (entra em b₇ = 0, sai de b₇ = 1)",
         result: "01101010₂ (+106) · C=1, V=1 ✗",
         highlight: true,
       },
@@ -241,7 +247,7 @@
     summary={
       <>
         Regra rápida: <code>C = 1</code> sozinho não indica erro em complemento de 2.
-        Há overflow com sinal se, e somente se, <code>C_in(MSB) ≠ C_out(MSB)</code>.
+        Há overflow com sinal somente quando o vai-um que entra em <code>b₇</code> é diferente do que sai de <code>b₇</code>.
       </>
     }
   />
@@ -249,7 +255,7 @@
 
 <BroadsheetSpan>
   <AcademicTable
-    headers={["Cenário de 8 bits", "Operação (com sinal)", "C_in(MSB)", "C_out (C)", "V (C_in ⊕ C_out)", "Resultado válido em C2?"]}
+    headers={["Cenário de 8 bits", "Operação (com sinal)", "Entra em b₇", "Sai de b₇ (C)", "Overflow (V)", "Resultado válido em C2?"]}
     rows={[
       [
         "Sinais opostos",
@@ -284,7 +290,7 @@
         "Não (overflow negativo)",
       ],
     ]}
-    caption="Tabela 3.2: Diagnóstico das flags C (carry-out) e V (overflow com sinal) em operações de 8 bits."
+    caption="Tabela 3.2: Diagnóstico dos sinalizadores (flags) C (carry-out) e V (overflow com sinal) em operações de 8 bits."
   />
 </BroadsheetSpan>
 
@@ -297,7 +303,8 @@
     (<code>int32_t</code>), o mínimo é <code>INT_MIN = −2.147.483.648</code> e o
     máximo é <code>INT_MAX = +2.147.483.647</code>. Calcular o valor absoluto{" "}
     <code>abs(INT_MIN)</code> exige negar <code>INT_MIN</code>, mas{" "}
-    <code>+2.147.483.648</code> não cabe em 32 bits com sinal. Na maioria das
+    <code>+2.147.483.648</code> não cabe em 32 bits com sinal porque o máximo
+    positivo é <code>+2.147.483.647</code>. Na maioria das
     linguagens de baixo nível, a tentativa devolve o próprio número negativo ou
     cai em <em>comportamento indefinido</em>, situação em que o padrão
     da linguagem C não garante resultado algum e o compilador pode gerar

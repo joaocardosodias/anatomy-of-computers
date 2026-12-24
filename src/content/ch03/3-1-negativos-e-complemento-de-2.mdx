@@ -121,8 +121,8 @@
     Tanto em sinal-magnitude quanto em complemento de 1, o intervalo em{" "}
     <code>n</code> bits é perfeitamente simétrico em torno do zero: vai de{" "}
     <code>−(2ⁿ⁻¹ − 1)</code> a <code>+(2ⁿ⁻¹ − 1)</code> (em 8 bits, de{" "}
-    <code>−127</code> a <code>+127</code>), mas sempre às custas de dois zeros
-    e de circuitos aritméticos mais elaborados.
+    <code>−127</code> a <code>+127</code>), mas sempre às custas de circuitos
+    aritméticos mais elaborados e do duplo zero.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -189,18 +189,13 @@
   <BroadsheetCol>
     Mas como encontrar o padrão de <code>−x</code> a partir de <code>+x</code>{" "}
     sem montar a conta dos pesos? Acompanhe o exemplo de <code>+5</code> em 4
-    bits no diagrama a seguir. Quando invertemos todos os bits de um número,
+    bits (<code>0101₂ → 1011₂</code>) no diagrama a seguir. Quando invertemos todos os bits de um número,
     cada coluna passa a ter um <code>0</code> e um <code>1</code>, então a soma
     com o original acende todas as posições (<code>1111₂</code>), que vale{" "}
     <code>−1</code>. Falta exatamente <code>+1</code> para fechar a volta em{" "}
     <code>0000₂</code>. Por isso basta inverter todos os bits e somar{" "}
     <code>1</code>. A demonstração formal dessa identidade para qualquer largura
-    de <code>n</code> bits aparece logo depois. Nela usamos a notação{" "}
-    <code>a ≡ b (mod 2ⁿ)</code>, lida "<code>a</code> é congruente a{" "}
-    <code>b</code> módulo <code>2ⁿ</code>": os dois números deixam o mesmo resto
-    na divisão por <code>2ⁿ</code>, ou seja, viram o mesmo padrão de{" "}
-    <code>n</code> bits depois de descartado o que transborda (como no odômetro
-    de 8 bits da Seção 2.5.4).
+    de <code>n</code> bits aparece logo depois.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -344,7 +339,7 @@
     resultantes: em 16 bits, <code>int16_t</code> cobre{" "}
     <code>[−32.768, +32.767]</code>; em 32 bits, <code>int32_t</code> cobre{" "}
     <code>[−2.147.483.648, +2.147.483.647]</code>; em 64 bits,{" "}
-    <code>int64_t</code> alcança mais de nove quintilhões para cada lado.
+    <code>int64_t</code> alcança mais de nove quintilhões (<code>2⁶³ − 1</code>) para cada lado.
   </BroadsheetCol>
 </BroadsheetColumns>
 

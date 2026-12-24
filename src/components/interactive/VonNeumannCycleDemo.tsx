@@ -163,7 +163,7 @@ const STEPS: CycleStep[] = [
     phase: "DECODE",
     title: "5. Decode de ADD R0, R1",
     explanation:
-      "O decodificador configura a linha de controle da ULA para adição entre os registradores R0 (5) e R1 (3).",
+      "O decodificador configura a linha de controle da ALU para adição entre os registradores R0 (5) e R1 (3).",
     activeTargets: ["ir", "decoder", "alu"],
     pcToMarActive: false,
     dataSpan: null,
@@ -185,9 +185,9 @@ const STEPS: CycleStep[] = [
   {
     instruction: "ADD R0, R1",
     phase: "EXECUTE",
-    title: "6. Execute ADD na ULA (5 + 3 → R0)",
+    title: "6. Execute ADD na ALU (5 + 3 → R0)",
     explanation:
-      "A ULA soma R0 (5) e R1 (3) e grava 8 de volta em R0 pelo segmento interno do barramento de dados, sem acessar a RAM.",
+      "A ALU soma R0 (5) e R1 (3) e grava 8 de volta em R0 pelo segmento interno do barramento de dados, sem acessar a RAM.",
     activeTargets: ["r0", "r1", "alu"],
     pcToMarActive: false,
     dataSpan: [402, 602],
@@ -612,7 +612,7 @@ export function VonNeumannCycleDemo() {
             fontWeight="600"
             fill="var(--ink)"
           >
-            Processamento &amp; ULA
+            Processamento &amp; ALU
           </text>
 
           {/* R0 */}
@@ -660,7 +660,7 @@ export function VonNeumannCycleDemo() {
             fontWeight="600"
             fill={isTarget("alu") ? "var(--accent-deep)" : "var(--ink)"}
           >
-            ULA
+            ALU
           </text>
           <text
             x="558"
