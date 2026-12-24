@@ -8,51 +8,64 @@
     <DropCapParagraph>
       Construir a tabela-verdade de uma expressão funciona perfeitamente quando
       temos duas ou três variáveis. Com dez variáveis, porém, a tabela já exige{" "}
-      <code>1.024</code> linhas; com vinte, ultrapassa um milhão. Para trabalhar
-      com expressões lógicas complexas sem sucumbir à explosão combinatória,
-      precisamos de leis algébricas que permitam transformar e simplificar uma
+      <code>1.024</code> linhas; com vinte, ultrapassa um milhão. Como cada nova
+      variável dobra o número de linhas, conferir tudo pela tabela logo se
+      torna impraticável. Precisamos de leis algébricas que permitam transformar e simplificar uma
       fórmula diretamente na sua forma simbólica, preservando exatamente o mesmo
       comportamento em todas as linhas da tabela-verdade.
     </DropCapParagraph>
 
     Essas regras de transformação são as <strong>identidades booleanas</strong>.
     Muitas delas lembram propriedades familiares da aritmética comum, como a
-    comutatividade e a associatividade. Outras, contudo, rompem completamente com
-    a intuição dos números reais e constituem a assinatura própria da álgebra de
-    dois valores.
+    comutatividade e a associatividade. Outras não têm equivalente nos números
+    reais e só valem porque o universo tem apenas dois valores.
   </BroadsheetCol>
 
   <BroadsheetCol>
     <SectionHeading number="4.2.1" title="Leis fundamentais e dualidade booleana" />
 
-    Na aritmética dos números reais, somar um número a ele mesmo dobra seu
+    As leis mais simples descrevem o efeito das constantes e da negação. Pela{" "}
+    <strong>identidade</strong>, <code>A · 1 = A</code> e{" "}
+    <code>A + 0 = A</code>: combinar uma variável com o elemento neutro não
+    muda nada. Pela <strong>nulidade</strong>, <code>A · 0 = 0</code> e{" "}
+    <code>A + 1 = 1</code>: um único <code>0</code> anula um <code>AND</code>,
+    e um único <code>1</code> garante um <code>OR</code>. Pelo{" "}
+    <strong>complemento</strong>, <code>A · ¬A = 0</code> e{" "}
+    <code>A + ¬A = 1</code>: uma afirmação e sua negação nunca são verdadeiras
+    juntas, e uma das duas sempre é. Por fim, a <strong>dupla negação</strong>{" "}
+    garante que <code>¬(¬A) = A</code>. A comutatividade e a associatividade
+    valem como na aritmética: a ordem e o agrupamento dos termos de um{" "}
+    <code>AND</code> ou de um <code>OR</code> não alteram o resultado.
+
+    Agora as diferenças. Na aritmética, somar um número a ele mesmo dobra seu
     valor (<code>x + x = 2x</code>), e multiplicá-lo por ele mesmo eleva ao
-    quadrado (<code>x · x = x²</code>). Na álgebra booleana, não existe coeficiente{" "}
-    <code>2</code> nem expoente significativo, pois o único universo disponível
-    é <code>{"{0, 1}"}</code>. Por isso vale a <strong>lei da idempotência</strong>:
-    <code>A + A = A</code> e <code>A · A = A</code>. Repetir a mesma condição
-    em uma conjunção ou disjunção não acrescenta informação alguma.
+    quadrado (<code>x · x = x²</code>). Na álgebra booleana, vale a{" "}
+    <strong>idempotência</strong>: <code>A + A = A</code> e{" "}
+    <code>A · A = A</code>. Repetir a mesma condição em um <code>AND</code> ou
+    em um <code>OR</code> não acrescenta informação.
 
-    Outra diferença marcante aparece na <strong>distributividade</strong>. Nos
-    números reais, a multiplicação distribui-se sobre a soma (<code>a·(b + c) = a·b + a·c</code>),
-    mas a soma nunca se distribui sobre a multiplicação. Na álgebra booleana,
-    ambas as direções são válidas: além de <code>A · (B + C) = A · B + A · C</code>,
-    também vale <code>A + (B · C) = (A + B) · (A + C)</code>. Essa segunda
-    forma é uma ferramenta poderosa para fatorar expressões aparentemente
-    irredutíveis.
+    A <strong>distributividade</strong> também surpreende. Nos números reais, a
+    multiplicação distribui-se sobre a soma (<code>a·(b + c) = a·b + a·c</code>),
+    mas a soma não se distribui sobre a multiplicação. Na álgebra booleana,
+    as duas direções valem: além de <code>A · (B + C) = A · B + A · C</code>,
+    também vale <code>A + (B · C) = (A + B) · (A + C)</code>. Usaremos essa
+    segunda forma na simplificação do fim desta seção.
 
-    Todas essas leis organizam-se em pares perfeitamente simétricos graças ao{" "}
-    <strong>princípio da dualidade</strong>: dada qualquer identidade booleana
-    válida, obtemos outra identidade igualmente válida ao trocar cada operador{" "}
-    <code>·</code> por <code>+</code>, cada <code>+</code> por <code>·</code>,
-    cada constante <code>0</code> por <code>1</code> e cada <code>1</code> por{" "}
-    <code>0</code>.
+    Combinando identidade, distributividade e nulidade, deduz-se a lei da{" "}
+    <strong>absorção</strong>:{" "}
+    <code>A + A · B = A · 1 + A · B = A · (1 + B) = A · 1 = A</code>. Se{" "}
+    <code>A</code> já é verdadeiro, acrescentar "<code>A</code> e mais alguma
+    coisa" não muda nada.
 
-    Combinando identidade, distributividade e nulidade, deduz-se de imediato a
-    lei da <strong>absorção</strong>:{" "}
-    <code>A + A · B = A · 1 + A · B = A · (1 + B) = A · 1 = A</code>. Pelo
-    princípio da dualidade, segue diretamente a forma dual{" "}
-    <code>A · (A + B) = A</code>.
+    Repare que as leis vêm aos pares. Esse padrão tem nome:{" "}
+    <strong>princípio da dualidade</strong>. Dada qualquer identidade booleana
+    válida, obtemos outra igualmente válida trocando cada <code>·</code> por{" "}
+    <code>+</code>, cada <code>+</code> por <code>·</code>, cada{" "}
+    <code>0</code> por <code>1</code> e cada <code>1</code> por{" "}
+    <code>0</code>, sem mexer nas variáveis nem nas negações. Aplicado à
+    absorção, ele entrega de graça a forma dual{" "}
+    <code>A · (A + B) = A</code>. A Tabela 4.3 reúne todas essas leis com seus
+    pares.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -109,7 +122,7 @@
         <code key="abs-o">{"A + (A · B) = A"}</code>,
       ],
     ]}
-    caption="Tabela 4.2: Quadro das identidades fundamentais da álgebra booleana e seus pares duais."
+    caption="Tabela 4.3: Identidades fundamentais da álgebra booleana, com cada lei ao lado de seu par dual."
   />
 </BroadsheetSpan>
 
@@ -117,16 +130,19 @@
   <BroadsheetCol>
     <SectionHeading number="4.2.2" title="As duas leis de De Morgan" />
 
-    A Tabela 4.2 mostra como combinar variáveis e desfazer redundâncias, mas
-    ainda deixa uma pergunta crucial sem resposta: o que acontece quando a
+    A Tabela 4.3 mostra como combinar variáveis e desfazer redundâncias, mas
+    ainda deixa uma pergunta sem resposta: o que acontece quando a
     negação recai sobre uma expressão inteira entre parênteses, como{" "}
     <code>¬(A · B)</code> ou <code>¬(A + B)</code>? Um erro clássico de
     iniciantes é distribuir o sinal de negação mantendo o operador interno,
-    escrevendo <code>¬A · ¬B</code> no lugar de <code>¬(A · B)</code>.
+    escrevendo <code>¬A · ¬B</code> no lugar de <code>¬(A · B)</code>. Um único
+    caso basta para ver o erro: com <code>A = 1</code> e <code>B = 0</code>,{" "}
+    <code>¬(1 · 0) = ¬0 = 1</code>, mas <code>¬1 · ¬0 = 0 · 1 = 0</code>.
 
-    Em 1847, em sua obra <em>Formal Logic</em>, o matemático britânico{" "}
-    <strong>Augustus De Morgan</strong> (contemporâneo e amigo próximo de
-    George Boole) formulou as duas identidades exatas que governam a negação de
+    Lógicos medievais, como Guilherme de Ockham, já conheciam essas regras em
+    palavras. Em 1847, em <em>Formal Logic</em>, o matemático britânico{" "}
+    <strong>Augustus De Morgan</strong>, contemporâneo e correspondente de
+    George Boole, formulou de modo explícito as duas identidades que governam a negação de
     expressões compostas. A primeira lei estabelece que a negação de uma
     conjunção equivale à disjunção das negações:{" "}
     <code>¬(A · B) = ¬A + ¬B</code>. A segunda, seu par dual, afirma que a
@@ -146,23 +162,31 @@
     O sentido intuitivo dessas duas leis fica claro com um exemplo cotidiano.
     Suponha que a afirmação <code>A · B</code> signifique "o arquivo existe e eu
     tenho permissão de leitura". Em que situação essa condição conjunta falha,
-    isto é, <code>¬(A · B) = 1</code>? Basta que o arquivo não exista (
-    <code>¬A</code>) <strong>ou</strong> que falte permissão (<code>¬B</code>).
+    isto é, <code>¬(A · B) = 1</code>? Basta que o arquivo não exista{" "}
+    (<code>¬A</code>) <strong>ou</strong> que falte permissão (<code>¬B</code>).
     Não é preciso que ambas as falhas ocorram juntas; qualquer uma delas já
     invalida o "e".
 
     De modo simétrico, suponha que <code>A + B</code> signifique "o número é
     zero ou o número é negativo". Para que essa disjunção seja falsa, isto é,{" "}
-    <code>¬(A + B) = 1</code>, é obrigatório que o número não seja zero (
-    <code>¬A</code>) <strong>e</strong> também não seja negativo (<code>¬B</code>).
+    <code>¬(A + B) = 1</code>, é obrigatório que o número não seja zero{" "}
+    (<code>¬A</code>) <strong>e</strong> também não seja negativo (<code>¬B</code>).
     Negar um "ou" exige que todas as alternativas falhem simultaneamente.
 
     As leis de De Morgan também se generalizam de imediato para qualquer número
     de variáveis: <code>¬(A · B · C) = ¬A + ¬B + ¬C</code> e{" "}
     <code>¬(A + B + C) = ¬A · ¬B · ¬C</code>. Na prática, aplicar De Morgan
-    significa quebrar a barra superior (ou distribuir o operador <code>¬</code>{" "}
-    sobre os parênteses), negar cada termo interno e inverter o operador que os
-    ligava.
+    significa levar a negação para dentro dos parênteses, negar cada termo
+    interno e trocar o operador que os ligava.
+
+    As duas expressões negadas, <code>¬(A · B)</code> e{" "}
+    <code>¬(A + B)</code>, aparecem tanto que ganharam nomes próprios:{" "}
+    <strong>NAND</strong> (<em>not AND</em>) e <strong>NOR</strong>{" "}
+    (<em>not OR</em>). Como porta, cada uma é desenhada como um{" "}
+    <code>AND</code> ou um <code>OR</code> com a bolha de inversão na saída.
+    O diagrama abaixo usa esses símbolos (do lado direito de cada lei, as
+    bolhas aparecem nas entradas), e a Seção 4.4 mostrará por que essas
+    duas operações são tão importantes.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -234,10 +258,12 @@
   <BroadsheetCol>
     <SectionHeading number="4.2.3" title="Simplificação algébrica de expressões" />
 
-    Combinando as leis de De Morgan com as identidades da Tabela 4.2, podemos
+    Combinando as leis de De Morgan com as identidades da Tabela 4.3, podemos
     reduzir expressões booleanas extensas a formas mínimas equivalentes. O
-    objetivo da simplificação algébrica é eliminar literais repetidos, termos
-    redundantes e negações aninhadas, mantendo rigorosamente intacta a
+    objetivo da simplificação algébrica é eliminar <strong>literais</strong>{" "}
+    repetidos (literal é cada ocorrência de uma variável, negada ou não, como{" "}
+    <code>A</code> ou <code>¬B</code>), termos redundantes e negações
+    aninhadas, mantendo rigorosamente intacta a
     tabela-verdade original.
 
     Uma estratégia sistemática segue três movimentos básicos. Primeiro,
@@ -253,19 +279,16 @@
 
   <BroadsheetCol>
     Considere a expressão <code>F = ¬(¬A + B) + A · (B + ¬B) + ¬A · B</code>,
-    que à primeira vista parece depender de combinações intricadas. Ao aplicar
-    De Morgan no primeiro termo e a lei do complemento no segundo, os termos se
-    colapsam em cadeia até revelar que toda a fórmula se reduz simplesmente a{" "}
-    <code>A + B</code>.
+    que à primeira vista parece depender de combinações intricadas de{" "}
+    <code>A</code> e <code>B</code>. Antes de ler o quadro, tente prever a que
+    ela se reduz.
 
-    O cálculo abaixo acompanha essa simplificação linha a linha, indicando a
-    identidade exata aplicada em cada transição. Embora a manipulação algébrica
-    exija atenção na escolha do próximo passo, ela nos libera de construir
-    tabelas gigantescas. Na próxima seção (<strong>4.3 · Da tabela-verdade à
-    expressão</strong>), veremos como converter diretamente qualquer
-    tabela-verdade em uma fórmula canônica sistemática; os mapas de Karnaugh,
-    que automatizam visualmente essa redução quando o número de termos cresce,
-    serão estudados na <strong>Seção 6.1</strong>.
+    O quadro abaixo acompanha a simplificação linha a linha, indicando a lei
+    aplicada em cada passo. A manipulação algébrica exige escolher bem o
+    próximo passo, mas dispensa construir tabelas gigantescas. Na próxima
+    seção (<strong>4.3 · Da tabela-verdade à expressão</strong>), faremos o
+    caminho contrário: partiremos de uma tabela-verdade qualquer e
+    construiremos, de forma mecânica, uma fórmula que a reproduz.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -322,7 +345,7 @@
     ]}
     summary={
       <>
-        A expressão original, com sete ocorrências de variáveis e quatro negações,
+        A expressão original, com sete literais e quatro negações,
         é estritamente equivalente à disjunção simples <code>A + B</code> em
         todas as combinações de entrada.
       </>

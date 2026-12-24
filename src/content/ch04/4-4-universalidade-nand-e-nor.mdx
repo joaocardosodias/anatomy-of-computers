@@ -6,46 +6,53 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Na Seção 4.3, demonstramos um resultado poderoso: qualquer tabela-verdade
+      Na Seção 4.3, vimos que qualquer tabela-verdade
       pode ser convertida mecanicamente em uma Soma de Produtos usando apenas
       três operações elementares (<code>NOT</code>, <code>AND</code> e{" "}
       <code>OR</code>). Em termos matemáticos, dizemos que o conjunto{" "}
       <code>&#123;NOT, AND, OR&#125;</code> é{" "}
       <strong>funcionalmente completo</strong>: ele basta para expressar toda
-      e qualquer função booleana imaginável. A surpresa da lógica formal é que
-      esse conjunto ainda contém redundâncias.
+      e qualquer função booleana. Esse conjunto, porém, tem sobras.
     </DropCapParagraph>
 
-    Já pelas leis de De Morgan, vimos que <code>A + B = ¬(¬A · ¬B)</code> e{" "}
-    <code>A · B = ¬(¬A + ¬B)</code>. Isso significa que tanto{" "}
+    Pela 1ª lei de De Morgan e pela dupla negação,{" "}
+    <code>¬(¬A · ¬B) = ¬(¬A) + ¬(¬B) = A + B</code>; pela 2ª lei, do mesmo
+    modo, <code>¬(¬A + ¬B) = A · B</code>. Ou seja, o <code>OR</code> pode ser
+    escrito com <code>NOT</code> e <code>AND</code>, e o <code>AND</code> com{" "}
+    <code>NOT</code> e <code>OR</code>. Isso significa que tanto{" "}
     <code>&#123;NOT, AND&#125;</code> quanto <code>&#123;NOT, OR&#125;</code>{" "}
     já são conjuntos completos por si sós. Mas é possível ir um passo além e
     comprimir toda a álgebra booleana em <strong>um único operador</strong>?
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="4.4.1" title="Portas invertidas e completude funcional" />
+    <SectionHeading number="4.4.1" title="NAND, NOR e completude funcional" />
 
-    A resposta afirmativa foi formalizada em 1913 pelo lógico norte-americano{" "}
-    <strong>Henry M. Sheffer</strong> (embora Charles Sanders Peirce já
-    tivesse descoberto o mesmo princípio por volta de 1880 em manuscritos não
-    publicados). Se fundirmos a negação com a conjunção ou com a disjunção,
-    obtemos dois operadores binários notáveis:
+    Sim. Em 1913, o lógico norte-americano <strong>Henry M. Sheffer</strong>{" "}
+    provou que toda a álgebra booleana pode ser construída a partir de uma
+    única operação de duas entradas. Charles Sanders Peirce já havia chegado
+    ao mesmo resultado por volta de 1880, em manuscritos publicados só décadas
+    depois. As duas operações candidatas são as que conhecemos na Seção 4.2,
+    que fundem a negação com a conjunção ou com a disjunção:
 
     <ul>
       <li>
-        <strong>NAND</strong> (<em>Not-AND</em>, barra de Sheffer):{" "}
+        <strong>NAND</strong> (<em>not AND</em>, conhecida como barra de Sheffer):{" "}
         <code>A ↑ B = ¬(A · B)</code>. Vale <code>0</code> apenas quando{" "}
         <code>A = 1</code> e <code>B = 1</code>; em todos os outros casos,
         devolve <code>1</code>.
       </li>
       <li>
-        <strong>NOR</strong> (<em>Not-OR</em>, flecha de Peirce):{" "}
+        <strong>NOR</strong> (<em>not OR</em>, conhecida como flecha de Peirce):{" "}
         <code>A ↓ B = ¬(A + B)</code>. Vale <code>1</code> apenas quando{" "}
         <code>A = 0</code> e <code>B = 0</code>; se qualquer entrada for{" "}
         <code>1</code>, devolve <code>0</code>.
       </li>
     </ul>
+
+    Um detalhe histórico: no artigo de 1913, Sheffer interpretou sua barra
+    como "nem… nem", isto é, como o <code>NOR</code>; o nome "barra de
+    Sheffer" acabou associado ao <code>NAND</code> pela tradição posterior.
 
     Cada um desses dois operadores é{" "}
     <strong>universal</strong> (funcionalmente completo de forma isolada): a
@@ -60,9 +67,11 @@
   <BroadsheetCol>
     <SectionHeading number="4.4.2" title="Construindo NOT, AND, OR e XOR com NAND" />
 
-    Para provar a universalidade do bloco <code>NAND</code>, basta exibir a
-    receita exata das três portas fundamentais e de uma função composta clássica,
-    como o <code>XOR</code>:
+    Nesta seção, medimos o custo de cada construção em <strong>blocos</strong>:
+    cada bloco é uma porta <code>NAND</code> (ou, mais adiante,{" "}
+    <code>NOR</code>) de duas entradas. Para provar a universalidade do{" "}
+    <code>NAND</code>, basta mostrar como montar com ele as três operações
+    fundamentais e, como exemplo de função composta, o <code>XOR</code>:
 
     <ul>
       <li>
@@ -84,11 +93,12 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A construção do <code>XOR</code> merece atenção especial. Se usássemos a
-    fórmula SOP <code>A·¬B + ¬A·B</code> substituindo cada porta diretamente,
-    gastaríamos vários blocos extras. No entanto, aproveitando o termo
-    compartilhado <code>T = A NAND B</code>, uma rede engenhosa resolve{" "}
-    <code>A ⊕ B</code> com apenas <strong>4 blocos NAND</strong>:
+    A construção do <code>XOR</code> merece atenção. Se traduzíssemos a
+    fórmula <code>A·¬B + ¬A·B</code> operação por operação, usando as receitas
+    acima, gastaríamos <code>2 + 2·2 + 3 = 9</code> blocos: dois{" "}
+    <code>NOT</code>, dois <code>AND</code> e um <code>OR</code>. Reaproveitando
+    o termo intermediário <code>T = A NAND B</code>, bastam{" "}
+    <strong>4 blocos NAND</strong>:
 
     <ul>
       <li><strong>N1</strong>: <code>T = A NAND B = ¬(A · B)</code> (vale <code>0</code> somente quando <code>A = B = 1</code>);</li>
@@ -97,9 +107,9 @@
       <li><strong>N4</strong>: <code>S = U NAND V = A·¬B + ¬A·B = A ⊕ B</code>.</li>
     </ul>
 
-    Esse padrão de quatro blocos reduz drasticamente o número de operações em
-    comparação com a tradução ingênua da expressão SOP e ilustra como a
-    reutilização de termos intermediários economiza lógica.
+    Passar de 9 para 4 blocos mostra um princípio que voltará muitas vezes no
+    projeto de circuitos: reaproveitar um resultado intermediário em vários
+    lugares sai mais barato do que recalculá-lo.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -191,7 +201,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Observe na Tabela 4.4 como a escolha entre <code>NAND</code> e{" "}
+    Observe na Tabela 4.5 como a escolha entre <code>NAND</code> e{" "}
     <code>NOR</code> inverte a contagem relativa de blocos para{" "}
     <code>AND</code> e <code>OR</code>, mantendo ambas as famílias capazes de
     construir qualquer função lógica. Essa tabela mede o custo apenas como
@@ -203,23 +213,25 @@
     <code>NOR(A, B, C) = ¬(A + B + C)</code>: devolve <code>1</code> somente
     quando todas as três entradas valem <code>0</code> (e recupera o{" "}
     <code>NOR</code> binário ou o inversor quando se unem entradas). Como
-    exemplo histórico famoso, o computador de guiamento da missão Apollo (
-    <em>Apollo Guidance Computer</em>, década de 1960) foi construído
-    inteiramente a partir de um único tipo de bloco lógico básico: portas{" "}
-    <code>NOR</code> de três entradas repetidas milhares de vezes.
+    exemplo histórico, toda a lógica do computador de guiamento das missões
+    Apollo (<em>Apollo Guidance Computer</em>, década de 1960) foi construída
+    com um único tipo de bloco: portas <code>NOR</code> de três entradas. A
+    versão que levou astronautas à Lua usava cerca de 2.800 chips, cada um
+    com duas dessas portas. A memória, feita com outra tecnologia, era a
+    exceção.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
-    headers={["Função alvo", "Blocos NAND mínimos", "Blocos NOR mínimos", "Observação estrutural"]}
+    headers={["Função alvo", "Blocos NAND", "Blocos NOR", "Observação estrutural"]}
     rows={[
       [<code>NOT(A)</code>, "1", "1", "Entradas unidas ao mesmo sinal (idempotência)"],
       [<code>AND(A, B)</code>, "2", "3", "Para obter AND, inverte-se a saída da NAND; com NOR, invertem-se as entradas"],
       [<code>OR(A, B)</code>, "3", "2", "Dual exato de AND: para obter OR, inverte-se a saída da NOR"],
       [<code>XOR(A, B)</code>, "4", "5", "4 NANDs geram XOR; 4 NORs geram XNOR (mais 1 inversor)"],
     ]}
-    caption="Tabela 4.4: Contagem mínima abstrata de operadores binários (blocos NAND e NOR de duas entradas) para sintetizar as funções fundamentais, sem refletir ainda o custo físico em transistores CMOS (Capítulo 5)."
+    caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado de forma abstrata, sem refletir ainda o custo físico em transistores CMOS (Capítulo 5)."
   />
 </BroadsheetSpan>
 
@@ -232,17 +244,19 @@
     <RuleBand label="SÍNTESE">
       A completude funcional de <code>NAND</code> e <code>NOR</code> significa
       que não precisamos inventar um mecanismo físico diferente para cada
-      operação lógica. Se soubermos construir apenas uma única porta invertida
-      confiável, poderemos montar somadores, comparadores, memórias e
-      processadores inteiros apenas replicando e interligando esse mesmo tijolo
-      elementar.
+      operação lógica. Se soubermos construir uma única porta confiável, seja{" "}
+      <code>NAND</code>, seja <code>NOR</code>, poderemos montar somadores e
+      comparadores apenas replicando e interligando esse mesmo bloco. Com o
+      acréscimo de realimentação, em que a saída de um circuito volta à sua
+      entrada (Capítulo 7), o mesmo bloco também constrói memórias e,
+      finalmente, processadores inteiros.
     </RuleBand>
   </BroadsheetCol>
 
   <BroadsheetCol>
     Com isso, encerramos a camada puramente algébrica do Capítulo 4. Partimos
-    dos valores verdadeiros e falsos, percorremos os axiomas de Boole e De
-    Morgan, aprendemos a extrair expressões de qualquer tabela-verdade e
+    dos valores verdadeiros e falsos, percorremos as identidades de Boole e as
+    leis de De Morgan, aprendemos a extrair expressões de qualquer tabela-verdade e
     provamos que um único bloco lógico basta para tudo. Resta agora responder à
     pergunta material: como tirar esses zeros, uns e portas <code>NAND</code>{" "}
     ou <code>NOR</code> do papel e realizá-los no mundo físico? No{" "}
@@ -255,8 +269,8 @@
 
 <SourcesFooter
   items={[
-    "Sheffer, H. M. \"A set of five independent postulates for Boolean algebras, with application to logical constants\", Transactions of the American Mathematical Society 14(4), 1913, pp. 481–488: formalização da completude funcional de um único operador.",
+    "Sheffer, H. M. \"A set of five independent postulates for Boolean algebras, with application to logical constants\", Transactions of the American Mathematical Society 14(4), 1913, pp. 481–488: completude funcional de um único operador (no artigo, a barra é interpretada como NOR).",
     "Nisan, N.; Schocken, S. The Elements of Computing Systems: Building a Modern Computer from First Principles, 2ª ed. (MIT Press, 2021), cap. 1: construção incremental de NOT, AND, OR e XOR a partir exclusivamente de portas NAND.",
-    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture (Morgan Kaufmann, 2012), cap. 1 e cap. 2: portas invertidas, universalidade e equivalência em blocos.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), caps. 1 e 2: portas lógicas, NAND e NOR, universalidade e equivalência entre redes.",
   ]}
 />

@@ -347,7 +347,7 @@ export function DeMorganDemo() {
         </div>
 
         <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">DUALIDADE</span>
+          <span className="lab-readout-tag">CONFERÊNCIA</span>
           Para <code>A={a}</code>, <code>B={b}</code>: ambas as leis coincidem
           (<code>¬(A·B) = ¬A+¬B = {law1Left}</code> e{" "}
           <code>¬(A+B) = ¬A·¬B = {law2Left}</code>).

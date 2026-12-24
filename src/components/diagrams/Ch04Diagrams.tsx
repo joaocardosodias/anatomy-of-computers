@@ -115,7 +115,7 @@ function NandGate({
  * 4.1: Operadores booleanos fundamentais: NOT, AND, OR e XOR, com destaque na divergência em (1, 1).
  */
 export function BooleanOperatorsDiagram({
-  caption = "Os quatro operadores básicos e suas tabelas-verdade: NOT inverte uma entrada; AND exige ambas em 1; OR e XOR coincidem nas três primeiras linhas e divergem apenas em (1, 1), onde o OR inclusivo resulta em 1 e o XOR exclusivo em 0.",
+  caption = "Os três operadores fundamentais e o XOR, com suas portas e tabelas-verdade: NOT inverte uma entrada; AND exige ambas em 1; OR e XOR coincidem nas três primeiras linhas e divergem apenas em (1, 1), onde o OR inclusivo resulta em 1 e o XOR exclusivo em 0.",
 }: DiagramProps) {
   const panelW = 153;
   const panelXs = [16, 181, 346, 511];
@@ -471,7 +471,7 @@ export function BooleanOperatorsDiagram({
  * 4.2: Simetria dual das duas Leis de De Morgan alinhando as 4 linhas (0,0) a (1,1).
  */
 export function DeMorganDualityDiagram({
-  caption = "Simetria dual de De Morgan: negar um produto equivale à soma das negações (NAND = OR com entradas invertidas), e negar uma soma equivale ao produto das negações (NOR = AND com entradas invertidas) nas quatro combinações de entrada.",
+  caption = "Simetria dual de De Morgan: negar um produto equivale à soma das negações (NAND equivale a um OR com as entradas invertidas), e negar uma soma equivale ao produto das negações (NOR equivale a um AND com as entradas invertidas) nas quatro combinações de entrada.",
 }: DiagramProps) {
   const renderHalf = (opts: {
     x: number;
@@ -702,7 +702,7 @@ export function DeMorganDualityDiagram({
           title: "1ª Lei",
           formula: "¬(A · B) = ¬A + ¬B",
           leftOpLabel: "NAND",
-          rightOpLabel: "OR c/ inv.",
+          rightOpLabel: "OR, entradas inv.",
           leftGate: "NAND",
           midColHeader: "A·B",
           lhsHeader: "¬(A·B)",
@@ -716,7 +716,7 @@ export function DeMorganDualityDiagram({
           title: "2ª Lei",
           formula: "¬(A + B) = ¬A · ¬B",
           leftOpLabel: "NOR",
-          rightOpLabel: "AND c/ inv.",
+          rightOpLabel: "AND, entradas inv.",
           leftGate: "NOR",
           midColHeader: "A+B",
           lhsHeader: "¬(A+B)",
@@ -745,10 +745,10 @@ export function DeMorganDualityDiagram({
 }
 
 /**
- * 4.3: Anatomia da Soma de Produtos (SOP) para a função maioria M(A, B, C).
+ * 4.3: Anatomia da Soma de Produtos (SOP) para a função maioria Maj(A, B, C).
  */
 export function MintermsSopDiagram({
-  caption = "Construção da Soma de Produtos (SOP) para a função maioria M(A, B, C): apenas as quatro linhas com saída 1 geram mintermos (produtos AND), que são então somados (OR) na expressão canônica.",
+  caption = "Construção da Soma de Produtos (SOP) para a função maioria Maj(A, B, C): apenas as quatro linhas com saída 1 geram mintermos (produtos AND), que são então somados (OR) na expressão canônica.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("minterms-sop");
 
@@ -784,7 +784,7 @@ export function MintermsSopDiagram({
 
         {/* Títulos de coluna / seção */}
         <text x={tx} y="24" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={INK}>
-          1. Tabela-verdade M(A, B, C)
+          1. Tabela-verdade Maj(A, B, C)
         </text>
         <text x="372" y="24" textAnchor="middle" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={COBALT_DARK}>
           2. Mintermos (AND)
@@ -810,7 +810,7 @@ export function MintermsSopDiagram({
           C
         </text>
         <text x={tx + 174} y={tableTop + 14.5} textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-          M(A,B,C)
+          Maj(A,B,C)
         </text>
 
         {/* 8 linhas da tabela */}
@@ -979,7 +979,7 @@ export function MintermsSopDiagram({
           fontWeight="700"
           fill={INK}
         >
-          M(A, B, C) =
+          Maj(A, B, C) =
         </text>
         <text
           x="582"

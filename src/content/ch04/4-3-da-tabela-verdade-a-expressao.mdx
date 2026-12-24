@@ -8,7 +8,8 @@
     <DropCapParagraph>
       Nas duas seções anteriores, seguimos a direção direta da álgebra booleana:
       partimos de uma fórmula pronta e preenchemos sua tabela-verdade, ou
-      reduzimos uma expressão já escrita usando axiomas e as leis de De Morgan.
+      reduzimos uma expressão já escrita usando as identidades e as leis de De
+      Morgan.
       Na síntese de funções lógicas, porém, raramente recebemos a fórmula pronta.
       O ponto de partida costuma ser uma especificação de comportamento: uma
       lista exata de todas as combinações possíveis de entradas e do valor
@@ -16,8 +17,8 @@
       cada caso.
     </DropCapParagraph>
 
-    Esse caminho reverso é conhecido como o <strong>problema inverso da lógica
-    combinacional</strong>: dada uma tabela-verdade arbitrária, como construir
+    Precisamos, então, percorrer o <strong>caminho inverso</strong>: dada uma
+    tabela-verdade arbitrária, como construir
     sistematicamente uma expressão booleana que a satisfaça sem depender de
     palpites ou tentativa e erro? A resposta é um procedimento mecânico e
     universal que transforma qualquer tabela finita em uma soma lógica de
@@ -27,25 +28,29 @@
   <BroadsheetCol>
     <SectionHeading number="4.3.1" title="O problema inverso e os mintermos" />
 
-    Considere um exemplo clássico de decisão confiável: o{" "}
-    <strong>voto majoritário de três entradas</strong>, que denotaremos por{" "}
-    <code>M(A, B, C)</code>. Imagine três entradas binárias{" "}
+    Usaremos dois exemplos ao longo da seção, e eles não foram escolhidos por
+    acaso: na <strong>Seção 6.2</strong>, os dois juntos formarão o{" "}
+    <strong>somador completo</strong>, o circuito que soma uma coluna de bits.
+    O primeiro é o <strong>voto majoritário de três entradas</strong>, que
+    denotaremos por <code>Maj(A, B, C)</code>. Imagine três entradas binárias{" "}
     <code>A</code>, <code>B</code> e <code>C</code> representando votos. A saída{" "}
-    <code>M</code> deve valer <code>1</code> se, e somente se, pelo menos duas
+    <code>Maj</code> deve valer <code>1</code> se, e somente se, pelo menos duas
     das três entradas forem iguais a <code>1</code>; caso contrário, deve valer{" "}
     <code>0</code>. Com três variáveis binárias, existem{" "}
     <code>2³ = 8</code> linhas possíveis, numeradas pelo índice decimal{" "}
     <code>i</code> de <code>0</code> a <code>7</code> conforme a leitura
-    binária de <code>ABC</code>.
+    binária de <code>ABC</code>, com <code>A</code> no papel de bit mais
+    significativo (a linha <code>110</code>, por exemplo, é a de índice{" "}
+    <code>6</code>).
 
     Para capturar cada linha em que a saída é <code>1</code>, definimos um{" "}
     <strong>mintermo</strong> (<em>minterm</em>), denotado por{" "}
     <code>mᵢ</code>. Um mintermo de <code>n</code> variáveis é um produto lógico
-    (operação <code>AND</code>) em que todas as <code>n</code> variáveis
-    aparecem exatamente uma vez: na forma normal (<code>X</code>) se o bit da
-    variável naquela linha vale <code>1</code>, ou na forma negada (
-    <code>¬X</code>) se o bit vale <code>0</code>. Assim, cada mintermo é um
-    detector cirúrgico de uma única linha da tabela: ele avalia para{" "}
+    (operação <code>AND</code>) em que cada uma das <code>n</code> variáveis
+    aparece exatamente uma vez como literal: na forma normal (<code>X</code>) se o bit da
+    variável naquela linha vale <code>1</code>, ou na forma negada{" "}
+    (<code>¬X</code>) se o bit vale <code>0</code>. Assim, cada mintermo é um
+    detector de uma única linha da tabela: ele avalia para{" "}
     <code>1</code> exclusivamente na linha <code>i</code> e para{" "}
     <code>0</code> nas outras sete linhas.
   </BroadsheetCol>
@@ -53,7 +58,7 @@
 
 <BroadsheetSpan>
   <AcademicTable
-    headers={["Índice (i)", "A", "B", "C", "M(A, B, C)", "Mintermo (mᵢ)"]}
+    headers={["Índice (i)", "A", "B", "C", "Maj(A, B, C)", "Mintermo (mᵢ)"]}
     rows={[
       ["0", "0", "0", "0", "0", <code>m₀ = ¬A · ¬B · ¬C</code>],
       ["1", "0", "0", "1", "0", <code>m₁ = ¬A · ¬B · C</code>],
@@ -64,7 +69,7 @@
       ["6", "1", "1", "0", <strong>1</strong>, <code>m₆ = A · B · ¬C</code>],
       ["7", "1", "1", "1", <strong>1</strong>, <code>m₇ = A · B · C</code>],
     ]}
-    caption="Tabela 4.3: Tabela-verdade da função majoritária M(A, B, C) com o mintermo correspondente a cada linha."
+    caption="Tabela 4.4: Tabela-verdade da função majoritária Maj(A, B, C) com o mintermo correspondente a cada linha."
   />
 </BroadsheetSpan>
 
@@ -86,10 +91,12 @@
     <em>Sum of Products</em>): uma camada de produtos <code>AND</code>{" "}
     (os mintermos) alimentando uma única soma <code>OR</code> final. Por
     economia de escrita, abrevia-se essa soma listando apenas os índices
-    decimais das linhas verdadeiras na notação <code>Σm(...)</code>. Para o voto
+    decimais das linhas verdadeiras na notação <code>Σm(...)</code>. Aqui o{" "}
+    <code>Σ</code> não indica soma aritmética, como na Seção 2.2, e sim uma
+    sequência de <code>OR</code>. Para o voto
     majoritário de três entradas, as linhas ativas são <code>3</code>,{" "}
     <code>5</code>, <code>6</code> e <code>7</code>; logo, escrevemos
-    simplesmente <code>M(A, B, C) = Σm(3, 5, 6, 7)</code>.
+    simplesmente <code>Maj(A, B, C) = Σm(3, 5, 6, 7)</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -103,7 +110,9 @@
     Existe também uma construção dual chamada{" "}
     <strong>Produto de Somas</strong> (<strong>POS</strong>, <em>Product of
     Sums</em>), que agrupa os zeros da tabela por meio de{" "}
-    <strong>maxtermos</strong> (<code>ΠM(...)</code>). Nos maxtermos, a
+    <strong>maxtermos</strong>, denotados <code>Mᵢ</code>. A notação
+    abreviada é <code>ΠM(...)</code>, em que <code>Π</code> (pi maiúsculo)
+    indica uma sequência de <code>AND</code>. Nos maxtermos, a
     polaridade dos literais se inverte em relação aos mintermos: o bit{" "}
     <code>0</code> aparece na forma normal (<code>X</code>) e o bit{" "}
     <code>1</code> aparece negado (<code>¬X</code>), de modo que cada soma valha{" "}
@@ -121,28 +130,41 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
+  O segundo exemplo é a paridade de três bits, <code>A ⊕ B ⊕ C</code>. Na
+  Seção 4.1, o <code>XOR</code> foi definido para duas entradas; com três, é
+  preciso conferir que a ordem das operações não importa. Uma tabela de oito
+  linhas mostra que <code>(A ⊕ B) ⊕ C</code> e <code>A ⊕ (B ⊕ C)</code>{" "}
+  coincidem (o <code>XOR</code> é associativo), por isso os parênteses podem
+  ser omitidos. A leitura também é simples: cada <code>⊕</code> inverte o
+  resultado acumulado quando a nova entrada vale <code>1</code> e o mantém
+  quando ela vale <code>0</code>. Assim, a saída final vale <code>1</code>{" "}
+  exatamente quando há uma quantidade ímpar de entradas iguais a{" "}
+  <code>1</code>, a mesma regra do bit de paridade da Seção 2.6.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
   <WorkedCalculation
-    title="EXTRAÇÃO SOP: MAJORITÁRIO M(A, B, C) E PARIDADE ÍMPAR (A ⊕ B ⊕ C)"
+    title="EXTRAÇÃO SOP: MAJORITÁRIO Maj(A, B, C) E PARIDADE ÍMPAR (A ⊕ B ⊕ C)"
     rows={[
       {
-        step: "M · linhas ativas",
+        step: "Maj · linhas ativas",
         expr: "Saída 1 nas linhas 011 (3), 101 (5), 110 (6) e 111 (7)",
-        result: "M(A, B, C) = Σm(3, 5, 6, 7)",
+        result: "Maj(A, B, C) = Σm(3, 5, 6, 7)",
       },
       {
-        step: "M · mintermos",
+        step: "Maj · mintermos",
         expr: "m₃ = ¬A·B·C,  m₅ = A·¬B·C,  m₆ = A·B·¬C,  m₇ = A·B·C",
         result: "4 produtos completos",
       },
       {
-        step: "M · forma SOP",
+        step: "Maj · forma SOP",
         expr: "m₃ + m₅ + m₆ + m₇",
         result: "¬A·B·C + A·¬B·C + A·B·¬C + A·B·C",
         highlight: true,
       },
       {
         step: "Paridade · linhas ativas",
-        expr: "A ⊕ B ⊕ C vale 1 com número ímpar de 1s (Seção 2.6): 001 (1), 010 (2), 100 (4) e 111 (7)",
+        expr: "A ⊕ B ⊕ C vale 1 com quantidade ímpar de 1s: 001 (1), 010 (2), 100 (4) e 111 (7)",
         result: "Paridade(A, B, C) = Σm(1, 2, 4, 7)",
       },
       {
@@ -195,7 +217,7 @@
     </ul>
 
     Unindo os três resultados, a expressão inteira cai de 12 para 6 literais:{" "}
-    <code>M(A, B, C) = A·B + A·C + B·C</code> (apenas três produtos de duas
+    <code>Maj(A, B, C) = A·B + A·C + B·C</code> (apenas três produtos de duas
     variáveis).
   </BroadsheetCol>
 
@@ -209,15 +231,14 @@
       booleanas de forma sistemática.
     </RuleBand>
 
-    Note também que as duas funções sintetizadas nesta seção não são exemplos
-    isolados: na <strong>Seção 6.2</strong>, a paridade de três entradas (
-    <code>A ⊕ B ⊕ C</code>, encadeamento do <code>XOR</code>) e o voto
-    majoritário (<code>M(A, B, C) = A·B + A·C + B·C</code>) formarão juntas a
-    soma e o vai-um do <strong>somador completo</strong>, o núcleo lógico da
-    adição binária.
+    Como anunciamos no início da seção, as duas funções voltam na{" "}
+    <strong>Seção 6.2</strong>: a paridade <code>A ⊕ B ⊕ C</code> dará o bit
+    de soma de uma coluna, e o voto majoritário{" "}
+    <code>Maj(A, B, C) = A·B + A·C + B·C</code> dará o vai-um para a coluna
+    seguinte.
 
-    Antes mesmo de otimizar expressões maiores ou levá-las para realizações
-    materiais, há uma pergunta teórica ainda mais profunda à nossa frente:
+    Antes de otimizar expressões maiores ou levá-las ao hardware, resta uma
+    pergunta teórica:
     precisamos realmente carregar três operações distintas (<code>NOT</code>,{" "}
     <code>AND</code> e <code>OR</code>) na nossa caixa de ferramentas, ou existe
     uma única operação capaz de gerar todas as outras? Esse é o tema da próxima
@@ -228,7 +249,7 @@
 <SourcesFooter
   items={[
     "Mano, M. M.; Ciletti, M. D. Digital Design: With an Introduction to the Verilog HDL, VHDL, and SystemVerilog, 6ª ed. (Pearson, 2018), cap. 2, seções 2.5–2.6: mintermos, maxtermos, forma canônica SOP e notação Σm.",
-    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture (Morgan Kaufmann, 2012), cap. 2, seção 2.2: síntese da tabela-verdade para Soma de Produtos e função majoritária.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 2, seção 2.2: síntese da tabela-verdade para Soma de Produtos e função majoritária.",
     "Patt, Y. N.; Patel, S. J. Introduction to Computing Systems: From Bits & Gates to C & Beyond, 3ª ed. (McGraw-Hill, 2020), cap. 3: derivação sistemática de expressões lógicas a partir de tabelas-verdade.",
   ]}
 />
