@@ -107,8 +107,8 @@
       <li><strong>N4</strong>: <code>S = U NAND V = A·¬B + ¬A·B = A ⊕ B</code>.</li>
     </ul>
 
-    Passar de 9 para 4 blocos mostra um princípio que voltará muitas vezes no
-    projeto de circuitos: reaproveitar um resultado intermediário em vários
+    Passar de 9 para 4 blocos mostra um princípio central do projeto de
+    circuitos: reaproveitar um resultado intermediário em vários
     lugares sai mais barato do que recalculá-lo.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -176,11 +176,13 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="4.4.3" title="Equivalentes com NOR, custo e ponte para o hardware" />
+    <SectionHeading number="4.4.3" title="Equivalentes com NOR e custo em blocos" />
 
     Pelo princípio da dualidade booleana, tudo o que fizemos com{" "}
     <code>NAND</code> possui um espelho exato com <code>NOR</code>, invertendo
-    os papéis de <code>AND</code> e <code>OR</code>:
+    os papéis de <code>AND</code> e <code>OR</code>. O diagrama logo abaixo da
+    lista mostra as quatro construções no mesmo formato da rede{" "}
+    <code>NAND</code>:
 
     <ul>
       <li><strong>NOT (1 NOR):</strong> <code>A NOR A = ¬(A + A) = ¬A</code>;</li>
@@ -199,7 +201,13 @@
       </li>
     </ul>
   </BroadsheetCol>
+</BroadsheetColumns>
 
+<BroadsheetSpan strong>
+  <NorUniversalityDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     Observe na Tabela 4.5 como a escolha entre <code>NAND</code> e{" "}
     <code>NOR</code> inverte a contagem relativa de blocos para{" "}

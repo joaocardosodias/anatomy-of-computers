@@ -41,6 +41,7 @@ import {
   DeMorganDualityDiagram,
   MintermsSopDiagram,
   NandUniversalityDiagram,
+  NorUniversalityDiagram,
 } from "../components/diagrams/Ch04Diagrams";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
 import { BooleanTruthTableDemo } from "../components/interactive/BooleanTruthTableDemo";
@@ -93,6 +94,7 @@ const MDX_COMPONENTS = {
   DeMorganDualityDiagram,
   MintermsSopDiagram,
   NandUniversalityDiagram,
+  NorUniversalityDiagram,
   BooleanTruthTableDemo,
   DeMorganDemo,
   SopSynthesizerDemo,

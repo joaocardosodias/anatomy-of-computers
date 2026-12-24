@@ -1035,12 +1035,63 @@ export function MintermsSopDiagram({
 }
 
 /**
- * 4.4: Universalidade da porta NAND: NOT (1), AND (2), OR (3) e XOR (4).
+ * Símbolo geométrico de porta NOR com a mesma geometria de pinos da NandGate:
+ * entradas em (x, cy±6), saída em (x+33, cy). O dorso côncavo recebe pequenos
+ * prolongamentos dos fios de entrada até a curva (x+4,7).
  */
-export function NandUniversalityDiagram({
-  caption = "Universalidade funcional da porta NAND: todos os operadores booleanos básicos podem ser construídos exclusivamente com NANDs: NOT exige 1 porta, AND exige 2, OR exige 3 e XOR exige 4.",
-}: DiagramProps) {
-  const idPrefix = useSvgPrefix("nand-univ");
+function NorGate({
+  x,
+  cy,
+  label,
+  highlight = false,
+}: {
+  x: number;
+  cy: number;
+  label?: string;
+  highlight?: boolean;
+}) {
+  const stroke = highlight ? COBALT_DARK : INK;
+  const fill = highlight ? COBALT_WASH : PAPER;
+  return (
+    <g>
+      <line x1={x} y1={cy - 6} x2={x + 4.7} y2={cy - 6} stroke={stroke} strokeWidth="1.2" />
+      <line x1={x} y1={cy + 6} x2={x + 4.7} y2={cy + 6} stroke={stroke} strokeWidth="1.2" />
+      <path
+        d={`M ${x} ${cy - 14} L ${x + 8} ${cy - 14} A 20 18 0 0 1 ${x + 26} ${cy} A 20 18 0 0 1 ${x + 8} ${cy + 14} L ${x} ${cy + 14} A 15 18 0 0 0 ${x} ${cy - 14} Z`}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth="1.25"
+      />
+      <circle cx={x + 29.5} cy={cy} r="3.5" fill={PAPER} stroke={stroke} strokeWidth="1.25" />
+      {label && (
+        <text
+          x={x + 13}
+          y={cy + 2.8}
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="7.2"
+          fontWeight="600"
+          fill={highlight ? COBALT_DARK : MUTED}
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+type GateFamily = "NAND" | "NOR";
+
+/**
+ * 4.4: Universalidade das portas NAND e NOR. A mesma estrutura de quatro painéis
+ * serve às duas famílias; com NOR, os papéis de AND e OR se invertem e o XOR
+ * exige um quinto bloco (a rede de quatro blocos entrega o XNOR).
+ */
+function UniversalityDiagram({ family, caption }: { family: GateFamily; caption: string }) {
+  const idPrefix = useSvgPrefix(family === "NAND" ? "nand-univ" : "nor-univ");
+  const Gate = family === "NAND" ? NandGate : NorGate;
+  const isNand = family === "NAND";
+  const unit = (n: number) => `${n} × ${family}`;
 
   const renderCardFrame = (
     x: number,
@@ -1052,24 +1103,8 @@ export function NandUniversalityDiagram({
     highlight = false
   ) => (
     <g>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx="2"
-        fill={PAPER_SUBTLE}
-        stroke={RULE}
-        strokeWidth="0.9"
-      />
-      <line
-        x1={x}
-        y1={y}
-        x2={x + w}
-        y2={y}
-        stroke={highlight ? COBALT : INK}
-        strokeWidth="1.25"
-      />
+      <rect x={x} y={y} width={w} height={h} rx="2" fill={PAPER_SUBTLE} stroke={RULE} strokeWidth="0.9" />
+      <line x1={x} y1={y} x2={x + w} y2={y} stroke={highlight ? COBALT : INK} strokeWidth="1.25" />
       <text
         x={x + 12}
         y={y + 20}
@@ -1091,18 +1126,49 @@ export function NandUniversalityDiagram({
       >
         {countLabel}
       </text>
-      <line
-        x1={x + 10}
-        y1={y + 28}
-        x2={x + w - 10}
-        y2={y + 28}
-        stroke={RULE_STRONG}
-        strokeWidth="0.8"
-      />
+      <line x1={x + 10} y1={y + 28} x2={x + w - 10} y2={y + 28} stroke={RULE_STRONG} strokeWidth="0.8" />
     </g>
   );
 
-  // Painel 1: NOT (1 NAND) em (16, 16) 316x152
+  /** Bifurcação de um fio em dois pinos de entrada (cy±6) de uma porta em gx. */
+  const fork = (fromX: number, forkX: number, gx: number, cy: number, color: string = INK) => (
+    <g>
+      <path
+        d={`M ${fromX} ${cy} L ${forkX} ${cy} M ${forkX} ${cy - 6} L ${forkX} ${cy + 6} M ${forkX} ${cy - 6} L ${gx} ${cy - 6} M ${forkX} ${cy + 6} L ${gx} ${cy + 6}`}
+        fill="none"
+        stroke={color}
+        strokeWidth="1.2"
+      />
+      <circle cx={forkX} cy={cy} r="2.2" fill={color} />
+    </g>
+  );
+
+  const output = (fromX: number, toX: number, cy: number, labelX: number, text: string, accent = false) => (
+    <g>
+      <line
+        x1={fromX}
+        y1={cy}
+        x2={toX}
+        y2={cy}
+        stroke={accent ? COBALT_DARK : INK}
+        strokeWidth="1.2"
+        markerEnd={`url(#${idPrefix}-${accent ? "arrow-cobalt" : "arrow"})`}
+      />
+      <text
+        x={labelX}
+        y={cy + 3}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="9.5"
+        fontWeight="700"
+        fill={accent ? COBALT_DARK : INK}
+      >
+        {text}
+      </text>
+    </g>
+  );
+
+  // Painel 1 (16, 16): NOT com 1 bloco, entradas unidas.
   const renderNot = () => {
     const x = 16;
     const y = 16;
@@ -1110,45 +1176,30 @@ export function NandUniversalityDiagram({
     const gx = x + 136;
     return (
       <g>
-        {renderCardFrame(x, y, 316, 152, "NOT (A) = ¬A", "1 × NAND")}
+        {renderCardFrame(x, y, 316, 152, "NOT (A) = ¬A", unit(1))}
         <text x={x + 56} y={cy + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fill={MUTED}>
           A
         </text>
-        {/* Bifurcação ortogonal 90° */}
-        <path
-          d={`M ${x + 68} ${cy} L ${x + 108} ${cy} M ${x + 108} ${cy - 6} L ${x + 108} ${cy + 6} M ${x + 108} ${cy - 6} L ${gx} ${cy - 6} M ${x + 108} ${cy + 6} L ${gx} ${cy + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <circle cx={x + 108} cy={cy} r="2.2" fill={INK} />
-        <NandGate x={gx} cy={cy} label="N1" />
-        <line
-          x1={gx + 33}
-          y1={cy}
-          x2={x + 236}
-          y2={cy}
-          stroke={INK}
-          strokeWidth="1.2"
-          markerEnd={`url(#${idPrefix}-arrow)`}
-        />
-        <text x={x + 258} y={cy + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          ¬A
-        </text>
+        {fork(x + 68, x + 108, gx, cy)}
+        <Gate x={gx} cy={cy} label="N1" />
+        {output(gx + 33, x + 236, cy, x + 258, "¬A")}
       </g>
     );
   };
 
-  // Painel 2: AND (2 NANDs) em (348, 16) 316x152
-  const renderAnd = () => {
+  // Painel 2 (348, 16): porta seguida de inversor (AND com NAND; OR com NOR).
+  const renderTwoGate = () => {
     const x = 348;
     const y = 16;
     const cy = y + 90;
     const g1x = x + 78;
     const g2x = x + 190;
+    const title = isNand ? "AND (A, B) = A · B" : "OR (A, B) = A + B";
+    const mid = isNand ? "¬(A·B)" : "¬(A+B)";
+    const out = isNand ? "A·B" : "A+B";
     return (
       <g>
-        {renderCardFrame(x, y, 316, 152, "AND (A, B) = A · B", "2 × NAND")}
+        {renderCardFrame(x, y, 316, 152, title, unit(2))}
         <text x={x + 26} y={cy - 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fill={MUTED}>
           A
         </text>
@@ -1157,39 +1208,19 @@ export function NandUniversalityDiagram({
         </text>
         <line x1={x + 38} y1={cy - 6} x2={g1x} y2={cy - 6} stroke={INK} strokeWidth="1.2" />
         <line x1={x + 38} y1={cy + 6} x2={g1x} y2={cy + 6} stroke={INK} strokeWidth="1.2" />
-        <NandGate x={g1x} cy={cy} label="N1" />
-
-        {/* Saída de N1 -> inversor N2 */}
-        <path
-          d={`M ${g1x + 33} ${cy} L ${g2x - 22} ${cy} M ${g2x - 22} ${cy - 6} L ${g2x - 22} ${cy + 6} M ${g2x - 22} ${cy - 6} L ${g2x} ${cy - 6} M ${g2x - 22} ${cy + 6} L ${g2x} ${cy + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <circle cx={g2x - 22} cy={cy} r="2.2" fill={INK} />
+        <Gate x={g1x} cy={cy} label="N1" />
+        {fork(g1x + 33, g2x - 22, g2x, cy)}
         <text x={g1x + 56} y={cy - 9} textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={MUTED}>
-          ¬(A·B)
+          {mid}
         </text>
-        <NandGate x={g2x} cy={cy} label="N2" />
-
-        <line
-          x1={g2x + 33}
-          y1={cy}
-          x2={x + 266}
-          y2={cy}
-          stroke={INK}
-          strokeWidth="1.2"
-          markerEnd={`url(#${idPrefix}-arrow)`}
-        />
-        <text x={x + 286} y={cy + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          A·B
-        </text>
+        <Gate x={g2x} cy={cy} label="N2" />
+        {output(g2x + 33, x + 266, cy, x + 286, out)}
       </g>
     );
   };
 
-  // Painel 3: OR (3 NANDs) em (16, 184) 316x154
-  const renderOr = () => {
+  // Painel 3 (16, 184): entradas invertidas e uma terceira porta (OR com NAND; AND com NOR).
+  const renderThreeGate = () => {
     const x = 16;
     const y = 184;
     const cyTop = y + 60;
@@ -1197,38 +1228,21 @@ export function NandUniversalityDiagram({
     const cyMid = y + 90;
     const g1x = x + 78;
     const g3x = x + 190;
-
+    const title = isNand ? "OR (A, B) = A + B" : "AND (A, B) = A · B";
+    const out = isNand ? "A+B" : "A·B";
     return (
       <g>
-        {renderCardFrame(x, y, 316, 154, "OR (A, B) = A + B", "3 × NAND")}
+        {renderCardFrame(x, y, 316, 154, title, unit(3))}
         <text x={x + 24} y={cyTop + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fill={MUTED}>
           A
         </text>
         <text x={x + 24} y={cyBot + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fill={MUTED}>
           B
         </text>
-
-        {/* Entrada A -> N1 */}
-        <path
-          d={`M ${x + 36} ${cyTop} L ${g1x - 18} ${cyTop} M ${g1x - 18} ${cyTop - 6} L ${g1x - 18} ${cyTop + 6} M ${g1x - 18} ${cyTop - 6} L ${g1x} ${cyTop - 6} M ${g1x - 18} ${cyTop + 6} L ${g1x} ${cyTop + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <circle cx={g1x - 18} cy={cyTop} r="2.2" fill={INK} />
-        <NandGate x={g1x} cy={cyTop} label="N1" />
-
-        {/* Entrada B -> N2 */}
-        <path
-          d={`M ${x + 36} ${cyBot} L ${g1x - 18} ${cyBot} M ${g1x - 18} ${cyBot - 6} L ${g1x - 18} ${cyBot + 6} M ${g1x - 18} ${cyBot - 6} L ${g1x} ${cyBot - 6} M ${g1x - 18} ${cyBot + 6} L ${g1x} ${cyBot + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <circle cx={g1x - 18} cy={cyBot} r="2.2" fill={INK} />
-        <NandGate x={g1x} cy={cyBot} label="N2" />
-
-        {/* Saídas ¬A e ¬B -> N3 */}
+        {fork(x + 36, g1x - 18, g1x, cyTop)}
+        <Gate x={g1x} cy={cyTop} label="N1" />
+        {fork(x + 36, g1x - 18, g1x, cyBot)}
+        <Gate x={g1x} cy={cyBot} label="N2" />
         <path
           d={`M ${g1x + 33} ${cyTop} L ${g3x - 28} ${cyTop} L ${g3x - 28} ${cyMid - 6} L ${g3x} ${cyMid - 6}`}
           fill="none"
@@ -1247,25 +1261,21 @@ export function NandUniversalityDiagram({
         <text x={g1x + 48} y={cyBot + 12} textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
           ¬B
         </text>
-
-        <NandGate x={g3x} cy={cyMid} label="N3" />
-        <line
-          x1={g3x + 33}
-          y1={cyMid}
-          x2={x + 266}
-          y2={cyMid}
-          stroke={INK}
-          strokeWidth="1.2"
-          markerEnd={`url(#${idPrefix}-arrow)`}
-        />
-        <text x={x + 286} y={cyMid + 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          A+B
-        </text>
+        <Gate x={g3x} cy={cyMid} label="N3" />
+        {output(g3x + 33, x + 266, cyMid, x + 286, out)}
       </g>
     );
   };
 
-  // Painel 4: XOR (4 NANDs) em (348, 184) 316x154
+  /** Fio intermediário rotulado em cobalto. */
+  const midLabel = (lx: number, ly: number, text: string) => (
+    <text x={lx} y={ly} textAnchor="middle" fontFamily={MONO} fontSize="7.8" fontWeight="700" fill={COBALT_DARK}>
+      {text}
+    </text>
+  );
+
+  // Painel 4 (348, 184): rede de quatro portas com termo compartilhado; com NOR,
+  // ela entrega o XNOR e recebe um quinto bloco como inversor final.
   const renderXor = () => {
     const x = 348;
     const y = 184;
@@ -1273,13 +1283,19 @@ export function NandUniversalityDiagram({
     const cyMid = y + 90;
     const cyBot = y + 122;
 
-    const g1x = x + 64;
-    const g2x = x + 144;
-    const g4x = x + 224;
+    // Com NAND: 4 blocos. Com NOR: mesmas posições comprimidas + N5.
+    const g1x = isNand ? x + 64 : x + 56;
+    const g2x = isNand ? x + 144 : x + 120;
+    const g4x = isNand ? x + 224 : x + 182;
+    const g5x = x + 238;
+    const busFork = isNand ? x + 48 : x + 44;
+    const tJunction = isNand ? g1x + 52 : g1x + 44;
+    const uvJunction = isNand ? g4x - 22 : g4x - 18;
+    const names = isNand ? ["T", "U", "V"] : ["T'", "U'", "V'"];
 
     return (
       <g>
-        {renderCardFrame(x, y, 316, 154, "XOR (A, B) = A ⊕ B", "4 × NAND", true)}
+        {renderCardFrame(x, y, 316, 154, "XOR (A, B) = A ⊕ B", unit(isNand ? 4 : 5), true)}
         <text x={x + 22} y={cyTop - 3} textAnchor="middle" fontFamily={MONO} fontSize="9.5" fill={MUTED}>
           A
         </text>
@@ -1287,122 +1303,72 @@ export function NandUniversalityDiagram({
           B
         </text>
 
-        {/* Barramento A (superior) e B (inferior) com ramificações 90° */}
+        {/* Barramentos A (superior) e B (inferior), com derivação para N1 */}
+        <path d={`M ${x + 34} ${cyTop - 6} L ${g2x} ${cyTop - 6}`} fill="none" stroke={INK} strokeWidth="1.2" />
         <path
-          d={`M ${x + 34} ${cyTop - 6} L ${g2x} ${cyTop - 6}`}
+          d={`M ${busFork} ${cyTop - 6} L ${busFork} ${cyMid - 6} L ${g1x} ${cyMid - 6}`}
           fill="none"
           stroke={INK}
           strokeWidth="1.2"
         />
+        <circle cx={busFork} cy={cyTop - 6} r="2.2" fill={INK} />
+        <path d={`M ${x + 34} ${cyBot + 6} L ${g2x} ${cyBot + 6}`} fill="none" stroke={INK} strokeWidth="1.2" />
         <path
-          d={`M ${x + 48} ${cyTop - 6} L ${x + 48} ${cyMid - 6} L ${g1x} ${cyMid - 6}`}
+          d={`M ${busFork} ${cyBot + 6} L ${busFork} ${cyMid + 6} L ${g1x} ${cyMid + 6}`}
           fill="none"
           stroke={INK}
           strokeWidth="1.2"
         />
-        <circle cx={x + 48} cy={cyTop - 6} r="2.2" fill={INK} />
+        <circle cx={busFork} cy={cyBot + 6} r="2.2" fill={INK} />
 
+        {/* N1 -> N2 e N3 (termo compartilhado) */}
+        <Gate x={g1x} cy={cyMid} label="N1" highlight />
         <path
-          d={`M ${x + 34} ${cyBot + 6} L ${g2x} ${cyBot + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <path
-          d={`M ${x + 48} ${cyBot + 6} L ${x + 48} ${cyMid + 6} L ${g1x} ${cyMid + 6}`}
-          fill="none"
-          stroke={INK}
-          strokeWidth="1.2"
-        />
-        <circle cx={x + 48} cy={cyBot + 6} r="2.2" fill={INK} />
-
-        {/* N1 -> N2 e N3 (fio intermediário T) */}
-        <NandGate x={g1x} cy={cyMid} label="N1" highlight />
-        <path
-          d={`M ${g1x + 33} ${cyMid} L ${g1x + 52} ${cyMid} L ${g1x + 52} ${cyTop + 6} L ${g2x} ${cyTop + 6}`}
+          d={`M ${g1x + 33} ${cyMid} L ${tJunction} ${cyMid} L ${tJunction} ${cyTop + 6} L ${g2x} ${cyTop + 6}`}
           fill="none"
           stroke={COBALT_DARK}
           strokeWidth="1.2"
         />
         <path
-          d={`M ${g1x + 52} ${cyMid} L ${g1x + 52} ${cyBot - 6} L ${g2x} ${cyBot - 6}`}
+          d={`M ${tJunction} ${cyMid} L ${tJunction} ${cyBot - 6} L ${g2x} ${cyBot - 6}`}
           fill="none"
           stroke={COBALT_DARK}
           strokeWidth="1.2"
         />
-        <circle cx={g1x + 52} cy={cyMid} r="2.2" fill={COBALT_DARK} />
-        <text
-          x={g1x + 42.5}
-          y={cyMid - 5}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.8"
-          fontWeight="700"
-          fill={COBALT_DARK}
-        >
-          T
-        </text>
+        <circle cx={tJunction} cy={cyMid} r="2.2" fill={COBALT_DARK} />
+        {midLabel((g1x + 33 + tJunction) / 2, cyMid - 5, names[0])}
 
-        {/* N2 e N3 -> N4 (fios intermediários U e V) */}
-        <NandGate x={g2x} cy={cyTop} label="N2" highlight />
-        <NandGate x={g2x} cy={cyBot} label="N3" highlight />
-
+        {/* N2 e N3 -> N4 */}
+        <Gate x={g2x} cy={cyTop} label="N2" highlight />
+        <Gate x={g2x} cy={cyBot} label="N3" highlight />
         <path
-          d={`M ${g2x + 33} ${cyTop} L ${g4x - 22} ${cyTop} L ${g4x - 22} ${cyMid - 6} L ${g4x} ${cyMid - 6}`}
+          d={`M ${g2x + 33} ${cyTop} L ${uvJunction} ${cyTop} L ${uvJunction} ${cyMid - 6} L ${g4x} ${cyMid - 6}`}
           fill="none"
           stroke={COBALT_DARK}
           strokeWidth="1.2"
         />
         <path
-          d={`M ${g2x + 33} ${cyBot} L ${g4x - 22} ${cyBot} L ${g4x - 22} ${cyMid + 6} L ${g4x} ${cyMid + 6}`}
+          d={`M ${g2x + 33} ${cyBot} L ${uvJunction} ${cyBot} L ${uvJunction} ${cyMid + 6} L ${g4x} ${cyMid + 6}`}
           fill="none"
           stroke={COBALT_DARK}
           strokeWidth="1.2"
         />
-        <text
-          x={g2x + 45}
-          y={cyTop - 5}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.8"
-          fontWeight="700"
-          fill={COBALT_DARK}
-        >
-          U
-        </text>
-        <text
-          x={g2x + 45}
-          y={cyBot + 11}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.8"
-          fontWeight="700"
-          fill={COBALT_DARK}
-        >
-          V
-        </text>
+        {midLabel((g2x + 33 + uvJunction) / 2, cyTop - 5, names[1])}
+        {midLabel((g2x + 33 + uvJunction) / 2, cyBot + 11, names[2])}
 
-        <NandGate x={g4x} cy={cyMid} label="N4" highlight />
-        <line
-          x1={g4x + 33}
-          y1={cyMid}
-          x2={x + 276}
-          y2={cyMid}
-          stroke={COBALT_DARK}
-          strokeWidth="1.2"
-          markerEnd={`url(#${idPrefix}-arrow-cobalt)`}
-        />
-        <text
-          x={x + 295}
-          y={cyMid + 3}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="9.5"
-          fontWeight="700"
-          fill={COBALT_DARK}
-        >
-          A⊕B
-        </text>
+        <Gate x={g4x} cy={cyMid} label="N4" highlight />
+
+        {isNand ? (
+          output(g4x + 33, x + 276, cyMid, x + 295, "A⊕B", true)
+        ) : (
+          <g>
+            {/* N4 entrega o XNOR (W); N5, com entradas unidas, inverte para XOR */}
+            {fork(g4x + 33, g5x - 14, g5x, cyMid, COBALT_DARK)}
+            {midLabel((g4x + 33 + g5x - 14) / 2, cyMid - 5, "W")}
+            <Gate x={g5x} cy={cyMid} label="N5" highlight />
+            {output(g5x + 33, x + 285, cyMid, x + 301, "A⊕B", true)}
+          </g>
+        )}
       </g>
     );
   };
@@ -1413,11 +1379,29 @@ export function NandUniversalityDiagram({
         <ArrowDefs prefix={idPrefix} />
         <rect x="0" y="0" width="680" height="354" fill={PAPER} />
         {renderNot()}
-        {renderAnd()}
-        {renderOr()}
+        {renderTwoGate()}
+        {renderThreeGate()}
         {renderXor()}
       </svg>
       {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
     </figure>
   );
+}
+
+/**
+ * 4.4: Universalidade da porta NAND: NOT (1), AND (2), OR (3) e XOR (4).
+ */
+export function NandUniversalityDiagram({
+  caption = "Universalidade funcional da porta NAND: todos os operadores booleanos básicos podem ser construídos exclusivamente com NANDs: NOT exige 1 porta, AND exige 2, OR exige 3 e XOR exige 4.",
+}: DiagramProps) {
+  return <UniversalityDiagram family="NAND" caption={caption} />;
+}
+
+/**
+ * 4.4: Universalidade da porta NOR: NOT (1), OR (2), AND (3) e XOR (5).
+ */
+export function NorUniversalityDiagram({
+  caption = "Universalidade funcional da porta NOR, dual da NAND: NOT exige 1 porta, OR exige 2, AND exige 3 e XOR exige 5, pois a rede de quatro NORs com termo compartilhado entrega o XNOR (W), e um quinto bloco, com as entradas unidas, o inverte.",
+}: DiagramProps) {
+  return <UniversalityDiagram family="NOR" caption={caption} />;
 }
