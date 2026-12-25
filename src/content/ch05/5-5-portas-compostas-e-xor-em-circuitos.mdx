@@ -1,0 +1,282 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 5 · Seção 5.5</div>
+  <h1 className="masthead-title masthead-title--chapter">Portas Compostas, XOR e <span className="accent-word">Desempenho</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Na Seção 5.4, vimos que a arquitetura CMOS estática entrega{" "}
+      <code>NOT</code> com 2 transistores, <code>NAND</code> e <code>NOR</code>{" "}
+      com 4 transistores, e exige 6 transistores para <code>AND</code> e{" "}
+      <code>OR</code> porque cada estágio CMOS é naturalmente inversor. Se
+      parássemos por aí, poderíamos implementar qualquer função booleana
+      encadeando portas de 2 entradas, exatamente como fizemos no papel na
+      Seção 4.4.
+    </DropCapParagraph>
+
+    No silício real, porém, projetistas de circuitos integrados raramente se
+    limitam a blocos isolados de duas entradas. A mesma regra que combina
+    transistores em série e em paralelo permite fundir operações inteiras em um
+    único estágio CMOS, reduzindo drasticamente a área e o atraso. Ao mesmo
+    tempo, as propriedades físicas dos elétrons e das lacunas impõem limites
+    severos a quantas entradas podemos empilhar em uma mesma porta.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="5.5.1" title="AND, OR e portas compostas AOI e OAI" />
+
+    Como confirmamos na <code>Tabela 5.5</code>, uma porta <code>AND</code> de
+    duas entradas custa <strong>6T</strong> (uma <code>NAND</code> de 4T
+    seguida de um inversor <code>NOT</code> de 2T), e uma porta{" "}
+    <code>OR</code> custa os mesmos <strong>6T</strong> (uma <code>NOR</code>{" "}
+    de 4T seguida de um <code>NOT</code> de 2T). Além de garantir níveis
+    lógicos perfeitos, esse inversor final atua como estágio regenerador,
+    ajudando a dirigir capacitâncias maiores na saída.
+
+    O salto de eficiência acontece quando a expressão booleana já termina com
+    uma negação externa, como ocorre nas famílias de portas compostas{" "}
+    <strong>AOI</strong> (<em>AND-OR-Invert</em>) e <strong>OAI</strong>{" "}
+    (<em>OR-AND-Invert</em>). Considere a função <code>Y = ¬(A·B + C)</code>,
+    conhecida na biblioteca de células padrão como <strong>AOI21</strong>. Se
+    montássemos essa expressão usando portas separadas, gastaríamos uma{" "}
+    <code>AND</code> (6T) e uma <code>NOR</code> (4T), somando{" "}
+    <strong>10 transistores em 3 estágios</strong> (ou 14T em 5 estágios se
+    usássemos <code>AND</code> + <code>OR</code> + <code>NOT</code>: 2 + 2 + 1).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em CMOS estático, podemos sintetizar <code>Y = ¬(A·B + C)</code> em{" "}
+    <strong>um único estágio com apenas 6 transistores</strong>. O método é
+    mecânico e vale para qualquer expressão booleana negada na saída:
+
+    <ul>
+      <li>
+        <strong>Construa a PDN diretamente da parte não-negada:</strong> na{" "}
+        <code>PDN</code> (nMOS), cada operação <code>AND</code> (<code>·</code>)
+        vira ligação em <strong>série</strong>, e cada operação <code>OR</code>{" "}
+        (<code>+</code>) vira ligação em <strong>paralelo</strong>. Para{" "}
+        <code>A·B + C</code>, colocamos os nMOS de <code>A</code> e{" "}
+        <code>B</code> em série, e esse ramo em paralelo com o nMOS de{" "}
+        <code>C</code>.
+      </li>
+      <li>
+        <strong>Construa a PUN por dualidade exata:</strong> na <code>PUN</code>{" "}
+        (pMOS), invertemos toda a topologia da <code>PDN</code>, trocando série
+        por paralelo e paralelo por série. O ramo <code>A</code> e{" "}
+        <code>B</code> vira dois pMOS em paralelo, ligados em série com o pMOS
+        de <code>C</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Contando os componentes: são 3 nMOS na base e 3 pMOS no topo, totalizando{" "}
+    <strong>6 transistores</strong> e atravessando apenas <strong>1 estágio de
+    porta</strong>. O mesmo raciocínio se aplica às portas <strong>OAI</strong>,
+    como <code>Y = ¬((A + B) · C)</code> (OAI21): na <code>PDN</code>,{" "}
+    <code>A</code> e <code>B</code> ficam em paralelo, ligados em série com{" "}
+    <code>C</code>; na <code>PUN</code>, <code>A</code> e <code>B</code>{" "}
+    ficam em série, ligados em paralelo com <code>C</code>, novamente em 6T e
+    1 estágio.
+
+    Portas AOI e OAI são onipresentes nas bibliotecas de células padrão de
+    processadores porque economizam área de silício, reduzem a capacitância
+    interna dos nós e cortam estágios inteiros de atraso lógico.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="PROJETO PUN / PDN PASSO A PASSO: PORTA COMPOSTA AOI21 Y = ¬(A·B + C)"
+    rows={[
+      {
+        step: "1 · Expressão alvo",
+        expr: "Y = ¬(A·B + C), logo a saída cai para 0 quando F = A·B + C = 1",
+        result: "PDN conduz para F = 1",
+      },
+      {
+        step: "2 · Topologia da PDN (nMOS)",
+        expr: "Produto A·B vira série (nA em série com nB); soma + C vira paralelo com nC",
+        result: "(nA série nB) // nC entre Y e GND (3 nMOS)",
+      },
+      {
+        step: "3 · Topologia da PUN (pMOS)",
+        expr: "Dual de (série // paralelo): A·B vira paralelo (pA // pB), em série com pC",
+        result: "(pA // pB) série pC entre VDD e Y (3 pMOS)",
+      },
+      {
+        step: "4 · Verificação por De Morgan",
+        expr: "PUN conduz quando (¬A + ¬B) · ¬C = ¬(A·B) · ¬C = ¬(A·B + C) = ¬(PDN)",
+        result: "Sem curto VDD→GND e sem nó flutuante",
+      },
+      {
+        step: "5 · Custo final",
+        expr: "3 pMOS + 3 nMOS em único estágio (contra 10T–14T em portas separadas)",
+        result: "6 transistores (6T), 1 estágio",
+        highlight: true,
+      },
+    ]}
+    summary="Regra geral para qualquer função Y = ¬F: na PDN (nMOS), AND vira série e OR vira paralelo; na PUN (pMOS), cada série da PDN vira paralelo e cada paralelo vira série."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.5.2" title="XOR em hardware: de 4 NANDs a transmission gates" />
+
+    A função <code>XOR</code> (<code>A ⊕ B = A·¬B + ¬A·B</code>) aparece no
+    coração de somadores, comparadores e geradores de paridade, mas não tem
+    uma forma naturalmente inversora simples como <code>NAND</code> ou{" "}
+    <code>NOR</code>. Como vimos na Seção 4.4, a implementação universal com
+    blocos idênticos exige <strong>4 portas NAND</strong> de duas entradas.
+    Convertendo cada <code>NAND</code> para seus 4 transistores CMOS, essa
+    rede custa <code>4 × 4T = 16 transistores</code> e impõe 3 estágios de
+    atraso no caminho mais longo entre entrada e saída (o chamado{" "}
+    <strong>caminho crítico</strong>).
+
+    Como o <code>XOR</code> é usado milhares de vezes dentro de um único
+    processador, os engenheiros desenvolveram alternativas bem mais compactas no
+    silício:
+
+    <ul>
+      <li>
+        <strong>CMOS estático composto (12T):</strong> reescrevendo{" "}
+        <code>A ⊕ B = ¬(A·B + ¬A·¬B)</code>, podemos usar uma única porta
+        composta AOI22 (<code>¬(A·B + C·D)</code>, 8T) alimentada por dois
+        inversores para gerar <code>¬A</code> e <code>¬B</code> (4T), ou uma
+        rede complementar dedicada com 12 transistores no total.
+      </li>
+      <li>
+        <strong>Portas de transmissão (<em>transmission gates</em>, 8T a 12T):</strong>{" "}
+        em vez de montar apenas redes <code>PUN</code>/<code>PDN</code>{" "}
+        separadas, podemos ligar um nMOS e um pMOS em paralelo, controlados por
+        sinais opostos (<code>S</code> no nMOS e <code>¬S</code> no pMOS). Essa
+        chave dupla deixa passar tanto o <code>0</code> forte (pelo nMOS) quanto
+        o <code>1</code> forte (pelo pMOS) sem perda de tensão de limiar!
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com portas de transmissão, o <code>XOR</code> torna-se surpreendentemente
+    enxuto: quando <code>B = 0</code>, uma chave repassa <code>A</code> para a
+    saída; quando <code>B = 1</code>, outra chave repassa <code>¬A</code>.
+    Contando os inversores necessários para gerar os sinais complementares e,
+    nas células padrão mais robustas, um estágio regenerador de saída (chamado{" "}
+    <em>buffer</em>, geralmente um inversor dedicado que restaura a força do
+    sinal),
+    o <code>XOR</code> baseado em <em>transmission gates</em> cai para{" "}
+    <strong>8 a 12 transistores</strong>, ocupando menos silício e consumindo
+    menos energia do que a rede clássica de 4 portas <code>NAND</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <CmosCompoundXorDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Circuito / Estratégia", "Estrutura no silício", "Estágios típicos", "Custo em transistores", "Observação de projeto"]}
+    rows={[
+      [<code>AOI21: ¬(A·B + C)</code>, "1 rede dual PUN/PDN fundida", "1", "6T", "Substitui AND + NOR (10T) ou AND + OR + NOT (14T)"],
+      [<code>XOR (4 NANDs)</code>, "4 portas NAND de 2 entradas", "3", "16T", "Construção universal da Tabela 4.5 (4 × 4T)"],
+      [<code>XOR (CMOS estático)</code>, "Porta composta + inversores de entrada", "2", "12T", "Níveis restaurados sem chaves de passagem"],
+      [<code>XOR (Transmission Gates)</code>, "Chaves nMOS//pMOS + inversores (com ou sem buffer)", "1–2", "8T–12T", "Menor área; versão de 8T sem buffer expõe entrada à carga"],
+    ]}
+    caption="Tabela 5.7: Comparação de custo físico em transistores e estágios para portas compostas e variantes de XOR em CMOS."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.5.3" title="Atraso de propagação, fan-in e limites físicos" />
+
+    Se podemos empilhar quantos transistores quisermos em série na{" "}
+    <code>PUN</code> ou na <code>PDN</code>, por que não construir uma porta{" "}
+    <code>NAND</code> ou <code>NOR</code> de 16 entradas em um único estágio?
+    A limitação é física e decorre de dois fenômenos ligados ao{" "}
+    <strong>atraso de propagação</strong> (o tempo que a saída leva para
+    responder a uma mudança na entrada).
+
+    Primeiro, um transistor fechado não tem resistência zero: ele se comporta
+    como uma resistência equivalente <code>Ron</code> que precisa carregar ou
+    descarregar a capacitância <code>CL</code> dos fios e dos <em>Gates</em>{" "}
+    ligados à saída. Quando colocamos <code>k</code> transistores em{" "}
+    <strong>série</strong>, suas resistências se somam (<code>k · Ron</code>)
+    e ainda surgem pequenas capacitâncias indesejadas nos fios e junções
+    internas, chamadas <strong>capacitâncias parasitas</strong>, nos nós
+    intermediários da cadeia, fazendo o atraso crescer rapidamente com o número
+    de entradas (o <strong>fan-in</strong> da porta).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Segundo, o silício não é simétrico entre elétrons e lacunas. A facilidade
+    com que os portadores se deslocam sob um campo elétrico, chamada{" "}
+    <strong>mobilidade</strong>, é cerca de{" "}
+    <strong>duas a três vezes maior</strong> para os elétrons (que conduzem no{" "}
+    <strong>nMOS</strong>) do que para as lacunas (que conduzem no{" "}
+    <strong>pMOS</strong>). Para ter a mesma resistência de
+    condução de um nMOS, um pMOS precisa ter o canal aproximadamente duas vezes
+    mais largo, o que dobra sua área e sua capacitância de <em>Gate</em>.
+
+    Essa assimetria explica uma preferência clássica do projeto CMOS:
+
+    <ul>
+      <li>
+        <strong>NAND de muitas entradas é mais rápida que NOR:</strong> na{" "}
+        <code>NAND</code>, os transistores em série na <code>PDN</code> são{" "}
+        <strong>nMOS rápidos</strong>, enquanto os pMOS mais lentos ficam em{" "}
+        <strong>paralelo</strong> na <code>PUN</code>.
+      </li>
+      <li>
+        <strong>NOR sofre com alto fan-in:</strong> na <code>NOR</code>, os{" "}
+        <strong>pMOS lentos ficam em série</strong> na <code>PUN</code>. Com 4
+        ou mais entradas em série, a transição de subida (<code>0 → 1</code>)
+        torna-se severamente lenta. Na prática, portas com <em>fan-in</em>{" "}
+        acima de 4 entradas são quase sempre quebradas em árvores de{" "}
+        <code>NAND</code> e <code>NOR</code> de 2 a 4 entradas.
+      </li>
+    </ul>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      Ao fundir expressões negadas em redes <code>PUN</code>/<code>PDN</code>{" "}
+      únicas (AOI e OAI), reduzimos portas de 10T–14T para apenas 6T em um
+      estágio. Para <code>XOR</code>, chaves de transmissão enxugam os 16T de
+      quatro <code>NAND</code>s para 8T–12T. E, como lacunas no pMOS são mais
+      lentas que elétrons no nMOS, o <em>fan-in</em> prático fica limitado a
+      poucas entradas, favorecendo portas <code>NAND</code> em árvores rasas.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com isso, encerramos a jornada física do <strong>Capítulo 5</strong>. De{" "}
+    <code>5.1</code> a <code>5.5</code>, partimos das grandezas elétricas
+    básicas e dos relés eletromecânicos, atravessamos a física do silício dopado
+    e dos MOSFETs e chegamos às portas CMOS primitivas (<code>NOT</code>,{" "}
+    <code>NAND</code>, <code>NOR</code>) e compostas (AOI, OAI e{" "}
+    <code>XOR</code>), compreendendo seu custo em transistores, suas margens de
+    ruído e seus limites de velocidade. Essa base física fecha o arco construído
+    nos capítulos anteriores: os bits e sinais ruidosos do{" "}
+    <strong>Capítulo 1</strong>, a representação numérica do{" "}
+    <strong>Capítulo 2</strong>, a lógica binária do{" "}
+    <strong>Capítulo 3</strong> e a síntese algébrica de portas do{" "}
+    <strong>Capítulo 4</strong> agora têm uma realização concreta, rápida e
+    compacta no silício real.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), caps. 1 e 2: portas compostas AOI/OAI, XOR com portas de transmissão e atraso em função do fan-in.",
+    "Weste, N. H. E.; Harris, D. M. CMOS VLSI Design: A Circuits and Systems Perspective, 4ª ed. (Addison-Wesley, 2011), caps. 1 e 4: síntese PUN/PDN de portas compostas, esforço lógico e assimetria de mobilidade nMOS vs. pMOS.",
+    "Rabaey, J. M.; Chandrakasan, A.; Nikolić, B. Digital Integrated Circuits: A Design Perspective, 2ª ed. (Prentice Hall, 2003), cap. 6: portas complexas CMOS, transmission gates e dimensionamento de cadeias em série.",
+  ]}
+/>

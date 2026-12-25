@@ -1,0 +1,277 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 5 · Seção 5.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Tensão, corrente e <span className="accent-word">resistência</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Nos capítulos anteriores, tratamos os sinais digitais como abstrações
+      limpas: zeros e uns manipulados por regras de complemento de 2, ponto
+      flutuante e álgebra booleana. No papel, um <code>1</code> não aquece, não
+      sofre queda de intensidade ao percorrer um fio comprido e não se confunde
+      com um <code>0</code> por causa de um ruído vizinho. Dentro de uma máquina
+      real, porém, cada bit precisa existir como um fenômeno físico mensurável,
+      sujeito às leis da eletricidade.
+    </DropCapParagraph>
+
+    Na <strong>Seção 1.5.1</strong>, adiantamos uma imagem intuitiva para
+    explicar por que a engenharia digital escolhe apenas dois estados: pensamos
+    a tensão elétrica como uma "pressão" que empurra cargas ao longo de um fio.
+    Agora é o momento de transformar essa analogia em grandezas quantitativas e
+    entender, passo a passo, como uma simples bateria ligada a uma lâmpada leva
+    até as portas lógicas do Capítulo 4.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="5.1.1" title="O circuito elementar: bateria, interruptor e lâmpada" />
+
+    Imagine uma lanterna simples sobre a mesa: uma <strong>bateria</strong>,
+    um pedaço de fio de cobre, um <strong>interruptor</strong> e uma{" "}
+    <strong>lâmpada</strong> incandescente. A bateria funciona como uma bomba
+    de cargas: ela cria uma diferença de pressão elétrica entre o polo positivo
+    (<code>+</code>) e o polo negativo (<code>−</code>). Essa diferença de
+    pressão chama-se <strong>tensão elétrica</strong> (simbolizada por{" "}
+    <code>V</code> e medida em <strong>volts</strong>, <code>V</code>). A tensão
+    nunca existe em um ponto isolado: ela é sempre a diferença entre dois
+    pontos, assim como a pressão da água entre a caixa d'água no telhado e a
+    torneira no térreo.
+
+    Se ligarmos apenas um fio do polo <code>+</code> até a lâmpada e deixarmos
+    o outro terminal solto no ar, nada acende. O circuito está{" "}
+    <strong>aberto</strong>: não há retorno para a bateria e o fluxo fica
+    travado. Ao fechar o interruptor, completamos o caminho de ida e volta até
+    o polo <code>−</code>. As cargas livres no cobre entram em movimento
+    ordenado, atravessam o filamento da lâmpada (que aquece e brilha) e
+    retornam à bateria.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <BatteryBulbCircuitDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A taxa desse fluxo no fio fechado chama-se{" "}
+    <strong>corrente elétrica</strong> (simbolizada por <code>I</code> e medida
+    em <strong>amperes</strong>, <code>A</code>). Um ampere equivale a cerca
+    de <code>6,24 × 10¹⁸</code> elétrons por segundo passando por uma seção do
+    fio; em eletrônica digital, trabalhamos com frações bem menores, em{" "}
+    <strong>miliamperes</strong> (<code>1 mA = 10⁻³ A</code>) ou{" "}
+    <strong>microamperes</strong> (<code>1 µA = 10⁻⁶ A</code>). Por convenção
+    histórica anterior à descoberta do elétron, desenhamos a corrente fluindo
+    do polo positivo para o negativo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em circuitos digitais modernos, em vez de desenhar uma bateria inteira a
+    cada linha, damos nomes aos dois trilhos de referência:{" "}
+    <strong>GND</strong> (<em>ground</em>, o terra ou referência de{" "}
+    <code>0 V</code>, equivalente ao polo negativo) e <strong>VDD</strong> (a
+    alimentação positiva, como <code>3,3 V</code> ou <code>5,0 V</code>). O{" "}
+    <code>GND</code> funciona como o nível do mar da topografia elétrica: todas
+    as tensões do circuito são medidas em relação a ele.
+
+    <RuleBand label="PRINCÍPIO">
+      A tensão <code>V</code> é a diferença de potencial entre dois pontos
+      (medida em volts, sempre relativa a uma referência como <code>GND</code>).
+      A corrente <code>I</code> é o fluxo de cargas que atravessa o circuito
+      (medido em amperes) apenas quando há um caminho fechado entre potenciais
+      distintos.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.1.2" title="Resistência elétrica, Lei de Ohm, calor e curto-circuito" />
+
+    Se a tensão empurra e a corrente flui, o que impede a corrente de crescer sem
+    limites? Todo material real oferece algum grau de oposição à passagem das
+    cargas, pois os elétrons em movimento colidem constantemente com os átomos
+    do condutor. Essa oposição chama-se <strong>resistência elétrica</strong>{" "}
+    (simbolizada por <code>R</code>). Em 1827, o físico alemão{" "}
+    <strong>Georg Simon Ohm</strong> formulou a relação linear que governa a
+    maioria dos condutores em temperatura constante, e em sua homenagem a
+    unidade de resistência foi batizada de <strong>ohm</strong> (símbolo{" "}
+    <code>Ω</code>).
+
+    Fios grossos de cobre oferecem resistência baixíssima, da ordem de miliohms
+    (<code>mΩ</code>); já componentes fabricados para limitar corrente, chamados{" "}
+    <strong>resistores</strong>, apresentam valores controlados que vão de
+    poucos ohms a milhares (<code>kΩ</code>) ou milhões de ohms (<code>MΩ</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="LEI DE OHM E POTÊNCIA">
+      <code>V = I · R</code> (equivalente a <code>I = V / R</code> e{" "}
+      <code>R = V / I</code>), onde <code>1 Ω = 1 V / 1 A</code>. A energia
+      dissipada por segundo na forma de calor é a potência elétrica:{" "}
+      <code>P = V · I = I² · R = V² / R</code>, medida em{" "}
+      <strong>watts</strong> (<code>W</code>).
+    </RuleBand>
+
+    A leitura prática dessa equação é imediata. Para uma tensão fixa de
+    alimentação, dobrar a resistência reduz a corrente pela metade. Inversamente,
+    reduzir a resistência pela metade dobra a corrente exigida da fonte.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  O segundo efeito físico da corrente é o aquecimento. Cada colisão dos
+  elétrons com os átomos do resistor transfere energia cinética para a rede
+  material, elevando sua temperatura. Esse fenômeno, chamado{" "}
+  <strong>efeito Joule</strong>, é quantificado pela potência{" "}
+  <code>P = V · I</code>. Substituindo <code>V = I · R</code>, obtemos{" "}
+  <code>P = I² · R</code>: dobrar a corrente em um mesmo resistor quadruplica o
+  calor gerado a cada segundo. Em processadores modernos com bilhões de chaves
+  microscópicas, dissipar essa potência térmica sem superaquecer e danificar os
+  circuitos internos é um dos maiores desafios da engenharia de hardware.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <JouleHeatingDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A Lei de Ohm também explica o acidente mais temido em qualquer bancada: o{" "}
+    <strong>curto-circuito</strong>. Imagine ligar um fio fino de cobre
+    diretamente do terminal <code>VDD</code> até o terminal <code>GND</code>,
+    sem nenhum resistor ou carga no caminho. Como a resistência do fio é
+    minúscula (digamos, <code>R ≈ 0,05 Ω</code>), a equação{" "}
+    <code>I = V / R</code> prevê uma corrente gigantesca: com{" "}
+    <code>3,3 V</code>, a corrente saltaria para <code>66 A</code>, dissipando
+    mais de <code>217 W</code> concentrados em um único fio fino de metal.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na prática, a fonte de alimentação entra em proteção, o fusível queima ou a
+    trilha metálica da placa de circuito aquece ao rubro e se rompe em frações
+    de segundo. Esse mesmo risco reaparece quando projetamos portas lógicas:
+    uma porta bem construída nunca deve conectar a saída simultaneamente a{" "}
+    <code>VDD</code> e a <code>GND</code> através de caminhos de baixa
+    resistência. Sempre que um caminho fecha para o terra, o caminho para a
+    alimentação precisa estar aberto, e vice-versa.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <ShortCircuitDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <WorkedCalculation
+    title="CÁLCULO PRÁTICO: CORRENTE, POTÊNCIA E CURTO-CIRCUITO EM 3,3 V"
+    rows={[
+      {
+        step: "1. Circuito simples (R = 330 Ω)",
+        expr: "I = 3,3 V / 330 Ω",
+        result: "0,010 A (10 mA)",
+      },
+      {
+        step: "2. Potência no resistor",
+        expr: "P = 3,3 V · 0,010 A",
+        result: "0,033 W (33 mW)",
+      },
+      {
+        step: "3. Curto-circuito (R = 0,05 Ω)",
+        expr: "I = 3,3 V / 0,05 Ω",
+        result: "66 A e 217,8 W",
+      },
+    ]}
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.1.3" title="Das chaves à lógica: portas booleanas com interruptores" />
+
+    Agora que conhecemos o comportamento de um circuito fechado e sabemos evitar
+    curtos-circuitos, podemos dar o primeiro salto direto da física para a
+    álgebra booleana do <strong>Capítulo 4</strong>. Na Seção 5.1.1 tínhamos
+    apenas um interruptor (<code>0 = aberto</code>, <code>1 = fechado</code>)
+    controlando a lâmpada.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Vamos ver, <strong>uma ligação por vez</strong>, o que acontece quando
+    colocamos dois interruptores (<code>A</code> e <code>B</code>) entre a
+    bateria e a lâmpada. A primeira configuração liga uma chave logo após a
+    outra no mesmo fio: chamamos isso de ligação em <strong>série</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <SeriesSwitchDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Teste as quatro combinações acima. Quando a lâmpada acende? Ela só acende no
+  caso <code>A = 1</code> <strong>e</strong> <code>B = 1</code>, reproduzindo
+  exatamente a tabela-verdade da porta <code>AND</code> do{" "}
+  <strong>Capítulo 4</strong>. Se qualquer uma das chaves estiver aberta, o
+  único caminho de retorno para a bateria é interrompido.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Chave A", "Chave B", "Lâmpada (A · B)", "Estado do circuito"]}
+    rows={[
+      [<code>0 (aberta)</code>, <code>0 (aberta)</code>, <code>0</code>, "Apagada (caminho interrompido)"],
+      [<code>0 (aberta)</code>, <code>1 (fechada)</code>, <code>0</code>, "Apagada (chave A aberta)"],
+      [<code>1 (fechada)</code>, <code>0 (aberta)</code>, <code>0</code>, "Apagada (chave B aberta)"],
+      [<code>1 (fechada)</code>, <code>1 (fechada)</code>, <strong key="and-1" style={{ color: "var(--accent)" }}>1</strong>, "Acesa (único caminho completo)"],
+    ]}
+    caption="Tabela 5.1: Tabela-verdade da porta AND obtida com duas chaves em série."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Agora vamos experimentar a segunda forma de ligar duas chaves: em caminhos
+  alternativos lado a lado, que se separam e depois voltam a se unir antes da
+  lâmpada. Chamamos essa configuração de ligação em <strong>paralelo</strong>.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <ParallelSwitchDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Que tabela-verdade esse circuito lembra? Basta fechar <code>A = 1</code>{" "}
+  <strong>ou</strong> <code>B = 1</code> (ou ambas) para a corrente encontrar
+  um caminho até a lâmpada. Sem nenhum código nem software, dois interruptores
+  em paralelo implementam a porta <code>OR</code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Chave A", "Chave B", "Lâmpada (A + B)", "Estado do circuito"]}
+    rows={[
+      [<code>0 (aberta)</code>, <code>0 (aberta)</code>, <code>0</code>, "Apagada (ambos os ramos abertos)"],
+      [<code>0 (aberta)</code>, <code>1 (fechada)</code>, <strong key="or-1" style={{ color: "var(--accent)" }}>1</strong>, "Acesa (corrente passa por B)"],
+      [<code>1 (fechada)</code>, <code>0 (aberta)</code>, <strong key="or-2" style={{ color: "var(--accent)" }}>1</strong>, "Acesa (corrente passa por A)"],
+      [<code>1 (fechada)</code>, <code>1 (fechada)</code>, <strong key="or-3" style={{ color: "var(--accent)" }}>1</strong>, "Acesa (corrente passa por A e B)"],
+    ]}
+    caption="Tabela 5.2: Tabela-verdade da porta OR obtida com duas chaves em paralelo."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Com chaves comuns (onde <code>0 = aberto</code> e <code>1 = fechado</code>),
+  conseguimos montar <code>AND</code> e <code>OR</code> de forma natural. Mas
+  perceba duas limitações claras: primeiro, não conseguimos fazer a lâmpada
+  acender quando a chave está aberta para construir uma inversão (
+  <code>NOT</code>, <code>NAND</code> ou <code>NOR</code>); segundo, todas
+  essas chaves ainda dependem de um dedo humano para mudar de estado. Para
+  inverter sinais e encadear uma porta na outra automaticamente, precisamos de
+  uma chave controlada por <strong>outra corrente elétrica</strong>.
+</BroadsheetSpan>
+
+<SourcesFooter
+  items={[
+    "Horowitz, P. & Hill, W. The Art of Electronics, 3ª ed. (Cambridge University Press, 2015), cap. 1: tensão, corrente, resistência e Lei de Ohm.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 6 a 12: circuitos com baterias, interruptores, lâmpadas e portas lógicas.",
+  ]}
+/>

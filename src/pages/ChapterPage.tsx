@@ -43,15 +43,38 @@ import {
   NandUniversalityDiagram,
   NorUniversalityDiagram,
 } from "../components/diagrams/Ch04Diagrams";
+import {
+  CmosCompoundXorDiagram,
+  CmosGatesDiagram,
+  MosfetSwitchDiagram,
+  OhmsLawCircuitDiagram,
+} from "../components/diagrams/Ch05Diagrams";
+import {
+  BatteryBulbCircuitDiagram,
+  JouleHeatingDiagram,
+  ParallelSwitchDiagram,
+  RelayCutawayActionDiagram,
+  RelayNandDiagram,
+  RelayNorDiagram,
+  RelayNotDiagram,
+  RelayParallelOrDiagram,
+  RelaySeriesAndDiagram,
+  RelayXorDiagram,
+  SeriesSwitchDiagram,
+  ShortCircuitDiagram,
+} from "../components/interactive/Ch05AnimatedCircuits";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
 import { BooleanTruthTableDemo } from "../components/interactive/BooleanTruthTableDemo";
 import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
+import { CircuitOhmDemo } from "../components/interactive/CircuitOhmDemo";
+import { CmosGateDemo } from "../components/interactive/CmosGateDemo";
 import { DeMorganDemo } from "../components/interactive/DeMorganDemo";
 import { Float32ExplorerDemo } from "../components/interactive/Float32ExplorerDemo";
 import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
 import { NandBuilderDemo } from "../components/interactive/NandBuilderDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
 import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
+import { RelaySwitchDemo } from "../components/interactive/RelaySwitchDemo";
 import { SopSynthesizerDemo } from "../components/interactive/SopSynthesizerDemo";
 import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
@@ -95,6 +118,25 @@ const MDX_COMPONENTS = {
   MintermsSopDiagram,
   NandUniversalityDiagram,
   NorUniversalityDiagram,
+  BatteryBulbCircuitDiagram,
+  SeriesSwitchDiagram,
+  ParallelSwitchDiagram,
+  JouleHeatingDiagram,
+  ShortCircuitDiagram,
+  OhmsLawCircuitDiagram,
+  RelayCutawayActionDiagram,
+  RelayNotDiagram,
+  RelaySeriesAndDiagram,
+  RelayParallelOrDiagram,
+  RelayNandDiagram,
+  RelayNorDiagram,
+  RelayXorDiagram,
+  MosfetSwitchDiagram,
+  CmosGatesDiagram,
+  CmosCompoundXorDiagram,
+  CircuitOhmDemo,
+  RelaySwitchDemo,
+  CmosGateDemo,
   BooleanTruthTableDemo,
   DeMorganDemo,
   SopSynthesizerDemo,

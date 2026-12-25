@@ -1,0 +1,383 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 5 · Seção 5.3</div>
+  <h1 className="masthead-title masthead-title--chapter">Transistores: nMOS e <span className="accent-word">pMOS</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.3.1" title="Dos computadores de relés aos Bell Labs e ao Prêmio Nobel" />
+
+    Se os relés implementam qualquer porta lógica (como vimos na Seção 5.2), por
+    que nossos computadores não são armários barulhentos cheios de bobinas
+    estalando? O exemplo histórico mais emblemático dessa arquitetura é o{" "}
+    <strong>Zuse Z3</strong>, concluído em Berlim em 1941 (já encontrado na{" "}
+    <strong>Seção 3.3.4</strong>). Construído com cerca de{" "}
+    <strong>2.600 relés</strong> telefônicos (cerca de 600 na unidade
+    aritmética e 2.000 na memória), o Z3 somava em <code>0,8 segundo</code> e
+    multiplicava em <code>3 segundos</code>, consumindo aproximadamente{" "}
+    <code>4.000 W</code> em uma frequência próxima de <code>5 hertz</code> (
+    <code>5 Hz</code>, isto é, cinco ciclos por segundo).
+
+    Três gargalos físicos explicam o limite dessas máquinas:
+    <ol>
+      <li>
+        <strong>Velocidade:</strong> acelerar uma armadura metálica leva de{" "}
+        <code>1 a 10 ms</code>, gerando ainda vibração nos contatos (
+        <em>contact bounce</em> ou repique) e limitando o ritmo de chaveamento
+        (o pulso periódico que sincroniza a máquina) a dezenas ou centenas de
+        ciclos por segundo (hertz).
+      </li>
+      <li>
+        <strong>Desgaste físico:</strong> microfaíscas a cada abertura oxidam os
+        contatos; em máquinas com milhares de relés, falhas mecânicas tornam-se
+        rotineiras, como no célebre episódio da mariposa presa em um relé do
+        Harvard Mark II em 1947.
+      </li>
+      <li>
+        <strong>Consumo estático da bobina:</strong> manter um contato{" "}
+        <code>NO</code> fechado exige corrente contínua; pelo efeito Joule (
+        <code>P = I² · R</code>, Seção 5.1.2), cada relé energizado dissipa
+        entre <code>0,1 W</code> e alguns watts em calor sem parar.
+      </li>
+    </ol>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    As <strong>válvulas a vácuo</strong> (triodos) romperam a barreira
+    mecânica nos anos 1940 ao controlar feixes de elétrons sem peças móveis,
+    baixando o chaveamento para cerca de <code>1 µs</code>. Mas exigiam
+    filamentos incandescentes que consumiam de <code>1 a 5 W</code> por válvula,
+    aqueciam salas inteiras e queimavam com frequência.
+
+    A virada definitiva ocorreu em dezembro de 1947 nos laboratórios{" "}
+    <strong>Bell Labs</strong>, em Murray Hill (Nova Jersey). Os físicos{" "}
+    <strong>John Bardeen</strong>, <strong>Walter Brattain</strong> e{" "}
+    <strong>William Shockley</strong> demonstraram o primeiro{" "}
+    <strong>transistor</strong> feito em semicondutor: uma chave e amplificador
+    de estado sólido (operando inteiramente dentro de um cristal sólido, sem
+    armadura móvel, sem vácuo e sem filamento aquecido).
+    Pelas pesquisas em semicondutores e pela descoberta do efeito transistor, o
+    trio recebeu o <strong>Prêmio Nobel de Física de 1956</strong>.
+
+    Poucos anos depois, em 1959, também nos Bell Labs,{" "}
+    <strong>Mohamed Atalla</strong> e <strong>Dawon Kahng</strong>{" "}
+    fabricaram o <strong>MOSFET</strong> (<em>Metal-Oxide-Semiconductor
+    Field-Effect Transistor</em>), a arquitetura que sustenta bilhões de chaves
+    microscópicas nos processadores atuais.
+
+    <RuleBand label="TRANSIÇÃO TECNOLÓGICA">
+      Os relés provaram que a computação binária automática funciona, mas
+      esbarraram na inércia de mover metal. O transistor eliminou tanto as peças
+      móveis do relé quanto o filamento incandescente da válvula, abrindo o
+      caminho para velocidades na casa dos picossegundos (<code>1 ps = 10⁻¹² s</code>,
+      um trilionésimo de segundo).
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Tecnologia de chave", "Mecanismo físico", "Tempo típico de chaveamento", "Consumo por porta", "Principal limitação"]}
+    rows={[
+      [
+        <strong>Relé eletromecânico</strong>,
+        "Campo magnético move armadura metálica contra mola",
+        <code>1 a 10 ms</code>,
+        <code>0,1 a 2 W (estático na bobina)</code>,
+        "Inércia mecânica, repique e desgaste dos contatos.",
+      ],
+      [
+        <strong>Válvula a vácuo (triodo)</strong>,
+        "Grade eletrostática controla feixe de elétrons no vácuo",
+        <code>~1 µs</code>,
+        <code>1 a 5 W (filamento aquecido)</code>,
+        "Calor intenso do filamento, grande volume e queima frequente.",
+      ],
+      [
+        <strong>Transistor MOSFET</strong>,
+        "Campo elétrico modula canal semicondutor no silício",
+        <strong key="mos-t" style={{ color: "var(--accent)" }}>~10 ps (10⁻¹¹ s)</strong>,
+        <strong key="mos-p" style={{ color: "var(--accent)" }}>~nW (nanowatts, 10⁻⁹ W; quase zero em repouso)</strong>,
+        "Aquecimento ao chavear bilhões de vezes por segundo e minúsculos vazamentos de corrente em dimensões microscópicas.",
+      ],
+    ]}
+    caption="Tabela 5.3: Comparação evolutiva entre as três gerações de chaves digitais: do movimento mecânico do relé ao controle puramente eletrônico da válvula e do transistor MOSFET."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.3.2" title="Silício dopado e o modelo funcional do MOSFET" />
+
+    O silício puro (<code>Si</code>) ocupa a coluna 14 da tabela periódica e
+    possui quatro elétrons na camada de valência. Em um cristal perfeito, cada
+    átomo de silício compartilha esses quatro elétrons com quatro vizinhos em
+    ligações covalentes muito estáveis. Como praticamente todos os elétrons
+    estão presos às ligações à temperatura ambiente, o silício intrínseco é um
+    mau condutor: ele não tem portadores livres suficientes para sustentar uma
+    chave rápida e confiável.
+
+    Para transformar esse cristal em um semicondutor útil, os engenheiros
+    introduzem quantidades minúsculas e rigorosamente controladas de átomos
+    estranhos, um processo chamado <strong>dopagem</strong>. Basta substituir
+    um átomo de silício entre milhões por uma impureza específica para alterar
+    drasticamente a condutividade do material, criando duas regiões com
+    comportamentos elétricos opostos:
+
+    <ul>
+      <li>
+        <strong>Silício tipo N (negativo):</strong> obtido ao dopar o cristal
+        com elementos pentavalentes (cinco elétrons de valência), como fósforo
+        (<code>P</code>) ou arsênio (<code>As</code>). Quatro elétrons fecham
+        as ligações covalentes com os átomos de silício vizinhos, e o quinto
+        fica livre para se mover pelo cristal. Os portadores majoritários são
+        <strong>elétrons</strong> de carga negativa.
+      </li>
+      <li>
+        <strong>Silício tipo P (positivo):</strong> obtido ao dopar o cristal
+        com elementos trivalentes (três elétrons de valência), como o boro
+        (<code>B</code>). Fica faltando um elétron na rede covalente, gerando
+        uma <strong>lacuna</strong> (<em>hole</em>). Quando um elétron vizinho
+        salta para preencher essa vaga, a lacuna se desloca na direção oposta,
+        comportando-se como um portador de carga positiva.
+      </li>
+    </ul>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Um MOSFET é fabricado integrando essas duas regiões no mesmo pedaço de
+    silício e adicionando um eletrodo superior separado por um isolante. Embora
+    o dispositivo físico possua quatro contatos (incluindo o substrato ou{" "}
+    <em>body</em>, normalmente fixado em um trilho de alimentação), no projeto
+    lógico trabalhamos com um modelo funcional de <strong>três
+    terminais</strong>:
+
+    <ul>
+      <li>
+        <strong>Gate (porta):</strong> o terminal de controle, equivalente à
+        bobina do relé, onde aplicamos a tensão lógica de entrada.
+      </li>
+      <li>
+        <strong>Source (fonte) e Drain (dreno):</strong> os dois terminais da
+        chave propriamente dita, entre os quais a corrente pode fluir ou ficar
+        bloqueada conforme a tensão no <em>Gate</em>. Na estrutura planar
+        simétrica do MOSFET, esses dois terminais são fisicamente idênticos e
+        trocáveis: o papel de cada um depende do potencial elétrico instantâneo
+        em cada lado.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O segredo que dá nome ao componente está entre o <em>Gate</em> e o
+    canal de silício logo abaixo dele: uma camada extremamente fina de{" "}
+    <strong>óxido isolante</strong> (tradicionalmente dióxido de silício,{" "}
+    <code>SiO₂</code>, hoje substituído em gerações mais compactas de chips
+    por outros materiais isolantes ainda mais eficientes). Como esse óxido é um
+    isolante elétrico, não existe contato metálico entre o terminal de entrada e
+    o caminho da corrente.
+
+    Duas superfícies condutoras separadas por um isolante formam um{" "}
+    <strong>capacitor</strong>, capaz de acumular carga elétrica proporcional
+    à tensão aplicada; a medida dessa capacidade de armazenar carga chama-se{" "}
+    <strong>capacitância</strong>. Fisicamente, o conjunto <em>Gate</em>, óxido
+    e canal forma um capacitor. Quando aplicamos tensão no <em>Gate</em>, um
+    campo elétrico atravessa o óxido sem que os elétrons consigam cruzá-lo:
+    dependendo da polaridade, esse campo atrai ou repele portadores móveis no
+    silício subjacente, abrindo ou fechando um canal condutor entre{" "}
+    <em>Source</em> e <em>Drain</em>. Como resultado direto desse isolamento, a{" "}
+    <strong>corrente contínua de entrada no Gate é praticamente nula</strong>.
+    Em regime estacionário, manter um transistor ligado ou desligado não exige
+    fornecer corrente pelo terminal de controle; só há fluxo de carga no{" "}
+    <em>Gate</em> durante os breves instantes em que a tensão de entrada muda
+    de nível, carregando ou descarregando essa pequena capacitância.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-5-2-mosfet.jpg"
+    figure="Prancha 5.1"
+    caption="Corte estrutural de um MOSFET planar: o substrato semicondutor abriga as regiões dopadas de Source e Drain, enquanto o eletrodo de Gate repousa sobre uma fina camada de óxido isolante, controlando por campo elétrico a formação do canal condutor sem contato elétrico direto."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.3.3" title="nMOS e pMOS: chaves complementares e qualidade de nível" />
+
+    Combinando substratos e regiões de dopagem opostas, obtemos duas famílias
+    complementares de transistores MOSFET. Ambas atuam como chaves controladas
+    por tensão, mas com polaridades invertidas tanto no comando do{" "}
+    <em>Gate</em> quanto no nível lógico que conseguem transmitir sem perda.
+
+    No transistor <strong>nMOS</strong> (canal N), as regiões de{" "}
+    <em>Source</em> e <em>Drain</em> são dopadas como tipo N e assentam sobre
+    um substrato tipo P, normalmente ligado ao potencial de referência{" "}
+    <code>GND</code> (<code>0 V</code>, nível lógico <code>0</code>). Quando
+    aplicamos nível alto no <em>Gate</em> (<code>Gate = 1</code>, tensão{" "}
+    <code>VDD</code>), o campo elétrico positivo atrai elétrons do substrato
+    para a região logo abaixo do óxido, formando um canal N contínuo entre{" "}
+    <em>Source</em> e <em>Drain</em>: a <strong>chave fecha</strong> e conduz.
+    Quando aplicamos nível baixo (<code>Gate = 0</code>), os elétrons recuam,
+    o canal se desfaz e a <strong>chave abre</strong>, bloqueando a passagem.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No transistor <strong>pMOS</strong> (canal P), toda a estrutura se inverte:
+    <em>Source</em> e <em>Drain</em> são tipo P sobre um substrato tipo N
+    ligado a <code>VDD</code> (nível lógico <code>1</code>). Aqui, é a tensão
+    baixa no <em>Gate</em> (<code>Gate = 0</code>) que atrai lacunas para a
+    interface sob o óxido e fecha o canal condutor: a <strong>chave
+    fecha</strong> com entrada <code>0</code> e <strong>abre</strong> com{" "}
+    <code>Gate = 1</code>. Nos esquemas elétricos, essa lógica ativa em nível
+    baixo aparece como uma pequena bolinha desenhada na entrada do{" "}
+    <em>Gate</em> do pMOS.
+
+    Essa simetria, porém, vem acompanhada de uma assimetria crucial na
+    qualidade do sinal transmitido, ligada à tensão mínima de ativação do
+    canal, chamada de <strong>tensão de limiar</strong> (<code>Vth</code>):
+
+    <ul>
+      <li>
+        <strong>nMOS entrega <em>strong 0</em> e <em>weak 1</em>:</strong>{" "}
+        quando o nMOS é usado para conectar um nó de saída ao <code>GND</code>{" "}
+        (com <code>Gate = VDD</code>), o terminal ligado ao terra funciona como{" "}
+        <em>Source</em> em <code>0 V</code>. A diferença entre <em>Gate</em> e{" "}
+        <em>Source</em> permanece plena (<code>VDD &gt; Vth</code>) durante
+        toda a descarga, puxando a saída até exatos <code>0 V</code>. Já ao
+        tentar passar um <code>1</code> (tensão <code>VDD</code>), o nó de
+        saída atua como <em>Source</em> e vai subindo; assim que atinge{" "}
+        <code>VDD - Vth</code>, a diferença entre <em>Gate</em> e{" "}
+        <em>Source</em> cai abaixo do limiar e o transistor desliga antes de
+        completar a carga.
+      </li>
+      <li>
+        <strong>pMOS entrega <em>strong 1</em> e <em>weak 0</em>:</strong>{" "}
+        exatamente pelo motivo inverso, quando o pMOS liga um nó a{" "}
+        <code>VDD</code> (com <code>Gate = 0 V</code>), seu <em>Source</em>{" "}
+        permanece fixo em <code>VDD</code> e carrega a saída até o topo pleno,
+        entregando um <code>1</code> limpo. Ao tentar puxar um nó para{" "}
+        <code>0 V</code>, o canal fecha assim que a saída desce até{" "}
+        <code>|Vth|</code> acima do terra (por convenção, a tensão de limiar do
+        pMOS tem sinal oposto, <code>Vth &lt; 0</code>, por isso usamos seu
+        módulo), deixando um <code>0</code> degradado.
+      </li>
+    </ul>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Característica", "Transistor nMOS", "Transistor pMOS"]}
+    rows={[
+      ["Regiões Source / Drain e substrato", "Source/Drain tipo N em substrato P", "Source/Drain tipo P em substrato N"],
+      ["Portadores do canal", "Elétrons (carga negativa)", "Lacunas (carga positiva equivalente)"],
+      ["Gate = 1 (VDD)", "Chave fechada (conduz)", "Chave aberta (bloqueia)"],
+      ["Gate = 0 (GND)", "Chave aberta (bloqueia)", "Chave fechada (conduz)"],
+      ["Qualidade de transmissão", "Strong 0 / Weak 1 (perde Vth)", "Strong 1 / Weak 0 (perde |Vth|)"],
+      ["Conexão natural ao trilho", "Rede de descida (ligada a GND)", "Rede de subida (ligada a VDD)"],
+    ]}
+    caption="Tabela 5.4: Comparação funcional entre transistores nMOS e pMOS como chaves lógicas de estado sólido."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.3.4" title="Do pull-up resistivo à motivação do par CMOS" />
+
+    Sabendo que o nMOS produz um <code>0</code> perfeito, poderíamos tentar
+    construir nossa primeira porta lógica usando apenas um nMOS e um resistor,
+    como se fazia nas primeiras famílias lógicas integradas antes da
+    consolidação do CMOS. O esquema é simples: ligamos um resistor de{" "}
+    <em>pull-up</em> (<code>R</code>) entre <code>VDD</code> e a saída{" "}
+    <code>Y</code>, e um transistor nMOS entre <code>Y</code> e{" "}
+    <code>GND</code>, com o <em>Gate</em> ligado à entrada <code>A</code>.
+
+    Quando <code>A = 0</code>, o nMOS está aberto. Nenhum caminho liga{" "}
+    <code>Y</code> ao terra, então o resistor puxa a saída para{" "}
+    <code>VDD</code> (<code>Y = 1</code>) sem consumo contínuo de corrente.
+    O problema aparece quando <code>A = 1</code>. Nesse instante, o nMOS
+    fecha para entregar <code>Y = 0</code>, mas o resistor continua conectado
+    entre <code>VDD</code> e <code>Y</code>. O resultado é um caminho direto
+    de <code>VDD</code>, passando pelo resistor e pelo nMOS fechado, até{" "}
+    <code>GND</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Enquanto a entrada permanecer em <code>1</code> e a saída em <code>0</code>,
+    uma corrente contínua <code>I ≈ VDD / R</code> atravessa o circuito sem
+    realizar nenhum trabalho lógico útil, dissipando potência estática{" "}
+    <code>P ≈ VDD² / R</code> em forma de calor (aproximação válida quando{" "}
+    <code>R</code> é muito maior que a resistência interna do nMOS). Além disso,
+    esse arranjo cria um dilema insolúvel de projeto:
+
+    <ul>
+      <li>
+        Se escolhermos um resistor <strong>pequeno</strong> para carregar a
+        capacitância da saída rapidamente (quando <code>A</code> volta a{" "}
+        <code>0</code>), a corrente estática explode sempre que a saída vale{" "}
+        <code>0</code>, e a tensão de saída não consegue descer até zero
+        absoluto porque a tensão <code>VDD</code> se reparte entre o resistor{" "}
+        <code>R</code> e a pequena resistência interna do nMOS fechado (dois
+        resistores em série dividindo a tensão da fonte).
+      </li>
+      <li>
+        Se escolhermos um resistor <strong>grande</strong> para conter o
+        desperdício de energia e melhorar o nível <code>0</code>, a subida para{" "}
+        <code>1</code> torna-se lenta demais, limitando a frequência do
+        processador.
+      </li>
+    </ul>
+
+    Em um chip com bilhões de portas, manter metade das saídas em{" "}
+    <code>0</code> queimaria energia suficiente para derreter o silício em
+    segundos. A saída elegante para esse impasse foi proposta por Frank
+    Wanlass em 1963: substituir o resistor passivo de <em>pull-up</em> por uma
+    chave ativa <strong>pMOS</strong> controlada pelo mesmo sinal de entrada.
+    Nasce assim a lógica <strong>CMOS</strong> (<em>Complementary MOS</em>):
+    quando o nMOS embaixo fecha para entregar <em>strong 0</em>, o pMOS em
+    cima abre e corta a ligação com <code>VDD</code>; quando o pMOS em cima
+    fecha para entregar <em>strong 1</em>, o nMOS embaixo abre e corta a
+    ligação com <code>GND</code>. O diagrama interativo a seguir permite
+    comparar o comportamento de cada chave (nMOS, pMOS e o inversor com{" "}
+    <em>pull-up</em> resistivo) ao alternar a entrada.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MosfetSwitchDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      O silício dopado nos dá dois transistores complementares isolados por
+      óxido: o nMOS fecha com <code>Gate = 1</code> e entrega <code>0</code>{" "}
+      pleno, enquanto o pMOS fecha com <code>Gate = 0</code> e entrega{" "}
+      <code>1</code> pleno. Como o <em>Gate</em> funciona como um capacitor sem
+      corrente contínua de entrada e as duas chaves se alternam sem nunca abrir
+      um caminho contínuo entre <code>VDD</code> e <code>GND</code>, o par
+      CMOS elimina o desperdício estático do <em>pull-up</em> resistivo.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com essas duas peças complementares na bancada e o princípio de nunca
+    ligar <code>VDD</code> diretamente a <code>GND</code> em regime
+    estacionário, temos os tijolos fundamentais necessários para montar portas
+    lógicas inteiras em silício sem desperdício estático de energia.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Zuse, K. The Computer: My Life (Springer, 1993): projeto eletromecânico do computador Z3 com cerca de 2.600 relés e frequência de operação.",
+    "The Nobel Prize in Physics 1956 (John Bardeen, Walter Houser Brattain, William Bradford Shockley): descoberta do efeito transistor nos Bell Labs em 1947.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 1: física básica de semicondutores, dopagem N/P, MOSFETs nMOS e pMOS e motivação da família CMOS.",
+    "Sedra, A. S.; Smith, K. C.; Carusone, T. C.; Gaudet, V. Microelectronic Circuits, 8ª ed. (Oxford University Press, 2020), cap. 5: estrutura física do MOSFET, tensão de limiar Vth e degradação de níveis em chaves isoladas.",
+    "Wanlass, F. M.; Sah, C. T. \"Nanowatt logic using field-effect metal-oxide semiconductor triodes\", IEEE International Solid-State Circuits Conference (ISSCC), 1963: proposta original do par complementar CMOS para zerar a potência estática.",
+  ]}
+/>

@@ -1,0 +1,441 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 5 · Seção 5.4</div>
+  <h1 className="masthead-title masthead-title--chapter">Portas CMOS: NOT, NAND e <span className="accent-word">NOR</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Na Seção 5.3, vimos por que um resistor de <em>pull-up</em> desperdiça
+      energia sempre que a saída vale <code>0</code> e descobrimos o remédio:
+      combinar transistores pMOS no topo com transistores nMOS na base,
+      aproveitando o ponto forte de cada um. Mas como organizar dezenas ou
+      milhões de pares desses em um único circuito integrado sem correr o risco
+      de criar um curto-circuito entre a alimentação e o terra?
+    </DropCapParagraph>
+
+    A resposta está em uma arquitetura disciplinada de duas redes opostas que
+    governa todas as portas lógicas CMOS estáticas. Nesta seção, vamos
+    construir o inversor <code>NOT</code>, a porta <code>NAND</code> e a porta{" "}
+    <code>NOR</code> a partir dessa arquitetura dual, provar algebricamente por
+    que ela nunca entra em curto em regime estacionário e explicar um resultado
+    que deixamos em aberto na <code>Tabela 4.5</code>: por que, no silício
+    real, negar uma operação sai mais barato do que deixá-la positiva.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="5.4.1" title="Arquitetura dual PUN + PDN e o inversor CMOS" />
+
+    Toda porta lógica CMOS estática segue exatamente o mesmo desenho em duas
+    metades complementares ligadas ao nó de saída <code>Y</code>:
+
+    <ul>
+      <li>
+        <strong>PUN (Pull-Up Network, rede de subida):</strong> posicionada no
+        topo, entre a alimentação positiva <code>VDD</code> e a saída{" "}
+        <code>Y</code>. É construída <strong>exclusivamente com transistores
+        pMOS</strong>, garantindo que qualquer nível <code>1</code> entregue à
+        saída seja um <em>strong 1</em> perfeito em <code>VDD</code>.
+      </li>
+      <li>
+        <strong>PDN (Pull-Down Network, rede de descida):</strong> posicionada
+        na base, entre a saída <code>Y</code> e a referência <code>GND</code>.
+        É construída <strong>exclusivamente com transistores nMOS</strong>,
+        garantindo que qualquer nível <code>0</code> entregue à saída seja um{" "}
+        <em>strong 0</em> perfeito em <code>0 V</code>.
+      </li>
+    </ul>
+
+    Para que a porta funcione de forma limpa e segura, a <code>PUN</code> e a{" "}
+    <code>PDN</code> precisam ser <strong>duais complementares</strong>: para
+    toda combinação possível das entradas, exatamente uma das duas redes deve
+    conduzir enquanto a outra permanece aberta. Se ambas conduzissem juntas,
+    abririam um curto-circuito direto de <code>VDD</code> até <code>GND</code>;
+    se ambas abrissem juntas, a saída <code>Y</code> ficaria desconectada
+    (eletricamente desconectada dos dois trilhos, flutuando sem valor lógico
+    definido).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O caso mais simples dessa arquitetura é o <strong>inversor CMOS</strong>{" "}
+    (porta <code>NOT</code>), montado com apenas <strong>2 transistores
+    (2T)</strong>: um pMOS na <code>PUN</code> e um nMOS na <code>PDN</code>,
+    ambos com seus terminais <em>Gate</em> ligados à mesma entrada{" "}
+    <code>A</code> e seus <em>Drains</em> unidos na saída <code>Y</code>.
+
+    <ul>
+      <li>
+        <strong>Quando <code>A = 0</code>:</strong> o pMOS (ativo em{" "}
+        <code>0</code>) fecha e liga <code>Y</code> a <code>VDD</code>,
+        enquanto o nMOS (ativo em <code>1</code>) abre e isola <code>Y</code>{" "}
+        de <code>GND</code>. Resultado: <code>Y = 1</code>.
+      </li>
+      <li>
+        <strong>Quando <code>A = 1</code>:</strong> o pMOS abre e isola{" "}
+        <code>Y</code> de <code>VDD</code>, enquanto o nMOS fecha e puxa{" "}
+        <code>Y</code> para <code>GND</code>. Resultado: <code>Y = 0</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Observe o comportamento energético desse inversor de 2T. Em qualquer estado
+    estável (<code>A = 0</code> ou <code>A = 1</code>), um dos dois
+    transistores está sempre aberto e o <em>Gate</em> é isolado por óxido, logo
+    o <strong>consumo estático é praticamente zero</strong> (restringindo-se,
+    nos chips reais, a minúsculas correntes residuais de vazamento pelo
+    transistor desligado, na escala de nanoamperes (1 nA = 10⁻⁹ A)).
+
+    O circuito só consome energia apreciável durante os curtos instantes de
+    transição entre <code>0</code> e <code>1</code>, quando o pMOS carrega ou o
+    nMOS descarrega a capacitância das entradas ligadas à saída{" "}
+    <code>Y</code> (a chamada <strong>potência dinâmica</strong>, proporcional
+    à capacitância total, ao quadrado da tensão de alimentação e à frequência
+    de chaveamento). É por isso que reduzir a tensão de alimentação e evitar
+    transições desnecessárias são duas das ferramentas mais poderosas no
+    projeto de processadores de baixo consumo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.4.2" title="NAND e NOR de 4 transistores por dualidade" />
+
+    Quando passamos de uma para duas entradas (<code>A</code> e{" "}
+    <code>B</code>), precisamos decidir como ligar os transistores em{" "}
+    <strong>série</strong> ou em <strong>paralelo</strong> dentro da{" "}
+    <code>PDN</code> e da <code>PUN</code>. Na rede de descida (nMOS), cada
+    transistor conduz quando seu <em>Gate</em> vale <code>1</code>. Portanto:
+
+    <ul>
+      <li>
+        Dois nMOS em <strong>série</strong> conduzem até <code>GND</code>{" "}
+        somente quando <code>A = 1</code> <strong>E</strong> <code>B = 1</code>{" "}
+        (condição de descida <code>A · B</code>). Como puxar para{" "}
+        <code>GND</code> significa entregar <code>Y = 0</code>, a saída vale{" "}
+        <code>0</code> apenas quando ambos são <code>1</code>: essa porta é a{" "}
+        <strong>NAND</strong>, <code>Y = ¬(A · B)</code>.
+      </li>
+      <li>
+        Dois nMOS em <strong>paralelo</strong> conduzem até <code>GND</code>{" "}
+        quando <code>A = 1</code> <strong>OU</strong> <code>B = 1</code>{" "}
+        (condição de descida <code>A + B</code>). A saída cai para{" "}
+        <code>0</code> se qualquer entrada for <code>1</code>, valendo{" "}
+        <code>1</code> apenas em <code>A = B = 0</code>: essa porta é a{" "}
+        <strong>NOR</strong>, <code>Y = ¬(A + B)</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para construir a <code>PUN</code> correspondente sem curto-circuito nem
+    estado flutuante, aplicamos uma regra simples de dualidade estrutural: tudo
+    o que está em <strong>série</strong> na <code>PDN</code> vira{" "}
+    <strong>paralelo</strong> na <code>PUN</code>, e tudo o que está em{" "}
+    <strong>paralelo</strong> na <code>PDN</code> vira <strong>série</strong>{" "}
+    na <code>PUN</code>.
+
+    Assim, na porta <strong>NAND (4T)</strong>, os dois nMOS em série da base
+    são acompanhados por dois pMOS em <strong>paralelo</strong> no topo: basta
+    que <code>A = 0</code> ou <code>B = 0</code> para que pelo menos um pMOS
+    feche e leve <code>Y</code> a <code>VDD</code>. Na porta <strong>NOR
+    (4T)</strong>, os dois nMOS em paralelo da base são acompanhados por dois
+    pMOS em <strong>série</strong> no topo: a saída só alcança <code>VDD</code>{" "}
+    quando <code>A = 0</code> e <code>B = 0</code> fecham os dois pMOS ao
+    mesmo tempo. Ambas custam exatamente <strong>4 transistores</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <CmosGatesDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <ProofPlate
+    title="PROVA DE DUALIDADE: AUSÊNCIA DE CURTO VDD→GND E SAÍDA DEFINIDA"
+    subtitle="As leis de De Morgan garantem que PUN e PDN são mutuamente exclusivas e exaustivas."
+    steps={[
+      {
+        note: "Condição de condução dos transistores individuais",
+        math: (
+          <>
+            nMOS conduz quando <em>X</em> = 1; pMOS conduz quando ¬<em>X</em> = 1 (isto é, <em>X</em> = 0)
+          </>
+        ),
+      },
+      {
+        note: "NAND · PDN (nMOS em série) e PUN (pMOS em paralelo)",
+        math: (
+          <>
+            <em>PDN</em><sub>NAND</sub> = <em>A</em> · <em>B</em>
+            {"  |  "}
+            <em>PUN</em><sub>NAND</sub> = ¬<em>A</em> + ¬<em>B</em>
+          </>
+        ),
+      },
+      {
+        note: "Por De Morgan, PUN_NAND é o complemento exato de PDN_NAND",
+        math: (
+          <>
+            <em>PUN</em><sub>NAND</sub> = ¬<em>A</em> + ¬<em>B</em> ={" "}
+            <strong style={{ color: "var(--accent)" }}>¬(<em>A</em> · <em>B</em>) = ¬(<em>PDN</em><sub>NAND</sub>)</strong>
+          </>
+        ),
+      },
+      {
+        note: "NOR · PDN (nMOS em paralelo) e PUN (pMOS em série)",
+        math: (
+          <>
+            <em>PDN</em><sub>NOR</sub> = <em>A</em> + <em>B</em>
+            {"  |  "}
+            <em>PUN</em><sub>NOR</sub> = ¬<em>A</em> · ¬<em>B</em>
+          </>
+        ),
+      },
+      {
+        note: "Por De Morgan, PUN_NOR é o complemento exato de PDN_NOR",
+        math: (
+          <>
+            <em>PUN</em><sub>NOR</sub> = ¬<em>A</em> · ¬<em>B</em> ={" "}
+            <strong style={{ color: "var(--accent)" }}>¬(<em>A</em> + <em>B</em>) = ¬(<em>PDN</em><sub>NOR</sub>)</strong>
+          </>
+        ),
+      },
+    ]}
+    conclusion={
+      <>
+        Como <code>PUN = ¬(PDN)</code> para todas as combinações de{" "}
+        <code>(A, B)</code>, vale sempre <code>PUN · PDN = 0</code> (sem curto{" "}
+        <code>VDD→GND</code>) e <code>PUN + PDN = 1</code> (saída sempre
+        dirigida a <code>VDD</code> ou <code>GND</code>, nunca flutuante).
+      </>
+    }
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.4.3" title="Por que NAND e NOR custam 4T enquanto AND e OR custam 6T" />
+
+    Na Seção 4.4, ao construir a <code>Tabela 4.5</code>, medimos o custo de
+    cada função lógica em número abstrato de blocos <code>NAND</code> ou{" "}
+    <code>NOR</code>. Naquela tabela puramente algébrica, <code>NAND</code> e{" "}
+    <code>NOR</code> tinham custo unitário por definição, enquanto{" "}
+    <code>AND</code> exigia 2 blocos <code>NAND</code> (ou 3 blocos{" "}
+    <code>NOR</code>) e <code>OR</code> exigia 2 blocos <code>NOR</code> (ou 3
+    blocos <code>NAND</code>). Agora que descemos ao silício CMOS, essa
+    escolha deixa de ser uma convenção matemática e ganha uma justificativa
+    física direta.
+
+    Por que não montamos uma porta <code>AND</code> ou <code>OR</code> de
+    maneira direta em um único estágio CMOS com 4 transistores? A razão está na
+    polaridade natural das redes <code>PUN</code> e <code>PDN</code>. A{" "}
+    <code>PDN</code>, feita de transistores nMOS, fecha com entradas em{" "}
+    <code>1</code> e puxa a saída para <code>0</code>; a <code>PUN</code>,
+    feita de pMOS, fecha com entradas em <code>0</code> e puxa a saída para{" "}
+    <code>1</code>. Toda porta CMOS estática de um único estágio é, por
+    construção física, <strong>naturalmente inversora</strong>: entradas altas
+    produzem saída baixa, e entradas baixas produzem saída alta.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Se alguém tentasse construir uma porta não-inversora em um único estágio
+    colocando transistores nMOS na <code>PUN</code> (para fechar com{" "}
+    <code>1</code> e passar <code>1</code>) e pMOS na <code>PDN</code> (para
+    fechar com <code>0</code> e passar <code>0</code>), cairia na armadilha da
+    Seção 5.3: o nMOS entregaria um <em>weak 1</em> degradado em{" "}
+    <code>VDD - Vth</code> e o pMOS entregaria um <em>weak 0</em> degradado em{" "}
+    <code>|Vth|</code>. Após poucas portas em cascata, a margem de ruído
+    desapareceria e os sinais se tornariam ilegíveis.
+
+    Por isso, no silício CMOS, <strong><code>NAND</code> e <code>NOR</code> são
+    as verdadeiras portas primitivas de 4 transistores</strong>. Para obter um{" "}
+    <code>AND</code> com níveis elétricos perfeitos, o projeto padrão liga uma{" "}
+    <code>NAND</code> (4T) seguida de um inversor <code>NOT</code> (2T),
+    totalizando <strong>6 transistores e 2 estágios de atraso</strong>. Da
+    mesma forma, um <code>OR</code> custa uma <code>NOR</code> (4T) seguida de
+    um <code>NOT</code> (2T), também somando <strong>6 transistores e 2
+    estágios</strong>. Em vez de construir <code>AND</code> e <code>OR</code>{" "}
+    e depois negá-los, o mundo CMOS funciona ao contrário: as portas negadas
+    nascem primeiro e mais baratas, e as positivas exigem um estágio extra de
+    inversão.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Porta lógica", "PUN (pMOS em VDD)", "PDN (nMOS em GND)", "Estágios", "Transistores", "Relação com a Tabela 4.5"]}
+    rows={[
+      [<code>NOT(A)</code>, "1 pMOS", "1 nMOS", "1", "2T", "Menor bloco CMOS; 1 bloco NAND/NOR na Tabela 4.5"],
+      [<code>NAND(A, B)</code>, "2 pMOS em paralelo", "2 nMOS em série", "1", "4T", "Bloco primitivo de 2 entradas no silício"],
+      [<code>NOR(A, B)</code>, "2 pMOS em série", "2 nMOS em paralelo", "1", "4T", "Bloco primitivo dual de 2 entradas no silício"],
+      [<code>AND(A, B)</code>, "Estágio 1: 2 pMOS //; Estágio 2: 1 pMOS", "Estágio 1: 2 nMOS série; Estágio 2: 1 nMOS", "2", "6T", "2 blocos NAND = 8T; com NOT dedicado cai para 6T"],
+      [<code>OR(A, B)</code>, "Estágio 1: 2 pMOS série; Estágio 2: 1 pMOS", "Estágio 1: 2 nMOS //; Estágio 2: 1 nMOS", "2", "6T", "2 blocos NOR = 8T; com NOT dedicado cai para 6T"],
+    ]}
+    caption="Tabela 5.5: Contagem de transistores, topologia PUN/PDN e número de estágios das portas CMOS fundamentais."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Experimente alternar entre as portas <code>NOT</code>, <code>NAND</code> e{" "}
+  <code>NOR</code> no simulador abaixo e mudar os valores de <code>A</code> e{" "}
+  <code>B</code>: observe como, em cada combinação, exatamente uma das redes (
+  <code>PUN</code> ou <code>PDN</code>) conduz enquanto a outra permanece aberta,
+  definindo sem ambiguidade o nível lógico da saída <code>Y</code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <CmosGateDemo />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.4.4" title="Níveis lógicos e margem de ruído em CMOS 3,3 V" />
+
+    Agora que conhecemos os transistores nMOS e pMOS (Seção 5.3) e as redes
+    complementares <code>PUN</code>/<code>PDN</code>, podemos fechar o contrato
+    elétrico que protege os bits contra interferências. Como um circuito CMOS
+    decide se a tensão em um fio representa <code>0</code> ou <code>1</code>?
+    Se exigíssemos exatos <code>0,000 V</code> para <code>0</code> e exatos{" "}
+    <code>3,300 V</code> para <code>1</code>, nenhuma máquina funcionaria:
+    pequenas correntes drenadas pelos fios causam quedas de tensão (
+    <code>ΔV = I · R_fio</code>, pela Lei de Ohm da Seção 5.1), e campos
+    eletromagnéticos externos somam oscilações ao sinal.
+
+    Para tornar a comunicação robusta (retomando a ideia da{" "}
+    <strong>Seção 1.5.1</strong>, onde usamos <code>5 V</code> como exemplo
+    didático), adotamos agora a alimentação CMOS padrão de <code>3,3 V</code>{" "}
+    (LVCMOS33). Nessa escala, quatro limiares de tensão regem a interface entre
+    a saída de uma porta e a entrada da seguinte, sendo <code>V_OL</code> e{" "}
+    <code>V_OH</code> os limites de pior caso garantidos sob carga:
+
+    <ol>
+      <li><strong>V_OL</strong> (<em>Output Low</em> máximo): a maior tensão que uma saída garante entregar ao representar <code>0</code> (tipicamente <code>0,4 V</code>);</li>
+      <li><strong>V_OH</strong> (<em>Output High</em> mínimo): a menor tensão que uma saída garante entregar ao representar <code>1</code> (tipicamente <code>2,4 V</code>);</li>
+      <li><strong>V_IL</strong> (<em>Input Low</em> máximo): a maior tensão que uma entrada ainda aceita com segurança como <code>0</code> (tipicamente <code>0,8 V</code>);</li>
+      <li><strong>V_IH</strong> (<em>Input High</em> mínimo): a menor tensão que uma entrada aceita com segurança como <code>1</code> (tipicamente <code>2,0 V</code>).</li>
+    </ol>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Observe a astúcia desse contrato assimétrico: a saída é mais exigente
+    consigo mesma do que a entrada é com o sinal recebido. Para o nível lógico{" "}
+    <code>0</code>, o transmissor promete permanecer abaixo de{" "}
+    <code>V_OL = 0,4 V</code>, enquanto o receptor tolera qualquer valor até{" "}
+    <code>V_IL = 0,8 V</code>. A diferença entre esses dois limites é a{" "}
+    <strong>margem de ruído em nível baixo</strong>:
+    <code>NM_L = V_IL − V_OL = 0,8 V − 0,4 V = 0,4 V</code>.
+
+    Para o nível lógico <code>1</code>, ocorre o mesmo em sentido inverso. O
+    transmissor garante entregar pelo menos <code>V_OH = 2,4 V</code>, enquanto
+    o receptor ainda reconhece como <code>1</code> qualquer sinal a partir de{" "}
+    <code>V_IH = 2,0 V</code>. A <strong>margem de ruído em nível alto</strong>{" "}
+    vale <code>NM_H = V_OH − V_IH = 2,4 V − 2,0 V = 0,4 V</code>. Entre{" "}
+    <code>0,8 V</code> e <code>2,0 V</code> estende-se a{" "}
+    <strong>faixa proibida</strong>: nenhuma saída válida estaciona ali, e um
+    ruído de até <code>0,4 V</code> (positivo sobre um <code>0</code>, ou
+    negativo sobre um <code>1</code>) não consegue corromper o bit.
+
+    <RuleBand label="REGRA DE PROJETO">
+      Em qualquer família lógica, exige-se que{" "}
+      <code>V_OL &lt; V_IL &lt; V_IH &lt; V_OH</code>. As margens de ruído{" "}
+      <code>NM_L = V_IL − V_OL</code> e <code>NM_H = V_OH − V_IH</code>{" "}
+      determinam o maior pulso de interferência que o circuito suporta sem
+      trocar um bit.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  O diagrama estático a seguir conecta a malha resistiva da{" "}
+  <strong>Seção 5.1.2</strong> à escala de limiares CMOS de{" "}
+  <code>3,3 V</code> (<code>V_OL</code>, <code>V_IL</code>, <code>V_IH</code>{" "}
+  e <code>V_OH</code>). Logo abaixo, o simulador interativo permite variar a
+  tensão na entrada CMOS e acompanhar ao mesmo tempo a leitura lógica resultante,
+  a corrente e a potência dissipada em uma carga resistiva de teste.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <OhmsLawCircuitDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <CircuitOhmDemo />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Parâmetro", "Sigla", "Valor típico (CMOS 3,3 V)", "Papel no contrato elétrico"]}
+    rows={[
+      [
+        "Saída baixa máxima",
+        <code key="vol">V_OL</code>,
+        <code>0,4 V</code>,
+        "Limite superior garantido pelo transmissor ao enviar bit 0.",
+      ],
+      [
+        "Entrada baixa máxima",
+        <code key="vil">V_IL</code>,
+        <code>0,8 V</code>,
+        "Tensão máxima que o receptor ainda interpreta como bit 0.",
+      ],
+      [
+        "Entrada alta mínima",
+        <code key="vih">V_IH</code>,
+        <code>2,0 V</code>,
+        "Tensão mínima que o receptor interpreta com segurança como bit 1.",
+      ],
+      [
+        "Saída alta mínima",
+        <code key="voh">V_OH</code>,
+        <code>2,4 V</code>,
+        "Limite inferior garantido pelo transmissor ao enviar bit 1.",
+      ],
+      [
+        "Margem de ruído (baixo)",
+        <code key="nml">NM_L = V_IL − V_OL</code>,
+        <strong key="nml-v" style={{ color: "var(--accent)" }}>0,4 V</strong>,
+        "Ruído positivo máximo tolerado sem corromper um bit 0.",
+      ],
+      [
+        "Margem de ruído (alto)",
+        <code key="nmh">NM_H = V_OH − V_IH</code>,
+        <strong key="nmh-v" style={{ color: "var(--accent)" }}>0,4 V</strong>,
+        "Ruído negativo máximo tolerado sem corromper um bit 1.",
+      ],
+    ]}
+    caption="Tabela 5.6: Limiares de tensão e margens de ruído padronizados para lógica CMOS alimentada em 3,3 V (padrão LVCMOS33 / JEDEC JESD8C)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      A arquitetura dual <code>PUN</code> (pMOS) + <code>PDN</code> (nMOS)
+      garante pelas leis de De Morgan que nunca haja curto-circuito entre{" "}
+      <code>VDD</code> e <code>GND</code> nem saída flutuante. Como toda porta
+      CMOS estática de um estágio é naturalmente inversora, o{" "}
+      <code>NOT</code> custa 2T, <code>NAND</code> e <code>NOR</code> custam
+      4T, e <code>AND</code> e <code>OR</code> exigem 6T por acrescentarem um
+      inversor na saída.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A mesma lógica de restauração entre <code>VDD</code> e <code>GND</code>{" "}
+    assegura que portas CMOS reais entreguem níveis muito próximos dos trilhos
+    elétricos, preservando as margens de ruído <code>NM_L</code> e{" "}
+    <code>NM_H</code> mesmo quando dezenas de estágios são ligados em cascata.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 1: portas CMOS estáticas, redes pull-up e pull-down, níveis lógicos e margens de ruído.",
+    "Weste, N. H. E.; Harris, D. M. CMOS VLSI Design: A Circuits and Systems Perspective, 4ª ed. (Addison-Wesley, 2011), cap. 1: regras de dualidade PUN/PDN, consumo estático e potência dinâmica de chaveamento.",
+    "Rabaey, J. M.; Chandrakasan, A.; Nikolić, B. Digital Integrated Circuits: A Design Perspective, 2ª ed. (Prentice Hall, 2003), cap. 5 e 6: inversor CMOS estático e famílias de portas lógicas complementares.",
+    "JEDEC Solid State Technology Association. Interface Standard for Nominal 3 V/3.3 V Supply Digital Integrated Circuits (JESD8C.01, 2007): especificação de V_OL, V_IL, V_IH e V_OH.",
+  ]}
+/>

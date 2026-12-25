@@ -19,6 +19,11 @@ import Sec4_1 from "./ch04/4-1-algebra-booleana-e-tabelas-verdade.mdx";
 import Sec4_2 from "./ch04/4-2-identidades-e-leis-de-de-morgan.mdx";
 import Sec4_3 from "./ch04/4-3-da-tabela-verdade-a-expressao.mdx";
 import Sec4_4 from "./ch04/4-4-universalidade-nand-e-nor.mdx";
+import Sec5_1 from "./ch05/5-1-anatomia-de-um-circuito.mdx";
+import Sec5_2 from "./ch05/5-2-telegrafo-longa-distancia-e-rele.mdx";
+import Sec5_3 from "./ch05/5-3-transistores-nmos-e-pmos.mdx";
+import Sec5_4 from "./ch05/5-4-portas-not-nand-nor-cmos.mdx";
+import Sec5_5 from "./ch05/5-5-portas-compostas-e-xor-em-circuitos.mdx";
 
 export interface SubchapterMeta {
   slug: string;
@@ -230,11 +235,46 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
     title: "Eletricidade, Relés e CMOS",
     part: "Parte II · Lógica Digital",
     subchapters: [
-      { slug: "5-1-anatomia-de-um-circuito", number: "5.1", title: "Tensão, corrente e resistência", chapterNumber: "05", status: "planned" },
-      { slug: "5-2-telegrafo-longa-distancia-e-rele", number: "5.2", title: "Relés eletromecânicos", chapterNumber: "05", status: "planned" },
-      { slug: "5-3-transistores-nmos-e-pmos", number: "5.3", title: "Transistores nMOS e pMOS", chapterNumber: "05", status: "planned" },
-      { slug: "5-4-portas-not-nand-nor-cmos", number: "5.4", title: "Portas NOT, NAND e NOR em CMOS", chapterNumber: "05", status: "planned" },
-      { slug: "5-5-portas-compostas-e-xor-em-circuitos", number: "5.5", title: "Portas compostas e XOR em circuitos", chapterNumber: "05", status: "planned" },
+      {
+        slug: "5-1-anatomia-de-um-circuito",
+        number: "5.1",
+        title: "Tensão, corrente e resistência",
+        chapterNumber: "05",
+        status: "published",
+        component: Sec5_1,
+      },
+      {
+        slug: "5-2-telegrafo-longa-distancia-e-rele",
+        number: "5.2",
+        title: "Relés eletromecânicos",
+        chapterNumber: "05",
+        status: "published",
+        component: Sec5_2,
+      },
+      {
+        slug: "5-3-transistores-nmos-e-pmos",
+        number: "5.3",
+        title: "Transistores nMOS e pMOS",
+        chapterNumber: "05",
+        status: "published",
+        component: Sec5_3,
+      },
+      {
+        slug: "5-4-portas-not-nand-nor-cmos",
+        number: "5.4",
+        title: "Portas NOT, NAND e NOR em CMOS",
+        chapterNumber: "05",
+        status: "published",
+        component: Sec5_4,
+      },
+      {
+        slug: "5-5-portas-compostas-e-xor-em-circuitos",
+        number: "5.5",
+        title: "Portas compostas e XOR em circuitos",
+        chapterNumber: "05",
+        status: "published",
+        component: Sec5_5,
+      },
     ],
   },
   {
