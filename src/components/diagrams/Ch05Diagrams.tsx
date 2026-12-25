@@ -421,7 +421,7 @@ export function MosfetSwitchDiagram({
             Conduz até 0 V exatos na saída.
           </text>
           <text x="38" y="211" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Ideal na rede Pull-Down (PDN)
+            Ideal para ligar a saída ao GND
           </text>
 
           <rect x="28" y="228" width="182" height="56" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />
@@ -467,7 +467,7 @@ export function MosfetSwitchDiagram({
             Conduz até VDD exato na saída.
           </text>
           <text x="259" y="211" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Ideal na rede Pull-Up (PUN)
+            Ideal para ligar a saída ao VDD
           </text>
 
           <rect x="249" y="228" width="182" height="56" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />

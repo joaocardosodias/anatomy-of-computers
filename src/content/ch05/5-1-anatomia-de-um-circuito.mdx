@@ -260,18 +260,23 @@
 
 <BroadsheetSpan>
   Com chaves comuns (onde <code>0 = aberto</code> e <code>1 = fechado</code>),
-  conseguimos montar <code>AND</code> e <code>OR</code> de forma natural. Mas
-  perceba duas limitações claras: primeiro, não conseguimos fazer a lâmpada
-  acender quando a chave está aberta para construir uma inversão (
-  <code>NOT</code>, <code>NAND</code> ou <code>NOR</code>); segundo, todas
-  essas chaves ainda dependem de um dedo humano para mudar de estado. Para
-  inverter sinais e encadear uma porta na outra automaticamente, precisamos de
-  uma chave controlada por <strong>outra corrente elétrica</strong>.
+  montamos <code>AND</code> e <code>OR</code> de forma natural. Restam duas
+  limitações. A primeira é a inversão: nas ligações em série e em paralelo,
+  abrir uma chave sempre corta corrente, e nunca a libera. Até existe um
+  truque, que é ligar a chave em paralelo com a lâmpada para "roubar" sua
+  corrente quando fechada, mas ele mantém um caminho direto entre{" "}
+  <code>VDD</code> e <code>GND</code> através de um resistor, desperdiçando
+  energia enquanto a lâmpada estiver apagada. A segunda limitação é que
+  todas essas chaves dependem de um dedo humano para mudar de estado, de
+  modo que a saída de uma porta não consegue comandar a entrada da
+  seguinte. Para inverter sinais sem desperdício e encadear portas
+  automaticamente, precisamos de uma chave controlada por{" "}
+  <strong>outra corrente elétrica</strong>.
 </BroadsheetSpan>
 
 <SourcesFooter
   items={[
     "Horowitz, P. & Hill, W. The Art of Electronics, 3ª ed. (Cambridge University Press, 2015), cap. 1: tensão, corrente, resistência e Lei de Ohm.",
-    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 6 a 12: circuitos com baterias, interruptores, lâmpadas e portas lógicas.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), caps. 4 e 6: circuitos com bateria, interruptor e lâmpada e lógica com chaves em série e em paralelo.",
   ]}
 />

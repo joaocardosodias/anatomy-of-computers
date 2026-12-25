@@ -23,11 +23,9 @@
     destino.
 
     A solução para regenerar um pulso elétrico enfraquecido sem intervenção
-    humana acabou dando origem à primeira chave controlada eletricamente da
-    história: o <strong>relé eletromecânico</strong>. Mais de um século antes
-    dos microprocessadores modernos, engenheiros perceberam que o mesmo
-    dispositivo criado para repetir telegramas podia ser combinado em redes para
-    calcular expressões booleanas inteiras.
+    humana deu origem a uma chave comandada por eletricidade: o{" "}
+    <strong>relé eletromecânico</strong>. Criado para repetir telegramas, ele
+    acabaria servindo, quase um século depois, para calcular.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -45,14 +43,15 @@
     eletroímã receptor tornava-se tão fraca que não conseguia vencer a força da
     mola para puxar a armadura. Aumentar indefinidamente a tensão da bateria na
     estação de origem não resolvia o problema, pois pilhas maiores eram caras,
-    perigosas e aceleravam os vazamentos nos postes. A saída elegante era
-    instalar estações intermediárias capazes de receber o sinal fraco e
+    perigosas e aceleravam os vazamentos nos postes. A saída foi instalar
+    estações intermediárias capazes de receber o sinal fraco e
     retransmiti-lo com uma bateria local nova em folha.
 
-    No início da década de 1830, o físico americano <strong>Joseph Henry</strong>{" "}
-    já havia demonstrado um eletroímã capaz de acionar uma chave secundária a
-    distância, e <strong>Samuel Morse</strong> adaptou esse princípio como
-    repetidor automático para suas linhas de longa distância. O dispositivo
+    Em meados da década de 1830, o físico americano{" "}
+    <strong>Joseph Henry</strong> mostrou que um eletroímã alimentado por uma
+    corrente fraca podia abrir e fechar um segundo circuito, com bateria
+    própria. <strong>Samuel Morse</strong> incorporou a ideia às suas linhas
+    como repetidor automático. O dispositivo
     recebeu o nome de{" "}
     <strong>relé</strong> (do francês <em>relais</em>, a troca de cavalos
     descansados nas estações de correio).
@@ -67,15 +66,24 @@
       <li><strong>Contatos elétricos</strong>: lâminas condutoras ligadas mecanicamente à armadura, mas isoladas eletricamente da bobina.</li>
     </ol>
 
-    Os contatos de saída de um relé costumam oferecer duas configurações
-    complementares em relação a um terminal comum (<code>COM</code>):
+    A armadura é ligada a um terminal chamado <strong>comum</strong>{" "}
+    (<code>COM</code>). Conforme sua posição, ela encosta em um de dois
+    contatos fixos:
 
     <ul>
-      <li><strong>Contato NO (<em>Normally Open</em>, normalmente aberto)</strong>: permanece desligado quando a bobina está sem corrente e fecha o circuito quando a bobina é energizada;</li>
+      <li><strong>Contato NO (<em>Normally Open</em>, normalmente aberto)</strong>: permanece aberto quando a bobina está sem corrente e fecha o circuito quando a bobina é energizada;</li>
       <li><strong>Contato NC (<em>Normally Closed</em>, normalmente fechado)</strong>: permanece conduzindo corrente quando a bobina está em repouso e abre o circuito quando a bobina é energizada.</li>
     </ul>
   </BroadsheetCol>
 </BroadsheetColumns>
+
+<BroadsheetSpan>
+  <EditorialPlate
+    src="plate-5-1-relay.jpg"
+    figure="Prancha 5.1"
+    caption="Relé de bancada do século XIX: a bobina de fio enrolado sobre o núcleo de ferro, a armadura articulada presa por uma mola e, à direita, o parafuso de contato que a armadura toca quando é atraída."
+  />
+</BroadsheetSpan>
 
 <BroadsheetSpan strong>
   <RelayCutawayActionDiagram />
@@ -83,47 +91,46 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Observe o detalhe genial do relé ilustrado no corte acima: a bobina de
-    entrada e os contatos de saída pertencem a{" "}
-    <strong>circuitos eletricamente independentes</strong>. Uma corrente fraca
-    vinda de quilômetros de distância (insuficiente para acender uma lâmpada
-    diretamente) precisa apenas gerar campo magnético suficiente para atrair a
-    armadura por uma fração de milímetro. Ao encostar no contato{" "}
-    <code>NO</code>, a armadura fecha o circuito de uma bateria local fresca e
-    acende a lâmpada de saída (ou envia o pulso adiante) em tensão plena. O
-    sinal foi restaurado na física, exatamente como a separação limpa entre
-    dois estados da <strong>Seção 1.5.1</strong> exige.
+    Repare no corte acima que a bobina de entrada e os contatos de saída
+    pertencem a <strong>circuitos eletricamente independentes</strong>. Uma
+    corrente fraca, vinda de quilômetros de distância e insuficiente para
+    acender uma lâmpada, só precisa gerar campo magnético bastante para
+    atrair a armadura por uma fração de milímetro. Ao encostar no contato{" "}
+    <code>NO</code>, a armadura fecha o circuito de uma bateria local, com
+    carga completa, que acende a lâmpada de saída ou envia o pulso adiante
+    com toda a força. O pulso que sai tem a tensão cheia da bateria local,
+    por mais fraco que tenha chegado: é a mesma restauração de sinal que a{" "}
+    <strong>Seção 1.5.1</strong> descreveu para os circuitos digitais.
 
     <RuleBand label="PRINCÍPIO">
-      O relé é uma chave controlada por corrente elétrica: uma corrente fraca na
-      bobina gera campo magnético e comanda mecanicamente a abertura ou o
-      fechamento de um circuito de saída isolado, restaurando a tensão lógica
-      entre <code>GND</code> e <code>VDD</code>.
+      O relé é uma chave controlada por corrente elétrica: uma corrente fraca
+      na bobina gera campo magnético e abre ou fecha, mecanicamente, um
+      circuito de saída isolado, que trabalha com a tensão cheia de sua
+      própria fonte.
     </RuleBand>
   </BroadsheetCol>
 
   <BroadsheetCol>
     <SectionHeading number="5.2.2" title="De relés à lógica booleana de Shannon" />
 
-    Durante quase um século, o relé foi visto apenas como peça de telegrafia,
-    sinalização ferroviária e centrais telefônicas automáticas. A virada
-    conceitual ocorreu em 1938, quando <strong>Claude Shannon</strong> (como
-    adiantamos na <strong>Seção 4.1</strong>) mostrou em seu artigo clássico
-    que qualquer rede de contatos de relés obedece exatamente às leis da álgebra
-    booleana.
+    Durante quase um século, o relé foi usado em telegrafia, sinalização
+    ferroviária e centrais telefônicas automáticas. A virada veio em 1938,
+    quando <strong>Claude Shannon</strong> mostrou, no artigo citado na{" "}
+    <strong>Seção 4.1</strong>, que redes de contatos de relés obedecem às
+    leis da álgebra booleana.
 
     Associando o estado energizado da bobina de entrada ao valor lógico{" "}
     <code>1</code> e o estado em repouso ao valor lógico <code>0</code>, os
-    três operadores fundamentais do Capítulo 4 surgem de arranjos imediatos.
-    Vamos vê-los um por vez.
+    portas do Capítulo 4 surgem de arranjos simples de contatos. Vamos
+    vê-las uma por vez, começando pela que as chaves comuns da Seção 5.1.3
+    não conseguiam fazer.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan>
-  <strong>Porta NOT (contato NC):</strong> na <strong>Seção 5.1.3</strong>,
-  vimos que uma chave comum não consegue acender a lâmpada quando está aberta.
-  Usando o contato normalmente fechado (<code>NC</code>) de um único relé,
-  resolvemos isso na hora: quando a entrada vale <code>0</code> (bobina
+  <strong>Porta NOT (contato NC):</strong> usando o contato normalmente
+  fechado (<code>NC</code>) de um único relé, a lâmpada acende justamente
+  quando a entrada está desligada: quando a entrada vale <code>0</code> (bobina
   desligada), a mola mantém a armadura encostada em <code>NC</code> e a lâmpada
   acende (<code>1</code>); quando a entrada vale <code>1</code> (bobina
   energizada), o núcleo puxa a armadura, abre <code>NC</code> e a saída cai
@@ -150,8 +157,8 @@
   <strong>Porta OR (contatos NO em paralelo):</strong> ligamos o contato{" "}
   <code>NO</code> de <code>A</code> e o contato <code>NO</code> de{" "}
   <code>B</code> em ramos paralelos entre <code>VDD</code> e a lâmpada. Basta
-  qualquer um dos dois relés fechar para que a saída receba <code>VDD</code> (
-  <code>1</code>).
+  qualquer um dos dois relés fechar para que a saída receba <code>VDD</code>{" "}
+  (<code>1</code>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -161,8 +168,8 @@
 <BroadsheetSpan>
   <strong>Porta NAND (contatos NC em paralelo):</strong> pelas{" "}
   <strong>Leis de De Morgan</strong> (Seção 4.2), sabemos que{" "}
-  <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados (
-  <code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
+  <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados{" "}
+  (<code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
   que pelo menos um relé está em repouso, e só apaga quando ambos são
   energizados (<code>A = 1</code> e <code>B = 1</code>).
 </BroadsheetSpan>
@@ -174,8 +181,8 @@
 <BroadsheetSpan>
   <strong>Porta NOR (contatos NC em série):</strong> novamente por De Morgan,{" "}
   <code>¬(A + B) = ¬A · ¬B</code>. Ligando os contatos <code>NC</code> de dois
-  relés em série, a lâmpada só acende quando ambos os relés estão em repouso (
-  <code>A = 0</code> e <code>B = 0</code>); energizar qualquer um deles abre o
+  relés em série, a lâmpada só acende quando ambos os relés estão em repouso{" "}
+  (<code>A = 0</code> e <code>B = 0</code>); energizar qualquer um deles abre o
   caminho e apaga a saída.
 </BroadsheetSpan>
 
@@ -184,13 +191,12 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  <strong>Porta XOR (contatos cruzados NC/NO):</strong> cruzando as duas saídas
-  (<code>NC</code> e <code>NO</code>) do primeiro relé com os dois contatos do
-  segundo, construímos o circuito de dois interruptores conhecido na
-  eletricidade residencial como <em>interruptor paralelo</em> (nome popular para
-  o circuito de duas vias alternadas de comando, ou <em>three-way</em>,
-  diferente da ligação em paralelo da porta <code>OR</code>). A lâmpada acende
-  exatamente quando as entradas são diferentes (<code>A ≠ B</code>).
+  <strong>Porta XOR (contatos cruzados NC/NO):</strong> os dois contatos do
+  primeiro relé (<code>NC</code> e <code>NO</code>) são ligados, cruzados,
+  aos dois contatos do segundo. É o mesmo circuito do{" "}
+  <em>interruptor paralelo</em> das escadas, que acende ou apaga uma lâmpada
+  a partir de dois pontos diferentes. A lâmpada acende exatamente quando as
+  entradas são diferentes (<code>A ≠ B</code>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -199,10 +205,32 @@
 
 <BroadsheetSpan>
   Com <code>NOT</code>, <code>AND</code>, <code>OR</code>, <code>NAND</code>,{" "}
-  <code>NOR</code> e <code>XOR</code> construídos a partir de relés reais,
-  qualquer função booleana arbitrária passa a ter uma realização física direta.
-  A abstração matemática de Boole encontrava, finalmente, sua realização em
-  cobre, ferro e molas de aço.
+  <code>NOR</code> e <code>XOR</code> construídos com relés, qualquer função
+  booleana passa a ter uma montagem física. Falta resolver a segunda
+  limitação apontada na Seção 5.1.3: em todas as figuras acima, as bobinas
+  ainda são acionadas por chaves manuais.
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="5.2.3" title="Um relé acionando o seguinte" />
+
+    O contato de saída de um relé pode alimentar não só uma lâmpada, mas
+    também a bobina de outro relé. Na figura abaixo, a chave de entrada
+    aciona apenas o primeiro relé; quando ele fecha seu contato{" "}
+    <code>NO</code>, a corrente da bateria local energiza a bobina do segundo,
+    que por sua vez acende a lâmpada. Nenhuma mão toca o segundo relé.
+
+    Esse encadeamento resolve a segunda limitação das chaves comuns. A saída
+    de uma porta passa a comandar a entrada da próxima, e cada estágio
+    restaura o sinal com sua própria fonte. Com relés, portanto, é possível
+    montar cadeias tão longas quanto se queira, em que o resultado de uma
+    operação lógica alimenta automaticamente a seguinte.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <RelayCascadeDiagram />
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -221,6 +249,6 @@
 <SourcesFooter
   items={[
     "Shannon, C. E. \"A Symbolic Analysis of Relay and Switching Circuits\", Transactions of the American Institute of Electrical Engineers, vol. 57, n. 12 (1938), pp. 713–723: equivalência entre redes de relés em série/paralelo e álgebra booleana.",
-    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 6 e cap. 12: telégrafo de longa distância, relés e construção de portas lógicas.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), caps. 7 e 8: telégrafo de longa distância, relés como repetidores e portas lógicas com relés.",
   ]}
 />

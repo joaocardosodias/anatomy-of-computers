@@ -59,6 +59,7 @@ import {
   RelayNotDiagram,
   RelayParallelOrDiagram,
   RelaySeriesAndDiagram,
+  RelayCascadeDiagram,
   RelayXorDiagram,
   SeriesSwitchDiagram,
   ShortCircuitDiagram,
@@ -75,6 +76,12 @@ import { NandBuilderDemo } from "../components/interactive/NandBuilderDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
 import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
 import { RelaySwitchDemo } from "../components/interactive/RelaySwitchDemo";
+import {
+  DopingLatticeDemo,
+  MosfetChannelDemo,
+  PassStrengthDiagram,
+  RelayToMosfetDiagram,
+} from "../components/interactive/Ch05TransistorFigures";
 import { SopSynthesizerDemo } from "../components/interactive/SopSynthesizerDemo";
 import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
@@ -131,6 +138,11 @@ const MDX_COMPONENTS = {
   RelayNandDiagram,
   RelayNorDiagram,
   RelayXorDiagram,
+  RelayCascadeDiagram,
+  RelayToMosfetDiagram,
+  DopingLatticeDemo,
+  MosfetChannelDemo,
+  PassStrengthDiagram,
   MosfetSwitchDiagram,
   CmosGatesDiagram,
   CmosCompoundXorDiagram,

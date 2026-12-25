@@ -1,6 +1,6 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 5 · Seção 5.4</div>
-  <h1 className="masthead-title masthead-title--chapter">Portas CMOS: NOT, NAND e <span className="accent-word">NOR</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Portas NOT, NAND e NOR em <span className="accent-word">CMOS</span></h1>
 </header>
 
 <BroadsheetColumns>
@@ -18,9 +18,9 @@
     governa todas as portas lógicas CMOS estáticas. Nesta seção, vamos
     construir o inversor <code>NOT</code>, a porta <code>NAND</code> e a porta{" "}
     <code>NOR</code> a partir dessa arquitetura dual, provar algebricamente por
-    que ela nunca entra em curto em regime estacionário e explicar um resultado
-    que deixamos em aberto na <code>Tabela 4.5</code>: por que, no silício
-    real, negar uma operação sai mais barato do que deixá-la positiva.
+    que ela nunca entra em curto em regime estacionário e retomar a Tabela 4.5
+    da Seção 4.4 para responder a uma pergunta nova: por que, no silício,
+    negar uma operação sai mais barato do que deixá-la positiva.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -84,18 +84,18 @@
     Observe o comportamento energético desse inversor de 2T. Em qualquer estado
     estável (<code>A = 0</code> ou <code>A = 1</code>), um dos dois
     transistores está sempre aberto e o <em>Gate</em> é isolado por óxido, logo
-    o <strong>consumo estático é praticamente zero</strong> (restringindo-se,
-    nos chips reais, a minúsculas correntes residuais de vazamento pelo
-    transistor desligado, na escala de nanoamperes (1 nA = 10⁻⁹ A)).
+    o <strong>consumo estático é praticamente zero</strong>. Nos chips reais,
+    sobram apenas correntes de vazamento minúsculas pelo transistor
+    desligado, da ordem de nanoamperes (<code>1 nA = 10⁻⁹ A</code>).
 
     O circuito só consome energia apreciável durante os curtos instantes de
     transição entre <code>0</code> e <code>1</code>, quando o pMOS carrega ou o
     nMOS descarrega a capacitância das entradas ligadas à saída{" "}
     <code>Y</code> (a chamada <strong>potência dinâmica</strong>, proporcional
     à capacitância total, ao quadrado da tensão de alimentação e à frequência
-    de chaveamento). É por isso que reduzir a tensão de alimentação e evitar
-    transições desnecessárias são duas das ferramentas mais poderosas no
-    projeto de processadores de baixo consumo.
+    de chaveamento). Por isso, reduzir a tensão de alimentação e evitar
+    transições desnecessárias são as duas formas mais diretas de economizar
+    energia em um processador.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -219,7 +219,7 @@
   <BroadsheetCol>
     <SectionHeading number="5.4.3" title="Por que NAND e NOR custam 4T enquanto AND e OR custam 6T" />
 
-    Na Seção 4.4, ao construir a <code>Tabela 4.5</code>, medimos o custo de
+    Na Seção 4.4, ao construir a Tabela 4.5, medimos o custo de
     cada função lógica em número abstrato de blocos <code>NAND</code> ou{" "}
     <code>NOR</code>. Naquela tabela puramente algébrica, <code>NAND</code> e{" "}
     <code>NOR</code> tinham custo unitário por definição, enquanto{" "}
@@ -281,8 +281,8 @@
 <BroadsheetSpan>
   Experimente alternar entre as portas <code>NOT</code>, <code>NAND</code> e{" "}
   <code>NOR</code> no simulador abaixo e mudar os valores de <code>A</code> e{" "}
-  <code>B</code>: observe como, em cada combinação, exatamente uma das redes (
-  <code>PUN</code> ou <code>PDN</code>) conduz enquanto a outra permanece aberta,
+  <code>B</code>: observe como, em cada combinação, exatamente uma das redes{" "}
+  (<code>PUN</code> ou <code>PDN</code>) conduz enquanto a outra permanece aberta,
   definindo sem ambiguidade o nível lógico da saída <code>Y</code>.
 </BroadsheetSpan>
 
@@ -300,16 +300,20 @@
     decide se a tensão em um fio representa <code>0</code> ou <code>1</code>?
     Se exigíssemos exatos <code>0,000 V</code> para <code>0</code> e exatos{" "}
     <code>3,300 V</code> para <code>1</code>, nenhuma máquina funcionaria:
-    pequenas correntes drenadas pelos fios causam quedas de tensão (
-    <code>ΔV = I · R_fio</code>, pela Lei de Ohm da Seção 5.1), e campos
+    pequenas correntes drenadas pelos fios causam quedas de tensão{" "}
+    (<code>ΔV = I · R_fio</code>, pela Lei de Ohm da Seção 5.1), e campos
     eletromagnéticos externos somam oscilações ao sinal.
 
-    Para tornar a comunicação robusta (retomando a ideia da{" "}
-    <strong>Seção 1.5.1</strong>, onde usamos <code>5 V</code> como exemplo
-    didático), adotamos agora a alimentação CMOS padrão de <code>3,3 V</code>{" "}
-    (LVCMOS33). Nessa escala, quatro limiares de tensão regem a interface entre
-    a saída de uma porta e a entrada da seguinte, sendo <code>V_OL</code> e{" "}
-    <code>V_OH</code> os limites de pior caso garantidos sob carga:
+    A <strong>Seção 1.5.1</strong> resolveu o problema com uma faixa proibida,
+    usando uma alimentação de <code>5 V</code> como exemplo. Agora podemos
+    dar os números de um circuito real de <code>3,3 V</code>. Para que chips
+    de fabricantes diferentes conversem, a norma JESD8C, do consórcio de
+    fabricantes JEDEC, fixa quatro limiares de tensão entre a saída de uma
+    porta e a entrada da seguinte. Os valores abaixo são os da interface
+    chamada LVTTL, a mais comum em <code>3,3 V</code> e aceita pela maioria
+    das portas CMOS. <code>V_OL</code> e <code>V_OH</code> são limites de
+    pior caso, garantidos mesmo quando a saída alimenta fios e várias
+    entradas:
 
     <ol>
       <li><strong>V_OL</strong> (<em>Output Low</em> máximo): a maior tensão que uma saída garante entregar ao representar <code>0</code> (tipicamente <code>0,4 V</code>);</li>
@@ -320,8 +324,8 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Observe a astúcia desse contrato assimétrico: a saída é mais exigente
-    consigo mesma do que a entrada é com o sinal recebido. Para o nível lógico{" "}
+    Repare que o contrato é assimétrico: a saída é mais exigente consigo
+    mesma do que a entrada é com o sinal recebido. Para o nível lógico{" "}
     <code>0</code>, o transmissor promete permanecer abaixo de{" "}
     <code>V_OL = 0,4 V</code>, enquanto o receptor tolera qualquer valor até{" "}
     <code>V_IL = 0,8 V</code>. A diferença entre esses dois limites é a{" "}
@@ -406,7 +410,7 @@
         "Ruído negativo máximo tolerado sem corromper um bit 1.",
       ],
     ]}
-    caption="Tabela 5.6: Limiares de tensão e margens de ruído padronizados para lógica CMOS alimentada em 3,3 V (padrão LVCMOS33 / JEDEC JESD8C)."
+    caption="Tabela 5.6: Limiares de tensão e margens de ruído da interface LVTTL de 3,3 V (norma JEDEC JESD8C), aceita pela maioria das portas CMOS."
   />
 </BroadsheetSpan>
 
@@ -424,10 +428,13 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A mesma lógica de restauração entre <code>VDD</code> e <code>GND</code>{" "}
-    assegura que portas CMOS reais entreguem níveis muito próximos dos trilhos
-    elétricos, preservando as margens de ruído <code>NM_L</code> e{" "}
-    <code>NM_H</code> mesmo quando dezenas de estágios são ligados em cascata.
+    Os limites da norma são deliberadamente folgados. Uma saída CMOS que
+    alimenta poucas entradas fica muito mais perto dos trilhos, a poucos
+    centésimos de volt de <code>0 V</code> e de <code>3,3 V</code>, porque
+    o transistor fechado liga a saída diretamente a um deles. Como cada
+    porta restaura o nível a partir de <code>VDD</code> e <code>GND</code>,
+    as margens <code>NM_L</code> e <code>NM_H</code> se mantêm mesmo depois
+    de dezenas de estágios em cascata.
   </BroadsheetCol>
 </BroadsheetColumns>
 

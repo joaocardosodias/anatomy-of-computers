@@ -270,7 +270,7 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
       {
         slug: "5-5-portas-compostas-e-xor-em-circuitos",
         number: "5.5",
-        title: "Portas compostas e XOR em circuitos",
+        title: "Portas compostas, XOR e atraso",
         chapterNumber: "05",
         status: "published",
         component: Sec5_5,

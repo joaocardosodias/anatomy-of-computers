@@ -100,7 +100,7 @@ export function RelaySwitchDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 5.13 · ESQUEMA INTERATIVO
+            FIGURA 5.14 · ESQUEMA INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Lógica com relés eletromecânicos

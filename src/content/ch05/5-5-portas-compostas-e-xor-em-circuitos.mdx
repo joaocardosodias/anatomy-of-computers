@@ -1,6 +1,6 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 5 · Seção 5.5</div>
-  <h1 className="masthead-title masthead-title--chapter">Portas Compostas, XOR e <span className="accent-word">Desempenho</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Portas compostas, XOR e <span className="accent-word">atraso</span></h1>
 </header>
 
 <BroadsheetColumns>
@@ -18,9 +18,9 @@
     No silício real, porém, projetistas de circuitos integrados raramente se
     limitam a blocos isolados de duas entradas. A mesma regra que combina
     transistores em série e em paralelo permite fundir operações inteiras em um
-    único estágio CMOS, reduzindo drasticamente a área e o atraso. Ao mesmo
-    tempo, as propriedades físicas dos elétrons e das lacunas impõem limites
-    severos a quantas entradas podemos empilhar em uma mesma porta.
+    único estágio CMOS, reduzindo área e atraso. Ao mesmo tempo, as
+    propriedades físicas dos elétrons e das lacunas limitam quantas entradas
+    podemos empilhar em uma mesma porta.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -82,7 +82,7 @@
     ficam em série, ligados em paralelo com <code>C</code>, novamente em 6T e
     1 estágio.
 
-    Portas AOI e OAI são onipresentes nas bibliotecas de células padrão de
+    Portas AOI e OAI são muito comuns nas bibliotecas de células padrão de
     processadores porque economizam área de silício, reduzem a capacitância
     interna dos nós e cortam estágios inteiros de atraso lógico.
   </BroadsheetCol>
@@ -146,8 +146,8 @@
         <strong>CMOS estático composto (12T):</strong> reescrevendo{" "}
         <code>A ⊕ B = ¬(A·B + ¬A·¬B)</code>, podemos usar uma única porta
         composta AOI22 (<code>¬(A·B + C·D)</code>, 8T) alimentada por dois
-        inversores para gerar <code>¬A</code> e <code>¬B</code> (4T), ou uma
-        rede complementar dedicada com 12 transistores no total.
+        inversores para gerar <code>¬A</code> e <code>¬B</code> (4T), num
+        total de 12 transistores.
       </li>
       <li>
         <strong>Portas de transmissão (<em>transmission gates</em>, 8T a 12T):</strong>{" "}
@@ -155,14 +155,13 @@
         separadas, podemos ligar um nMOS e um pMOS em paralelo, controlados por
         sinais opostos (<code>S</code> no nMOS e <code>¬S</code> no pMOS). Essa
         chave dupla deixa passar tanto o <code>0</code> forte (pelo nMOS) quanto
-        o <code>1</code> forte (pelo pMOS) sem perda de tensão de limiar!
+        o <code>1</code> forte (pelo pMOS), sem a perda de tensão de limiar.
       </li>
     </ul>
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com portas de transmissão, o <code>XOR</code> torna-se surpreendentemente
-    enxuto: quando <code>B = 0</code>, uma chave repassa <code>A</code> para a
+    Com portas de transmissão, o <code>XOR</code> fica bem mais enxuto: quando <code>B = 0</code>, uma chave repassa <code>A</code> para a
     saída; quando <code>B = 1</code>, outra chave repassa <code>¬A</code>.
     Contando os inversores necessários para gerar os sinais complementares e,
     nas células padrão mais robustas, um estágio regenerador de saída (chamado{" "}
@@ -205,7 +204,9 @@
     Primeiro, um transistor fechado não tem resistência zero: ele se comporta
     como uma resistência equivalente <code>Ron</code> que precisa carregar ou
     descarregar a capacitância <code>CL</code> dos fios e dos <em>Gates</em>{" "}
-    ligados à saída. Quando colocamos <code>k</code> transistores em{" "}
+    ligados à saída. O tempo dessa carga cresce com o produto{" "}
+    <code>Ron · CL</code>: dobrar a resistência ou a capacitância dobra,
+    aproximadamente, o atraso. Quando colocamos <code>k</code> transistores em{" "}
     <strong>série</strong>, suas resistências se somam (<code>k · Ron</code>)
     e ainda surgem pequenas capacitâncias indesejadas nos fios e junções
     internas, chamadas <strong>capacitâncias parasitas</strong>, nos nós
@@ -236,7 +237,7 @@
         <strong>NOR sofre com alto fan-in:</strong> na <code>NOR</code>, os{" "}
         <strong>pMOS lentos ficam em série</strong> na <code>PUN</code>. Com 4
         ou mais entradas em série, a transição de subida (<code>0 → 1</code>)
-        torna-se severamente lenta. Na prática, portas com <em>fan-in</em>{" "}
+        torna-se muito lenta. Na prática, portas com <em>fan-in</em>{" "}
         acima de 4 entradas são quase sempre quebradas em árvores de{" "}
         <code>NAND</code> e <code>NOR</code> de 2 a 4 entradas.
       </li>
@@ -257,19 +258,13 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com isso, encerramos a jornada física do <strong>Capítulo 5</strong>. De{" "}
-    <code>5.1</code> a <code>5.5</code>, partimos das grandezas elétricas
-    básicas e dos relés eletromecânicos, atravessamos a física do silício dopado
-    e dos MOSFETs e chegamos às portas CMOS primitivas (<code>NOT</code>,{" "}
-    <code>NAND</code>, <code>NOR</code>) e compostas (AOI, OAI e{" "}
-    <code>XOR</code>), compreendendo seu custo em transistores, suas margens de
-    ruído e seus limites de velocidade. Essa base física fecha o arco construído
-    nos capítulos anteriores: os bits e sinais ruidosos do{" "}
-    <strong>Capítulo 1</strong>, a representação numérica do{" "}
-    <strong>Capítulo 2</strong>, a lógica binária do{" "}
-    <strong>Capítulo 3</strong> e a síntese algébrica de portas do{" "}
-    <strong>Capítulo 4</strong> agora têm uma realização concreta, rápida e
-    compacta no silício real.
+    Com isso, encerramos o Capítulo 5. Partimos de tensão, corrente e
+    resistência, passamos pelos relés e pela física do silício dopado e
+    chegamos às portas CMOS primitivas (<code>NOT</code>, <code>NAND</code>,{" "}
+    <code>NOR</code>) e compostas (AOI, OAI e <code>XOR</code>), com seu custo
+    em transistores, suas margens de ruído e seus limites de velocidade. As
+    portas que o Capítulo 4 tratou como pura álgebra têm agora uma realização
+    física concreta.
   </BroadsheetCol>
 </BroadsheetColumns>
 

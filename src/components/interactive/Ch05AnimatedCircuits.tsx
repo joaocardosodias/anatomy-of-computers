@@ -993,6 +993,9 @@ export function RelayCutawayActionDiagram() {
             />
           </g>
           <circle cx="212" cy="74" r="4.2" fill={energized ? ACCENT : INK} />
+          <text x="204" y="92" textAnchor="end" fontFamily={MONO} fontSize="8.6" fontWeight="600" fill={MUTED}>
+            COM
+          </text>
 
           {/* Magnetic field attraction arcs when energized */}
           {energized && (
@@ -1982,6 +1985,9 @@ function StaggeredRelayBox({
           <text x={labelX} y={noY + 13} textAnchor={labelAnchor} fontFamily={MONO} fontSize="8" fontWeight="600" fill={noActive ? ACCENT : MUTED}>
             NO
           </text>
+          <text x={mirrored ? pivotX + 8 : pivotX - 8} y={pivotY + 14} textAnchor={mirrored ? "start" : "end"} fontFamily={MONO} fontSize="8" fontWeight="600" fill={armLive ? ACCENT : MUTED}>
+            COM
+          </text>
         </>
       )}
 
@@ -2585,3 +2591,179 @@ export function RelayXorDiagram() {
     </div>
   );
 }
+
+/* ==========================================================================
+   RelayCascadeDiagram (Section 5.2.3): a saída de um relé aciona a bobina do próximo
+   ========================================================================== */
+export function RelayCascadeDiagram() {
+  const [a, setA] = useState(false);
+
+  return (
+    <div className="interactive-lab">
+      <div className="interactive-lab-header">
+        <div>
+          <div className="interactive-lab-eyebrow">
+            FIGURA 5.13 · RELÉS EM CASCATA
+          </div>
+          <h3 className="interactive-lab-title">
+            A saída de um relé acionando a bobina do próximo
+          </h3>
+        </div>
+        <span className="interactive-lab-hint">
+          A chave A comanda apenas o primeiro relé; ele próprio liga o segundo.
+        </span>
+      </div>
+
+      <div className="interactive-lab-canvas">
+        <div
+          className="interactive-controls"
+          style={{
+            marginTop: 0,
+            paddingBottom: "0.75rem",
+            borderBottom: "1px solid var(--rule)",
+            justifyContent: "space-between",
+          }}
+        >
+          <button
+            type="button"
+            className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"}
+            aria-pressed={a}
+            onClick={() => setA((v) => !v)}
+          >
+            Chave de entrada = {a ? "1 (fechada)" : "0 (aberta)"}
+          </button>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: a ? ACCENT : MUTED }}>
+            {a ? "Relé 1 fecha → energiza Relé 2 → lâmpada acesa" : "Ambos em repouso (apagada)"}
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 680 264"
+          className="diagram-svg"
+          role="img"
+          aria-label="Dois relés em cascata onde a saída do primeiro energiza a bobina do segundo"
+          style={{ marginTop: "0.5rem" }}
+        >
+          <rect x="0" y="0" width="680" height="264" fill={PAPER} />
+
+          {/* Switch feeding Relay 1 coil (coilTop = 140 + 10 = 150) */}
+          <text x="28" y="130" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="600" fill={a ? ACCENT : INK}>
+            VDD
+          </text>
+          <AnimatedWire d="M 28 136 L 28 144 Q 28 150 34 150 L 54 150" active={a} />
+          <PetzoldSwitch x1={54} y={150} length={38} closed={a} active={a} onToggle={() => setA((v) => !v)} />
+          <AnimatedWire d="M 92 150 L 154 150" active={a} />
+
+          {/* Relay 1 box */}
+          <rect x="116" y="48" width="176" height="162" fill={PAPER_SUBTLE} fillOpacity="0.3" stroke={RULE_STRONG} strokeWidth="1.65" />
+          <circle cx="116" cy="150" r="2.4" fill={a ? ACCENT : RULE_STRONG} />
+          <text x="166" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={a ? ACCENT : INK}>
+            VDD
+          </text>
+          <AnimatedWire d="M 166 34 L 166 76" active={a} />
+          <PetzoldElectromagnet x={158} y={140} width={44} height={60} turns={6} coilPadTop={10} coilPadBottom={10} energized={a} />
+          <AnimatedWire d="M 154 190 L 138 190 Q 130 190 130 198 L 130 226" active={a} />
+          <PetzoldGround cx={130} y={226} active={a} />
+          <path
+            d="M 224 48 L 224 52 L 220 56 L 228 60 L 220 64 L 228 68 L 224 72 L 224 76"
+            fill="none"
+            stroke={a ? ACCENT : MUTED}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            style={{
+              transformOrigin: "224px 48px",
+              transform: a ? "scaleY(1.6)" : "scaleY(1)",
+              transition: "transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1), stroke 0.2s ease",
+            }}
+          />
+          <circle cx="256" cy="76" r="3.4" fill={a ? MUTED : INK} opacity={a ? 0.5 : 1} />
+          <circle cx="256" cy="102" r="3.4" fill={a ? ACCENT : INK} />
+          <g
+            style={{
+              transformOrigin: "166px 76px",
+              transform: a ? "rotate(16.1deg)" : "rotate(0deg)",
+              transition: "transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1)",
+            }}
+          >
+            <rect x="166" y="76" width="28" height="5" fill={a ? ACCENT_WASH : PAPER_SUBTLE} stroke={a ? ACCENT : INK} strokeWidth="1.1" />
+            <line
+              x1="166"
+              y1="76"
+              x2="256"
+              y2="76"
+              stroke={a ? ACCENT : INK}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              style={{ transition: "stroke 0.2s ease" }}
+            />
+          </g>
+          <circle cx="166" cy="76" r="3.8" fill={a ? ACCENT : INK} />
+
+          {/* Cascade wire: Relay 1 NO -> Relay 2 coil input (y = 150) */}
+          <AnimatedWire d="M 256 102 L 306 102 Q 314 102 314 110 L 314 142 Q 314 150 322 150 L 368 150" active={a} />
+
+          {/* Relay 2 box */}
+          <rect x="330" y="48" width="176" height="162" fill={PAPER_SUBTLE} fillOpacity="0.3" stroke={RULE_STRONG} strokeWidth="1.65" />
+          <circle cx="330" cy="150" r="2.4" fill={a ? ACCENT : RULE_STRONG} />
+          <text x="380" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={a ? ACCENT : INK}>
+            VDD
+          </text>
+          <AnimatedWire d="M 380 34 L 380 76" active={a} />
+          <PetzoldElectromagnet x={372} y={140} width={44} height={60} turns={6} coilPadTop={10} coilPadBottom={10} energized={a} />
+          <AnimatedWire d="M 368 190 L 352 190 Q 344 190 344 198 L 344 226" active={a} />
+          <PetzoldGround cx={344} y={226} active={a} />
+          <path
+            d="M 438 48 L 438 52 L 434 56 L 442 60 L 434 64 L 442 68 L 438 72 L 438 76"
+            fill="none"
+            stroke={a ? ACCENT : MUTED}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            style={{
+              transformOrigin: "438px 48px",
+              transform: a ? "scaleY(1.6)" : "scaleY(1)",
+              transition: "transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1), stroke 0.2s ease",
+            }}
+          />
+          <circle cx="470" cy="76" r="3.4" fill={a ? MUTED : INK} opacity={a ? 0.5 : 1} />
+          <circle cx="470" cy="102" r="3.4" fill={a ? ACCENT : INK} />
+          <g
+            style={{
+              transformOrigin: "380px 76px",
+              transform: a ? "rotate(16.1deg)" : "rotate(0deg)",
+              transition: "transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1)",
+            }}
+          >
+            <rect x="380" y="76" width="28" height="5" fill={a ? ACCENT_WASH : PAPER_SUBTLE} stroke={a ? ACCENT : INK} strokeWidth="1.1" />
+            <line
+              x1="380"
+              y1="76"
+              x2="470"
+              y2="76"
+              stroke={a ? ACCENT : INK}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              style={{ transition: "stroke 0.2s ease" }}
+            />
+          </g>
+          <circle cx="380" cy="76" r="3.8" fill={a ? ACCENT : INK} />
+
+          {/* Relay 2 NO -> Bulb -> GND */}
+          <AnimatedWire d="M 470 102 L 584 102 Q 594 102 594 112 L 594 150" active={a} />
+          <PetzoldBulb cx={599} baseY={150} lit={a} scale={0.95} />
+          <AnimatedWire d="M 604 150 L 604 226" active={a} />
+          <PetzoldGround cx={604} y={226} active={a} />
+
+          <text x="204" y="252" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fill={MUTED}>
+            Relé 1
+          </text>
+          <text x="418" y="252" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fill={MUTED}>
+            Relé 2
+          </text>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
