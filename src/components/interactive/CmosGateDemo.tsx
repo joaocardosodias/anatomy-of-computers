@@ -169,7 +169,7 @@ export function CmosGateDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 5.17 · ESQUEMA INTERATIVO
+            FIGURA 5.22 · ESQUEMA INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Portas CMOS complementares (PUN e PDN)

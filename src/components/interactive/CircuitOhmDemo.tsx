@@ -98,7 +98,7 @@ export function CircuitOhmDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 5.18 · SIMULADOR INTERATIVO
+            FIGURA 5.23 · SIMULADOR INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Lei de Ohm, potência e níveis lógicos (3,3 V)

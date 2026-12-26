@@ -98,7 +98,7 @@ export function SopSynthesizerDemo() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 4.3 · ESQUEMA INTERATIVO
+            FIGURA 4.1 · ESQUEMA INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Sintetizador de Soma de Produtos (SOP)

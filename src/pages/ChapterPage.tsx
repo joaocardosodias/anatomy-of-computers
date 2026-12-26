@@ -46,7 +46,7 @@ import {
 import {
   CmosCompoundXorDiagram,
   CmosGatesDiagram,
-  MosfetSwitchDiagram,
+  CmosNotDiagram,
   OhmsLawCircuitDiagram,
 } from "../components/diagrams/Ch05Diagrams";
 import {
@@ -65,23 +65,22 @@ import {
   ShortCircuitDiagram,
 } from "../components/interactive/Ch05AnimatedCircuits";
 import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
-import { BooleanTruthTableDemo } from "../components/interactive/BooleanTruthTableDemo";
 import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
-import { CircuitOhmDemo } from "../components/interactive/CircuitOhmDemo";
-import { CmosGateDemo } from "../components/interactive/CmosGateDemo";
-import { DeMorganDemo } from "../components/interactive/DeMorganDemo";
 import { Float32ExplorerDemo } from "../components/interactive/Float32ExplorerDemo";
 import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
-import { NandBuilderDemo } from "../components/interactive/NandBuilderDemo";
 import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
 import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
-import { RelaySwitchDemo } from "../components/interactive/RelaySwitchDemo";
 import {
-  DopingLatticeDemo,
-  MosfetChannelDemo,
-  PassStrengthDiagram,
-  RelayToMosfetDiagram,
+  NmosCutawayDiagram,
+  PmosCutawayDiagram,
+  SiliconPureDiagram,
+  SiliconTypeNDiagram,
+  SiliconTypePDiagram,
 } from "../components/interactive/Ch05TransistorFigures";
+import {
+  PullUpVsCmosDemo,
+  StrongWeakComparisonDiagram,
+} from "../components/interactive/Ch05MosfetLab";
 import { SopSynthesizerDemo } from "../components/interactive/SopSynthesizerDemo";
 import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
 import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
@@ -139,20 +138,17 @@ const MDX_COMPONENTS = {
   RelayNorDiagram,
   RelayXorDiagram,
   RelayCascadeDiagram,
-  RelayToMosfetDiagram,
-  DopingLatticeDemo,
-  MosfetChannelDemo,
-  PassStrengthDiagram,
-  MosfetSwitchDiagram,
+  SiliconPureDiagram,
+  SiliconTypeNDiagram,
+  SiliconTypePDiagram,
+  NmosCutawayDiagram,
+  PmosCutawayDiagram,
+  StrongWeakComparisonDiagram,
+  PullUpVsCmosDemo,
+  CmosNotDiagram,
   CmosGatesDiagram,
   CmosCompoundXorDiagram,
-  CircuitOhmDemo,
-  RelaySwitchDemo,
-  CmosGateDemo,
-  BooleanTruthTableDemo,
-  DeMorganDemo,
   SopSynthesizerDemo,
-  NandBuilderDemo,
   MorseTreeDemo,
   BrailleCellDemo,
   PositionalCounterDemo,

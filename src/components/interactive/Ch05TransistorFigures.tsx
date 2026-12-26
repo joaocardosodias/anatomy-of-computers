@@ -1,10 +1,14 @@
 import React, { useState } from "react";
+import { AnimatedWire, PetzoldBulb, PetzoldGround } from "./Ch05AnimatedCircuits";
 
 /* ==========================================================================
-   Figuras da Seção 5.3: do relé ao transistor, dopagem do silício,
-   formação do canal no MOSFET e qualidade dos níveis transmitidos.
-   Paleta estrita do livro (papel, tinta e acento cobalto) via variáveis CSS,
-   para funcionar nos temas claro e escuro.
+   Figuras interativas da Seção 5.3:
+   - 5.14 Silício puro (grade 3×3 estática)
+   - 5.15 Silício tipo N (fósforo)
+   - 5.16 Silício tipo P (boro)
+   - 5.17 Transistor nMOS em ação
+   - 5.18 Transistor pMOS em ação
+   Paleta estrita do livro via variáveis CSS para temas claro e escuro.
    ========================================================================== */
 
 const PAPER = "var(--paper)";
@@ -16,58 +20,10 @@ const RULE_STRONG = "var(--rule-strong)";
 const ACCENT = "var(--accent)";
 const ACCENT_DEEP = "var(--accent-deep)";
 const ACCENT_WASH = "var(--accent-wash)";
-const SERIF = "var(--font-serif)";
 const MONO = "var(--font-mono)";
-
-const VDD = 3.3;
-const VTH = 0.7;
-
-function fmt(v: number, digits = 1): string {
-  return v.toFixed(digits).replace(".", ",");
-}
 
 function useSvgId(base: string): string {
   return `${base}-${React.useId().replace(/:/g, "")}`;
-}
-
-function GroundGlyph({ cx, y, color = INK }: { cx: number; y: number; color?: string }) {
-  return (
-    <g stroke={color} strokeWidth="1.4" strokeLinecap="round">
-      <line x1={cx - 10} y1={y} x2={cx + 10} y2={y} />
-      <line x1={cx - 6.5} y1={y + 4.5} x2={cx + 6.5} y2={y + 4.5} />
-      <line x1={cx - 3} y1={y + 9} x2={cx + 3} y2={y + 9} />
-    </g>
-  );
-}
-
-function Lamp({ cx, cy, lit }: { cx: number; cy: number; lit: boolean }) {
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r="15" fill={lit ? ACCENT_WASH : PAPER} stroke={lit ? ACCENT : INK} strokeWidth="1.6" />
-      <path
-        d={`M ${cx - 10} ${cy + 2} Q ${cx - 5} ${cy - 10} ${cx} ${cy + 2} Q ${cx + 5} ${cy - 10} ${cx + 10} ${cy + 2}`}
-        fill="none"
-        stroke={lit ? ACCENT : INK}
-        strokeWidth="1.2"
-      />
-      {lit &&
-        [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-          const a = (i * 45 * Math.PI) / 180;
-          return (
-            <line
-              key={i}
-              x1={cx + Math.cos(a) * 20}
-              y1={cy + Math.sin(a) * 20}
-              x2={cx + Math.cos(a) * 26}
-              y2={cy + Math.sin(a) * 26}
-              stroke={ACCENT}
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          );
-        })}
-    </g>
-  );
 }
 
 /** Portador de carga desenhado como círculo com sinal: elétron (−) ou lacuna (+). */
@@ -86,6 +42,7 @@ function Carrier({
 }) {
   const isElectron = kind === "e";
   const stroke = emphasis ? ACCENT_DEEP : isElectron ? INK : MUTED;
+  const symbolColor = emphasis ? (isElectron ? PAPER : ACCENT_DEEP) : stroke;
   return (
     <g>
       <circle
@@ -94,397 +51,266 @@ function Carrier({
         r={r}
         fill={isElectron ? (emphasis ? ACCENT : PAPER) : PAPER}
         stroke={stroke}
-        strokeWidth="1.1"
-        strokeDasharray={isElectron ? undefined : "2 1.4"}
+        strokeWidth={emphasis ? "1.4" : "1.1"}
+        strokeDasharray={isElectron ? undefined : "2.4 1.6"}
       />
-      <line x1={x - r * 0.5} y1={y} x2={x + r * 0.5} y2={y} stroke={emphasis && isElectron ? PAPER : stroke} strokeWidth="1.1" />
+      <line
+        x1={x - r * 0.48}
+        y1={y}
+        x2={x + r * 0.48}
+        y2={y}
+        stroke={symbolColor}
+        strokeWidth={emphasis ? "1.4" : "1.1"}
+        strokeLinecap="round"
+      />
       {!isElectron && (
-        <line x1={x} y1={y - r * 0.5} x2={x} y2={y + r * 0.5} stroke={stroke} strokeWidth="1.1" />
+        <line
+          x1={x}
+          y1={y - r * 0.48}
+          x2={x}
+          y2={y + r * 0.48}
+          stroke={symbolColor}
+          strokeWidth={emphasis ? "1.4" : "1.1"}
+          strokeLinecap="round"
+        />
       )}
     </g>
   );
 }
 
 /* ==========================================================================
-   Figura estática: a mesma ideia do relé, sem peças móveis
+   Utilitários para as grades cristalinas 3×3 (Figuras 5.15, 5.16 e 5.17)
    ========================================================================== */
-export function RelayToMosfetDiagram({
-  caption = "O relé e o MOSFET resolvem o mesmo problema com mecanismos diferentes. No relé, a corrente na bobina cria uma força magnética que move um contato de metal. No MOSFET, a tensão no gate cria um campo elétrico que, sem mover nada, transforma uma faixa do silício em condutor. Nos dois casos, o terminal de controle fica isolado do caminho que ele liga e desliga.",
-}: {
-  caption?: string;
-}) {
-  const rows: [string, string, string][] = [
-    ["Terminal de controle", "bobina", "gate"],
-    ["O que separa controle e chave", "ar e mola", "óxido isolante"],
-    ["O que fecha o caminho", "contato de metal", "canal no silício"],
-    ["Agente físico", "força magnética", "campo elétrico"],
-    ["Partes móveis", "armadura e mola", "nenhuma"],
-  ];
+const LATTICE_COLS = 3;
+const LATTICE_ROWS = 3;
+const ATOM_R = 22;
+const colX = (c: number) => 176 + c * 144;
 
-  return (
-    <figure className="diagram-figure">
-      <svg viewBox="0 0 680 400" role="img" aria-label={caption}>
-        <rect x="0" y="0" width="680" height="400" fill={PAPER} />
-
-        {/* Painel do relé */}
-        <rect x="16" y="16" width="312" height="196" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="16" x2="328" y2="16" stroke={INK} strokeWidth="1.4" />
-        <text x="28" y="36" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          RELÉ (SEÇÃO 5.2)
-        </text>
-        <line x1="26" y1="46" x2="318" y2="46" stroke={RULE} strokeWidth="0.9" />
-
-        {/* bobina simplificada */}
-        <rect x="70" y="120" width="60" height="70" rx="3" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.3" />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path
-            key={i}
-            d={`M 66 ${128 + i * 10} Q 100 ${133 + i * 10} 134 ${128 + i * 10}`}
-            fill="none"
-            stroke={ACCENT}
-            strokeWidth="1.6"
-          />
-        ))}
-        <text x="100" y="206" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={ACCENT_DEEP} fontWeight="700">
-          ① bobina
-        </text>
-        {/* armadura e contato */}
-        <circle cx="70" cy="96" r="3.6" fill={INK} />
-        <line x1="70" y1="96" x2="230" y2="104" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
-        <circle cx="236" cy="104" r="3.6" fill={INK} />
-        <line x1="236" y1="104" x2="300" y2="104" stroke={INK} strokeWidth="1.4" />
-        <line x1="40" y1="96" x2="70" y2="96" stroke={INK} strokeWidth="1.4" />
-        <text x="236" y="92" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={INK} fontWeight="700">
-          ③ contato
-        </text>
-        {/* mola e espaço de ar */}
-        <path
-          d="M 170 58 L 170 64 L 165 68 L 175 72 L 165 76 L 175 80 L 170 84 L 170 99"
-          fill="none"
-          stroke={MUTED}
-          strokeWidth="1.2"
-        />
-        <text x="182" y="72" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
-          ② mola e ar
-        </text>
-        <path d="M 100 116 L 100 104" stroke={ACCENT} strokeWidth="1.2" strokeDasharray="2.5 2.5" />
-        <text x="150" y="160" fontFamily={SERIF} fontSize="11" fill={INK}>
-          corrente na bobina
-        </text>
-        <text x="150" y="174" fontFamily={SERIF} fontSize="11" fill={INK}>
-          → ímã puxa o metal
-        </text>
-        <text x="150" y="188" fontFamily={SERIF} fontSize="11" fill={INK}>
-          → o contato fecha
-        </text>
-
-        {/* Painel do MOSFET */}
-        <rect x="352" y="16" width="312" height="196" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="352" y1="16" x2="664" y2="16" stroke={ACCENT} strokeWidth="1.4" />
-        <text x="364" y="36" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          TRANSISTOR MOSFET (EM CORTE)
-        </text>
-        <line x1="362" y1="46" x2="654" y2="46" stroke={RULE} strokeWidth="0.9" />
-
-        {/* silício */}
-        <rect x="372" y="122" width="272" height="72" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
-        <path d="M 384 122 L 384 146 Q 384 156 394 156 L 446 156 Q 456 156 456 146 L 456 122" fill={ACCENT_WASH} stroke={INK} strokeWidth="1.1" />
-        <path d="M 560 122 L 560 146 Q 560 156 570 156 L 622 156 Q 632 156 632 146 L 632 122" fill={ACCENT_WASH} stroke={INK} strokeWidth="1.1" />
-        <text x="420" y="144" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={INK}>
-          S
-        </text>
-        <text x="596" y="144" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={INK}>
-          D
-        </text>
-        {/* canal */}
-        <rect x="456" y="122" width="104" height="7" fill={ACCENT} opacity="0.55" />
-        <text x="508" y="146" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={ACCENT_DEEP} fontWeight="700">
-          ③ canal
-        </text>
-        {/* óxido e gate */}
-        <rect x="456" y="114" width="104" height="8" fill={RULE} stroke={INK} strokeWidth="0.9" />
-        <rect x="462" y="92" width="92" height="22" fill={INK} />
-        <text x="508" y="107" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={PAPER} fontWeight="700">
-          ① gate
-        </text>
-        <line x1="562" y1="118" x2="600" y2="80" stroke={MUTED} strokeWidth="0.9" />
-        <text x="602" y="76" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
-          ② óxido
-        </text>
-        <text x="372" y="70" fontFamily={SERIF} fontSize="11" fill={INK}>
-          tensão no gate → campo elétrico
-        </text>
-        <text x="372" y="84" fontFamily={SERIF} fontSize="11" fill={INK}>
-          → o silício sob o óxido vira condutor
-        </text>
-        <text x="508" y="208" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-          substrato de silício
-        </text>
-
-        {/* Tabela de correspondência */}
-        <rect x="16" y="228" width="648" height="156" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <rect x="16" y="228" width="648" height="24" fill={PAPER_SUBTLE} />
-        <text x="30" y="244" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={MUTED}>
-          PAPEL
-        </text>
-        <text x="330" y="244" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={MUTED}>
-          RELÉ
-        </text>
-        <text x="500" y="244" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={ACCENT_DEEP}>
-          MOSFET
-        </text>
-        {rows.map(([role, relay, mos], i) => {
-          const y = 252 + i * 26;
-          return (
-            <g key={role}>
-              <line x1="16" y1={y} x2="664" y2={y} stroke={RULE} strokeWidth="0.8" />
-              <text x="30" y={y + 17} fontFamily={SERIF} fontSize="11.5" fill={INK}>
-                {role}
-              </text>
-              <text x="330" y={y + 17} fontFamily={MONO} fontSize="9.4" fill={INK}>
-                {relay}
-              </text>
-              <text x="500" y={y + 17} fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={ACCENT_DEEP}>
-                {mos}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
-    </figure>
-  );
+interface LatticeBond {
+  key: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  e: [{ x: number; y: number }, { x: number; y: number }];
 }
 
-/* ==========================================================================
-   FIGURA 5.15: dopagem do silício (silício puro, tipo N e tipo P)
-   ========================================================================== */
-type DopingMode = "pure" | "n" | "p";
-
-const DOPING_MODES: { id: DopingMode; label: string }[] = [
-  { id: "pure", label: "Silício puro" },
-  { id: "n", label: "Tipo N (fósforo)" },
-  { id: "p", label: "Tipo P (boro)" },
-];
-
-const LATTICE_COLS = 5;
-const LATTICE_ROWS = 3;
-const atomX = (c: number) => 80 + c * 120;
-const atomY = (r: number) => 46 + r * 92;
-const DOPANT = { c: 2, r: 1 };
-
-export function DopingLatticeDemo() {
-  const [mode, setMode] = useState<DopingMode>("pure");
-  const uid = useSvgId("dop");
-  const dx = atomX(DOPANT.c);
-  const dy = atomY(DOPANT.r);
-  const dopantSymbol = mode === "n" ? "P" : mode === "p" ? "B" : "Si";
-
-  // Ligações: cada uma com dois elétrons compartilhados.
-  const bonds: { x1: number; y1: number; x2: number; y2: number; key: string; touchesDopant: boolean; side: string }[] = [];
+function buildLatticeBonds(rowY: (r: number) => number): LatticeBond[] {
+  const bonds: LatticeBond[] = [];
   for (let r = 0; r < LATTICE_ROWS; r++) {
     for (let c = 0; c < LATTICE_COLS; c++) {
       if (c < LATTICE_COLS - 1) {
-        const touches = r === DOPANT.r && (c === DOPANT.c || c + 1 === DOPANT.c);
+        const x1 = colX(c) + ATOM_R;
+        const x2 = colX(c + 1) - ATOM_R;
+        const y = rowY(r);
         bonds.push({
-          x1: atomX(c) + 18,
-          y1: atomY(r),
-          x2: atomX(c + 1) - 18,
-          y2: atomY(r),
           key: `h-${r}-${c}`,
-          touchesDopant: touches,
-          side: touches && c === DOPANT.c ? "right" : touches ? "left" : "",
+          x1,
+          y1: y,
+          x2,
+          y2: y,
+          e: [
+            { x: x1 + (x2 - x1) * 0.34, y },
+            { x: x1 + (x2 - x1) * 0.66, y },
+          ],
         });
       }
       if (r < LATTICE_ROWS - 1) {
-        const touches = c === DOPANT.c && (r === DOPANT.r || r + 1 === DOPANT.r);
+        const x = colX(c);
+        const y1 = rowY(r) + ATOM_R;
+        const y2 = rowY(r + 1) - ATOM_R;
         bonds.push({
-          x1: atomX(c),
-          y1: atomY(r) + 18,
-          x2: atomX(c),
-          y2: atomY(r + 1) - 18,
           key: `v-${r}-${c}`,
-          touchesDopant: touches,
-          side: touches && r === DOPANT.r ? "down" : touches ? "up" : "",
+          x1: x,
+          y1,
+          x2: x,
+          y2,
+          e: [
+            { x, y: y1 + (y2 - y1) * 0.34 },
+            { x, y: y1 + (y2 - y1) * 0.66 },
+          ],
         });
       }
     }
   }
+  return bonds;
+}
 
+function LatticeAtoms({
+  rowY,
+  centerSymbol = "Si",
+  highlightCenter = false,
+}: {
+  rowY: (r: number) => number;
+  centerSymbol?: string;
+  highlightCenter?: boolean;
+}) {
+  return (
+    <g>
+      {Array.from({ length: LATTICE_ROWS }).map((_, r) =>
+        Array.from({ length: LATTICE_COLS }).map((__, c) => {
+          const isCenter = r === 1 && c === 1;
+          const isDopant = isCenter && highlightCenter;
+          return (
+            <g key={`a-${r}-${c}`}>
+              <circle
+                cx={colX(c)}
+                cy={rowY(r)}
+                r={ATOM_R}
+                fill={isDopant ? ACCENT_WASH : PAPER_SUBTLE}
+                stroke={isDopant ? ACCENT_DEEP : INK}
+                strokeWidth={isDopant ? 2 : 1.4}
+              />
+              <text
+                x={colX(c)}
+                y={rowY(r) + 4.5}
+                textAnchor="middle"
+                fontFamily={MONO}
+                fontSize="12.5"
+                fontWeight="700"
+                fill={isDopant ? ACCENT_DEEP : INK}
+              >
+                {isCenter ? centerSymbol : "Si"}
+              </text>
+            </g>
+          );
+        }),
+      )}
+    </g>
+  );
+}
 
-  // Trajetória do elétron livre (tipo N), pelos espaços entre os átomos.
-  const wander = [
-    [dx + 60, dy - 46],
-    [dx + 180, dy - 46],
-    [dx + 180, dy + 46],
-    [dx + 60, dy + 46],
-    [dx - 60, dy + 46],
-    [dx - 180, dy + 46],
-    [dx - 180, dy - 46],
-    [dx - 60, dy - 46],
-    [dx + 60, dy - 46],
-  ];
-  const wanderKeyframes = wander
-    .map(([x, y], i) => `${Math.round((i / (wander.length - 1)) * 100)}% { transform: translate(${x}px, ${y}px); }`)
-    .join(" ");
+function BiasElectrodes({
+  y,
+  height,
+  labelY,
+  fieldY,
+  biasOn,
+}: {
+  y: number;
+  height: number;
+  labelY: number;
+  fieldY: number;
+  biasOn: boolean;
+}) {
+  const midY = y + height / 2 + 7;
+  return (
+    <g>
+      {/* Eletrodo esquerdo (+) */}
+      <g style={{ opacity: biasOn ? 1 : 0.35, transition: "opacity 0.25s ease" }}>
+        <rect
+          x="44"
+          y={y}
+          width="32"
+          height={height}
+          rx="4"
+          fill={biasOn ? ACCENT_WASH : PAPER_SUBTLE}
+          stroke={biasOn ? ACCENT_DEEP : RULE_STRONG}
+          strokeWidth="1.5"
+        />
+        <text x="60" y={midY} textAnchor="middle" fontFamily={MONO} fontSize="22" fontWeight="700" fill={biasOn ? ACCENT_DEEP : MUTED}>
+          +
+        </text>
+        <text x="60" y={labelY} textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={biasOn ? ACCENT_DEEP : MUTED}>
+          POLO +
+        </text>
+      </g>
 
-  // Saltos da lacuna (tipo P): de ligação em ligação, para a direita e voltando.
-  // Posições exatas de elétrons de ligação: a lacuna ocupa uma delas por vez.
-  const hops = [
-    [dx + 70, dy],
-    [dx + 120, dy - 39],
-    [dx + 170, dy],
-    [dx + 120, dy + 39],
-    [dx + 70, dy],
-  ];
-  const hopKeyframes = hops
-    .map(([x, y], i) => {
-      const pct = Math.round((i / (hops.length - 1)) * 100);
-      return `${pct}% { transform: translate(${x}px, ${y}px); }`;
-    })
-    .join(" ");
+      {/* Eletrodo direito (−) */}
+      <g style={{ opacity: biasOn ? 1 : 0.35, transition: "opacity 0.25s ease" }}>
+        <rect
+          x="564"
+          y={y}
+          width="32"
+          height={height}
+          rx="4"
+          fill={PAPER_SUBTLE}
+          stroke={biasOn ? INK : RULE_STRONG}
+          strokeWidth="1.5"
+        />
+        <text x="580" y={midY} textAnchor="middle" fontFamily={MONO} fontSize="22" fontWeight="700" fill={biasOn ? INK : MUTED}>
+          −
+        </text>
+        <text x="580" y={labelY} textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={biasOn ? INK : MUTED}>
+          POLO −
+        </text>
+      </g>
 
-  const readout =
-    mode === "pure"
-      ? {
-          tag: "SILÍCIO PURO",
-          text: "Cada átomo divide seus quatro elétrons de valência com quatro vizinhos. Todos os elétrons estão presos nas ligações, e quase nenhum fica livre para conduzir corrente: o cristal puro conduz muito mal.",
-        }
-      : mode === "n"
-        ? {
-            tag: "TIPO N",
-            text: "O fósforo tem cinco elétrons de valência. Quatro fecham as ligações com os vizinhos, e o quinto (em azul) não cabe em nenhuma ligação: fica livre para vagar pelo cristal. Os portadores de carga são elétrons, negativos.",
-          }
-        : {
-            tag: "TIPO P",
-            text: "O boro tem só três elétrons de valência. Uma das ligações fica com um elétron a menos: essa vaga é a lacuna (círculo tracejado). Quando um elétron vizinho salta para a vaga, a lacuna aparece onde ele estava. A lacuna se move como se fosse uma carga positiva.",
-          };
+      {/* Indicação discreta do campo elétrico externo (+ → −) */}
+      {biasOn && (
+        <g opacity="0.6">
+          <line x1="88" y1={fieldY} x2="552" y2={fieldY} stroke={ACCENT} strokeWidth="1.1" strokeDasharray="4 4" />
+          <polyline points={`545,${fieldY - 3.5} 553,${fieldY} 545,${fieldY + 3.5}`} fill="none" stroke={ACCENT} strokeWidth="1.2" />
+          <text x="320" y={fieldY - 6} textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={ACCENT_DEEP}>
+            campo elétrico (+ → −)
+          </text>
+        </g>
+      )}
+    </g>
+  );
+}
+
+/* ==========================================================================
+   FIGURA 5.14: Silício puro (grade 3×3 estática e calma)
+   ========================================================================== */
+export function SiliconPureDiagram() {
+  const rowY = (r: number) => 44 + r * 92;
+  const bonds = buildLatticeBonds(rowY);
 
   return (
     <div className="interactive-lab">
       <div className="interactive-lab-header">
         <div>
-          <div className="interactive-lab-eyebrow">FIGURA 5.15 · CRISTAL INTERATIVO</div>
-          <h3 className="interactive-lab-title">Dopagem: como o silício ganha portadores livres</h3>
+          <div className="interactive-lab-eyebrow">FIGURA 5.14 · SILÍCIO PURO</div>
+          <h3 className="interactive-lab-title">Cristal com todas as ligações covalentes completas</h3>
         </div>
         <span className="interactive-lab-hint">
-          Troque o átomo central do cristal e observe o que sobra ou o que falta nas ligações.
+          Cada átomo de silício compartilha quatro elétrons com seus vizinhos.
         </span>
       </div>
 
       <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{ marginTop: 0, paddingTop: 0, borderTop: "none", paddingBottom: "0.75rem", borderBottom: "1px solid var(--rule)" }}
-        >
-          {DOPING_MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={m.id === mode ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={m.id === mode}
-              onClick={() => setMode(m.id)}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
         <svg
-          viewBox="0 0 640 312"
+          viewBox="0 0 640 286"
           role="img"
-          aria-label={`Cristal de silício em grade. Modo atual: ${readout.tag}. ${readout.text}`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.6rem" }}
+          aria-label="Grade cristalina 3 por 3 de silício puro. Todas as ligações covalentes entre os átomos de Si possuem pares completos de elétrons presos, sem portadores livres."
+          style={{ width: "100%", height: "auto", display: "block" }}
         >
-          <style>{`
-            @keyframes ${uid}-wander { ${wanderKeyframes} }
-            @keyframes ${uid}-hop { ${hopKeyframes} }
-            .${uid}-wander { animation: ${uid}-wander 9s ease-in-out infinite; }
-            .${uid}-hop { animation: ${uid}-hop 6s steps(1, end) infinite; }
-          `}</style>
-          <rect x="0" y="0" width="640" height="312" fill={PAPER} />
+          <rect x="0" y="0" width="640" height="286" fill={PAPER} />
 
-          {/* Ligações (pares de elétrons) */}
-          {bonds.map((b) => {
-            const mx1 = b.x1 + (b.x2 - b.x1) * 0.38;
-            const my1 = b.y1 + (b.y2 - b.y1) * 0.38;
-            const mx2 = b.x1 + (b.x2 - b.x1) * 0.62;
-            const my2 = b.y1 + (b.y2 - b.y1) * 0.62;
-            return (
-              <g key={b.key}>
-                <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={RULE_STRONG} strokeWidth="1.2" />
-                <circle cx={mx1} cy={my1} r="3" fill={INK} />
-                <circle cx={mx2} cy={my2} r="3" fill={INK} />
-              </g>
-            );
-          })}
-
-          {/* Átomos */}
-          {Array.from({ length: LATTICE_ROWS }).map((_, r) =>
-            Array.from({ length: LATTICE_COLS }).map((__, c) => {
-              const isDopant = r === DOPANT.r && c === DOPANT.c && mode !== "pure";
-              return (
-                <g key={`a-${r}-${c}`}>
-                  <circle
-                    cx={atomX(c)}
-                    cy={atomY(r)}
-                    r="18"
-                    fill={isDopant ? ACCENT_WASH : PAPER_SUBTLE}
-                    stroke={isDopant ? ACCENT_DEEP : INK}
-                    strokeWidth={isDopant ? 1.8 : 1.2}
-                  />
-                  <text
-                    x={atomX(c)}
-                    y={atomY(r) + 4}
-                    textAnchor="middle"
-                    fontFamily={MONO}
-                    fontSize="11"
-                    fontWeight="700"
-                    fill={isDopant ? ACCENT_DEEP : INK}
-                  >
-                    {r === DOPANT.r && c === DOPANT.c ? dopantSymbol : "Si"}
-                  </text>
-                </g>
-              );
-            }),
-          )}
-
-          {/* Elétron livre (tipo N) */}
-          {mode === "n" && (
-            <g className={`${uid}-wander`}>
-              <Carrier x={0} y={0} kind="e" r={6.4} emphasis />
+          {/* Ligações covalentes completas */}
+          {bonds.map((b) => (
+            <g key={b.key}>
+              <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={RULE_STRONG} strokeWidth="1.5" />
+              {b.e.map((pt, idx) => (
+                <circle key={idx} cx={pt.x} cy={pt.y} r="3.6" fill={INK} />
+              ))}
             </g>
-          )}
+          ))}
 
-          {/* Lacuna (tipo P) */}
-          {mode === "p" && (
-            <g className={`${uid}-hop`}>
-              <circle cx={0} cy={0} r={7.5} fill={PAPER} stroke={ACCENT_DEEP} strokeWidth="1.5" strokeDasharray="2.6 1.8" />
-              <line x1={-3.5} y1={0} x2={3.5} y2={0} stroke={ACCENT_DEEP} strokeWidth="1.4" />
-              <line x1={0} y1={-3.5} x2={0} y2={3.5} stroke={ACCENT_DEEP} strokeWidth="1.4" />
-            </g>
-          )}
+          {/* Átomos de Si */}
+          <LatticeAtoms rowY={rowY} />
 
           {/* Legenda */}
           <g>
-            <circle cx="24" cy="296" r="3" fill={INK} />
-            <text x="32" y="299" fontFamily={MONO} fontSize="8.6" fill={MUTED}>
-              elétron preso numa ligação
+            <circle cx="152" cy="270" r="7" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
+            <text x="152" y="272.6" textAnchor="middle" fontFamily={MONO} fontSize="6.5" fontWeight="700" fill={INK}>
+              Si
             </text>
-            <circle cx="214" cy="296" r="5" fill={ACCENT} stroke={ACCENT_DEEP} strokeWidth="1" />
-            <text x="224" y="299" fontFamily={MONO} fontSize="8.6" fill={MUTED}>
-              elétron livre
+            <text x="165" y="273" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
+              átomo de silício (4 elétrons)
             </text>
-            <circle cx="330" cy="296" r="5" fill={PAPER} stroke={ACCENT_DEEP} strokeWidth="1.2" strokeDasharray="2 1.4" />
-            <text x="340" y="299" fontFamily={MONO} fontSize="8.6" fill={MUTED}>
-              lacuna (vaga de elétron)
+
+            <circle cx="342" cy="270" r="3.6" fill={INK} />
+            <text x="352" y="273" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
+              elétron preso na ligação
             </text>
           </g>
         </svg>
 
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">{readout.tag}</span>
-          {readout.text}
+        <div className="lab-readout">
+          <span className="lab-readout-tag">SILÍCIO PURO</span>
+          Todos os elétrons estão ocupados fechando pares covalentes entre os átomos vizinhos. Sem elétrons livres nem lacunas, o cristal puro conduz muito mal.
         </div>
       </div>
     </div>
@@ -492,243 +318,709 @@ export function DopingLatticeDemo() {
 }
 
 /* ==========================================================================
-   FIGURA 5.16: formação do canal em um MOSFET (nMOS ou pMOS)
+   FIGURA 5.15: Silício tipo N (fósforo)
    ========================================================================== */
-type MosKind = "n" | "p";
+export function SiliconTypeNDiagram() {
+  const [biasOn, setBiasOn] = useState(true);
+  const rowY = (r: number) => 68 + r * 92;
+  const bonds = buildLatticeBonds(rowY);
 
-export function MosfetChannelDemo() {
-  const [kind, setKind] = useState<MosKind>("n");
-  const [vg, setVg] = useState<number>(0);
-  const uid = useSvgId("mos");
-
-  const isN = kind === "n";
-  // Tensão de controle efetiva: entre gate e source.
-  const vControl = isN ? vg : VDD - vg;
-  const on = vControl > VTH + 1e-9;
-  const depletion = vControl > 0.05;
-  const strength = on ? Math.min(1, (vControl - VTH) / (VDD - VTH)) : 0;
-
-  // Geometria do corte
-  const subTop = 168;
-  const subBot = 300;
-  const sX1 = 110;
-  const sX2 = 232;
-  const dX1 = 448;
-  const dX2 = 570;
-  const chX1 = sX2;
-  const chX2 = dX1;
-
-  const regionLetter = isN ? "N" : "P";
-  const substrateLetter = isN ? "P" : "N";
-  const minority: "e" | "h" = isN ? "e" : "h";
-  const majority: "e" | "h" = isN ? "h" : "e";
-
-  // Portadores majoritários do substrato (pontos fixos), afastados do óxido quando há campo.
-  const subCarriers: [number, number][] = [
-    [140, 236], [190, 270], [250, 206], [300, 250], [350, 214], [400, 262], [440, 236], [520, 272], [578, 244],
-    [130, 262], [480, 252], [330, 276], [230, 246], [420, 198], [560, 262],
-  ];
-  const pushedDown = (x: number, y: number): [number, number] => {
-    if (!depletion || x < chX1 - 4 || x > chX2 + 4) return [x, y];
-    const depth = 26 + Math.min(1, vControl / VDD) * 28;
-    return [x, Math.max(y, subTop + depth + 10)];
-  };
-
-  // Portadores do canal: aparecem quando a tensão passa do limiar.
-  const channelCount = on ? Math.round(4 + strength * 7) : 0;
-  const channelDepth = on ? 7 + strength * 9 : 0;
-  const channelCarriers = Array.from({ length: channelCount }, (_, i) => chX1 + 12 + (i * (chX2 - chX1 - 24)) / Math.max(1, channelCount - 1));
-
-  const flowDuration = on ? 4.2 - strength * 2.6 : 0;
-  const currentMa = on ? Math.round(2 + strength * 18) : 0;
-
-  const fieldOpacity = Math.min(1, Math.abs(vControl) / VDD);
-  const lampOn = on;
-
-
-  const state = !depletion
-    ? {
-        tag: "SEM CAMPO",
-        text: isN
-          ? `Gate a ${fmt(vg)} V, a mesma tensão do source. Não há campo elétrico: o substrato tipo P separa as duas ilhas N, e nenhuma corrente passa. Chave aberta.`
-          : `Gate a ${fmt(vg)} V, a mesma tensão do source (VDD). Não há campo elétrico: o substrato tipo N separa as duas ilhas P, e nenhuma corrente passa. Chave aberta.`,
-        alert: false,
-      }
-    : !on
-      ? {
-          tag: "ABAIXO DO LIMIAR",
-          text: `A diferença entre gate e source é de ${fmt(vControl)} V, menor que o limiar de ${fmt(VTH)} V. O campo já empurra para longe os portadores do substrato, mas ainda não junta portadores suficientes para formar o canal. Chave aberta.`,
-          alert: false,
-        }
-      : {
-          tag: "CANAL FORMADO",
-          text: isN
-            ? `A diferença entre gate e source é de ${fmt(vControl)} V, acima do limiar de ${fmt(VTH)} V. O campo atrai elétrons para logo abaixo do óxido e forma uma faixa tipo N que liga source e drain. Chave fechada: os elétrons fluem e a lâmpada acende. A corrente no gate continua nula, porque o óxido isola.`
-            : `A diferença entre source e gate é de ${fmt(vControl)} V, acima do limiar de ${fmt(VTH)} V. O campo atrai lacunas para logo abaixo do óxido e forma uma faixa tipo P que liga source e drain. Chave fechada: a corrente flui e a lâmpada acende. A corrente no gate continua nula, porque o óxido isola.`,
-          alert: true,
-        };
+  // Corredor aberto entre a linha 0 (base y=90) e a linha 1 (topo y=138): centro y=114
+  const nElectronBiasPath = "M 550 114 L 86 114";
+  const nElectronWanderPath = "M 392 114 L 392 206 L 248 206 L 248 114 Z";
 
   return (
     <div className="interactive-lab">
       <div className="interactive-lab-header">
         <div>
-          <div className="interactive-lab-eyebrow">FIGURA 5.16 · CORTE INTERATIVO</div>
-          <h3 className="interactive-lab-title">Como o gate abre e fecha o canal de um MOSFET</h3>
+          <div className="interactive-lab-eyebrow">FIGURA 5.15 · SILÍCIO TIPO N</div>
+          <h3 className="interactive-lab-title">Dopagem com fósforo (P): um elétron extra livre</h3>
         </div>
         <span className="interactive-lab-hint">
-          Arraste a tensão do gate e observe o canal surgir quando ela passa do limiar.
+          Ligue ou desligue a tensão externa para observar o 5º elétron do fósforo.
         </span>
       </div>
 
       <div className="interactive-lab-canvas">
         <div
           className="interactive-controls"
-          style={{ marginTop: 0, paddingTop: 0, borderTop: "none", paddingBottom: "0.75rem", borderBottom: "1px solid var(--rule)" }}
+          style={{
+            marginTop: 0,
+            paddingTop: 0,
+            borderTop: "none",
+            paddingBottom: "0.75rem",
+            borderBottom: "1px solid var(--rule)",
+            justifyContent: "flex-end",
+          }}
         >
-          {(["n", "p"] as MosKind[]).map((k) => (
-            <button
-              key={k}
-              type="button"
-              className={k === kind ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={k === kind}
-              onClick={() => {
-                setKind(k);
-                setVg(k === "n" ? 0 : VDD);
-              }}
-            >
-              {k === "n" ? "nMOS" : "pMOS"}
-            </button>
-          ))}
-          <span style={{ flex: 1 }} />
-          <button type="button" className="editorial-btn" onClick={() => setVg(0)}>
-            Gate = 0 (0 V)
-          </button>
-          <button type="button" className="editorial-btn" onClick={() => setVg(VDD)}>
-            Gate = 1 (3,3 V)
-          </button>
-        </div>
-
-        <div style={{ padding: "0.75rem 0 0.25rem" }}>
-          <label
-            htmlFor={`${uid}-vg`}
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: "var(--ink-muted)", letterSpacing: "0.04em" }}
+          <button
+            type="button"
+            className={biasOn ? "editorial-btn editorial-btn--active" : "editorial-btn"}
+            aria-pressed={biasOn}
+            onClick={() => setBiasOn((v) => !v)}
           >
-            TENSÃO NO GATE: <strong style={{ color: "var(--accent-deep)" }}>{fmt(vg, 2)} V</strong>
-            {"  ·  "}DIFERENÇA ENTRE GATE E SOURCE: <strong style={{ color: "var(--ink)" }}>{fmt(isN ? vg : vg - VDD, 2)} V</strong>
-          </label>
-          <input
-            id={`${uid}-vg`}
-            type="range"
-            min={0}
-            max={VDD}
-            step={0.05}
-            value={vg}
-            onChange={(e) => setVg(Number(e.target.value))}
-            style={{ width: "100%", accentColor: "var(--accent)", cursor: "pointer" }}
-          />
+            Tensão (+ → −): {biasOn ? "LIGADA" : "DESLIGADA"}
+          </button>
         </div>
 
         <svg
-          viewBox="0 0 680 330"
+          viewBox="0 0 640 318"
           role="img"
-          aria-label={`Corte de um transistor ${isN ? "nMOS" : "pMOS"} com o gate a ${fmt(vg, 2)} volts. ${state.text}`}
-          style={{ width: "100%", height: "auto", display: "block" }}
+          aria-label={`Cristal 3 por 3 dopado com fósforo (tipo N). Tensão ${biasOn ? "ligada: o quinto elétron livre desliza rumo ao polo positivo" : "desligada: o quinto elétron livre vaga ao redor do átomo de fósforo"}.`}
+          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.5rem" }}
         >
-          <style>{`
-            @keyframes ${uid}-flow { from { transform: translateX(0px); } to { transform: translateX(${chX2 - chX1 + 60}px); } }
-            .${uid}-flow { animation: ${uid}-flow ${flowDuration.toFixed(2)}s linear infinite; }
-          `}</style>
-          <rect x="0" y="0" width="680" height="330" fill={PAPER} />
+          <rect x="0" y="0" width="640" height="318" fill={PAPER} />
 
-          {/* Fiação: source à esquerda, drain à direita com lâmpada */}
-          {/* Source */}
-          <path d={`M 171 158 L 171 100 L 70 100 L 70 ${isN ? 120 : 80}`} fill="none" stroke={on ? ACCENT : INK} strokeWidth="1.8" />
-          {isN ? (
-            <GroundGlyph cx={70} y={120} color={on ? ACCENT : INK} />
-          ) : (
-            <text x="70" y="72" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={on ? ACCENT : INK}>
-              VDD
-            </text>
+          <BiasElectrodes y={42} height={236} labelY={292} fieldY={22} biasOn={biasOn} />
+
+          {/* Ligações covalentes e elétrons presos (estáticos e calmos) */}
+          {bonds.map((b) => (
+            <g key={b.key}>
+              <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={RULE_STRONG} strokeWidth="1.5" />
+              {b.e.map((pt, idx) => (
+                <circle key={idx} cx={pt.x} cy={pt.y} r="3.6" fill={INK} />
+              ))}
+            </g>
+          ))}
+
+          {/* Guia discreto do corredor quando a tensão está ligada */}
+          {biasOn && (
+            <g opacity="0.32">
+              <line x1="94" y1="114" x2="544" y2="114" stroke={ACCENT} strokeWidth="1.1" strokeDasharray="3 4" />
+              <polyline points="101,110.5 93,114 101,117.5" fill="none" stroke={ACCENT} strokeWidth="1.2" />
+            </g>
           )}
-          <text x="180" y="128" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
-            S · source
-          </text>
 
-          {/* Drain com lâmpada: no nMOS, a lâmpada vai para o VDD (acima);
-              no pMOS, vai para o GND (abaixo, à direita do substrato). */}
-          {isN ? (
+          {/* Átomos com fósforo (P) no centro */}
+          <LatticeAtoms rowY={rowY} centerSymbol="P" highlightCenter />
+
+          {/* 5º elétron livre (−) deslizando suavemente pelos corredores abertos */}
+          <g>
+            <Carrier x={0} y={0} kind="e" r={7.2} emphasis />
+            <animateMotion
+              key={biasOn ? "n-bias" : "n-free"}
+              dur={biasOn ? "2.8s" : "7.2s"}
+              repeatCount="indefinite"
+              path={biasOn ? nElectronBiasPath : nElectronWanderPath}
+            />
+          </g>
+
+          {/* Legenda */}
+          <g>
+            <circle cx="152" cy="303" r="3.6" fill={INK} />
+            <text x="162" y="306" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
+              elétron preso na ligação
+            </text>
+            <circle cx="332" cy="303" r="5.2" fill={ACCENT} stroke={ACCENT_DEEP} strokeWidth="1.2" />
+            <text x="342" y="306" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
+              5º elétron livre (−) do fósforo
+            </text>
+          </g>
+        </svg>
+
+        <div className={biasOn ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
+          <span className="lab-readout-tag">TIPO N</span>
+          {biasOn
+            ? "Com a tensão ligada, o 5º elétron do fósforo (azul) não tem lugar nas ligações covalentes e desliza suavemente pelos corredores do cristal rumo ao polo positivo (+)."
+            : "O fósforo tem cinco elétrons de valência: quatro fecham ligações com o silício e o quinto fica solto, vagando suavemente ao redor do átomo central."}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   FIGURA 5.16: Silício tipo P (boro)
+   Caminho contínuo de saltos em arco (POLO − → Si → B → Si → POLO +):
+   cada elétron (−) cai em uma vaga e já salta imediatamente para a próxima,
+   sem pausas nem reinício visível.
+   ========================================================================== */
+export function SiliconTypePDiagram() {
+  const [biasOn, setBiasOn] = useState(true);
+  const rowY = (r: number) => (r === 0 ? 70 : r === 1 ? 174 : 266);
+  const baseBonds = buildLatticeBonds(rowY);
+
+  // Ajusta os pares de elétrons verticais entre a linha 0 e a linha 1
+  // para abrir um corredor limpo acima dos átomos centrais durante os saltos em arco.
+  const bonds = baseBonds.map((b) => {
+    if (!b.key.startsWith("v-0-")) return b;
+    return {
+      ...b,
+      e: [
+        { x: b.x1, y: 105 },
+        { x: b.x1, y: 117 },
+      ] as [{ x: number; y: number }, { x: number; y: number }],
+    };
+  });
+
+  // 6 vagas reais na linha central ligando POLO − (x=564) → Si(2) → B(1) → Si(0) → POLO + (x=76)
+  const midY = rowY(1);
+  const E_PLUS = 76;
+  const E_MINUS = 564;
+  const chainSlots = [116, 228, 268, 372, 412, 524] as const;
+
+  // Caminho único contínuo em arcos: cada elétron aterrissa em uma vaga e já pula para a seguinte
+  const fullHopPath = [
+    `M ${E_MINUS} ${midY}`,
+    `Q ${(E_MINUS + chainSlots[5]) / 2} ${midY - 38} ${chainSlots[5]} ${midY}`,
+    `Q ${(chainSlots[5] + chainSlots[4]) / 2} ${midY - 68} ${chainSlots[4]} ${midY}`,
+    `Q ${(chainSlots[4] + chainSlots[3]) / 2} ${midY - 38} ${chainSlots[3]} ${midY}`,
+    `Q ${(chainSlots[3] + chainSlots[2]) / 2} ${midY - 68} ${chainSlots[2]} ${midY}`,
+    `Q ${(chainSlots[2] + chainSlots[1]) / 2} ${midY - 38} ${chainSlots[1]} ${midY}`,
+    `Q ${(chainSlots[1] + chainSlots[0]) / 2} ${midY - 68} ${chainSlots[0]} ${midY}`,
+    `Q ${(chainSlots[0] + E_PLUS) / 2} ${midY - 38} ${E_PLUS} ${midY}`,
+  ].join(" ");
+
+  const electronCount = 5;
+  const streamDur = 4.2;
+
+  return (
+    <div className="interactive-lab">
+      <div className="interactive-lab-header">
+        <div>
+          <div className="interactive-lab-eyebrow">FIGURA 5.16 · SILÍCIO TIPO P</div>
+          <h3 className="interactive-lab-title">Dopagem com boro (B): fluxo contínuo de saltos entre lacunas</h3>
+        </div>
+        <span className="interactive-lab-hint">
+          Cada elétron (−) cai em uma vaga e já salta para a próxima, sem parar, do polo − até o polo +.
+        </span>
+      </div>
+
+      <div className="interactive-lab-canvas">
+        <div
+          className="interactive-controls"
+          style={{
+            marginTop: 0,
+            paddingTop: 0,
+            borderTop: "none",
+            paddingBottom: "0.75rem",
+            borderBottom: "1px solid var(--rule)",
+            justifyContent: "flex-end",
+          }}
+        >
+          <button
+            type="button"
+            className={biasOn ? "editorial-btn editorial-btn--active" : "editorial-btn"}
+            aria-pressed={biasOn}
+            onClick={() => setBiasOn((v) => !v)}
+          >
+            Tensão (+ → −): {biasOn ? "LIGADA" : "DESLIGADA"}
+          </button>
+        </div>
+
+        <svg
+          viewBox="0 0 640 342"
+          role="img"
+          aria-label={`Cristal 3 por 3 dopado com boro (tipo P). Tensão ${biasOn ? "ligada: elétrons saltam continuamente de vaga em vaga para a esquerda, do polo negativo até o polo positivo, atravessando as seis lacunas estacionárias sem parar" : "desligada: a lacuna permanece vazia ao lado do átomo de boro"}.`}
+          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.5rem" }}
+        >
+          <rect x="0" y="0" width="640" height="342" fill={PAPER} />
+
+          <BiasElectrodes y={48} height={240} labelY={304} fieldY={18} biasOn={biasOn} />
+
+          {/* Setas didáticas afastadas da grade quando a tensão está ligada */}
+          {biasOn && (
             <g>
-              <path d="M 509 158 L 509 100 L 610 100 L 610 86" fill="none" stroke={on ? ACCENT : INK} strokeWidth="1.8" />
-              <Lamp cx={610} cy={70} lit={lampOn} />
-              <path d="M 610 55 L 610 40" fill="none" stroke={on ? ACCENT : INK} strokeWidth="1.8" />
-              <text x="610" y="30" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={on ? ACCENT : INK}>
-                VDD
+              <line x1="172" y1="36" x2="210" y2="36" stroke={INK} strokeWidth="1.2" />
+              <polyline points="178,32.5 171,36 178,39.5" fill="none" stroke={INK} strokeWidth="1.2" />
+              <text x="218" y="39" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
+                elétrons saltam sem parar para a esquerda (rumo ao polo +)
+              </text>
+
+              <text x="320" y="304" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={ACCENT_DEEP}>
+                lacunas (+) estacionam nas vagas enquanto o fluxo cruza até o polo − →
               </text>
             </g>
-          ) : (
+          )}
+
+          {/* Ligações externas discretas conectando o cristal aos polos na linha central */}
+          <line x1={E_PLUS} y1={midY} x2={176 - ATOM_R} y2={midY} stroke={RULE_STRONG} strokeWidth="1.5" strokeDasharray="3 3" />
+          <line x1={464 + ATOM_R} y1={midY} x2={E_MINUS} y2={midY} stroke={RULE_STRONG} strokeWidth="1.5" strokeDasharray="3 3" />
+
+          {/* Ligações covalentes e elétrons presos (omite linha central controlada pela cadeia) */}
+          {bonds.map((b) => (
+            <g key={b.key}>
+              <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={RULE_STRONG} strokeWidth="1.5" />
+              {b.e.map((pt, idx) => {
+                if (!biasOn && b.key === "h-1-1" && idx === 0) return null;
+                if (biasOn && (b.key === "h-1-0" || b.key === "h-1-1")) return null;
+                return <circle key={idx} cx={pt.x} cy={pt.y} r="3.6" fill={INK} />;
+              })}
+            </g>
+          ))}
+
+          {/* Guia único contínuo em arcos atrás dos átomos e dos elétrons */}
+          {biasOn && (
+            <path
+              d={fullHopPath}
+              fill="none"
+              stroke={ACCENT}
+              strokeWidth="1.1"
+              strokeDasharray="3 3.5"
+              opacity="0.32"
+            />
+          )}
+
+          {/* Átomos com boro (B) no centro */}
+          <LatticeAtoms rowY={rowY} centerSymbol="B" highlightCenter />
+
+          {/* Estado desligado: lacuna vazia fixa ao lado do boro */}
+          {!biasOn && (
+            <>
+              <circle cx={chainSlots[0]} cy={midY} r="3.6" fill={INK} />
+              <circle cx={chainSlots[5]} cy={midY} r="3.6" fill={INK} />
+              <Carrier x={chainSlots[3]} y={midY} kind="h" r={7.2} emphasis />
+            </>
+          )}
+
+          {/* Estado ligado: 6 lacunas estacionárias + 5 elétrons saltando continuamente em fluxo único */}
+          {biasOn && (
             <g>
-              <path d="M 509 158 L 509 100 L 632 100 L 632 186" fill="none" stroke={on ? ACCENT : INK} strokeWidth="1.8" />
-              <Lamp cx={632} cy={202} lit={lampOn} />
-              <path d="M 632 217 L 632 240" fill="none" stroke={on ? ACCENT : INK} strokeWidth="1.8" />
-              <GroundGlyph cx={632} y={240} color={on ? ACCENT : INK} />
+              {chainSlots.map((sx) => (
+                <Carrier key={sx} x={sx} y={midY} kind="h" r={6.8} emphasis />
+              ))}
+
+              {Array.from({ length: electronCount }).map((_, i) => {
+                const begin = `${(-i * (streamDur / electronCount)).toFixed(2)}s`;
+                const dur = `${streamDur.toFixed(2)}s`;
+                return (
+                  <g key={`stream-${i}`}>
+                    <Carrier x={0} y={0} kind="e" r={5.0} emphasis />
+                    <animateMotion
+                      dur={dur}
+                      begin={begin}
+                      repeatCount="indefinite"
+                      path={fullHopPath}
+                      calcMode="paced"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      dur={dur}
+                      begin={begin}
+                      repeatCount="indefinite"
+                      values="0;1;1;0"
+                      keyTimes="0;0.04;0.96;1"
+                    />
+                  </g>
+                );
+              })}
             </g>
           )}
-          <text x="500" y="128" textAnchor="end" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
-            D · drain
+
+          {/* Legenda */}
+          <g>
+            <circle cx="118" cy="326" r="3.6" fill={INK} />
+            <text x="128" y="329" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+              elétron preso
+            </text>
+            <circle cx="232" cy="326" r="5" fill={ACCENT} stroke={ACCENT_DEEP} strokeWidth="1.2" />
+            <text x="242" y="329" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+              elétron que salta (−)
+            </text>
+            <circle cx="386" cy="326" r="5.2" fill={PAPER} stroke={ACCENT_DEEP} strokeWidth="1.3" strokeDasharray="2.2 1.5" />
+            <text x="396" y="329" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+              lacuna vazia (+)
+            </text>
+          </g>
+        </svg>
+
+        <div className={biasOn ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
+          <span className="lab-readout-tag">TIPO P</span>
+          {biasOn
+            ? "Assim que um elétron (−) chega a uma vaga, ele já salta imediatamente para a próxima rumo ao polo +. Cinco elétrons percorrem o caminho em fluxo contínuo enquanto as vagas vazias (+) formam a ponte de condução até o polo −."
+            : "O boro tem apenas três elétrons de valência, deixando uma ligação incompleta (lacuna) vazia ao lado do átomo central."}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   Componente compartilhado de corte MOSFET (Figuras 5.18 e 5.19)
+   Geometria rigorosa em viewBox="0 0 680 356", sem sobreposições.
+   ========================================================================== */
+function MosCutawayBase({
+  kind,
+  step,
+  onStep,
+}: {
+  kind: "n" | "p";
+  step: 1 | 2 | 3;
+  onStep: (s: 1 | 2 | 3) => void;
+}) {
+  const uid = useSvgId(kind === "n" ? "nmos" : "pmos");
+  const isN = kind === "n";
+
+  // Etapa 1: Gate desligado (sem campo, sem canal, lâmpada apagada)
+  // Etapa 2: Gate ligado formando o canal (atrai minoritários ↑, repele majoritários ↓)
+  // Etapa 3: Canal formado conduzindo (6 portadores fluindo + lâmpada acesa)
+  const gateActive = step >= 2;
+  const conducting = step === 3;
+  const gateOn = isN ? gateActive : !gateActive;
+  const gateLabel = gateOn ? "Gate = 1 (3,3 V)" : "Gate = 0 (0 V)";
+
+  // Coordenadas exatas da seção transversal (viewBox 680 × 384)
+  const subTop = 186;
+  const subBot = 350;
+  const sX1 = 104;
+  const sX2 = 220;
+  const dX1 = 460;
+  const dX2 = 576;
+  const chX1 = sX2;
+  const chX2 = dX1;
+  const sContactX = 162;
+  const dContactX = 518;
+  const channelCarrierX = [244, 282, 320, 358, 396, 436] as const;
+  const channelMidY = subTop + 11;
+  const channelPath = `M ${chX1 - 10} ${channelMidY} L ${chX2 + 10} ${channelMidY}`;
+  const flowDuration = 1.65;
+
+  // Lâmpada PetzoldBulb à direita (escala 0,62 → terminais exatos em cx ± 3,1)
+  const bulbCx = 604;
+  const bulbBaseY = 112;
+  const bulbScale = 0.62;
+  const bulbLeftX = bulbCx - 3.1;
+  const bulbRightX = bulbCx + 3.1;
+
+  const regionLetter = isN ? "N" : "P";
+  const substrateLetter = isN ? "P" : "N";
+  const minority: "e" | "h" = isN ? "e" : "h";
+  const majority: "e" | "h" = isN ? "h" : "e";
+
+  // 6 portadores em repouso nas ilhas de Source e Drain (presentes nas 3 etapas).
+  // Na etapa 2, o canal azul e os 6 portadores emergem juntos por trás do Source
+  // (x = 220 → 460) uma única vez e travam alinhados sob o óxido.
+  const sourceRest: [number, number][] = [
+    [128, 204],
+    [162, 204],
+    [196, 204],
+  ];
+  const drainRest: [number, number][] = [
+    [484, 204],
+    [518, 204],
+    [552, 204],
+  ];
+
+  // Portadores majoritários do substrato (se afastam suavemente para baixo na etapa 2 e 3)
+  const subCarriers: [number, number, number][] = [
+    // Flanco esquerdo (sob Source, estacionários)
+    [114, 260, 260],
+    [154, 268, 268],
+    [196, 260, 260],
+    [126, 294, 294],
+    [172, 302, 302],
+    [208, 316, 316],
+    // Flanco direito (sob Drain, estacionários)
+    [480, 260, 260],
+    [522, 268, 268],
+    [564, 260, 260],
+    [494, 296, 296],
+    [542, 300, 300],
+    [574, 326, 326],
+    // Região central superior (repelidos abaixo da zona de depleção y = 282 nas Etapas 2 e 3)
+    [242, 218, 294],
+    [280, 232, 302],
+    [318, 218, 294],
+    [360, 232, 302],
+    [398, 218, 294],
+    [438, 232, 302],
+    // Região central inferior (repelidos para a base do substrato)
+    [254, 260, 314],
+    [294, 274, 320],
+    [338, 262, 316],
+    [378, 274, 326],
+    [418, 260, 318],
+    [452, 286, 330],
+  ];
+
+  const eyebrow = isN ? "FIGURA 5.17 · TRANSISTOR nMOS EM AÇÃO" : "FIGURA 5.18 · TRANSISTOR pMOS EM AÇÃO";
+  const title = isN
+    ? "Gate em nível alto forma o canal de elétrons"
+    : "Gate em nível baixo forma o canal de lacunas";
+
+  const stepButtons: { id: 1 | 2 | 3; label: string }[] = [
+    { id: 1, label: isN ? "1 · Gate = 0 (Aberta)" : "1 · Gate = 1 (Aberta)" },
+    { id: 2, label: "2 · Atrai e repele" },
+    { id: 3, label: "3 · Conduz (Lâmpada)" },
+  ];
+
+  const readoutText = isN
+    ? step === 1
+      ? "Com Gate = 0 (0 V), não há campo no óxido. Nas fronteiras onde as ilhas Tipo N encostam no substrato Tipo P, forma-se uma barreira isolante (junção N–P) que bloqueia a passagem entre source e drain. Note que o substrato tem apenas lacunas (+)."
+      : step === 2
+        ? "Com Gate = 1 (3,3 V), a placa fica positiva (+). Seu campo elétrico vertical atravessa o óxido (SiO₂), puxa elétrons (−) a partir do source (em 0 V) para formar o canal sob o óxido e empurra as lacunas (+) do substrato para baixo."
+        : "O campo vertical do gate mantém os elétrons presos sob o óxido (I_gate = 0), formando o canal. Já na horizontal, a tensão mais positiva no drain puxa esses elétrons de source → drain e acende a lâmpada."
+    : step === 1
+      ? "Com Gate = 1 (3,3 V), o gate está no mesmo nível do source (VDD). Nas fronteiras onde as ilhas Tipo P encostam no substrato Tipo N, a barreira isolante (junção P–N) bloqueia a passagem. Note que o substrato tem apenas elétrons (−)."
+      : step === 2
+        ? "Com Gate = 0 (0 V), a placa fica negativa (−) em relação ao source (VDD). Seu campo vertical atravessa o óxido (SiO₂), puxa lacunas (+) a partir do source para formar o canal sob o óxido e empurra elétrons (−) do substrato para baixo."
+        : "O campo vertical do gate mantém as lacunas presas sob o óxido (I_gate = 0). Na horizontal, a diferença entre source (VDD) e drain faz as lacunas fluírem de source → drain e acende a lâmpada.";
+
+  return (
+    <div className="interactive-lab">
+      <div className="interactive-lab-header">
+        <div>
+          <div className="interactive-lab-eyebrow">{eyebrow}</div>
+          <h3 className="interactive-lab-title">{title}</h3>
+        </div>
+        <span className="interactive-lab-hint">
+          Avance as 3 etapas para ver atração, repulsão e condução.
+        </span>
+      </div>
+
+      <div className="interactive-lab-canvas">
+        <div
+          className="interactive-controls"
+          style={{
+            marginTop: 0,
+            paddingTop: 0,
+            borderTop: "none",
+            paddingBottom: "0.75rem",
+            borderBottom: "1px solid var(--rule)",
+            gap: "0.5rem",
+            flexWrap: "nowrap",
+            overflowX: "auto",
+          }}
+        >
+          {stepButtons.map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              className={step === btn.id ? "editorial-btn editorial-btn--active" : "editorial-btn"}
+              aria-pressed={step === btn.id}
+              onClick={() => onStep(btn.id)}
+              style={{ whiteSpace: "nowrap" }}
+            >
+              {btn.label}
+            </button>
+          ))}
+        </div>
+
+        <svg
+          viewBox="0 0 680 384"
+          role="img"
+          aria-label={`Corte transversal de um transistor ${isN ? "nMOS" : "pMOS"} com ${gateLabel}, etapa ${step}. ${readoutText}`}
+          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.45rem" }}
+        >
+          <defs>
+            <clipPath id={`${uid}-chclip`}>
+              <rect x={chX1} y={subTop} width={chX2 - chX1} height="24" />
+            </clipPath>
+          </defs>
+
+          <rect x="0" y="0" width="680" height="384" fill={PAPER} />
+
+          {/* Mini-quadro SÍMBOLO sincronizado no canto superior esquerdo */}
+          <g>
+            <rect
+              x="16"
+              y="14"
+              width="108"
+              height="68"
+              fill={PAPER_SUBTLE}
+              stroke={conducting ? ACCENT : RULE_STRONG}
+              strokeWidth="1.1"
+            />
+            <text x="24" y="27" fontFamily={MONO} fontSize="7" fontWeight="700" fill={MUTED} letterSpacing="0.06em">
+              {isN ? "SÍMBOLO nMOS" : "SÍMBOLO pMOS"}
+            </text>
+            <line x1="72" y1="36" x2="72" y2="70" stroke={conducting ? ACCENT_DEEP : INK} strokeWidth="1.8" />
+            <line x1="72" y1="42" x2="90" y2="42" stroke={conducting ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+            <line x1="72" y1="64" x2="90" y2="64" stroke={conducting ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+            <line x1="90" y1="42" x2="90" y2="34" stroke={conducting ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+            <line x1="90" y1="64" x2="90" y2="74" stroke={conducting ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+            <line x1="65" y1="38" x2="65" y2="68" stroke={gateActive ? ACCENT_DEEP : INK} strokeWidth="1.8" />
+            {isN ? (
+              <line x1="40" y1="53" x2="65" y2="53" stroke={gateActive ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+            ) : (
+              <>
+                <circle cx="60" cy="53" r="3.6" fill={PAPER} stroke={gateActive ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+                <line x1="40" y1="53" x2="56.4" y2="53" stroke={gateActive ? ACCENT_DEEP : INK} strokeWidth="1.4" />
+              </>
+            )}
+            <text x="36" y="56" textAnchor="end" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={gateActive ? ACCENT_DEEP : MUTED}>
+              G
+            </text>
+            <text x="116" y="75" textAnchor="end" fontFamily={MONO} fontSize="6.6" fontWeight="700" fill={conducting ? ACCENT_DEEP : MUTED}>
+              {conducting ? "ON" : gateActive ? "CANAL" : "OFF"}
+            </text>
+          </g>
+
+          {/* ==================== FIAÇÃO EXTERNA (corrente convencional VDD → GND) ==================== */}
+          {isN ? (
+            <>
+              <AnimatedWire
+                d={`M 646 52 L 646 126 L ${bulbRightX.toFixed(1)} 126 L ${bulbRightX.toFixed(1)} ${bulbBaseY}`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <AnimatedWire
+                d={`M ${bulbLeftX.toFixed(1)} ${bulbBaseY} L ${bulbLeftX.toFixed(1)} 126 L ${dContactX} 126 L ${dContactX} 174`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <AnimatedWire
+                d={`M ${sContactX} 174 L ${sContactX} 126 L 62 126 L 62 152`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <PetzoldGround cx={62} y={152} active={conducting} />
+              <text x="646" y="41" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={conducting ? ACCENT_DEEP : INK}>
+                VDD
+              </text>
+            </>
+          ) : (
+            <>
+              <AnimatedWire
+                d={`M 62 106 L 62 126 L ${sContactX} 126 L ${sContactX} 174`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <text x="62" y="98" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={conducting ? ACCENT_DEEP : INK}>
+                VDD
+              </text>
+              <AnimatedWire
+                d={`M ${dContactX} 174 L ${dContactX} 126 L ${bulbLeftX.toFixed(1)} 126 L ${bulbLeftX.toFixed(1)} ${bulbBaseY}`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <AnimatedWire
+                d={`M ${bulbRightX.toFixed(1)} ${bulbBaseY} L ${bulbRightX.toFixed(1)} 126 L 646 126 L 646 156`}
+                active={conducting}
+                flowing={conducting}
+                width={1.95}
+              />
+              <PetzoldGround cx={646} y={156} active={conducting} />
+            </>
+          )}
+          <PetzoldBulb cx={bulbCx} baseY={bulbBaseY} lit={conducting} scale={bulbScale} />
+          <text x={sContactX} y="116" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
+            Source (S)
+          </text>
+          <text x={dContactX} y="116" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
+            Drain (D)
           </text>
 
-          {/* Gate */}
-          <path d="M 340 136 L 340 46" fill="none" stroke={depletion ? ACCENT : INK} strokeWidth="1.8" />
-          <text x="340" y="36" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={depletion ? ACCENT_DEEP : INK}>
-            G · gate = {fmt(vg, 2)} V
+          {/* ==================== TERMINAL GATE + BADGE I_gate = 0 ==================== */}
+          <line x1="340" y1="144" x2="340" y2="40" stroke={gateActive ? ACCENT : INK} strokeWidth="2" />
+          <text x="340" y="28" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={gateActive ? ACCENT_DEEP : INK}>
+            {gateLabel}
           </text>
 
-          {/* Substrato */}
-          <rect x="90" y={subTop} width="500" height={subBot - subTop} fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.3" />
-          <text x="100" y={subBot - 8} fontFamily={MONO} fontSize="8.6" fill={MUTED}>
+          <line x1="340" y1="78" x2="356" y2="78" stroke={RULE_STRONG} strokeWidth="1.2" />
+          <rect
+            x="356"
+            y="66"
+            width="144"
+            height="24"
+            rx="3"
+            fill={PAPER_SUBTLE}
+            stroke={RULE_STRONG}
+            strokeWidth="1"
+          />
+          <text x="428" y="81" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
+            I_gate = 0 (óxido isola)
+          </text>
+
+          {/* ==================== SUBSTRATO (y = 186..350) ==================== */}
+          <rect x="88" y={subTop} width="504" height={subBot - subTop} fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.3" />
+          <text x="100" y="340" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
             substrato tipo {substrateLetter} (ligado ao {isN ? "GND" : "VDD"})
           </text>
 
-          {/* Portadores majoritários do substrato */}
-          {subCarriers.map(([x, y], i) => {
-            const [px, py] = pushedDown(x, y);
-            return <Carrier key={i} x={px} y={py} kind={majority} r={4.6} />;
+          {/* Zona de depleção (empurrada livre de portadores majoritários) */}
+          <rect
+            x={chX1}
+            y={subTop}
+            width={chX2 - chX1}
+            height={gateActive ? 96 : 0}
+            fill={PAPER}
+            fillOpacity={gateActive ? 0.65 : 0}
+            stroke={MUTED}
+            strokeWidth="0.9"
+            strokeDasharray="3 3"
+            style={{
+              opacity: gateActive ? 1 : 0,
+              transition: "height 0.45s ease, opacity 0.3s ease",
+            }}
+          />
+
+          {/* Portadores majoritários do substrato repelidos fisicamente para baixo */}
+          {subCarriers.map(([x, yRest, yRepelled], i) => {
+            const shiftY = gateActive ? yRepelled - yRest : 0;
+            return (
+              <g
+                key={i}
+                style={{
+                  transform: `translateY(${shiftY}px)`,
+                  transition: "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+              >
+                <Carrier x={x} y={yRest} kind={majority} r={4.8} />
+              </g>
+            );
           })}
 
-          {/* Região de depleção */}
-          {depletion && (
-            <rect
-              x={chX1}
-              y={subTop}
-              width={chX2 - chX1}
-              height={26 + Math.min(1, vControl / VDD) * 28}
-              fill="none"
-              stroke={MUTED}
-              strokeWidth="0.9"
-              strokeDasharray="3 3"
-            />
-          )}
-          {depletion && !on && (
-            <text
-              x={(chX1 + chX2) / 2}
-              y={subTop + (26 + Math.min(1, vControl / VDD) * 28) / 2 + 3}
-              textAnchor="middle"
-              fontFamily={MONO}
-              fontSize="8.2"
-              fill={MUTED}
-            >
-              região sem portadores
-            </text>
+          {/* ==================== CANAL CONDUTOR (atrás das bordas N/P) ==================== */}
+          {/* Etapa 2: canal azul + 6 portadores alinhados sob o óxido (estático, sem animação de entrada) */}
+          {step === 2 && (
+            <g clipPath={`url(#${uid}-chclip)`}>
+              <g>
+                <rect
+                  x={chX1}
+                  y={subTop}
+                  width={chX2 - chX1}
+                  height="22"
+                  fill={ACCENT}
+                  opacity="0.52"
+                />
+                {channelCarrierX.map((cx) => (
+                  <Carrier key={cx} x={cx} y={channelMidY} kind={minority} r={5.4} emphasis />
+                ))}
+              </g>
+            </g>
           )}
 
-          {/* Ilhas de source e drain */}
+          {/* Etapa 3: canal cheio estático + 6 portadores fluindo por trás das ilhas N/P */}
+          {step === 3 && (
+            <>
+              <rect
+                x={chX1}
+                y={subTop}
+                width={chX2 - chX1}
+                height="22"
+                fill={ACCENT}
+                opacity="0.52"
+              />
+              <g clipPath={`url(#${uid}-chclip)`}>
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <g key={i}>
+                    <Carrier x={0} y={0} kind={minority} r={5.5} emphasis />
+                    <animateMotion
+                      dur={`${flowDuration.toFixed(2)}s`}
+                      begin={`${(-i * (flowDuration / 6)).toFixed(2)}s`}
+                      repeatCount="indefinite"
+                      path={channelPath}
+                    />
+                  </g>
+                ))}
+              </g>
+            </>
+          )}
+
+          {/* Ilhas de Source e Drain */}
           {[
             [sX1, sX2],
             [dX1, dX2],
           ].map(([x1, x2], i) => (
             <g key={i}>
               <path
-                d={`M ${x1} ${subTop} L ${x1} ${subTop + 40} Q ${x1} ${subTop + 52} ${x1 + 12} ${subTop + 52} L ${x2 - 12} ${subTop + 52} Q ${x2} ${subTop + 52} ${x2} ${subTop + 40} L ${x2} ${subTop}`}
+                d={`M ${x1} ${subTop} L ${x1} ${subTop + 42} Q ${x1} ${subTop + 54} ${x1 + 12} ${subTop + 54} L ${x2 - 12} ${subTop + 54} Q ${x2} ${subTop + 54} ${x2} ${subTop + 42} L ${x2} ${subTop}`}
                 fill={ACCENT_WASH}
                 stroke={INK}
                 strokeWidth="1.2"
@@ -736,76 +1028,162 @@ export function MosfetChannelDemo() {
               <text x={(x1 + x2) / 2} y={subTop + 46} textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={ACCENT_DEEP}>
                 {regionLetter}
               </text>
-              {[0, 1, 2, 3].map((j) => (
-                <Carrier key={j} x={x1 + 22 + j * 26} y={subTop + 20 + (j % 2) * 8} kind={minority} r={4.6} />
+              {[18, 98].map((dx) => (
+                <Carrier key={dx} x={x1 + dx} y={subTop + 38} kind={minority} r={4.4} />
               ))}
             </g>
           ))}
 
-          {/* Contatos metálicos de source e drain */}
-          <rect x="155" y="158" width="32" height="10" fill={INK} />
-          <rect x="493" y="158" width="32" height="10" fill={INK} />
-
-          {/* Canal */}
-          {on && (
-            <rect x={chX1} y={subTop} width={chX2 - chX1} height={channelDepth} fill={ACCENT} opacity={0.18 + strength * 0.32} />
+          {/* Contorno tracejado sutil das barreiras N–P / P–N na Etapa 1 (aberta) */}
+          {step === 1 && (
+            <g opacity="0.72">
+              <path
+                d={`M ${sX1 - 6} ${subTop + 2} L ${sX1 - 6} ${subTop + 44} Q ${sX1 - 6} ${subTop + 60} ${sX1 + 10} ${subTop + 60} L ${sX2 - 10} ${subTop + 60} Q ${sX2 + 6} ${subTop + 60} ${sX2 + 6} ${subTop + 44} L ${sX2 + 6} ${subTop + 2}`}
+                fill="none"
+                stroke={MUTED}
+                strokeWidth="1.2"
+                strokeDasharray="3 3"
+              />
+              <path
+                d={`M ${dX1 - 6} ${subTop + 2} L ${dX1 - 6} ${subTop + 44} Q ${dX1 - 6} ${subTop + 60} ${dX1 + 10} ${subTop + 60} L ${dX2 - 10} ${subTop + 60} Q ${dX2 + 6} ${subTop + 60} ${dX2 + 6} ${subTop + 44} L ${dX2 + 6} ${subTop + 2}`}
+                fill="none"
+                stroke={MUTED}
+                strokeWidth="1.2"
+                strokeDasharray="3 3"
+              />
+            </g>
           )}
-          {channelCarriers.map((x, i) => (
-            <Carrier key={i} x={x} y={subTop + 5 + (i % 2) * Math.max(0, channelDepth - 10)} kind={minority} r={4.4} emphasis />
-          ))}
 
-          {/* Portadores em movimento pelo canal (de S para D) */}
-          {on && (
-            <g clipPath={`url(#${uid}-clip)`}>
-              <defs>
-                <clipPath id={`${uid}-clip`}>
-                  <rect x={chX1 - 30} y={subTop} width={chX2 - chX1 + 60} height={channelDepth + 2} />
-                </clipPath>
-              </defs>
-              {[0, 1, 2].map((i) => (
-                <g key={i} className={`${uid}-flow`} style={{ animationDelay: `${(-i * flowDuration) / 3}s` }}>
-                  <Carrier x={chX1 - 30} y={subTop + channelDepth / 2} kind={minority} r={4.8} emphasis />
+          {/* Contatos metálicos de Source e Drain */}
+          <rect x={sContactX - 17} y="174" width="34" height="12" fill={INK} />
+          <rect x={dContactX - 17} y="174" width="34" height="12" fill={INK} />
+
+          {/* Etapa 1: aviso de barreira isolante N–P / P–N */}
+          {step === 1 && (
+            <text x="340" y={subTop + 18} textAnchor="middle" fontFamily={MONO} fontSize="7.5" fontWeight="700" fill={MUTED} letterSpacing="0.04em">
+              {isN ? "barreira N–P · substrato bloqueia" : "barreira P–N · substrato bloqueia"}
+            </text>
+          )}
+
+          {/* Etapa 2: rótulos nítidos de atração (↑) e repulsão (↓) na zona de depleção */}
+          {step === 2 && (
+            <g>
+              <text x="340" y="228" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={ACCENT_DEEP}>
+                {isN
+                  ? "+ puxa elétrons (−) do source para o canal ↑"
+                  : "− puxa lacunas (+) do source para o canal ↑"}
+              </text>
+
+              {[268, 340, 412].map((rx) => (
+                <g key={rx} stroke={MUTED} strokeWidth="1.2" fill="none" className="circuit-mag-pulse">
+                  <line x1={rx} y1="238" x2={rx} y2="256" strokeDasharray="2 2" />
+                  <polyline points={`${rx - 3},252 ${rx},257 ${rx + 3},252`} />
                 </g>
               ))}
+
+              <text x="340" y="272" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={MUTED}>
+                {isN ? "+ repele lacunas (+) ↓" : "− repele elétrons (−) ↓"}
+              </text>
             </g>
           )}
 
-          {/* Óxido e gate */}
-          <rect x={chX1} y={154} width={chX2 - chX1} height={14} fill={RULE} stroke={INK} strokeWidth="1" />
-          <text x={chX2 + 6} y={150} fontFamily={MONO} fontSize="8.2" fill={MUTED}>
-            óxido
+          {/* Etapa 3: duas forças simultâneas (vertical mantém o canal + horizontal empurra S → D) */}
+          {step === 3 && (
+            <g>
+              <text x="340" y="224" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={ACCENT_DEEP}>
+                {isN ? "+ mantém elétrons sob o óxido ↑" : "− mantém lacunas sob o óxido ↑"}
+              </text>
+
+              <g className="circuit-mag-pulse" stroke={ACCENT_DEEP} strokeWidth="1.25" fill="none">
+                <line x1="286" y1="238" x2="394" y2="238" strokeDasharray="3 2.5" />
+                <polyline points="389,234.5 395,238 389,241.5" />
+              </g>
+
+              <text x="340" y="252" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={ACCENT_DEEP}>
+                empurra na horizontal (S → D)
+              </text>
+
+              <text x="340" y="272" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={MUTED}>
+                {isN ? "+ repele lacunas (+) ↓" : "− repele elétrons (−) ↓"}
+              </text>
+            </g>
+          )}
+
+          {/* Portadores em repouso dentro das ilhas S e D (presentes nas 3 etapas sem piscar) */}
+          <g opacity={step === 1 ? 1 : 0.7} style={{ transition: "opacity 0.25s ease" }}>
+            {[...sourceRest, ...drainRest].map(([rx, ry], i) => (
+              <Carrier key={`island-rest-${i}`} x={rx} y={ry} kind={minority} r={4.5} />
+            ))}
+          </g>
+
+          {/* ==================== ÓXIDO ISOLANTE (SiO₂) ==================== */}
+          <rect x={chX1} y="166" width={chX2 - chX1} height="20" fill={RULE} stroke={INK} strokeWidth="1" />
+          <text x={chX2 + 5} y="174" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={MUTED}>
+            Óxido
           </text>
-          <rect x={chX1 + 8} y={136} width={chX2 - chX1 - 16} height={18} fill={depletion ? ACCENT : INK} />
+          <text x={chX2 + 5} y="183" fontFamily={MONO} fontSize="7.2" fill={MUTED}>
+            (SiO₂)
+          </text>
 
-          {/* Linhas de campo atravessando o óxido */}
-          {depletion &&
-            [0, 1, 2, 3, 4, 5].map((i) => {
-              const x = chX1 + 26 + i * 32;
-              const down = isN;
-              return (
-                <g key={i} opacity={0.3 + fieldOpacity * 0.7}>
-                  <line x1={x} y1={down ? 156 : 178} x2={x} y2={down ? 176 : 158} stroke={ACCENT_DEEP} strokeWidth="1.2" strokeDasharray="2 2" />
-                  <polyline
-                    points={down ? `${x - 3},${172} ${x},${178} ${x + 3},${172}` : `${x - 3},${162} ${x},${156} ${x + 3},${162}`}
-                    fill="none"
-                    stroke={ACCENT_DEEP}
-                    strokeWidth="1.2"
-                  />
-                </g>
-              );
-            })}
+          {/* ==================== PLACA DE GATE (y = 144..166) ==================== */}
+          <rect
+            x={chX1 + 8}
+            y="144"
+            width={chX2 - chX1 - 16}
+            height="22"
+            fill={gateActive ? ACCENT : INK}
+            style={{ transition: "fill 0.22s ease" }}
+          />
+          {gateActive &&
+            [0, 1, 2, 3, 4].map((i) => (
+              <text
+                key={i}
+                x={chX1 + 38 + i * 41}
+                y="159"
+                textAnchor="middle"
+                fontFamily={MONO}
+                fontSize="11.5"
+                fontWeight="700"
+                fill={PAPER}
+              >
+                {isN ? "+" : "−"}
+              </text>
+            ))}
 
-          {/* Indicador de corrente */}
-          <text x="340" y="322" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={on ? ACCENT_DEEP : MUTED}>
-            {on
-              ? `chave fechada · corrente entre source e drain ≈ ${currentMa} mA · corrente no gate = 0`
-              : "chave aberta · corrente entre source e drain = 0 · corrente no gate = 0"}
+          {/* 5 setas de atração apontando PARA CIMA através do óxido (puxando os portadores!) */}
+          {gateActive && (
+            <g className="circuit-mag-pulse">
+              {[0, 1, 2, 3, 4].map((i) => {
+                const x = chX1 + 38 + i * 41;
+                return (
+                  <g key={i} stroke={ACCENT_DEEP} strokeWidth="1.25" fill="none">
+                    <line x1={x} y1="194" x2={x} y2="168" strokeDasharray="2.2 2" />
+                    <polyline points={`${x - 3},172 ${x},166 ${x + 3},172`} />
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Resumo na base do SVG */}
+          <text x="340" y="372" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={gateActive ? ACCENT_DEEP : MUTED}>
+            {step === 1
+              ? "etapa 1: chave aberta · sem canal condutor · corrente no gate = 0"
+              : step === 2
+                ? isN
+                  ? "etapa 2: placa + puxa elétrons (−) do source ao canal ↑ e repele lacunas (+) ↓"
+                  : "etapa 2: placa − puxa lacunas (+) do source ao canal ↑ e repele elétrons (−) ↓"
+                : isN
+                  ? "etapa 3: chave fechada · elétrons fluem de source → drain · I_gate = 0"
+                  : "etapa 3: chave fechada · lacunas fluem de source → drain · I_gate = 0"}
           </text>
         </svg>
 
-        <div className={state.alert ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">{state.tag}</span>
-          {state.text}
+        <div className={gateActive ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
+          <span className="lab-readout-tag">
+            {step === 1 ? "ETAPA 1 · ABERTA" : step === 2 ? "ETAPA 2 · ATRAI E REPELE" : "ETAPA 3 · CONDUZINDO"}
+          </span>
+          {readoutText}
         </div>
       </div>
     </div>
@@ -813,114 +1191,17 @@ export function MosfetChannelDemo() {
 }
 
 /* ==========================================================================
-   Figura estática: 0 forte e 1 fraco (nMOS) · 1 forte e 0 fraco (pMOS)
+   FIGURA 5.17: Transistor nMOS em ação (inicia na Etapa 3: conduzindo)
    ========================================================================== */
-export function PassStrengthDiagram({
-  caption = "Cada painel mostra a tensão de saída ao longo do tempo quando o transistor tenta levar o nó de saída a 0 V ou a 3,3 V. O nMOS desce até 0 V, mas para de subir em VDD − Vth ≈ 2,6 V, porque nesse ponto a diferença entre gate e source cai até o limiar e o canal se desfaz. O pMOS faz o contrário: sobe até 3,3 V e para de descer em |Vth| ≈ 0,7 V.",
-}: {
-  caption?: string;
-}) {
-  const panels: {
-    x: number;
-    y: number;
-    title: string;
-    from: number;
-    to: number;
-    stop: number;
-    strong: boolean;
-    note: string;
-  }[] = [
-    { x: 16, y: 16, title: "nMOS levando a saída a 0", from: VDD, to: 0, stop: 0, strong: true, note: "chega a 0 V: 0 forte" },
-    { x: 352, y: 16, title: "nMOS levando a saída a 1", from: 0, to: VDD, stop: VDD - VTH, strong: false, note: "para em 2,6 V: 1 fraco" },
-    { x: 16, y: 178, title: "pMOS levando a saída a 1", from: 0, to: VDD, stop: VDD, strong: true, note: "chega a 3,3 V: 1 forte" },
-    { x: 352, y: 178, title: "pMOS levando a saída a 0", from: VDD, to: 0, stop: VTH, strong: false, note: "para em 0,7 V: 0 fraco" },
-  ];
-  const W = 312;
-  const H = 150;
-  const plotX = 52;
-  const plotW = 236;
-  const plotTop = 44;
-  const plotH = 84;
-  const vy = (v: number) => plotTop + plotH - (v / VDD) * plotH;
+export function NmosCutawayDiagram() {
+  const [step, setStep] = useState<1 | 2 | 3>(3);
+  return <MosCutawayBase kind="n" step={step} onStep={setStep} />;
+}
 
-  return (
-    <figure className="diagram-figure">
-      <svg viewBox="0 0 680 344" role="img" aria-label={caption}>
-        <rect x="0" y="0" width="680" height="344" fill={PAPER} />
-        {panels.map((p) => {
-          const pts: string[] = [];
-          for (let i = 0; i <= 40; i++) {
-            const t = i / 40;
-            const v = p.stop + (p.from - p.stop) * Math.exp(-4.2 * t);
-            pts.push(`${(p.x + plotX + t * plotW).toFixed(1)},${(p.y + vy(v)).toFixed(1)}`);
-          }
-          const stopY = p.y + vy(p.stop);
-          const targetY = p.y + vy(p.to);
-          return (
-            <g key={p.title}>
-              <rect x={p.x} y={p.y} width={W} height={H} fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-              <line x1={p.x} y1={p.y} x2={p.x + W} y2={p.y} stroke={p.strong ? ACCENT : INK} strokeWidth="1.4" />
-              <text x={p.x + 12} y={p.y + 20} fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-                {p.title.toUpperCase()}
-              </text>
-              {/* eixos */}
-              <line x1={p.x + plotX} y1={p.y + plotTop} x2={p.x + plotX} y2={p.y + plotTop + plotH} stroke={INK} strokeWidth="1" />
-              <line x1={p.x + plotX} y1={p.y + plotTop + plotH} x2={p.x + plotX + plotW} y2={p.y + plotTop + plotH} stroke={INK} strokeWidth="1" />
-              <text x={p.x + plotX - 6} y={p.y + vy(VDD) + 3} textAnchor="end" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-                3,3 V
-              </text>
-              <text x={p.x + plotX - 6} y={p.y + vy(0) + 3} textAnchor="end" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-                0 V
-              </text>
-              <text x={p.x + plotX + plotW} y={p.y + plotTop + plotH + 13} textAnchor="end" fontFamily={MONO} fontSize="7.6" fill={MUTED}>
-                tempo →
-              </text>
-              {/* alvo desejado */}
-              <line
-                x1={p.x + plotX}
-                y1={targetY}
-                x2={p.x + plotX + plotW}
-                y2={targetY}
-                stroke={RULE_STRONG}
-                strokeWidth="0.9"
-                strokeDasharray="3 3"
-              />
-              {!p.strong && (
-                <>
-                  <line x1={p.x + plotX} y1={stopY} x2={p.x + plotX + plotW} y2={stopY} stroke={MUTED} strokeWidth="0.9" strokeDasharray="1.5 2.5" />
-                  <text x={p.x + plotX - 6} y={stopY + 3} textAnchor="end" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-                    {fmt(p.stop)} V
-                  </text>
-                  {/* falta até o alvo */}
-                  <line x1={p.x + plotX + plotW - 18} y1={stopY} x2={p.x + plotX + plotW - 18} y2={targetY} stroke={INK} strokeWidth="1" />
-                  <text
-                    x={p.x + plotX + plotW - 24}
-                    y={(stopY + targetY) / 2 + 3}
-                    textAnchor="end"
-                    fontFamily={MONO}
-                    fontSize="7.8"
-                    fill={INK}
-                  >
-                    falta Vth
-                  </text>
-                </>
-              )}
-              <polyline points={pts.join(" ")} fill="none" stroke={p.strong ? ACCENT : INK} strokeWidth="2" strokeLinejoin="round" />
-              <text
-                x={p.x + 12}
-                y={p.y + H - 6}
-                fontFamily={MONO}
-                fontSize="8.6"
-                fontWeight="700"
-                fill={p.strong ? ACCENT_DEEP : MUTED}
-              >
-                {p.note}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
-    </figure>
-  );
+/* ==========================================================================
+   FIGURA 5.18: Transistor pMOS em ação (inicia na Etapa 3: conduzindo)
+   ========================================================================== */
+export function PmosCutawayDiagram() {
+  const [step, setStep] = useState<1 | 2 | 3>(3);
+  return <MosCutawayBase kind="p" step={step} onStep={setStep} />;
 }

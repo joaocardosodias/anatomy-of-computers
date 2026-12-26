@@ -79,7 +79,13 @@
       </li>
     </ul>
   </BroadsheetCol>
+</BroadsheetColumns>
 
+<BroadsheetSpan strong>
+  <CmosNotDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     Observe o comportamento energético desse inversor de 2T. Em qualquer estado
     estável (<code>A = 0</code> ou <code>A = 1</code>), um dos dois
@@ -87,7 +93,9 @@
     o <strong>consumo estático é praticamente zero</strong>. Nos chips reais,
     sobram apenas correntes de vazamento minúsculas pelo transistor
     desligado, da ordem de nanoamperes (<code>1 nA = 10⁻⁹ A</code>).
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     O circuito só consome energia apreciável durante os curtos instantes de
     transição entre <code>0</code> e <code>1</code>, quando o pMOS carrega ou o
     nMOS descarrega a capacitância das entradas ligadas à saída{" "}
@@ -278,18 +286,6 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Experimente alternar entre as portas <code>NOT</code>, <code>NAND</code> e{" "}
-  <code>NOR</code> no simulador abaixo e mudar os valores de <code>A</code> e{" "}
-  <code>B</code>: observe como, em cada combinação, exatamente uma das redes{" "}
-  (<code>PUN</code> ou <code>PDN</code>) conduz enquanto a outra permanece aberta,
-  definindo sem ambiguidade o nível lógico da saída <code>Y</code>.
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
-  <CmosGateDemo />
-</BroadsheetSpan>
-
 <BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="5.4.4" title="Níveis lógicos e margem de ruído em CMOS 3,3 V" />
@@ -356,17 +352,11 @@
   O diagrama estático a seguir conecta a malha resistiva da{" "}
   <strong>Seção 5.1.2</strong> à escala de limiares CMOS de{" "}
   <code>3,3 V</code> (<code>V_OL</code>, <code>V_IL</code>, <code>V_IH</code>{" "}
-  e <code>V_OH</code>). Logo abaixo, o simulador interativo permite variar a
-  tensão na entrada CMOS e acompanhar ao mesmo tempo a leitura lógica resultante,
-  a corrente e a potência dissipada em uma carga resistiva de teste.
+  e <code>V_OH</code>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
   <OhmsLawCircuitDiagram />
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
-  <CircuitOhmDemo />
 </BroadsheetSpan>
 
 <BroadsheetSpan>

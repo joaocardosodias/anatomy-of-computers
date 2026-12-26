@@ -560,10 +560,205 @@ export function MosfetSwitchDiagram({
 }
 
 /**
- * 5.4: Esquemas completos em CMOS para NOT (2T), NAND (4T) e NOR (4T) com VDD no topo, GND na base e tabelas fechadas.
+ * 5.4.1: Inversor CMOS NOT (2T) nos dois estados estáveis (A = 0 e A = 1),
+ * destacando o caminho ativo entre VDD/GND e o transistor aberto que isola o outro trilho.
+ */
+export function CmosNotDiagram({
+  caption = "Inversor NOT CMOS (2T) nos dois estados estáveis: com A = 0, o pMOS (PUN) fecha e leva Y a VDD enquanto o nMOS abre; com A = 1, o nMOS (PDN) fecha e puxa Y para GND enquanto o pMOS abre. Nunca há caminho direto entre VDD e GND.",
+}: DiagramProps) {
+  const panels = [
+    {
+      px: 16,
+      cx: 160,
+      inputA: 0 as const,
+      title: "NOT CMOS · A = 0",
+      badge: "Y = 1 (VDD)",
+      pmosClosed: true,
+      nmosClosed: false,
+      outLabel: "Y = 1 (VDD)",
+      footer: "pMOS liga Y a VDD · nMOS isola GND → Y = 1",
+    },
+    {
+      px: 348,
+      cx: 492,
+      inputA: 1 as const,
+      title: "NOT CMOS · A = 1",
+      badge: "Y = 0 (GND)",
+      pmosClosed: false,
+      nmosClosed: true,
+      outLabel: "Y = 0 (GND)",
+      footer: "pMOS isola VDD · nMOS puxa Y para GND → Y = 0",
+    },
+  ];
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 318" className="diagram-svg" role="img" aria-label={caption}>
+        <rect x="0" y="0" width="680" height="318" fill={PAPER} />
+
+        {panels.map((p) => {
+          const busX = p.cx - 24;
+          const outX = p.cx + 70;
+          const topColor = p.pmosClosed ? COBALT_DARK : MUTED;
+          const botColor = p.nmosClosed ? COBALT_DARK : MUTED;
+
+          return (
+            <g key={p.inputA}>
+              {/* Moldura do painel */}
+              <rect x={p.px} y="16" width="316" height="286" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+              <line
+                x1={p.px}
+                y1="16"
+                x2={p.px + 316}
+                y2="16"
+                stroke={p.pmosClosed ? COBALT : INK}
+                strokeWidth="1.6"
+              />
+              <line x1={p.px} y1="46" x2={p.px + 316} y2="46" stroke={RULE} strokeWidth="0.9" />
+              <text x={p.px + 14} y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
+                {p.title}
+              </text>
+              <text
+                x={p.px + 302}
+                y="35"
+                textAnchor="end"
+                fontFamily={MONO}
+                fontSize="8.5"
+                fontWeight="700"
+                fill={p.pmosClosed ? COBALT_DARK : INK}
+              >
+                {p.badge}
+              </text>
+
+              {/* Trilho VDD */}
+              <text x={p.cx} y="62" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={topColor}>
+                VDD
+              </text>
+              <line x1={p.cx - 26} y1="68" x2={p.cx + 26} y2="68" stroke={topColor} strokeWidth="1.6" />
+              <line
+                x1={p.cx}
+                y1="68"
+                x2={p.cx}
+                y2="88"
+                stroke={topColor}
+                strokeWidth={p.pmosClosed ? "1.9" : "1.2"}
+                strokeDasharray={p.pmosClosed ? undefined : "3 2.5"}
+              />
+
+              {/* Entrada A compartilhada ligando os dois Gates */}
+              <line x1={busX - 44} y1="154" x2={busX} y2="154" stroke={p.inputA === 1 ? COBALT_DARK : INK} strokeWidth="1.4" />
+              <line x1={busX} y1="101" x2={busX} y2="205" stroke={p.inputA === 1 ? COBALT_DARK : INK} strokeWidth="1.3" />
+              <circle cx={busX} cy="154" r="2.2" fill={p.inputA === 1 ? COBALT_DARK : INK} />
+              <text
+                x={busX - 50}
+                y="157"
+                textAnchor="end"
+                fontFamily={MONO}
+                fontSize="8.8"
+                fontWeight="700"
+                fill={p.inputA === 1 ? COBALT_DARK : INK}
+              >
+                {`A = ${p.inputA}`}
+              </text>
+
+              {/* pMOS (PUN) */}
+              <g opacity={p.pmosClosed ? 1 : 0.55}>
+                <MosSymbol cx={p.cx} yTop={88} kind="pmos" gateLabel="" closed={p.pmosClosed} />
+              </g>
+              <line
+                x1={p.cx}
+                y1="114"
+                x2={p.cx}
+                y2="154"
+                stroke={topColor}
+                strokeWidth={p.pmosClosed ? "1.9" : "1.2"}
+                strokeDasharray={p.pmosClosed ? undefined : "3 2.5"}
+              />
+              <text x={p.cx + 18} y="100" fontFamily={MONO} fontSize="8" fontWeight="700" fill={topColor}>
+                pMOS (PUN)
+              </text>
+              <text x={p.cx + 18} y="112" fontFamily={MONO} fontSize="7.4" fill={topColor}>
+                {p.pmosClosed ? "FECHADO" : "ABERTO (isola VDD)"}
+              </text>
+
+              {/* Nó de saída Y */}
+              <circle cx={p.cx} cy="154" r="3.2" fill={COBALT_DARK} />
+              <line x1={p.cx} y1="154" x2={outX} y2="154" stroke={COBALT_DARK} strokeWidth="1.8" />
+              <text x={outX + 6} y="157" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
+                {p.outLabel}
+              </text>
+
+              {/* nMOS (PDN) */}
+              <line
+                x1={p.cx}
+                y1="154"
+                x2={p.cx}
+                y2="192"
+                stroke={botColor}
+                strokeWidth={p.nmosClosed ? "1.9" : "1.2"}
+                strokeDasharray={p.nmosClosed ? undefined : "3 2.5"}
+              />
+              <g opacity={p.nmosClosed ? 1 : 0.55}>
+                <MosSymbol cx={p.cx} yTop={192} kind="nmos" gateLabel="" closed={p.nmosClosed} />
+              </g>
+              <line
+                x1={p.cx}
+                y1="218"
+                x2={p.cx}
+                y2="244"
+                stroke={botColor}
+                strokeWidth={p.nmosClosed ? "1.9" : "1.2"}
+                strokeDasharray={p.nmosClosed ? undefined : "3 2.5"}
+              />
+              <text x={p.cx + 18} y="204" fontFamily={MONO} fontSize="8" fontWeight="700" fill={botColor}>
+                nMOS (PDN)
+              </text>
+              <text x={p.cx + 18} y="216" fontFamily={MONO} fontSize="7.4" fill={botColor}>
+                {p.nmosClosed ? "FECHADO" : "ABERTO (isola GND)"}
+              </text>
+
+              {/* GND */}
+              <line x1={p.cx - 14} y1="244" x2={p.cx + 14} y2="244" stroke={botColor} strokeWidth="1.5" />
+              <line x1={p.cx - 9} y1="249" x2={p.cx + 9} y2="249" stroke={botColor} strokeWidth="1.2" />
+              <text x={p.cx} y="260" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={botColor}>
+                GND
+              </text>
+
+              {/* Faixa resumo */}
+              <rect
+                x={p.px + 12}
+                y="266"
+                width="292"
+                height="26"
+                fill={p.pmosClosed ? COBALT_WASH : PAPER_SUBTLE}
+                stroke={p.pmosClosed ? COBALT : RULE_STRONG}
+                strokeWidth="0.9"
+              />
+              <text
+                x={p.px + 158}
+                y="282"
+                textAnchor="middle"
+                fontFamily={MONO}
+                fontSize="7.8"
+                fontWeight="700"
+                fill={p.pmosClosed ? COBALT_DARK : INK}
+              >
+                {p.footer}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * 5.4.2: Esquemas completos em CMOS para NAND (4T) e NOR (4T) com VDD no topo, GND na base e tabelas fechadas.
  */
 export function CmosGatesDiagram({
-  caption = "Na lógica CMOS complementar, a rede Pull-Up (pMOS) e a rede Pull-Down (nMOS) são duais entre si: no NOT (2T) há um par; na NAND (4T), pMOS ficam em paralelo e nMOS em série; na NOR (4T), pMOS ficam em série e nMOS em paralelo. Em repouso, nunca há caminho direto de VDD a GND.",
+  caption = "Por dualidade estrutural, NAND (4T) e NOR (4T) espelham suas redes: na NAND, os dois pMOS ficam em paralelo e os dois nMOS em série; na NOR, os dois pMOS ficam em série e os dois nMOS em paralelo. Em repouso, nunca há caminho direto de VDD a GND.",
 }: DiagramProps) {
   const renderTable = (
     x: number,
@@ -587,7 +782,7 @@ export function CmosGatesDiagram({
             y={y + 14}
             textAnchor="middle"
             fontFamily={MONO}
-            fontSize="8.3"
+            fontSize="8.5"
             fontWeight="700"
             fill={INK}
           >
@@ -639,100 +834,56 @@ export function CmosGatesDiagram({
       <svg viewBox="0 0 680 390" className="diagram-svg" role="img" aria-label={caption}>
         <rect x="0" y="0" width="680" height="390" fill={PAPER} />
 
-        {/* Painel 1: CMOS NOT (2T) */}
+        {/* Painel 1: CMOS NAND (4T) */}
         <g>
-          <rect x="16" y="16" width="206" height="358" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="16" y1="16" x2="222" y2="16" stroke={COBALT} strokeWidth="1.4" />
-          <line x1="16" y1="46" x2="222" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="28" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-            NOT CMOS
+          <rect x="16" y="16" width="316" height="358" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+          <line x1="16" y1="16" x2="332" y2="16" stroke={COBALT} strokeWidth="1.5" />
+          <line x1="16" y1="46" x2="332" y2="46" stroke={RULE} strokeWidth="0.9" />
+          <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
+            NAND CMOS (pMOS // · nMOS série)
           </text>
-          <text x="210" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-            2T
-          </text>
-
-          {/* VDD */}
-          <text x="119" y="63" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-            VDD
-          </text>
-          <line x1="94" y1="68" x2="144" y2="68" stroke={COBALT_DARK} strokeWidth="1.6" />
-          <line x1="119" y1="68" x2="119" y2="86" stroke={INK} strokeWidth="1.2" />
-
-          {/* 1 pMOS */}
-          <MosSymbol cx={119} yTop={86} kind="pmos" gateLabel="A" />
-          <line x1="119" y1="112" x2="119" y2="176" stroke={INK} strokeWidth="1.2" />
-
-          {/* Nó Y */}
-          <circle cx="119" cy="144" r="2.6" fill={COBALT_DARK} />
-          <line x1="119" y1="144" x2="174" y2="144" stroke={COBALT_DARK} strokeWidth="1.2" />
-          <text x="179" y="147" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-            Y=¬A
-          </text>
-
-          {/* 1 nMOS */}
-          <MosSymbol cx={119} yTop={176} kind="nmos" gateLabel="A" />
-          <line x1="119" y1="202" x2="119" y2="238" stroke={INK} strokeWidth="1.2" />
-
-          {/* GND */}
-          <line x1="106" y1="238" x2="132" y2="238" stroke={INK} strokeWidth="1.4" />
-          <line x1="111" y1="243" x2="127" y2="243" stroke={INK} strokeWidth="1.2" />
-          <text x="119" y="255" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            GND
-          </text>
-
-          {renderTable(38, 272, 162, ["A", "Y = ¬A"], [["0", "1"], ["1", "0"]])}
-        </g>
-
-        {/* Painel 2: CMOS NAND (4T) */}
-        <g>
-          <rect x="237" y="16" width="206" height="358" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="237" y1="16" x2="443" y2="16" stroke={INK} strokeWidth="1.4" />
-          <line x1="237" y1="46" x2="443" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="249" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-            NAND CMOS
-          </text>
-          <text x="431" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+          <text x="318" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
             4T
           </text>
 
           {/* VDD */}
-          <text x="340" y="63" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+          <text x="174" y="63" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
             VDD
           </text>
-          <line x1="292" y1="68" x2="388" y2="68" stroke={COBALT_DARK} strokeWidth="1.6" />
-          <line x1="304" y1="68" x2="304" y2="86" stroke={INK} strokeWidth="1.2" />
-          <line x1="376" y1="68" x2="376" y2="86" stroke={INK} strokeWidth="1.2" />
+          <line x1="116" y1="68" x2="232" y2="68" stroke={COBALT_DARK} strokeWidth="1.6" />
+          <line x1="130" y1="68" x2="130" y2="86" stroke={INK} strokeWidth="1.2" />
+          <line x1="218" y1="68" x2="218" y2="86" stroke={INK} strokeWidth="1.2" />
 
           {/* 2 pMOS em paralelo */}
-          <MosSymbol cx={304} yTop={86} kind="pmos" gateLabel="A" />
-          <MosSymbol cx={376} yTop={86} kind="pmos" gateLabel="B" />
-          <path d="M 304 112 L 304 128 L 376 128 L 376 112" fill="none" stroke={INK} strokeWidth="1.2" />
-          <line x1="340" y1="128" x2="340" y2="160" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={130} yTop={86} kind="pmos" gateLabel="A" />
+          <MosSymbol cx={218} yTop={86} kind="pmos" gateLabel="B" />
+          <path d="M 130 112 L 130 128 L 218 128 L 218 112" fill="none" stroke={INK} strokeWidth="1.2" />
+          <line x1="174" y1="128" x2="174" y2="160" stroke={INK} strokeWidth="1.2" />
 
           {/* Nó Y */}
-          <circle cx="340" cy="144" r="2.6" fill={COBALT_DARK} />
-          <line x1="340" y1="144" x2="392" y2="144" stroke={COBALT_DARK} strokeWidth="1.2" />
-          <text x="396" y="147" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
-            ¬(A·B)
+          <circle cx="174" cy="144" r="2.8" fill={COBALT_DARK} />
+          <line x1="174" y1="144" x2="234" y2="144" stroke={COBALT_DARK} strokeWidth="1.3" />
+          <text x="240" y="147" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
+            Y = ¬(A·B)
           </text>
 
           {/* 2 nMOS em série */}
-          <MosSymbol cx={340} yTop={160} kind="nmos" gateLabel="A" />
-          <line x1="340" y1="186" x2="340" y2="196" stroke={INK} strokeWidth="1.2" />
-          <MosSymbol cx={340} yTop={196} kind="nmos" gateLabel="B" />
-          <line x1="340" y1="222" x2="340" y2="238" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={174} yTop={160} kind="nmos" gateLabel="A" />
+          <line x1="174" y1="186" x2="174" y2="196" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={174} yTop={196} kind="nmos" gateLabel="B" />
+          <line x1="174" y1="222" x2="174" y2="238" stroke={INK} strokeWidth="1.2" />
 
           {/* GND */}
-          <line x1="327" y1="238" x2="353" y2="238" stroke={INK} strokeWidth="1.4" />
-          <line x1="332" y1="243" x2="348" y2="243" stroke={INK} strokeWidth="1.2" />
-          <text x="340" y="255" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
+          <line x1="160" y1="238" x2="188" y2="238" stroke={INK} strokeWidth="1.4" />
+          <line x1="165" y1="243" x2="183" y2="243" stroke={INK} strokeWidth="1.2" />
+          <text x="174" y="255" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
             GND
           </text>
 
           {renderTable(
-            259,
+            69,
             264,
-            162,
+            210,
             ["A", "B", "¬(A·B)"],
             [
               ["0", "0", "1"],
@@ -744,56 +895,56 @@ export function CmosGatesDiagram({
           )}
         </g>
 
-        {/* Painel 3: CMOS NOR (4T) */}
+        {/* Painel 2: CMOS NOR (4T) */}
         <g>
-          <rect x="458" y="16" width="206" height="358" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="458" y1="16" x2="664" y2="16" stroke={INK} strokeWidth="1.4" />
-          <line x1="458" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="470" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-            NOR CMOS
+          <rect x="348" y="16" width="316" height="358" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+          <line x1="348" y1="16" x2="664" y2="16" stroke={INK} strokeWidth="1.5" />
+          <line x1="348" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
+          <text x="362" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
+            NOR CMOS (pMOS série · nMOS //)
           </text>
-          <text x="652" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+          <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
             4T
           </text>
 
           {/* VDD */}
-          <text x="561" y="63" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+          <text x="506" y="63" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
             VDD
           </text>
-          <line x1="536" y1="68" x2="586" y2="68" stroke={COBALT_DARK} strokeWidth="1.6" />
-          <line x1="561" y1="68" x2="561" y2="76" stroke={INK} strokeWidth="1.2" />
+          <line x1="478" y1="68" x2="534" y2="68" stroke={COBALT_DARK} strokeWidth="1.6" />
+          <line x1="506" y1="68" x2="506" y2="76" stroke={INK} strokeWidth="1.2" />
 
           {/* 2 pMOS em série */}
-          <MosSymbol cx={561} yTop={76} kind="pmos" gateLabel="A" />
-          <line x1="561" y1="102" x2="561" y2="110" stroke={INK} strokeWidth="1.2" />
-          <MosSymbol cx={561} yTop={110} kind="pmos" gateLabel="B" />
-          <line x1="561" y1="136" x2="561" y2="162" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={506} yTop={76} kind="pmos" gateLabel="A" />
+          <line x1="506" y1="102" x2="506" y2="110" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={506} yTop={110} kind="pmos" gateLabel="B" />
+          <line x1="506" y1="136" x2="506" y2="162" stroke={INK} strokeWidth="1.2" />
 
           {/* Nó Y */}
-          <circle cx="561" cy="148" r="2.6" fill={COBALT_DARK} />
-          <line x1="561" y1="148" x2="612" y2="148" stroke={COBALT_DARK} strokeWidth="1.2" />
-          <text x="616" y="151" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
-            ¬(A+B)
+          <circle cx="506" cy="148" r="2.8" fill={COBALT_DARK} />
+          <line x1="506" y1="148" x2="566" y2="148" stroke={COBALT_DARK} strokeWidth="1.3" />
+          <text x="572" y="151" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
+            Y = ¬(A+B)
           </text>
 
           {/* 2 nMOS em paralelo */}
-          <path d="M 525 174 L 525 162 L 597 162 L 597 174" fill="none" stroke={INK} strokeWidth="1.2" />
-          <MosSymbol cx={525} yTop={174} kind="nmos" gateLabel="A" />
-          <MosSymbol cx={597} yTop={174} kind="nmos" gateLabel="B" />
-          <path d="M 525 200 L 525 220 L 597 220 L 597 200" fill="none" stroke={INK} strokeWidth="1.2" />
-          <line x1="561" y1="220" x2="561" y2="238" stroke={INK} strokeWidth="1.2" />
+          <path d="M 462 174 L 462 162 L 550 162 L 550 174" fill="none" stroke={INK} strokeWidth="1.2" />
+          <MosSymbol cx={462} yTop={174} kind="nmos" gateLabel="A" />
+          <MosSymbol cx={550} yTop={174} kind="nmos" gateLabel="B" />
+          <path d="M 462 200 L 462 220 L 550 220 L 550 200" fill="none" stroke={INK} strokeWidth="1.2" />
+          <line x1="506" y1="220" x2="506" y2="238" stroke={INK} strokeWidth="1.2" />
 
           {/* GND */}
-          <line x1="548" y1="238" x2="574" y2="238" stroke={INK} strokeWidth="1.4" />
-          <line x1="553" y1="243" x2="569" y2="243" stroke={INK} strokeWidth="1.2" />
-          <text x="561" y="255" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
+          <line x1="492" y1="238" x2="520" y2="238" stroke={INK} strokeWidth="1.4" />
+          <line x1="497" y1="243" x2="515" y2="243" stroke={INK} strokeWidth="1.2" />
+          <text x="506" y="255" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
             GND
           </text>
 
           {renderTable(
-            480,
+            401,
             264,
-            162,
+            210,
             ["A", "B", "¬(A+B)"],
             [
               ["0", "0", "1"],

@@ -15,17 +15,19 @@ const MONO = "var(--font-mono)";
  * Animated rounded-corner wire path.
  * Active wires highlight in var(--accent) with a flowing dashed overlay.
  */
-function AnimatedWire({
+export function AnimatedWire({
   d,
   active,
   flowing = active,
   slow = false,
+  fast = false,
   width = 2.05,
 }: {
   d: string;
   active: boolean;
   flowing?: boolean;
   slow?: boolean;
+  fast?: boolean;
   width?: number;
 }) {
   return (
@@ -47,7 +49,13 @@ function AnimatedWire({
           strokeWidth={Math.max(1.2, width * 0.58)}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={slow ? "circuit-flow-slow" : "circuit-flow-active"}
+          className={
+            fast
+              ? "circuit-flow-fast"
+              : slow
+                ? "circuit-flow-slow"
+                : "circuit-flow-active"
+          }
           opacity="0.72"
         />
       )}
@@ -184,7 +192,7 @@ function PetzoldBattery({
  * graceful lead-in stems and a 5-loop coiled helical tungsten filament.
  * Wires enter at (cx - 5, baseY) and (cx + 5, baseY).
  */
-function PetzoldBulb({
+export function PetzoldBulb({
   cx,
   baseY,
   lit,
@@ -441,7 +449,7 @@ function PetzoldResistor({
 /**
  * Petzold Ground symbol (Reference 5): 3 descending horizontal bars.
  */
-function PetzoldGround({
+export function PetzoldGround({
   cx,
   y,
   active = false,
