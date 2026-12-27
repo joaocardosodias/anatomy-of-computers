@@ -245,12 +245,12 @@ function getPanelSpec(kind: "nmos" | "pmos", target: PassTarget): PanelSpec {
     strong: false,
     badge: "0 FRACO",
     outputTag: "0 fraco",
-    channelTitle: "CORTA EM Vth",
-    channelDetail: "Sobra Vth = 0,7 V",
+    channelTitle: "CORTA EM |Vth|",
+    channelDetail: "Sobra |Vth| = 0,7 V",
     lossLabel: "sobra 0,7 V",
     lossFrom: 0,
     lossTo: VTH,
-    footerTitle: "Trava em 0,7 V · sobra Vth = 0,7 V",
+    footerTitle: "Trava em 0,7 V · sobra |Vth| = 0,7 V",
     footerDetail: "Diferença Source–Gate cai para 0,7 V e o canal corta",
   };
 }
@@ -338,7 +338,7 @@ export function StrongWeakComparisonDiagram() {
           aria-label={
             isPassingOne
               ? "Passar 1 (VDD): nMOS trava em 2,6 V (1 fraco, perde Vth = 0,7 V) enquanto pMOS chega pleno em 3,3 V (1 forte)."
-              : "Passar 0 (GND): nMOS chega pleno em 0,0 V (0 forte) enquanto pMOS trava em 0,7 V (0 fraco, sobra Vth = 0,7 V)."
+              : "Passar 0 (GND): nMOS chega pleno em 0,0 V (0 forte) enquanto pMOS trava em 0,7 V (0 fraco, sobra |Vth| = 0,7 V)."
           }
           style={{
             width: "100%",
@@ -510,7 +510,7 @@ export function StrongWeakComparisonDiagram() {
                       ? `M ${railX} 122 L ${cx - 28} 122`
                       : `M ${cx - 28} 122 L ${railX} 122`
                   }
-                  active={true}
+                  active={spec.strong}
                   flowing={spec.strong}
                   width={2.1}
                 />
@@ -703,6 +703,14 @@ export function StrongWeakComparisonDiagram() {
                   strokeWidth="1"
                   strokeDasharray="3 2"
                 />
+                <rect
+                  x={(vilX + vihX) / 2 - 24}
+                  y={barY + barH / 2 - 6}
+                  width={48}
+                  height={12}
+                  rx={2}
+                  fill={PAPER}
+                />
                 <text
                   x={(vilX + vihX) / 2}
                   y={barY + barH / 2 + 3}
@@ -822,7 +830,7 @@ export function StrongWeakComparisonDiagram() {
           </span>
           {isPassingOne
             ? "Ao tentar passar 1 (VDD = 3,3 V), o nMOS perde o limiar Vth = 0,7 V e trava em 2,6 V (1 fraco). Já o pMOS mantém Source–Gate em 3,3 V até o fim e entrega 3,3 V pleno (1 forte)."
-            : "Ao tentar passar 0 (GND = 0,0 V), o nMOS mantém Gate–Source em 3,3 V e descarrega a saída até 0,0 V pleno (0 forte). Já o pMOS corta quando Source–Gate cai para Vth = 0,7 V, deixando sobrar 0,7 V (0 fraco)."}
+            : "Ao tentar passar 0 (GND = 0,0 V), o nMOS mantém Gate–Source em 3,3 V e descarrega a saída até 0,0 V pleno (0 forte). Já o pMOS corta quando Source–Gate cai para |Vth| = 0,7 V, deixando sobrar 0,7 V (0 fraco)."}
         </div>
       </div>
     </div>
@@ -1376,7 +1384,7 @@ export function PullUpVsCmosDemo() {
             {isHigh ? "A = 1" : "A = 0"}
           </span>
           {isHigh
-            ? "Com A = 1, o inversor com pull-up mantém um caminho direto VDD → R → nMOS → GND e desperdiça I ≈ VDD/R em calor o tempo todo. No par CMOS, o pMOS abre antes de o nMOS fechar: Y cai para 0,0 V forte com I = 0 e zero calor parado."
+            ? "Com A = 1, o inversor com pull-up mantém um caminho direto VDD → R → nMOS → GND e desperdiça I ≈ VDD/R em calor o tempo todo. No par CMOS, em estado estável o pMOS está aberto e o nMOS está fechado: Y cai para 0,0 V forte com I = 0 e zero calor parado."
             : "Com A = 0, os dois inversores entregam Y = 1 (3,3 V) sem corrente contínua em repouso. A vantagem do par CMOS aparece assim que a saída vira 0, e também na força do nível lógico, porque o pMOS entrega VDD direto sem depender do resistor."}
         </div>
       </div>

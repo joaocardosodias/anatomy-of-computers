@@ -1,4 +1,5 @@
 import React from "react";
+import { renderMaybeRich, renderRichText } from "./RichText";
 
 /**
  * SVG <defs> compartilhado com o motivo assinatura do site:
@@ -610,7 +611,7 @@ export function AcademicTable({
         <thead>
           <tr>
             {headers.map((h) => (
-              <th key={h}>{h}</th>
+              <th key={h}>{renderRichText(h)}</th>
             ))}
           </tr>
         </thead>
@@ -618,13 +619,15 @@ export function AcademicTable({
           {rows.map((row, rIdx) => (
             <tr key={rIdx}>
               {row.map((cell, cIdx) => (
-                <td key={cIdx}>{cell}</td>
+                <td key={cIdx}>{renderMaybeRich(cell)}</td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-      {caption && <div className="academic-table-caption">{caption}</div>}
+      {caption && (
+        <div className="academic-table-caption">{renderRichText(caption)}</div>
+      )}
     </div>
   );
 }
@@ -833,7 +836,7 @@ export function SourcesFooter({ items }: { items: React.ReactNode[] }) {
       <span className="sources-label">FONTES &amp; LEITURAS</span>
       <ol className="sources-list">
         {items.map((item, idx) => (
-          <li key={idx}>{item}</li>
+          <li key={idx}>{renderMaybeRich(item)}</li>
         ))}
       </ol>
     </footer>
@@ -865,12 +868,16 @@ export function EditorialPlate({
   caption,
   alt,
   callouts,
+  width = 1344,
+  height = 756,
 }: {
   src: string;
   figure?: string;
   caption: string;
   alt?: string;
   callouts?: EditorialPlateCallout[];
+  width?: number;
+  height?: number;
 }) {
   const imageUrl = `${import.meta.env.BASE_URL}images/${src}`;
   return (
@@ -881,7 +888,10 @@ export function EditorialPlate({
             className="editorial-plate-img"
             src={imageUrl}
             alt={alt ?? caption}
+            width={width}
+            height={height}
             loading="lazy"
+            decoding="async"
           />
           {callouts && callouts.length > 0 && (
             <svg
@@ -974,7 +984,7 @@ export function EditorialPlate({
       </div>
       <figcaption className="editorial-plate-caption">
         {figure && <span className="editorial-plate-fig">{figure}</span>}
-        <span className="editorial-plate-text">{caption}</span>
+        <span className="editorial-plate-text">{renderRichText(caption)}</span>
       </figcaption>
     </figure>
   );
@@ -999,8 +1009,10 @@ export function ProofPlate({
   return (
     <aside className="proof-plate">
       <div className="proof-plate-header">
-        <span className="proof-plate-kicker">{title}</span>
-        {subtitle && <p className="proof-plate-subtitle">{subtitle}</p>}
+        <span className="proof-plate-kicker">{renderRichText(title)}</span>
+        {subtitle && (
+          <p className="proof-plate-subtitle">{renderRichText(subtitle)}</p>
+        )}
       </div>
       <ol className="proof-plate-steps">
         {steps.map((step, idx) => (
@@ -1009,14 +1021,20 @@ export function ProofPlate({
               {String(idx + 1).padStart(2, "0")}
             </span>
             <div className="proof-plate-body">
-              {step.note && <div className="proof-plate-note">{step.note}</div>}
+              {step.note && (
+                <div className="proof-plate-note">
+                  {renderRichText(step.note)}
+                </div>
+              )}
               <div className="proof-plate-math">{step.math}</div>
             </div>
           </li>
         ))}
       </ol>
       {conclusion !== undefined && (
-        <div className="proof-plate-conclusion">{conclusion}</div>
+        <div className="proof-plate-conclusion">
+          {renderMaybeRich(conclusion)}
+        </div>
       )}
     </aside>
   );
@@ -1040,7 +1058,7 @@ export function WorkedCalculation({
 }) {
   return (
     <aside className="worked-calc">
-      <div className="worked-calc-kicker">{title}</div>
+      <div className="worked-calc-kicker">{renderRichText(title)}</div>
       <div className="worked-calc-scroll">
         <table className="worked-calc-table">
           <tbody>
@@ -1053,9 +1071,13 @@ export function WorkedCalculation({
                     : "worked-calc-row"
                 }
               >
-                <td className="worked-calc-step">{row.step ?? ""}</td>
-                <td className="worked-calc-expr">{row.expr}</td>
-                <td className="worked-calc-result">{row.result ?? ""}</td>
+                <td className="worked-calc-step">
+                  {renderMaybeRich(row.step ?? "")}
+                </td>
+                <td className="worked-calc-expr">{renderMaybeRich(row.expr)}</td>
+                <td className="worked-calc-result">
+                  {renderMaybeRich(row.result ?? "")}
+                </td>
               </tr>
             ))}
           </tbody>

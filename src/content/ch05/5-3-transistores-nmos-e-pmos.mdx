@@ -59,7 +59,7 @@
       adesiva no diário de bordo da máquina, acompanhado da anotação{" "}
       <em>"First actual case of bug being found"</em> ("primeiro caso real de
       um inseto sendo encontrado"). Embora o termo já circulasse entre
-      engenheiros para designar falhas misteriosas, o episódio popularizou para
+      engenheiros para designar falhas sem causa aparente, o episódio popularizou para
       sempre as palavras <code>bug</code> (defeito) e <code>debug</code>{" "}
       (depurar, tirar defeitos) na computação.
     </FramedBox>
@@ -95,7 +95,7 @@
 
     Pouco depois, em 1959, também nos Bell Labs,{" "}
     <strong>Mohamed Atalla</strong> e <strong>Dawon Kahng</strong>{" "}
-    construíram o primeiro <strong>MOSFET</strong> em silício, o tipo de
+    construíram o primeiro <strong>MOSFET</strong> (<em>Metal-Oxide-Semiconductor Field-Effect Transistor</em>, ou transistor de efeito de campo de metal, óxido e semicondutor) em silício, o tipo de
     transistor estudado no restante desta seção. Ele é a chave usada aos
     bilhões nos processadores atuais e alterna em cerca de dez picossegundos
     (<code>1 ps = 10⁻¹² s</code>, um trilionésimo de segundo).
@@ -137,12 +137,13 @@
     <SectionHeading number="5.3.2" title="Silício dopado: Tipo N e Tipo P" />
 
     O material mais usado nos chips modernos é o <strong>silício</strong> (
-    <code>Si</code>), extraído da areia e purificado até virar um cristal
-    extremamente regular. Cada átomo de silício possui{" "}
+    <code>Si</code>), extraído da areia e purificado até virar um cristal regular. Cada átomo de silício possui{" "}
     <strong>4 elétrons de valência</strong> (os elétrons da camada mais externa,
     que fazem as ligações químicas). Em um cristal puro, cada átomo divide seus
-    4 elétrons com 4 vizinhos, formando um cristal travado, quase sem cargas
-    livres para conduzir corrente. A Figura 5.14 mostra essa rede regular.
+    4 elétrons com 4 vizinhos por meio de <strong>ligações covalentes</strong>{" "}
+    (ligações formadas pelo compartilhamento de pares de elétrons), formando um
+    cristal travado, quase sem cargas livres para conduzir corrente. A Figura
+    5.14 mostra essa rede regular.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -240,15 +241,15 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Repare que a placa metálica do gate e o silício logo abaixo formam duas
-    superfícies condutoras separadas por um isolante (o óxido). Esse arranjo é
+    A placa metálica do gate e o silício logo abaixo formam duas superfícies
+    condutoras separadas por um isolante (o óxido). Esse arranjo é
     um <strong>capacitor</strong>: ao aplicar uma tensão entre as duas placas,
     cargas opostas se acumulam de cada lado do isolante, mas nenhuma atravessa
     a barreira. A medida de quanta carga o capacitor armazena para cada volt
     aplicado chama-se <strong>capacitância</strong>.
 
     É exatamente por causa desse isolante que a corrente que entra pelo gate
-    parado é nula (<code>I_gate = 0</code>): o óxido impede que os elétrons
+    parado é nula (<code>I<sub>gate</sub> = 0</code>): o óxido impede que os elétrons
     escapem do terminal de controle para o silício. Ao contrário da bobina de
     um relé, o gate não precisa gastar energia o tempo todo para manter a chave
     ligada.
@@ -263,12 +264,12 @@
     Forma-se uma faixa fina e
     contínua de elétrons logo abaixo do óxido: o <strong>canal</strong>{" "}
     condutor, que apaga as barreiras <code>N–P</code>. Como o óxido impede
-    esses elétrons de subir para o gate (<code>I_gate = 0</code>), eles ficam
+    esses elétrons de subir para o gate (<code>I<sub>gate</sub> = 0</code>), eles ficam
     livres para deslizar na <strong>horizontal</strong>: a diferença de tensão
     entre source (<code>0 V</code>) e drain (<code>3,3 V</code>) os puxa de um
     lado ao outro, fechando a chave sem mover nenhuma peça. Veja as três etapas
-    na Figura 5.17 (repare também no quadro de canto superior esquerdo, que
-    exibe o símbolo elétrico do nMOS em sincronia com o corte físico).
+    na Figura 5.17 (o quadro de canto superior esquerdo exibe o símbolo
+    elétrico do nMOS em sincronia com o corte físico).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -307,11 +308,11 @@
     Antes de montar portas lógicas com transistores, precisamos entender uma
     limitação prática decisiva: embora o nMOS e o pMOS funcionem como chaves,
     nenhum dos dois transmite igualmente bem o <code>0</code> e o{" "}
-    <code>1</code>. Lembrando os níveis da <strong>Seção 1.5.1</strong>{" "}
-    (<code>0,0 V</code> para <code>GND</code>, <code>3,3 V</code> para{" "}
-    <code>VDD</code> e a <strong>faixa proibida</strong> entre{" "}
-    <code>0,8 V</code> e <code>2,0 V</code>), dizemos que um sinal entregue na
-    saída é:
+    <code>1</code>. Lembrando os trilhos da <strong>Seção 5.1.1</strong>{" "}
+    (<code>0,0 V</code> para <code>GND</code> e <code>3,3 V</code> para{" "}
+    <code>VDD</code>) e a <strong>faixa proibida</strong> entre{" "}
+    <code>0,8 V</code> e <code>2,0 V</code> discutida na{" "}
+    <strong>Seção 1.5.1</strong>, dizemos que um sinal entregue na saída é:
 
     <ul>
       <li>
@@ -350,13 +351,13 @@
     <FramedBox label="REGRA DO LIMIAR Vth">
       <strong>nMOS (conduz por elétrons):</strong> o lado de{" "}
       <em>menor</em> tensão atua como source. O canal só permanece fechado
-      enquanto <code>V_gate − V_source ≥ Vth</code> (o gate precisa estar pelo
+      enquanto <code>V<sub>gate</sub> − V<sub>source</sub> ≥ Vth</code> (o gate precisa estar pelo
       menos <code>0,7 V</code> <strong>acima</strong> do lado mais baixo).
       <br />
       <br />
       <strong>pMOS (conduz por lacunas):</strong> o lado de{" "}
       <em>maior</em> tensão atua como source. O canal só permanece fechado
-      enquanto <code>V_source − V_gate ≥ |Vth|</code> (o gate precisa estar pelo
+      enquanto <code>V<sub>source</sub> − V<sub>gate</sub> ≥ |Vth|</code> (o gate precisa estar pelo
       menos <code>0,7 V</code> <strong>abaixo</strong> do lado mais alto; por
       convenção, escreve-se <code>Vth = −0,7 V</code> para o pMOS e usa-se o
       módulo <code>|Vth| = 0,7 V</code>).
@@ -371,7 +372,7 @@
         <code>GND</code> (<code>0,0 V</code>), o gate em <code>3,3 V</code> e a
         saída <code>Y</code> começa em <code>3,3 V</code>. O lado mais baixo (o
         source) é o próprio <code>GND</code>, <strong>fixo em 0,0 V</strong>. A
-        diferença <code>V_gate − V_source</code> fica em{" "}
+        diferença <code>V<sub>gate</sub> − V<sub>source</sub></code> fica em{" "}
         <code>3,3 − 0,0 = 3,3 V</code> o tempo inteiro (muito acima de{" "}
         <code>0,7 V</code>). O canal continua aberto até <code>Y</code> chegar a{" "}
         <strong><code>0,0 V</code> exatos</strong>.
@@ -382,7 +383,7 @@
         <code>Y</code> parte de <code>0,0 V</code>. Agora o lado mais baixo (o
         source) é a própria saída <code>Y</code>! Enquanto <code>Y</code> sobe (
         <code>0,0 → 1,0 → 2,0 V</code>), a diferença{" "}
-        <code>V_gate − V_Y</code> encolhe (<code>3,3 → 2,3 → 1,3 V</code>).
+        <code>V<sub>gate</sub> − V<sub>Y</sub></code> encolhe (<code>3,3 → 2,3 → 1,3 V</code>).
         Quando <code>Y</code> chega a <strong><code>2,6 V</code></strong>, a
         diferença cai para <code>3,3 − 2,6 = 0,7 V = Vth</code>: o canal corta e
         a subida trava em <strong><code>VDD − Vth = 2,6 V</code></strong>.
@@ -391,7 +392,7 @@
         <strong>pMOS passando 1 (1 forte):</strong> um lado fica fixo em{" "}
         <code>VDD</code> (<code>3,3 V</code>) e o gate em <code>0,0 V</code>. O
         source permanece travado em <code>3,3 V</code> do início ao fim: a
-        diferença <code>V_source − V_gate</code> vale sempre{" "}
+        diferença <code>V<sub>source</sub> − V<sub>gate</sub></code> vale sempre{" "}
         <code>3,3 V</code> (<code>≥ 0,7 V</code>), e <code>Y</code> alcança{" "}
         <strong><code>3,3 V</code> exatos</strong>.
       </li>
@@ -401,7 +402,7 @@
         <code>Y</code> começa em <code>3,3 V</code>. Agora o lado mais alto (o
         source) é a própria saída <code>Y</code>: conforme <code>Y</code> desce
         (<code>3,3 → 1,5 → 0,7 V</code>), a diferença{" "}
-        <code>V_Y − V_gate</code> cai junto. Em{" "}
+        <code>V<sub>Y</sub> − V<sub>gate</sub></code> cai junto. Em{" "}
         <strong><code>0,7 V</code></strong>, ela atinge{" "}
         <code>|Vth| = 0,7 V</code> e o canal corta, deixando sobrar{" "}
         <code>0,7 V</code> na saída, a apenas <code>0,1 V</code> da faixa
@@ -409,7 +410,7 @@
       </li>
     </ul>
 
-    A regra prática que levamos para o restante do capítulo é simples:{" "}
+    A regra prática que levamos daqui em diante é simples:{" "}
     <strong>use nMOS para puxar a saída até <code>GND</code> (0 forte)</strong>{" "}
     e <strong>use pMOS para puxar a saída até <code>VDD</code> (1 forte)</strong>.
     Teste os dois modos lado a lado na <strong>Figura 5.19</strong> e compare
@@ -485,7 +486,7 @@
     isolado pelo óxido (<code>SiO₂</code>), forma um capacitor com o silício e
     usa um campo elétrico para abrir um canal condutor assim que passa da
     tensão de limiar <code>Vth</code>, com corrente nula no controle (
-    <code>I_gate = 0</code>). O nMOS fecha com <code>Gate = 1</code> e entrega{" "}
+    <code>I<sub>gate</sub> = 0</code>). O nMOS fecha com <code>Gate = 1</code> e entrega{" "}
     <code>0</code> forte; o pMOS fecha com <code>Gate = 0</code> e entrega{" "}
     <code>1</code> forte. Unidos em cima e embaixo, eles formam o par
     complementar CMOS, que elimina o caminho contínuo entre <code>VDD</code> e{" "}

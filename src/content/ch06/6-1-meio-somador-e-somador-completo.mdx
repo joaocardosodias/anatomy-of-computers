@@ -1,0 +1,288 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Meio-somador e somador <span className="accent-word">completo</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Ao encerrar o Capítulo 5, saímos do silício sabendo montar portas lógicas
+      reais (<code>NOT</code>, <code>AND</code>, <code>OR</code> e{" "}
+      <code>XOR</code>) em CMOS estático. Subimos agora para a{" "}
+      <strong>lógica combinacional</strong>: circuitos cujas saídas dependem
+      apenas dos valores atuais das entradas, sem guardar histórico nem memória.
+      Nosso primeiro objetivo é direto: usar essas portas para construir um
+      circuito capaz de somar números binários.
+    </DropCapParagraph>
+
+    A construção começa pela divisão do problema. Em vez de projetar de uma vez
+    um circuito para somar números de 32 ou 64 bits, construímos primeiro um
+    bloco que soma <strong>uma única coluna</strong>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="6.1.1" title="Como somar em binário no papel" />
+
+    Antes de desenhar qualquer porta, vale relembrar como somamos no papel. Na
+    base 10 que aprendemos na escola, alinhamos os números coluna por coluna e
+    somamos da direita para a esquerda. Quando o total de uma coluna chega a{" "}
+    <code>10</code>, escrevemos <code>0</code> e carregamos <code>1</code> (o
+    vai-um) para a coluna vizinha à esquerda.
+
+    Em binário a regra é exatamente a mesma, só que existem apenas dois
+    algarismos (<code>0</code> e <code>1</code>). Por isso, a coluna já estoura
+    quando a soma chega a <code>2</code> (que em binário se escreve{" "}
+    <code>10₂</code>): fica <code>0</code> e vai <code>1</code>. E se além dos
+    dois bits da coluna ainda chegar um vai-um da direita, temos{" "}
+    <code>1 + 1 + 1 = 3</code> (<code>11₂</code>): fica <code>1</code> e vai{" "}
+    <code>1</code>. Veja todas as regras e a conta armada{" "}
+    <code>0110₂ + 0111₂ = 1101₂</code> (<code>6 + 7 = 13</code>) na{" "}
+    <strong>Figura 6.1</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <BinaryAdditionPaperDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Os dois agrupamentos na base da <strong>Figura 6.1</strong> separam dois
+  casos. A coluna{" "}
+  <code>0</code> (a mais à direita) soma apenas <strong>dois bits</strong>{" "}
+  (<code>A₀</code> e <code>B₀</code>), porque não há nada à direita dela. Já
+  todas as colunas da posição <code>1</code> em diante precisam somar{" "}
+  <strong>três bits</strong>: <code>A</code>, <code>B</code> e o vai-um{" "}
+  <code>C<sub>in</sub></code> que veio da coluna anterior. Vamos construir primeiro a
+  peça mais simples (para 2 bits) e depois juntar duas cópias dela para lidar
+  com 3 bits.
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.1.2" title="Meio-somador (Half-Adder)" />
+
+    Começamos pela coluna <code>0</code>: somar apenas dois bits,{" "}
+    <code>A</code> e <code>B</code>, sem vai-um vindo da direita. Como o maior
+    resultado possível é <code>1 + 1 = 2</code> (<code>10₂</code>), um único
+    fio de saída não basta.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Precisamos de dois fios de saída:
+
+    <ul>
+      <li>
+        <strong><code>S</code> (Soma):</strong> o bit que fica na coluna.
+      </li>
+      <li>
+        <strong><code>C<sub>out</sub></code> (vai-um):</strong> o bit enviado para a
+        coluna à esquerda.
+      </li>
+    </ul>
+
+    A <strong>Tabela 6.1</strong> lista as quatro combinações possíveis de{" "}
+    <code>A</code> e <code>B</code> com as duas saídas esperadas.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["A", "B", "C_out (vai-um)", "S (soma)"]}
+    rows={[
+      [<code>0</code>, <code>0</code>, <code>0</code>, <code>0</code>],
+      [<code>0</code>, <code>1</code>, <code>0</code>, <code>1</code>],
+      [<code>1</code>, <code>0</code>, <code>0</code>, <code>1</code>],
+      [<code>1</code>, <code>1</code>, <code>1</code>, <code>0</code>],
+    ]}
+    caption="Tabela 6.1: Tabela-verdade do meio-somador (Half-Adder). A soma em binário é formada por dois bits na ordem C_out S: por exemplo, 1 + 1 = 10₂ (C_out = 1, S = 0)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  As colunas <code>C<sub>out</sub></code> e <code>S</code> da{" "}
+  <strong>Tabela 6.1</strong> correspondem a portas já definidas na Seção 4.1:
+
+  <ul>
+    <li>
+      <code>S</code> vale <code>1</code> apenas quando <code>A</code> e{" "}
+      <code>B</code> são diferentes: isso é uma porta <strong><code>XOR</code></strong>{" "}
+      (<code>S = A ⊕ B</code>).
+    </li>
+    <li>
+      <code>C<sub>out</sub></code> vale <code>1</code> apenas quando ambos são{" "}
+      <code>1</code>: isso é uma porta <strong><code>AND</code></strong>{" "}
+      (<code>C<sub>out</sub> = A · B</code>).
+    </li>
+  </ul>
+
+  Bastam essas duas portas ligadas em paralelo para montar o circuito completo
+  do meio-somador. Na <strong>Figura 6.2</strong>, veja o circuito interno à
+  esquerda e o símbolo compacto <code>HA</code> que passaremos a usar à
+  direita.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <HalfAdderDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.1.3" title="Somador completo (Full-Adder)" />
+
+    Por que o circuito da Figura 6.2 se chama <em>meio</em>-somador? Porque ele
+    resolve apenas metade do problema: ele não tem entrada para o vai-um{" "}
+    <code>C<sub>in</sub></code> que chega da coluna à direita (como vimos nas colunas{" "}
+    <code>1</code>, <code>2</code> e <code>3</code> da Figura 6.1).
+
+    Como então somar três bits (<code>A</code>, <code>B</code> e{" "}
+    <code>C<sub>in</sub></code>) aproveitando o bloco <code>HA</code> que acabamos de
+    construir? Do mesmo jeito que somamos três números de cabeça: somamos os
+    dois primeiros e, ao resultado, somamos o terceiro.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A receita usa exatamente dois meios-somadores e uma porta <code>OR</code>,
+    mostrados na <strong>Figura 6.3</strong> logo abaixo:
+
+    <ol>
+      <li>
+        <strong><code>HA 1</code></strong> soma <code>A + B</code>, gerando a
+        soma parcial <code>S₁ = A ⊕ B</code> e o primeiro vai-um{" "}
+        <code>C₁ = A · B</code>.
+      </li>
+      <li>
+        <strong><code>HA 2</code></strong> soma <code>S₁ + C<sub>in</sub></code>,
+        entregando o bit final <code>S = S₁ ⊕ C<sub>in</sub></code> e o segundo vai-um{" "}
+        <code>C₂ = S₁ · C<sub>in</sub></code>.
+      </li>
+      <li>
+        <strong>Porta <code>OR</code></strong> junta os dois vai-uns em{" "}
+        <code>C<sub>out</sub> = C₁ + C₂</code>: vai <code>1</code> se qualquer uma das
+        duas somas parciais estourou. (As duas nunca estouram ao mesmo tempo,
+        pois se <code>A = B = 1</code>, então <code>S₁ = 0</code> e{" "}
+        <code>C₂ = 0</code>.)
+      </li>
+    </ol>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <FullAdderBlockDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Agora abra as caixas <code>HA 1</code> e <code>HA 2</code> na{" "}
+  <strong>Figura 6.4</strong> para ver as cinco portas trabalhando por dentro.
+  Clique nos botões <code>A</code>, <code>B</code> e <code>C<sub>in</sub></code> e
+  acompanhe como <code>S₁</code>, <code>C₁</code> e <code>C₂</code> acendem os
+  fios até <code>S</code> e <code>C<sub>out</sub></code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <FullAdderCircuitLab />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  A <strong>Tabela 6.2</strong> resume o comportamento do somador completo para
+  todas as oito combinações de <code>(A, B, C<sub>in</sub>)</code>. Em forma algébrica,
+  as saídas são <code>S = A ⊕ B ⊕ C<sub>in</sub></code> e{" "}
+  <code>C<sub>out</sub> = A·B + (A ⊕ B)·C<sub>in</sub></code>. Na tabela,{" "}
+  <code>C<sub>out</sub> = 1</code> quando <strong>pelo menos dois</strong> dos
+  três bits de entrada valem <code>1</code> (a soma chega a <code>2</code> ou{" "}
+  <code>3</code>), o que pelas identidades da Seção 4.2 também se escreve como{" "}
+  <code>C<sub>out</sub> = A·B + A·C<sub>in</sub> + B·C<sub>in</sub></code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["A", "B", "C_in", "C_out", "S", "Total (dec.)"]}
+    rows={[
+      [<code>0</code>, <code>0</code>, <code>0</code>, <code>0</code>, <code>0</code>, "0"],
+      [<code>0</code>, <code>0</code>, <code>1</code>, <code>0</code>, <code>1</code>, "1"],
+      [<code>0</code>, <code>1</code>, <code>0</code>, <code>0</code>, <code>1</code>, "1"],
+      [<code>0</code>, <code>1</code>, <code>1</code>, <code>1</code>, <code>0</code>, "2"],
+      [<code>1</code>, <code>0</code>, <code>0</code>, <code>0</code>, <code>1</code>, "1"],
+      [<code>1</code>, <code>0</code>, <code>1</code>, <code>1</code>, <code>0</code>, "2"],
+      [<code>1</code>, <code>1</code>, <code>0</code>, <code>1</code>, <code>0</code>, "2"],
+      [<code>1</code>, <code>1</code>, <code>1</code>, <code>1</code>, <code>1</code>, "3"],
+    ]}
+    caption="Tabela 6.2: Tabela-verdade do somador completo (Full-Adder). Em cada linha, a soma binária de dois bits é C_out S (C_out é o bit esquerdo e S o direito); a coluna Total traz o valor em decimal (2·C_out + S)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.1.4" title="Caminho crítico e atraso de propagação" />
+
+    Como vimos na Seção 5.5.3, nenhuma porta física responde instantaneamente:
+    cada uma acrescenta um pequeno <strong>atraso de propagação</strong>. O
+    tempo que o somador completo leva para estabilizar depende do seu{" "}
+    <strong>caminho crítico</strong>, isto é, do trajeto mais longo entre uma
+    entrada e uma saída.
+
+    Olhando para as cinco portas abertas na <strong>Figura 6.4</strong>:
+
+    <ul>
+      <li>
+        <strong>De <code>A</code> ou <code>B</code> até <code>S</code>:</strong>{" "}
+        o sinal passa por <code>XOR1</code> e depois por <code>XOR2</code> (2
+        atrasos de XOR).
+      </li>
+      <li>
+        <strong>De <code>A</code> ou <code>B</code> até <code>C<sub>out</sub></code>:</strong>{" "}
+        passa por <code>XOR1</code>, <code>AND2</code> e <code>OR</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <ul>
+      <li>
+        <strong>De <code>C<sub>in</sub></code> até <code>C<sub>out</sub></code>:</strong> é o
+        trecho decisivo quando ligamos vários somadores em fila, um por coluna.
+        Como <code>S₁</code> e <code>C₁</code> já estão prontos assim que{" "}
+        <code>A</code> e <code>B</code> chegam, o vai-um recebido atravessa
+        apenas <strong><code>AND2</code> + <code>OR</code></strong>.
+      </li>
+    </ul>
+
+    Para comparar atrasos, vamos adotar a idealização de que cada porta simples
+    (AND, OR ou XOR) custa <code>1Δ</code>; portas compostas CMOS podem ser mais
+    rápidas que a soma das portas equivalentes (Seção 5.5.1), mas a contagem em
+    níveis lógicos continua sendo a referência. O caminho crítico de um único
+    somador completo é <code>A</code>/<code>B</code> até <code>C<sub>out</sub></code>{" "}
+    (<strong><code>3Δ</code></strong>: <code>XOR1</code>, <code>AND2</code> e{" "}
+    <code>OR</code>), enquanto o trajeto <code>C<sub>in</sub></code> até{" "}
+    <code>C<sub>out</sub></code> custa <strong><code>2Δ</code></strong> (
+    <code>AND2</code> + <code>OR</code>). Sempre que encadeamos vários
+    somadores completos para somar números de muitos bits, é esse trecho de{" "}
+    <code>2Δ</code> que determina quanto tempo um vai-um já presente leva para
+    atravessar cada coluna seguinte.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      O meio-somador (<code>HA</code>) soma 2 bits com <code>XOR</code> e{" "}
+      <code>AND</code>. Dois meios-somadores e uma porta <code>OR</code> formam
+      o somador completo (<code>FA</code>), que aceita <code>C<sub>in</sub></code> e soma
+      3 bits com atraso de vai-um de apenas <code>2Δ</code> (<code>AND2</code> +{" "}
+      <code>OR</code>).
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com o bloco <code>FA</code> pronto, traduzimos a soma binária coluna por
+    coluna da Seção 6.1.1 em portas lógicas reais, dando base física à
+    aritmética em complemento de 2 estudada na Seção 3.2.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 12: A Binary Adding Machine.",
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 5: aritmética digital, meio-somador e somador completo.",
+    "Mano, M. M.; Ciletti, M. D. Digital Design, 6ª ed. (Pearson, 2018), cap. 4: circuitos combinacionais aritméticos e síntese de somadores binários.",
+  ]}
+/>

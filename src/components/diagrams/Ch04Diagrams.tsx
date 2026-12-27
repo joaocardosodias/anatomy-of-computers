@@ -419,7 +419,7 @@ export function BooleanOperatorsDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 282" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 282" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="282" fill={PAPER} />
 
         {/* NOT */}
@@ -693,7 +693,7 @@ export function DeMorganDualityDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 284" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 284" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="284" fill={PAPER} />
         <line x1="340" y1="18" x2="340" y2="236" stroke={RULE} strokeWidth="0.9" />
 
@@ -778,7 +778,7 @@ export function MintermsSopDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 310" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 310" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <ArrowDefs prefix={idPrefix} />
         <rect x="0" y="0" width="680" height="310" fill={PAPER} />
 
@@ -1375,7 +1375,7 @@ function UniversalityDiagram({ family, caption }: { family: GateFamily; caption:
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 354" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 354" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <ArrowDefs prefix={idPrefix} />
         <rect x="0" y="0" width="680" height="354" fill={PAPER} />
         {renderNot()}

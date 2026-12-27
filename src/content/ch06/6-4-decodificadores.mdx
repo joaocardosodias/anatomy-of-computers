@@ -1,0 +1,197 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.4</div>
+  <h1 className="masthead-title masthead-title--chapter">Decodificadores</h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Nos circuitos aritméticos das seções anteriores, cada entrada numérica
+      carregava um peso posicional e era somada, subtraída, multiplicada ou
+      deslocada. Agora resolvemos um problema igualmente fundamental da lógica
+      combinacional: transformar um código binário compacto de <code>n</code>{" "}
+      bits em uma ativação exclusiva entre <code>2ⁿ</code> linhas físicas
+      distintas.
+    </DropCapParagraph>
+
+    O bloco que realiza essa tradução é o <strong>decodificador</strong>{" "}
+    (<em>decoder</em>) <code>n → 2ⁿ</code>. Como vimos na Seção 2.4,{" "}
+    <code>n</code> bits representam exatamente <code>2ⁿ</code> combinações
+    numéricas distintas, de <code>0</code> até <code>2ⁿ − 1</code>. Em vez de
+    manter essa informação codificada em <code>n</code> bits, o decodificador
+    dedica um fio de saída separado para cada combinação possível.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="6.4.1" title="Decodificador n → 2ⁿ, saída one-hot e pino Enable" />
+
+    A característica definidora de um decodificador binário é sua saída{" "}
+    <strong><em>one-hot</em></strong> (literalmente, "apenas um ativo"): para
+    qualquer combinação aplicada às entradas <code>Aₙ₋₁ … A₀</code>,
+    exatamente <strong>uma</strong> saída assume nível lógico <code>1</code>,
+    enquanto todas as outras <code>2ⁿ − 1</code> saídas permanecem em{" "}
+    <code>0</code>. Se o número binário na entrada vale <code>k</code>, então
+    a linha <code>Y<sub>k</sub></code> vai para <code>1</code>.
+
+    Cada saída <code>Y<sub>k</sub></code> é o <strong>mintermo</strong>{" "}
+    <code>m<sub>k</sub></code> das variáveis de entrada, conceito apresentado na
+    Seção 4.3. Para o decodificador{" "}
+    <code>2 → 4</code> com entradas <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code>, as
+    quatro equações de saída são:
+    <code>Y<sub>0</sub> = ¬A<sub>1</sub> · ¬A<sub>0</sub></code>, <code>Y<sub>1</sub> = ¬A<sub>1</sub> · A<sub>0</sub></code>,{" "}
+    <code>Y<sub>2</sub> = A<sub>1</sub> · ¬A<sub>0</sub></code> e <code>Y<sub>3</sub> = A<sub>1</sub> · A<sub>0</sub></code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para permitir que um decodificador seja ligado ou desligado sob demanda,
+    adiciona-se uma entrada de controle chamada <strong>Enable</strong>{" "}
+    (<code>E</code>, habilitação). Quando <code>E = 0</code>, todas as saídas
+    são forçadas a <code>0</code>, independentemente dos valores de{" "}
+    <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code>. Quando <code>E = 1</code>, o circuito
+    opera normalmente e ativa apenas a saída correspondente ao código de
+    entrada.
+
+    Em portas lógicas, implementar o <code>Enable</code>{" "}
+    <strong>ativo-alto</strong> (ou seja, o bloco é habilitado quando{" "}
+    <code>E = 1</code> e desabilitado quando <code>E = 0</code>) é direto:
+    basta adicionar <code>E</code> como uma entrada extra em cada porta{" "}
+    <code>AND</code> de saída. Assim, <code>Y<sub>k</sub> = E · m<sub>k</sub></code>. O custo em
+    hardware de um <code>2 → 4</code> com <code>Enable</code> é mínimo: dois
+    inversores <code>NOT</code> (para gerar <code>¬A<sub>1</sub></code> e{" "}
+    <code>¬A<sub>0</sub></code>) e quatro portas <code>AND</code> de 3 entradas.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <FramedBox label="PROPRIEDADE ONE-HOT">
+      Em um decodificador <code>n → 2ⁿ</code> habilitado (<code>E = 1</code>),
+      cada combinação de entrada seleciona exatamente um mintermo:
+      <br />
+      <br />
+      A soma aritmética dos níveis de todas as saídas é exatamente{" "}
+      <code>1</code> (uma única saída em <code>1</code>; as demais em{" "}
+      <code>0</code>).
+      <br />
+      <code>E = 0 ⇒ Y₀ = Y₁ = … = Y(2ⁿ − 1) = 0</code>
+      <br />
+      <br />
+      Essa exclusividade garante que duas linhas nunca sejam ativadas ao mesmo
+      tempo, propriedade essencial para seleção de blocos, endereçamento e
+      ativação controlada de linhas de controle.
+    </FramedBox>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["E (Enable)", "A_1", "A_0", "Y_0", "Y_1", "Y_2", "Y_3", "Mintermo ativo"]}
+    rows={[
+      ["0", "X", "X", "0", "0", "0", "0", "Nenhum (desabilitado)"],
+      ["1", "0", "0", "1", "0", "0", "0", <code>m<sub>0</sub> = ¬A<sub>1</sub> · ¬A<sub>0</sub></code>],
+      ["1", "0", "1", "0", "1", "0", "0", <code>m<sub>1</sub> = ¬A<sub>1</sub> · A<sub>0</sub></code>],
+      ["1", "1", "0", "0", "0", "1", "0", <code>m<sub>2</sub> = A<sub>1</sub> · ¬A<sub>0</sub></code>],
+      ["1", "1", "1", "0", "0", "0", "1", <code>m<sub>3</sub> = A<sub>1</sub> · A<sub>0</sub></code>],
+    ]}
+    caption="Tabela 6.6: Tabela-verdade do decodificador 2 → 4 com entrada de habilitação Enable ativo-alto (E = 1 habilita; E = 0 zera todas as saídas). X indica valor indiferente (don't-care): com E = 0, A₁ e A₀ não importam."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O comportamento completo da <strong>Tabela 6.6</strong> pode ser observado
+    no laboratório interativo da <strong>Figura 6.10</strong>, mais abaixo.
+    Antes disso, a <strong>Figura 6.9</strong> exibe a estrutura interna em
+    portas <code>NOT</code> e <code>AND</code> do decodificador{" "}
+    <code>2 → 4</code> e mostra como o pino <code>Enable</code> permite compor
+    blocos maiores hierarquicamente.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="6.4.2" title="Expansão hierárquica (3 → 8) e síntese de funções" />
+
+    A grande utilidade prática do pino <code>Enable</code> aparece quando
+    precisamos de um decodificador maior. Para construir um decodificador{" "}
+    <code>3 → 8</code> (com entradas <code>A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub></code> e saídas{" "}
+    <code>Y<sub>0</sub> … Y<sub>7</sub></code>) usando apenas dois módulos <code>2 → 4</code>,
+    ligamos os dois bits menos significativos (<code>A<sub>1</sub></code> e{" "}
+    <code>A<sub>0</sub></code>) em paralelo às entradas de ambos os decodificadores.
+
+    O bit mais significativo (<code>A<sub>2</sub></code>) atua como seletor de bloco:
+    um inversor gera <code>¬A<sub>2</sub></code>, que vai ao <code>Enable</code> do
+    decodificador inferior (responsável por <code>Y₀ … Y₃</code>), enquanto{" "}
+    <code>A<sub>2</sub></code> vai ao <code>Enable</code> do decodificador superior
+    (responsável por <code>Y₄ … Y₇</code>). Quando <code>A<sub>2</sub> = 0</code>, apenas
+    o bloco inferior responde; quando <code>A<sub>2</sub> = 1</code>, apenas o bloco
+    superior é habilitado. Custo total: dois decodificadores <code>2 → 4</code>{" "}
+    e um inversor.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <DecoderDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Como o decodificador <code>n → 2ⁿ</code> gera todos os <code>2ⁿ</code>{" "}
+    mintermos de uma vez, ele fornece todos os termos necessários para
+    sintetizar qualquer função booleana. Pela forma canônica de soma de
+    produtos (SOP) vista na Seção 4.3, qualquer função <code>F(Aₙ₋₁, …, A₀)</code> é
+    a soma lógica (<code>OR</code>) dos mintermos nos quais a tabela-verdade
+    exige saída <code>1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Portanto, basta conectar as saídas <code>Y<sub>k</sub></code> correspondentes aos
+    mintermos verdadeiros de <code>F</code> às entradas de uma única porta{" "}
+    <code>OR</code> externa. Um único decodificador <code>3 → 8</code>{" "}
+    acoplado a portas <code>OR</code> distintas consegue sintetizar, ao mesmo
+    tempo, várias funções de 3 variáveis (por exemplo, a soma e o vai-um do
+    somador completo da Seção 6.1) sem duplicar a lógica de geração dos
+    mintermos.
+
+    Para o somador completo, com entradas <code>(A, B, C<sub>in</sub>)</code> ligadas a{" "}
+    <code>(A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub>)</code>, a soma é a OR dos mintermos ímpares{" "}
+    <code>S = m₁ + m₂ + m₄ + m₇</code> (ligando <code>Y₁, Y₂, Y₄, Y₇</code> a
+    uma porta <code>OR</code>), e o vai-um é{" "}
+    <code>C<sub>out</sub> = m₃ + m₅ + m₆ + m₇</code> (ligando{" "}
+    <code>Y₃, Y₅, Y₆, Y₇</code> a outra porta <code>OR</code>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <DecoderInteractiveLab />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Na <strong>Figura 6.10</strong>, alterne <code>Enable</code>,{" "}
+    <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code> para verificar duas
+    propriedades: com <code>Enable = 0</code>, nenhum ramo interno conduz até as
+    saídas; com <code>Enable = 1</code>, mudar um único bit de entrada transfere
+    o nível lógico <code>1</code> de uma linha de saída para outra após o atraso
+    de propagação das portas, preservando a propriedade <em>one-hot</em>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      Um decodificador <code>n → 2ⁿ</code> converte um código binário de{" "}
+      <code>n</code> bits em uma saída <em>one-hot</em>, ativando exatamente o
+      mintermo <code>Y<sub>k</sub> = E · m<sub>k</sub></code> correspondente ao índice{" "}
+      <code>k</code>. O pino <code>Enable</code> permite desligar o bloco e
+      empilhar decodificadores menores em árvores hierárquicas (como dois{" "}
+      <code>2 → 4</code> formando um <code>3 → 8</code>). Por expor todos os
+      mintermos, um decodificador seguido de portas <code>OR</code> sintetiza
+      qualquer função booleana de <code>n</code> variáveis.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 2: decodificadores n → 2ⁿ, saída one-hot, Enable e implementação de funções booleanas.",
+    "Mano, M. M.; Ciletti, M. D. Digital Design, 6ª ed. (Pearson, 2018), cap. 4: construção hierárquica de decodificadores com Enable e síntese por soma de mintermos.",
+    "Wakerly, J. F. Digital Design: Principles and Practices, 5ª ed. (Pearson, 2018), cap. 6: decodificadores binários e árvores de expansão.",
+  ]}
+/>

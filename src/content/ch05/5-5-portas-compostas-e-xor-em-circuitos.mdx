@@ -15,7 +15,7 @@
       Seção 4.4.
     </DropCapParagraph>
 
-    No silício real, porém, projetistas de circuitos integrados raramente se
+    Em CMOS fabricado, porém, projetistas de circuitos integrados raramente se
     limitam a blocos isolados de duas entradas. A mesma regra que combina
     transistores em série e em paralelo permite fundir operações inteiras em um
     único estágio CMOS, reduzindo área e atraso. Ao mesmo tempo, as
@@ -26,16 +26,16 @@
   <BroadsheetCol>
     <SectionHeading number="5.5.1" title="AND, OR e portas compostas AOI e OAI" />
 
-    Como confirmamos na <code>Tabela 5.5</code>, uma porta <code>AND</code> de
+    Como confirmamos na Tabela 5.5, uma porta <code>AND</code> de
     duas entradas custa <strong>6T</strong> (uma <code>NAND</code> de 4T
     seguida de um inversor <code>NOT</code> de 2T), e uma porta{" "}
     <code>OR</code> custa os mesmos <strong>6T</strong> (uma <code>NOR</code>{" "}
     de 4T seguida de um <code>NOT</code> de 2T). Além de garantir níveis
-    lógicos perfeitos, esse inversor final atua como estágio regenerador,
+    lógicos plenos, esse inversor final atua como estágio regenerador,
     ajudando a dirigir capacitâncias maiores na saída.
 
-    O salto de eficiência acontece quando a expressão booleana já termina com
-    uma negação externa, como ocorre nas famílias de portas compostas{" "}
+    A eficiência aumenta quando a expressão booleana já termina com uma
+    negação externa, como ocorre nas famílias de portas compostas{" "}
     <strong>AOI</strong> (<em>AND-OR-Invert</em>) e <strong>OAI</strong>{" "}
     (<em>OR-AND-Invert</em>). Considere a função <code>Y = ¬(A·B + C)</code>,
     conhecida na biblioteca de células padrão como <strong>AOI21</strong>. Se
@@ -127,9 +127,9 @@
   <BroadsheetCol>
     <SectionHeading number="5.5.2" title="XOR em hardware: de 4 NANDs a transmission gates" />
 
-    A função <code>XOR</code> (<code>A ⊕ B = A·¬B + ¬A·B</code>) aparece no
-    coração de somadores, comparadores e geradores de paridade, mas não tem
-    uma forma naturalmente inversora simples como <code>NAND</code> ou{" "}
+    A função <code>XOR</code> (<code>A ⊕ B = A·¬B + ¬A·B</code>) é usada em
+    circuitos aritméticos, lógicos e geradores de paridade, mas não tem uma
+    forma naturalmente inversora simples como <code>NAND</code> ou{" "}
     <code>NOR</code>. Como vimos na Seção 4.4, a implementação universal com
     blocos idênticos exige <strong>4 portas NAND</strong> de duas entradas.
     Convertendo cada <code>NAND</code> para seus 4 transistores CMOS, essa
@@ -161,15 +161,19 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com portas de transmissão, o <code>XOR</code> fica bem mais enxuto: quando <code>B = 0</code>, uma chave repassa <code>A</code> para a
-    saída; quando <code>B = 1</code>, outra chave repassa <code>¬A</code>.
-    Contando os inversores necessários para gerar os sinais complementares e,
-    nas células padrão mais robustas, um estágio regenerador de saída (chamado{" "}
-    <em>buffer</em>, geralmente um inversor dedicado que restaura a força do
-    sinal),
-    o <code>XOR</code> baseado em <em>transmission gates</em> cai para{" "}
+    Com portas de transmissão, o <code>XOR</code> fica bem mais enxuto: quando{" "}
+    <code>B = 0</code>, uma chave repassa <code>A</code> para o nó interno;
+    quando <code>B = 1</code>, outra chave repassa <code>¬A</code>. Se a célula
+    usa apenas <strong>um</strong> inversor na saída como <em>buffer</em> (um
+    estágio regenerador que restaura a força do sinal), o estágio de chaves de
+    passagem calcula primeiro a função invertida (<code>XNOR</code>), para que
+    a inversão final entregue o <code>XOR</code>; caso contrário, usa-se um{" "}
+    <em>buffer</em> de dois inversores após o estágio <code>XOR</code>.
+    Contando também os inversores que geram os sinais complementares, o{" "}
+    <code>XOR</code> baseado em <em>transmission gates</em> cai para{" "}
     <strong>8 a 12 transistores</strong>, ocupando menos silício e consumindo
-    menos energia do que a rede clássica de 4 portas <code>NAND</code>.
+    menos energia do que a rede clássica de 4 portas <code>NAND</code>. Veja as
+    implementações lado a lado na <strong>Figura 5.24</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -237,8 +241,8 @@
         <strong>NOR sofre com alto fan-in:</strong> na <code>NOR</code>, os{" "}
         <strong>pMOS lentos ficam em série</strong> na <code>PUN</code>. Com 4
         ou mais entradas em série, a transição de subida (<code>0 → 1</code>)
-        torna-se muito lenta. Na prática, portas com <em>fan-in</em>{" "}
-        acima de 4 entradas são quase sempre quebradas em árvores de{" "}
+        torna-se lenta. Portas com <em>fan-in</em> acima de 4 entradas são
+        quase sempre quebradas em árvores de{" "}
         <code>NAND</code> e <code>NOR</code> de 2 a 4 entradas.
       </li>
     </ul>
@@ -258,13 +262,12 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com isso, encerramos o Capítulo 5. Partimos de tensão, corrente e
-    resistência, passamos pelos relés e pela física do silício dopado e
-    chegamos às portas CMOS primitivas (<code>NOT</code>, <code>NAND</code>,{" "}
-    <code>NOR</code>) e compostas (AOI, OAI e <code>XOR</code>), com seu custo
-    em transistores, suas margens de ruído e seus limites de velocidade. As
-    portas que o Capítulo 4 tratou como pura álgebra têm agora uma realização
-    física concreta.
+    O Capítulo 5 partiu de tensão, corrente e resistência, passou pelos relés e
+    pela física do silício dopado e chegou às portas CMOS primitivas
+    (<code>NOT</code>, <code>NAND</code>, <code>NOR</code>) e compostas (AOI,
+    OAI e <code>XOR</code>), com seu custo em transistores, suas margens de
+    ruído e seus limites de velocidade. As portas que o Capítulo 4 tratou como
+    álgebra têm agora uma realização física concreta.
   </BroadsheetCol>
 </BroadsheetColumns>
 

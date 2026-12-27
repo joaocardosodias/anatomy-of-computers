@@ -10,9 +10,9 @@
       uma contagem que parte do zero e avança até <code>2ⁿ − 1</code>. Em 8 bits,
       um byte percorre os valores de <code>0</code> a <code>255</code> e, ao
       receber mais uma unidade, volta silenciosamente para zero como um odômetro
-      mecânico. Essa convenção resolve com perfeição a contagem de objetos, a
-      indexação de posições de memória e a medida de comprimentos. Mas o mundo
-      real exige muito mais do que grandezas não negativas: precisamos registrar
+      mecânico. Essa convenção resolve a contagem de objetos, a indexação de
+      posições de memória e a medida de comprimentos. Mas programas reais exigem
+      muito mais do que grandezas não negativas: precisamos registrar
       temperaturas abaixo de zero, variações de altitude, dívidas contábeis,
       forças em sentidos opostos e diferenças entre duas medições quaisquer.
     </DropCapParagraph>
@@ -52,7 +52,8 @@
     <code>235</code>, isto é, <code>10.000 − 235 = 9.765</code>. O resultado
     exato da soma é <code>600 + 9.765 = 10.365</code>. Como a máquina só possui
     quatro mostradores, o algarismo <code>1</code> da quinta casa se perde para
-    fora da janela e sobra exatamente <code>0365</code>. Repare em um detalhe dessa técnica: o complemento de 10 é apenas o complemento de 9
+    fora da janela e sobra <code>0365</code>. Um detalhe dessa técnica: o
+    complemento de 10 é apenas o complemento de 9
     (<code>9.999 − 235 = 9.764</code>, obtido dígito a dígito sem nenhum
     empréstimo) acrescido de uma única unidade (<code>9.764 + 1 = 9.765</code>).
     A mesma astúcia sobreviveu nas máquinas de somar de escritório e na célebre
@@ -119,7 +120,7 @@
     adicional acrescenta atraso e lógica extra ao somador.
 
     Tanto em sinal-magnitude quanto em complemento de 1, o intervalo em{" "}
-    <code>n</code> bits é perfeitamente simétrico em torno do zero: vai de{" "}
+    <code>n</code> bits é simétrico em torno do zero: vai de{" "}
     <code>−(2ⁿ⁻¹ − 1)</code> a <code>+(2ⁿ⁻¹ − 1)</code> (em 8 bits, de{" "}
     <code>−127</code> a <code>+127</code>), mas sempre às custas de circuitos
     aritméticos mais elaborados e do duplo zero.
@@ -145,8 +146,8 @@
     até <code>1001₂</code> (<code>−7</code>) e <code>1000₂</code> (
     <code>−8</code>). Enquanto isso, partindo de <code>0000₂</code> para a
     frente, os positivos ocupam <code>0001₂</code> (<code>+1</code>) até{" "}
-    <code>0111₂</code> (<code>+7</code>). Repare em como o problema do duplo
-    zero desaparece sozinho: <code>0000₂</code> é o único zero, e o padrão{" "}
+    <code>0111₂</code> (<code>+7</code>). O problema do duplo zero desaparece:
+    <code>0000₂</code> é o único zero, e o padrão{" "}
     <code>1000₂</code> (análogo a <code>10000000₂</code> em 8 bits, que era{" "}
     <code>−0</code> em sinal-magnitude e <code>−127</code> no complemento de 1)
     passa a ocupar o extremo negativo. Daí nasce a faixa assimétrica{" "}
@@ -299,8 +300,8 @@
     contador precise saber qual interpretação está em uso. A única descontinuidade
     do lado sem sinal ocorre entre <code>15</code> (<code>1111₂</code>) e{" "}
     <code>0</code> (<code>0000₂</code>). No lado com sinal, essa junção é
-    completamente suave (<code>−1 + 1 = 0</code>), e a fronteira entre o maior e
-    o menor valor desloca-se exatamente para o ponto oposto do círculo, entre{" "}
+    contínua (<code>−1 + 1 = 0</code>), e a fronteira entre o maior e o menor
+    valor fica no ponto oposto do círculo, entre{" "}
     <code>+7</code> (<code>0111₂</code>) e <code>−8</code> (<code>1000₂</code>).
   </BroadsheetCol>
 
@@ -327,15 +328,16 @@
     inverta todos os bits restantes. Teste em <code>+42 = 00101010₂</code>:
     copiamos <code>10</code> à direita (até o primeiro <code>1</code>) e
     invertemos <code>001010</code> para <code>110101</code>, chegando direto em{" "}
-    <code>11010110₂</code>. O truque funciona porque os zeros à direita viram
+    <code>11010110₂</code>. A regra funciona porque os zeros à direita viram
     <code>1</code> na inversão e, ao receberem o <code>+1</code> final, propagam
-    o vai-um exatamente até o primeiro <code>1</code> original (que virou{" "}
+    o vai-um até o primeiro <code>1</code> original (que virou{" "}
     <code>0</code> e passa a <code>1</code>), encerrando ali o transporte.
 
     Em linguagens como C, C++, Rust e Go, e em arquiteturas modernas de
     computadores (x86-64, ARM e RISC-V), o complemento de 2 deixou de ser uma
-    escolha de projeto entre várias para tornar-se o padrão universal dos
-    inteiros com sinal. Na linguagem C, os tipos inteiros de largura fixa mostram as faixas
+    escolha de projeto entre várias para se tornar o padrão adotado pela
+    maioria das arquiteturas atuais. Na linguagem C, os tipos inteiros de
+    largura fixa mostram as faixas
     resultantes: em 16 bits, <code>int16_t</code> cobre{" "}
     <code>[−32.768, +32.767]</code>; em 32 bits, <code>int32_t</code> cobre{" "}
     <code>[−2.147.483.648, +2.147.483.647]</code>; em 64 bits,{" "}
@@ -399,8 +401,8 @@
 
 <BroadsheetSpan>
   Experimente alternar os bits no laboratório acima e comparar as quatro
-  leituras simultâneas do mesmo byte. Note que, enquanto <code>b₇ = 0</code>,
-  todas as convenções coincidem no mesmo valor positivo. Basta ligar{" "}
+  leituras simultâneas do mesmo byte. Enquanto <code>b₇ = 0</code>, todas as
+  convenções coincidem no mesmo valor positivo. Basta ligar{" "}
   <code>b₇ = 1</code> para que o mesmo padrão físico de oito zeros e uns se
   divida em até quatro significados numéricos diferentes.
 </BroadsheetSpan>

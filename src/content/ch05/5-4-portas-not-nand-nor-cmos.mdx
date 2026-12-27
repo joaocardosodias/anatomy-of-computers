@@ -15,10 +15,11 @@
     </DropCapParagraph>
 
     A resposta está em uma arquitetura disciplinada de duas redes opostas que
-    governa todas as portas lógicas CMOS estáticas. Nesta seção, vamos
-    construir o inversor <code>NOT</code>, a porta <code>NAND</code> e a porta{" "}
-    <code>NOR</code> a partir dessa arquitetura dual, provar algebricamente por
-    que ela nunca entra em curto em regime estacionário e retomar a Tabela 4.5
+    governa todas as portas lógicas CMOS estáticas. Esta seção constrói o
+    inversor <code>NOT</code>, a porta <code>NAND</code> e a porta{" "}
+    <code>NOR</code> a partir dessa arquitetura dual, prova algebricamente por
+    que ela nunca entra em curto em regime estacionário (isto é, com as
+    entradas paradas em valores estáveis) e retomar a Tabela 4.5
     da Seção 4.4 para responder a uma pergunta nova: por que, no silício,
     negar uma operação sai mais barato do que deixá-la positiva.
   </BroadsheetCol>
@@ -35,18 +36,18 @@
         topo, entre a alimentação positiva <code>VDD</code> e a saída{" "}
         <code>Y</code>. É construída <strong>exclusivamente com transistores
         pMOS</strong>, garantindo que qualquer nível <code>1</code> entregue à
-        saída seja um <em>strong 1</em> perfeito em <code>VDD</code>.
+        saída seja um 1 forte em <code>VDD</code>.
       </li>
       <li>
         <strong>PDN (Pull-Down Network, rede de descida):</strong> posicionada
         na base, entre a saída <code>Y</code> e a referência <code>GND</code>.
         É construída <strong>exclusivamente com transistores nMOS</strong>,
         garantindo que qualquer nível <code>0</code> entregue à saída seja um{" "}
-        <em>strong 0</em> perfeito em <code>0 V</code>.
+        0 forte em <code>0 V</code>.
       </li>
     </ul>
 
-    Para que a porta funcione de forma limpa e segura, a <code>PUN</code> e a{" "}
+    Para que a porta funcione sem curto nem flutuação, <code>PUN</code> e
     <code>PDN</code> precisam ser <strong>duais complementares</strong>: para
     toda combinação possível das entradas, exatamente uma das duas redes deve
     conduzir enquanto a outra permanece aberta. Se ambas conduzissem juntas,
@@ -78,6 +79,8 @@
         <code>Y</code> para <code>GND</code>. Resultado: <code>Y = 0</code>.
       </li>
     </ul>
+
+    Acompanhe os dois estados do inversor CMOS na <strong>Figura 5.21</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -139,7 +142,7 @@
 
   <BroadsheetCol>
     Para construir a <code>PUN</code> correspondente sem curto-circuito nem
-    estado flutuante, aplicamos uma regra simples de dualidade estrutural: tudo
+    estado flutuante, aplicamos a dualidade estrutural: tudo
     o que está em <strong>série</strong> na <code>PDN</code> vira{" "}
     <strong>paralelo</strong> na <code>PUN</code>, e tudo o que está em{" "}
     <strong>paralelo</strong> na <code>PDN</code> vira <strong>série</strong>{" "}
@@ -152,7 +155,8 @@
     (4T)</strong>, os dois nMOS em paralelo da base são acompanhados por dois
     pMOS em <strong>série</strong> no topo: a saída só alcança <code>VDD</code>{" "}
     quando <code>A = 0</code> e <code>B = 0</code> fecham os dois pMOS ao
-    mesmo tempo. Ambas custam exatamente <strong>4 transistores</strong>.
+    mesmo tempo. Ambas custam exatamente <strong>4 transistores</strong>, como
+    mostra a <strong>Figura 5.22</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -229,13 +233,12 @@
 
     Na Seção 4.4, ao construir a Tabela 4.5, medimos o custo de
     cada função lógica em número abstrato de blocos <code>NAND</code> ou{" "}
-    <code>NOR</code>. Naquela tabela puramente algébrica, <code>NAND</code> e{" "}
+    <code>NOR</code>. Naquela tabela algébrica, <code>NAND</code> e{" "}
     <code>NOR</code> tinham custo unitário por definição, enquanto{" "}
     <code>AND</code> exigia 2 blocos <code>NAND</code> (ou 3 blocos{" "}
     <code>NOR</code>) e <code>OR</code> exigia 2 blocos <code>NOR</code> (ou 3
-    blocos <code>NAND</code>). Agora que descemos ao silício CMOS, essa
-    escolha deixa de ser uma convenção matemática e ganha uma justificativa
-    física direta.
+    blocos <code>NAND</code>). Em CMOS, essa escolha deixa de ser uma
+    convenção matemática e ganha uma justificativa física direta.
 
     Por que não montamos uma porta <code>AND</code> ou <code>OR</code> de
     maneira direta em um único estágio CMOS com 4 transistores? A razão está na
@@ -253,14 +256,14 @@
     colocando transistores nMOS na <code>PUN</code> (para fechar com{" "}
     <code>1</code> e passar <code>1</code>) e pMOS na <code>PDN</code> (para
     fechar com <code>0</code> e passar <code>0</code>), cairia na armadilha da
-    Seção 5.3: o nMOS entregaria um <em>weak 1</em> degradado em{" "}
-    <code>VDD - Vth</code> e o pMOS entregaria um <em>weak 0</em> degradado em{" "}
+    Seção 5.3: o nMOS entregaria um 1 fraco degradado em{" "}
+    <code>VDD − Vth</code> e o pMOS entregaria um 0 fraco degradado em{" "}
     <code>|Vth|</code>. Após poucas portas em cascata, a margem de ruído
     desapareceria e os sinais se tornariam ilegíveis.
 
-    Por isso, no silício CMOS, <strong><code>NAND</code> e <code>NOR</code> são
-    as verdadeiras portas primitivas de 4 transistores</strong>. Para obter um{" "}
-    <code>AND</code> com níveis elétricos perfeitos, o projeto padrão liga uma{" "}
+    Por isso, em CMOS, <strong><code>NAND</code> e <code>NOR</code> são as
+    portas primitivas de 4 transistores</strong>. Para obter um{" "}
+    <code>AND</code> com níveis elétricos plenos, o projeto padrão liga uma{" "}
     <code>NAND</code> (4T) seguida de um inversor <code>NOT</code> (2T),
     totalizando <strong>6 transistores e 2 estágios de atraso</strong>. Da
     mesma forma, um <code>OR</code> custa uma <code>NOR</code> (4T) seguida de
@@ -290,14 +293,14 @@
   <BroadsheetCol>
     <SectionHeading number="5.4.4" title="Níveis lógicos e margem de ruído em CMOS 3,3 V" />
 
-    Agora que conhecemos os transistores nMOS e pMOS (Seção 5.3) e as redes
-    complementares <code>PUN</code>/<code>PDN</code>, podemos fechar o contrato
+    Com os transistores nMOS e pMOS (Seção 5.3) e as redes complementares
+    <code>PUN</code>/<code>PDN</code> definidos, podemos fechar o contrato
     elétrico que protege os bits contra interferências. Como um circuito CMOS
     decide se a tensão em um fio representa <code>0</code> ou <code>1</code>?
     Se exigíssemos exatos <code>0,000 V</code> para <code>0</code> e exatos{" "}
     <code>3,300 V</code> para <code>1</code>, nenhuma máquina funcionaria:
     pequenas correntes drenadas pelos fios causam quedas de tensão{" "}
-    (<code>ΔV = I · R_fio</code>, pela Lei de Ohm da Seção 5.1), e campos
+    (<code>ΔV = I · R<sub>fio</sub></code>, pela Lei de Ohm da Seção 5.1), e campos
     eletromagnéticos externos somam oscilações ao sinal.
 
     A <strong>Seção 1.5.1</strong> resolveu o problema com uma faixa proibida,
@@ -307,32 +310,32 @@
     fabricantes JEDEC, fixa quatro limiares de tensão entre a saída de uma
     porta e a entrada da seguinte. Os valores abaixo são os da interface
     chamada LVTTL, a mais comum em <code>3,3 V</code> e aceita pela maioria
-    das portas CMOS. <code>V_OL</code> e <code>V_OH</code> são limites de
+    das portas CMOS. <code>V<sub>OL</sub></code> e <code>V<sub>OH</sub></code> são limites de
     pior caso, garantidos mesmo quando a saída alimenta fios e várias
     entradas:
 
     <ol>
-      <li><strong>V_OL</strong> (<em>Output Low</em> máximo): a maior tensão que uma saída garante entregar ao representar <code>0</code> (tipicamente <code>0,4 V</code>);</li>
-      <li><strong>V_OH</strong> (<em>Output High</em> mínimo): a menor tensão que uma saída garante entregar ao representar <code>1</code> (tipicamente <code>2,4 V</code>);</li>
-      <li><strong>V_IL</strong> (<em>Input Low</em> máximo): a maior tensão que uma entrada ainda aceita com segurança como <code>0</code> (tipicamente <code>0,8 V</code>);</li>
-      <li><strong>V_IH</strong> (<em>Input High</em> mínimo): a menor tensão que uma entrada aceita com segurança como <code>1</code> (tipicamente <code>2,0 V</code>).</li>
+      <li><strong>V<sub>OL</sub></strong> (<em>Output Low</em> máximo): a maior tensão que uma saída garante entregar ao representar <code>0</code> (tipicamente <code>0,4 V</code>);</li>
+      <li><strong>V<sub>OH</sub></strong> (<em>Output High</em> mínimo): a menor tensão que uma saída garante entregar ao representar <code>1</code> (tipicamente <code>2,4 V</code>);</li>
+      <li><strong>V<sub>IL</sub></strong> (<em>Input Low</em> máximo): a maior tensão que uma entrada ainda aceita com segurança como <code>0</code> (tipicamente <code>0,8 V</code>);</li>
+      <li><strong>V<sub>IH</sub></strong> (<em>Input High</em> mínimo): a menor tensão que uma entrada aceita com segurança como <code>1</code> (tipicamente <code>2,0 V</code>).</li>
     </ol>
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Repare que o contrato é assimétrico: a saída é mais exigente consigo
-    mesma do que a entrada é com o sinal recebido. Para o nível lógico{" "}
+    O contrato é assimétrico: a saída é mais exigente consigo mesma do que a
+    entrada é com o sinal recebido. Para o nível lógico{" "}
     <code>0</code>, o transmissor promete permanecer abaixo de{" "}
-    <code>V_OL = 0,4 V</code>, enquanto o receptor tolera qualquer valor até{" "}
-    <code>V_IL = 0,8 V</code>. A diferença entre esses dois limites é a{" "}
+    <code>V<sub>OL</sub> = 0,4 V</code>, enquanto o receptor tolera qualquer valor até{" "}
+    <code>V<sub>IL</sub> = 0,8 V</code>. A diferença entre esses dois limites é a{" "}
     <strong>margem de ruído em nível baixo</strong>:
-    <code>NM_L = V_IL − V_OL = 0,8 V − 0,4 V = 0,4 V</code>.
+    <code>NM<sub>L</sub> = V<sub>IL</sub> − V<sub>OL</sub> = 0,8 V − 0,4 V = 0,4 V</code>.
 
     Para o nível lógico <code>1</code>, ocorre o mesmo em sentido inverso. O
-    transmissor garante entregar pelo menos <code>V_OH = 2,4 V</code>, enquanto
+    transmissor garante entregar pelo menos <code>V<sub>OH</sub> = 2,4 V</code>, enquanto
     o receptor ainda reconhece como <code>1</code> qualquer sinal a partir de{" "}
-    <code>V_IH = 2,0 V</code>. A <strong>margem de ruído em nível alto</strong>{" "}
-    vale <code>NM_H = V_OH − V_IH = 2,4 V − 2,0 V = 0,4 V</code>. Entre{" "}
+    <code>V<sub>IH</sub> = 2,0 V</code>. A <strong>margem de ruído em nível alto</strong>{" "}
+    vale <code>NM<sub>H</sub> = V<sub>OH</sub> − V<sub>IH</sub> = 2,4 V − 2,0 V = 0,4 V</code>. Entre{" "}
     <code>0,8 V</code> e <code>2,0 V</code> estende-se a{" "}
     <strong>faixa proibida</strong>: nenhuma saída válida estaciona ali, e um
     ruído de até <code>0,4 V</code> (positivo sobre um <code>0</code>, ou
@@ -340,8 +343,8 @@
 
     <RuleBand label="REGRA DE PROJETO">
       Em qualquer família lógica, exige-se que{" "}
-      <code>V_OL &lt; V_IL &lt; V_IH &lt; V_OH</code>. As margens de ruído{" "}
-      <code>NM_L = V_IL − V_OL</code> e <code>NM_H = V_OH − V_IH</code>{" "}
+      <code>V<sub>OL</sub> &lt; V<sub>IL</sub> &lt; V<sub>IH</sub> &lt; V<sub>OH</sub></code>. As margens de ruído{" "}
+      <code>NM<sub>L</sub> = V<sub>IL</sub> − V<sub>OL</sub></code> e <code>NM<sub>H</sub> = V<sub>OH</sub> − V<sub>IH</sub></code>{" "}
       determinam o maior pulso de interferência que o circuito suporta sem
       trocar um bit.
     </RuleBand>
@@ -349,10 +352,10 @@
 </BroadsheetColumns>
 
 <BroadsheetSpan>
-  O diagrama estático a seguir conecta a malha resistiva da{" "}
-  <strong>Seção 5.1.2</strong> à escala de limiares CMOS de{" "}
-  <code>3,3 V</code> (<code>V_OL</code>, <code>V_IL</code>, <code>V_IH</code>{" "}
-  e <code>V_OH</code>).
+  A <strong>Figura 5.23</strong> reúne a escala de limiares LVTTL/CMOS de{" "}
+  <code>3,3 V</code> (<code>V<sub>OL</sub></code>, <code>V<sub>IL</sub></code>, <code>V<sub>IH</sub></code>{" "}
+  e <code>V<sub>OH</sub></code>) e destaca as margens de ruído <code>NM<sub>L</sub></code> e{" "}
+  <code>NM<sub>H</sub></code> ao redor da faixa proibida.
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -365,37 +368,37 @@
     rows={[
       [
         "Saída baixa máxima",
-        <code key="vol">V_OL</code>,
+        <code key="vol">V<sub>OL</sub></code>,
         <code>0,4 V</code>,
         "Limite superior garantido pelo transmissor ao enviar bit 0.",
       ],
       [
         "Entrada baixa máxima",
-        <code key="vil">V_IL</code>,
+        <code key="vil">V<sub>IL</sub></code>,
         <code>0,8 V</code>,
         "Tensão máxima que o receptor ainda interpreta como bit 0.",
       ],
       [
         "Entrada alta mínima",
-        <code key="vih">V_IH</code>,
+        <code key="vih">V<sub>IH</sub></code>,
         <code>2,0 V</code>,
         "Tensão mínima que o receptor interpreta com segurança como bit 1.",
       ],
       [
         "Saída alta mínima",
-        <code key="voh">V_OH</code>,
+        <code key="voh">V<sub>OH</sub></code>,
         <code>2,4 V</code>,
         "Limite inferior garantido pelo transmissor ao enviar bit 1.",
       ],
       [
         "Margem de ruído (baixo)",
-        <code key="nml">NM_L = V_IL − V_OL</code>,
+        <code key="nml">NM<sub>L</sub> = V<sub>IL</sub> − V<sub>OL</sub></code>,
         <strong key="nml-v" style={{ color: "var(--accent)" }}>0,4 V</strong>,
         "Ruído positivo máximo tolerado sem corromper um bit 0.",
       ],
       [
         "Margem de ruído (alto)",
-        <code key="nmh">NM_H = V_OH − V_IH</code>,
+        <code key="nmh">NM<sub>H</sub> = V<sub>OH</sub> − V<sub>IH</sub></code>,
         <strong key="nmh-v" style={{ color: "var(--accent)" }}>0,4 V</strong>,
         "Ruído negativo máximo tolerado sem corromper um bit 1.",
       ],
@@ -423,7 +426,7 @@
     centésimos de volt de <code>0 V</code> e de <code>3,3 V</code>, porque
     o transistor fechado liga a saída diretamente a um deles. Como cada
     porta restaura o nível a partir de <code>VDD</code> e <code>GND</code>,
-    as margens <code>NM_L</code> e <code>NM_H</code> se mantêm mesmo depois
+    as margens <code>NM<sub>L</sub></code> e <code>NM<sub>H</sub></code> se mantêm mesmo depois
     de dezenas de estágios em cascata.
   </BroadsheetCol>
 </BroadsheetColumns>

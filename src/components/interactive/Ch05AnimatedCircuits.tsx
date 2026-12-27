@@ -309,8 +309,6 @@ function PetzoldSwitch({
   closed,
   active,
   label,
-  normallyClosed = false,
-  inputValue,
   onToggle,
 }: {
   x1: number;
@@ -319,18 +317,12 @@ function PetzoldSwitch({
   closed: boolean;
   active?: boolean;
   label?: string;
-  normallyClosed?: boolean;
-  inputValue?: boolean;
   onToggle: () => void;
 }) {
   const x2 = x1 + length;
   const strokeColor = active ? ACCENT : INK;
-  const displayBit = inputValue !== undefined ? (inputValue ? "1" : "0") : closed ? "1" : "0";
-  const labelText = label
-    ? normallyClosed
-      ? `${label}=${displayBit} (NC)`
-      : `${label} = ${displayBit}`
-    : undefined;
+  const displayBit = closed ? "1" : "0";
+  const labelText = label ? `${label} = ${displayBit}` : undefined;
 
   return (
     <g
@@ -355,17 +347,6 @@ function PetzoldSwitch({
         height={40}
         fill="transparent"
       />
-      {/* Optional NC resting contact bar above lever tip */}
-      {normallyClosed && (
-        <line
-          x1={x2}
-          y1={y - 6}
-          x2={x2}
-          y2={y + 6}
-          stroke={MUTED}
-          strokeWidth="1.2"
-        />
-      )}
       {/* Pivoting lever arm */}
       <line
         x1={x1}
@@ -400,50 +381,6 @@ function PetzoldSwitch({
       )}
     </g>
   );
-}
-
-/**
- * Petzold Zigzag Resistor (Reference 2): sharp 5-peak vertical zigzag.
- * Connects vertically from (cx, yTop) to (cx, yTop + height).
- */
-function PetzoldResistor({
-  cx,
-  yTop,
-  height = 84,
-  active,
-}: {
-  cx: number;
-  yTop: number;
-  height?: number;
-  active: boolean;
-}) {
-  const amp = 14;
-  const peaks = 5;
-  const step = height / (peaks * 2);
-  const pts: string[] = [`${cx},${yTop}`];
-  for (let i = 0; i < peaks; i++) {
-    const dir = i % 2 === 0 ? -1 : 1;
-    pts.push(`${cx + dir * amp},${(yTop + step * (i * 2 + 1)).toFixed(1)}`);
-    if (i < peaks - 1) {
-      pts.push(`${cx - dir * amp},${(yTop + step * (i * 2 + 2)).toFixed(1)}`);
-    } else {
-      pts.push(`${cx + dir * amp},${(yTop + step * (i * 2 + 1)).toFixed(1)}`);
-    }
-  }
-  // Exact crisp symmetric 5-peak zigzag
-  const d =
-    `M ${cx} ${yTop} ` +
-    Array.from({ length: peaks })
-      .map((_, i) => {
-        const y1 = yTop + (i * 2 + 0.5) * step;
-        const y2 = yTop + (i * 2 + 1.5) * step;
-        return `L ${cx - amp} ${y1.toFixed(1)} L ${cx + amp} ${y2.toFixed(1)}`;
-      })
-      .join(" ") +
-    ` L ${cx} ${yTop + height}`;
-
-  void pts;
-  return <AnimatedWire d={d} active={active} slow width={2.05} />;
 }
 
 /**
@@ -644,11 +581,6 @@ function PetzoldElectromagnet({
   );
 }
 
-/**
- * Petzold Zigzag Resistor (unused in single-mode BatteryBulbCircuitDiagram, kept for reference).
- */
-void PetzoldResistor;
-
 /* ==========================================================================
    1. BatteryBulbCircuitDiagram (Section 5.1.1 - single focused circuit)
    ========================================================================== */
@@ -705,6 +637,7 @@ export function BatteryBulbCircuitDiagram() {
                 ? "editorial-btn editorial-btn--active"
                 : "editorial-btn"
             }
+            aria-pressed={switchClosed}
             onClick={handleToggleSwitch}
           >
             {switchClosed ? "Abrir chave" : "Fechar chave"}
@@ -1286,7 +1219,7 @@ export function JouleHeatingDiagram() {
                 <animateMotion
                   dur={dur}
                   repeatCount="indefinite"
-                  begin={`${(i * 0.45).toFixed(2)}s`}
+                  begin={`-${(i * 0.45).toFixed(2)}s`}
                   path={d}
                 />
               </circle>
@@ -1294,7 +1227,7 @@ export function JouleHeatingDiagram() {
                 <animateMotion
                   dur={dur}
                   repeatCount="indefinite"
-                  begin={`${(i * 0.45 + durSec / 2).toFixed(2)}s`}
+                  begin={`-${(i * 0.45 + durSec / 2).toFixed(2)}s`}
                   path={d}
                 />
               </circle>
@@ -1343,7 +1276,15 @@ export function JouleHeatingDiagram() {
               <g
                 key={bar.m}
                 className="circuit-clickable"
+                role="button"
+                tabIndex={0}
                 onClick={() => setMult(bar.m as 1 | 2 | 3)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setMult(bar.m as 1 | 2 | 3);
+                  }
+                }}
               >
                 <rect
                   x={x}
@@ -1417,7 +1358,7 @@ export function ShortCircuitDiagram() {
           </h3>
         </div>
         <span className="interactive-lab-hint">
-          Feche a chave da direita para comparar a corrente calma com o surto térmico.
+          Feche a chave da direita para comparar a corrente normal com o surto térmico.
         </span>
       </div>
 
@@ -1602,13 +1543,13 @@ export function ShortCircuitDiagram() {
             onToggle={toggleShort}
           />
 
-          <text x="598" y="109" fontFamily={MONO} fontSize="9.2" fontWeight="600" fill={shortClosed ? ACCENT : INK}>
+          <text x="590" y="109" fontFamily={MONO} fontSize="9.2" fontWeight="600" fill={shortClosed ? ACCENT : INK}>
             R ≈ 0,05 Ω
           </text>
-          <text x="598" y="123" fontFamily={MONO} fontSize="8.2" fill={shortClosed ? ACCENT : MUTED}>
+          <text x="590" y="123" fontFamily={MONO} fontSize="8.2" fill={shortClosed ? ACCENT : MUTED}>
             fio direto
           </text>
-          <text x="598" y="136" fontFamily={MONO} fontSize="7.8" fill={shortClosed ? ACCENT : MUTED}>
+          <text x="590" y="136" fontFamily={MONO} fontSize="7.8" fill={shortClosed ? ACCENT : MUTED}>
             {shortClosed ? "superaquecendo" : "chave aberta"}
           </text>
 
@@ -2033,7 +1974,7 @@ function StaggeredRelayBox({
 }
 
 /* ==========================================================================
-   RelayNotDiagram (Section 5.2.2 - FIGURA 5.2 - upright bulb)
+   RelayNotDiagram (Section 5.2.2 - FIGURA 5.7 - upright bulb)
    ========================================================================== */
 export function RelayNotDiagram() {
   const [a, setA] = useState(false);
@@ -2123,7 +2064,7 @@ export function RelayNotDiagram() {
 }
 
 /* ==========================================================================
-   RelaySeriesAndDiagram (Section 5.2.2 - FIGURA 5.3 - staggered AND)
+   RelaySeriesAndDiagram (Section 5.2.2 - FIGURA 5.8 - staggered AND)
    ========================================================================== */
 export function RelaySeriesAndDiagram() {
   const [a, setA] = useState(false);
@@ -2218,7 +2159,7 @@ export function RelaySeriesAndDiagram() {
 }
 
 /* ==========================================================================
-   RelayParallelOrDiagram (Section 5.2.2 - FIGURA 5.4 - staggered OR, separate V)
+   RelayParallelOrDiagram (Section 5.2.2 - FIGURA 5.9 - staggered OR, separate V)
    ========================================================================== */
 export function RelayParallelOrDiagram() {
   const [a, setA] = useState(false);
@@ -2308,7 +2249,7 @@ export function RelayParallelOrDiagram() {
 }
 
 /* ==========================================================================
-   RelayNandDiagram (Section 5.2.2 - FIGURA 5.5 - staggered NAND, NC parallel)
+   RelayNandDiagram (Section 5.2.2 - FIGURA 5.10 - staggered NAND, NC parallel)
    ========================================================================== */
 export function RelayNandDiagram() {
   const [a, setA] = useState(false);
@@ -2395,7 +2336,7 @@ export function RelayNandDiagram() {
 }
 
 /* ==========================================================================
-   RelayNorDiagram (Section 5.2.2 - FIGURA 5.6 - staggered NOR, NC series)
+   RelayNorDiagram (Section 5.2.2 - FIGURA 5.11 - staggered NOR, NC series)
    ========================================================================== */
 export function RelayNorDiagram() {
   const [a, setA] = useState(false);
@@ -2483,7 +2424,7 @@ export function RelayNorDiagram() {
 }
 
 /* ==========================================================================
-   RelayXorDiagram (Section 5.2.2 - FIGURA 5.7 - SPDT crossover XOR)
+   RelayXorDiagram (Section 5.2.2 - FIGURA 5.12 - SPDT crossover XOR)
    ========================================================================== */
 export function RelayXorDiagram() {
   const [a, setA] = useState(false);
@@ -2655,20 +2596,20 @@ export function RelayCascadeDiagram() {
           <rect x="0" y="0" width="680" height="264" fill={PAPER} />
 
           {/* Switch feeding Relay 1 coil (coilTop = 140 + 10 = 150) */}
-          <text x="28" y="130" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="600" fill={a ? ACCENT : INK}>
+          <text x="28" y="130" textAnchor="middle" fontFamily={MONO} fontSize="11" fontWeight="600" fill={ACCENT}>
             VDD
           </text>
-          <AnimatedWire d="M 28 136 L 28 144 Q 28 150 34 150 L 54 150" active={a} />
+          <AnimatedWire d="M 28 136 L 28 144 Q 28 150 34 150 L 54 150" active={true} flowing={a} />
           <PetzoldSwitch x1={54} y={150} length={38} closed={a} active={a} onToggle={() => setA((v) => !v)} />
           <AnimatedWire d="M 92 150 L 154 150" active={a} />
 
           {/* Relay 1 box */}
           <rect x="116" y="48" width="176" height="162" fill={PAPER_SUBTLE} fillOpacity="0.3" stroke={RULE_STRONG} strokeWidth="1.65" />
           <circle cx="116" cy="150" r="2.4" fill={a ? ACCENT : RULE_STRONG} />
-          <text x="166" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={a ? ACCENT : INK}>
+          <text x="166" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={ACCENT}>
             VDD
           </text>
-          <AnimatedWire d="M 166 34 L 166 76" active={a} />
+          <AnimatedWire d="M 166 34 L 166 76" active={true} flowing={a} />
           <PetzoldElectromagnet x={158} y={140} width={44} height={60} turns={6} coilPadTop={10} coilPadBottom={10} energized={a} />
           <AnimatedWire d="M 154 190 L 138 190 Q 130 190 130 198 L 130 226" active={a} />
           <PetzoldGround cx={130} y={226} active={a} />
@@ -2714,10 +2655,10 @@ export function RelayCascadeDiagram() {
           {/* Relay 2 box */}
           <rect x="330" y="48" width="176" height="162" fill={PAPER_SUBTLE} fillOpacity="0.3" stroke={RULE_STRONG} strokeWidth="1.65" />
           <circle cx="330" cy="150" r="2.4" fill={a ? ACCENT : RULE_STRONG} />
-          <text x="380" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={a ? ACCENT : INK}>
+          <text x="380" y="28" textAnchor="middle" fontFamily={MONO} fontSize="11.5" fontWeight="600" fill={ACCENT}>
             VDD
           </text>
-          <AnimatedWire d="M 380 34 L 380 76" active={a} />
+          <AnimatedWire d="M 380 34 L 380 76" active={true} flowing={a} />
           <PetzoldElectromagnet x={372} y={140} width={44} height={60} turns={6} coilPadTop={10} coilPadBottom={10} energized={a} />
           <AnimatedWire d="M 368 190 L 352 190 Q 344 190 344 198 L 344 226" active={a} />
           <PetzoldGround cx={344} y={226} active={a} />

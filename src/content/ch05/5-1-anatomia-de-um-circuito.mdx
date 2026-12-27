@@ -26,7 +26,7 @@
   <BroadsheetCol>
     <SectionHeading number="5.1.1" title="O circuito elementar: bateria, interruptor e lâmpada" />
 
-    Imagine uma lanterna simples sobre a mesa: uma <strong>bateria</strong>,
+    Considere uma lanterna simples sobre a mesa: uma <strong>bateria</strong>,
     um pedaço de fio de cobre, um <strong>interruptor</strong> e uma{" "}
     <strong>lâmpada</strong> incandescente. A bateria funciona como uma bomba
     de cargas: ela cria uma diferença de pressão elétrica entre o polo positivo
@@ -43,7 +43,7 @@
     travado. Ao fechar o interruptor, completamos o caminho de ida e volta até
     o polo <code>−</code>. As cargas livres no cobre entram em movimento
     ordenado, atravessam o filamento da lâmpada (que aquece e brilha) e
-    retornam à bateria.
+    retornam à bateria, como mostra a <strong>Figura 5.1</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -127,7 +127,7 @@
   <code>P = I² · R</code>: dobrar a corrente em um mesmo resistor quadruplica o
   calor gerado a cada segundo. Em processadores modernos com bilhões de chaves
   microscópicas, dissipar essa potência térmica sem superaquecer e danificar os
-  circuitos internos é um dos maiores desafios da engenharia de hardware.
+  circuitos internos é um dos maiores desafios da engenharia de hardware (<strong>Figura 5.2</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -137,23 +137,24 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     A Lei de Ohm também explica o acidente mais temido em qualquer bancada: o{" "}
-    <strong>curto-circuito</strong>. Imagine ligar um fio fino de cobre
+    <strong>curto-circuito</strong>. Considere um fio fino de cobre ligado
     diretamente do terminal <code>VDD</code> até o terminal <code>GND</code>,
     sem nenhum resistor ou carga no caminho. Como a resistência do fio é
     minúscula (digamos, <code>R ≈ 0,05 Ω</code>), a equação{" "}
-    <code>I = V / R</code> prevê uma corrente gigantesca: com{" "}
-    <code>3,3 V</code>, a corrente saltaria para <code>66 A</code>, dissipando
+    <code>I = V / R</code> prevê uma corrente de <code>66 A</code> com{" "}
+    <code>3,3 V</code>, dissipando
     mais de <code>217 W</code> concentrados em um único fio fino de metal.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Na prática, a fonte de alimentação entra em proteção, o fusível queima ou a
-    trilha metálica da placa de circuito aquece ao rubro e se rompe em frações
-    de segundo. Esse mesmo risco reaparece quando projetamos portas lógicas:
+    A fonte de alimentação entra em proteção, o fusível queima ou a trilha
+    metálica da placa de circuito aquece ao rubro e se rompe em frações de
+    segundo. Esse mesmo risco reaparece quando projetamos portas lógicas:
     uma porta bem construída nunca deve conectar a saída simultaneamente a{" "}
     <code>VDD</code> e a <code>GND</code> através de caminhos de baixa
     resistência. Sempre que um caminho fecha para o terra, o caminho para a
-    alimentação precisa estar aberto, e vice-versa.
+    alimentação precisa estar aberto, e vice-versa. A <strong>Figura 5.3</strong>
+    ilustra esse cenário.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -188,18 +189,18 @@
   <BroadsheetCol>
     <SectionHeading number="5.1.3" title="Das chaves à lógica: portas booleanas com interruptores" />
 
-    Agora que conhecemos o comportamento de um circuito fechado e sabemos evitar
-    curtos-circuitos, podemos dar o primeiro salto direto da física para a
-    álgebra booleana do <strong>Capítulo 4</strong>. Na Seção 5.1.1 tínhamos
+    Com o comportamento de um circuito fechado definido e os curtos-circuitos
+    evitados, o próximo passo é passar da física à álgebra booleana do
+    <strong>Capítulo 4</strong>. Na Seção 5.1.1 tínhamos
     apenas um interruptor (<code>0 = aberto</code>, <code>1 = fechado</code>)
     controlando a lâmpada.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Vamos ver, <strong>uma ligação por vez</strong>, o que acontece quando
-    colocamos dois interruptores (<code>A</code> e <code>B</code>) entre a
+    A análise a seguir considera <strong>uma ligação por vez</strong>: dois
+    interruptores (<code>A</code> e <code>B</code>) entre a
     bateria e a lâmpada. A primeira configuração liga uma chave logo após a
-    outra no mesmo fio: chamamos isso de ligação em <strong>série</strong>.
+    outra no mesmo fio: chamamos isso de ligação em <strong>série</strong> (<strong>Figura 5.4</strong>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -231,7 +232,7 @@
 <BroadsheetSpan>
   Agora vamos experimentar a segunda forma de ligar duas chaves: em caminhos
   alternativos lado a lado, que se separam e depois voltam a se unir antes da
-  lâmpada. Chamamos essa configuração de ligação em <strong>paralelo</strong>.
+  lâmpada. Chamamos essa configuração de ligação em <strong>paralelo</strong> (<strong>Figura 5.5</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -260,11 +261,11 @@
 
 <BroadsheetSpan>
   Com chaves comuns (onde <code>0 = aberto</code> e <code>1 = fechado</code>),
-  montamos <code>AND</code> e <code>OR</code> de forma natural. Restam duas
-  limitações. A primeira é a inversão: nas ligações em série e em paralelo,
-  abrir uma chave sempre corta corrente, e nunca a libera. Até existe um
-  truque, que é ligar a chave em paralelo com a lâmpada para "roubar" sua
-  corrente quando fechada, mas ele mantém um caminho direto entre{" "}
+  as ligações em série e em paralelo implementam <code>AND</code> e
+  <code>OR</code>. Restam duas limitações. A primeira é a inversão: nas
+  ligações em série e em paralelo, abrir uma chave sempre corta corrente e
+  nunca a libera. Há uma alternativa — ligar a chave em paralelo com a lâmpada
+  para desviar a corrente quando ela fecha —, mas isso mantém um caminho direto entre{" "}
   <code>VDD</code> e <code>GND</code> através de um resistor, desperdiçando
   energia enquanto a lâmpada estiver apagada. A segunda limitação é que
   todas essas chaves dependem de um dedo humano para mudar de estado, de

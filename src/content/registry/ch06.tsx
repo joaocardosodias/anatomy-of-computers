@@ -1,0 +1,80 @@
+import type { ComponentType } from "react";
+import {
+  AcademicTable,
+  BroadsheetCol,
+  BroadsheetColumns,
+  BroadsheetSpan,
+  DropCapParagraph,
+  EditorialPlate,
+  FramedBox,
+  ProcessFlow,
+  ProofPlate,
+  RuleBand,
+  SectionHeading,
+  SourcesFooter,
+  WorkedCalculation,
+} from "../../components/EditorialPrimitives";
+import {
+  AluArchitectureDiagram,
+  BinaryAdditionPaperDiagram,
+  CarryLookaheadDiagram,
+  DecoderDiagram,
+  FullAdderBlockDiagram,
+  HalfAdderDiagram,
+  MultiplierShifterDiagram,
+  MuxDiagram,
+  RippleAdderSubtractorDiagram,
+} from "../../components/diagrams/Ch06Diagrams";
+import {
+  AluInteractiveLab,
+  DecoderInteractiveLab,
+  FullAdderCircuitLab,
+  MuxInteractiveLab,
+  RippleAdderSubtractorLab,
+} from "../../components/interactive/Ch06CombinationalLabs";
+
+import Sec6_1 from "../ch06/6-1-meio-somador-e-somador-completo.mdx";
+import Sec6_2 from "../ch06/6-2-somador-cascata-e-subtrator.mdx";
+import Sec6_3 from "../ch06/6-3-carry-lookahead-multiplicador-shifter.mdx";
+import Sec6_4 from "../ch06/6-4-decodificadores.mdx";
+import Sec6_5 from "../ch06/6-5-multiplexadores.mdx";
+import Sec6_6 from "../ch06/6-6-alu-operacoes-bit-a-bit-flags.mdx";
+
+export const components: Record<string, ComponentType<any>> = {
+  BroadsheetColumns,
+  BroadsheetCol,
+  BroadsheetSpan,
+  SectionHeading,
+  DropCapParagraph,
+  RuleBand,
+  FramedBox,
+  AcademicTable,
+  ProcessFlow,
+  SourcesFooter,
+  EditorialPlate,
+  ProofPlate,
+  WorkedCalculation,
+  AluArchitectureDiagram,
+  BinaryAdditionPaperDiagram,
+  CarryLookaheadDiagram,
+  DecoderDiagram,
+  FullAdderBlockDiagram,
+  HalfAdderDiagram,
+  MultiplierShifterDiagram,
+  MuxDiagram,
+  RippleAdderSubtractorDiagram,
+  AluInteractiveLab,
+  DecoderInteractiveLab,
+  FullAdderCircuitLab,
+  MuxInteractiveLab,
+  RippleAdderSubtractorLab,
+};
+
+export const sections: Record<string, ComponentType<any>> = {
+  "6-1-meio-somador-e-somador-completo": Sec6_1,
+  "6-2-somador-cascata-e-subtrator": Sec6_2,
+  "6-3-carry-lookahead-multiplicador-shifter": Sec6_3,
+  "6-4-decodificadores": Sec6_4,
+  "6-5-multiplexadores": Sec6_5,
+  "6-6-alu-operacoes-bit-a-bit-flags": Sec6_6,
+};

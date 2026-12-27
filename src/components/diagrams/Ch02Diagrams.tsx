@@ -124,7 +124,7 @@ export function AbacusBoardDiagram({
       <svg
         viewBox="0 0 600 344"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="344" fill={PAPER} />
@@ -360,7 +360,7 @@ export function HexColorAnatomyDiagram({
       <svg
         viewBox="0 0 600 250"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="250" fill={PAPER} />
@@ -745,7 +745,7 @@ export function OverflowOdometerDiagram({
       <svg
         viewBox="0 0 600 264"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="264" fill={PAPER} />

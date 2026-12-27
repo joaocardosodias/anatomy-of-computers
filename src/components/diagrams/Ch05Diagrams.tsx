@@ -1,4 +1,5 @@
 import React from "react";
+import { renderRichText, renderSvgText } from "../RichText";
 
 const PAPER = "var(--paper)";
 const PAPER_SUBTLE = "var(--paper-subtle)";
@@ -19,46 +20,6 @@ interface DiagramProps {
 
 function useSvgPrefix(base: string): string {
   return `${base}-${React.useId().replace(/:/g, "")}`;
-}
-
-function ArrowDefs({ prefix }: { prefix: string }) {
-  return (
-    <defs>
-      <marker
-        id={`${prefix}-arrow`}
-        viewBox="0 0 8 6"
-        refX="7"
-        refY="3"
-        markerWidth="6.5"
-        markerHeight="5"
-        orient="auto"
-      >
-        <path d="M 0 0 L 8 3 L 0 6 Z" fill={INK} />
-      </marker>
-      <marker
-        id={`${prefix}-arrow-cobalt`}
-        viewBox="0 0 8 6"
-        refX="7"
-        refY="3"
-        markerWidth="6.5"
-        markerHeight="5"
-        orient="auto"
-      >
-        <path d="M 0 0 L 8 3 L 0 6 Z" fill={COBALT} />
-      </marker>
-      <marker
-        id={`${prefix}-arrow-muted`}
-        viewBox="0 0 8 6"
-        refX="7"
-        refY="3"
-        markerWidth="6.5"
-        markerHeight="5"
-        orient="auto"
-      >
-        <path d="M 0 0 L 8 3 L 0 6 Z" fill={MUTED} />
-      </marker>
-    </defs>
-  );
 }
 
 /**
@@ -178,383 +139,197 @@ function NandGate({
 }
 
 /**
- * 5.1: Malha elétrica fechada (VDD, resistor R, corrente I, GND) e escala de níveis lógicos com margens de ruído.
+ * 5.4.3: Margens de ruído e limiares de tensão LVTTL/CMOS de 3,3 V em escala vertical linear (60 px/V).
  */
 export function OhmsLawCircuitDiagram({
-  caption = "À esquerda, uma malha elétrica fechada obedece à Lei de Ohm (V = I · R), com corrente contínua de VDD até GND. À direita, os limiares elétricos definem as faixas de 0 lógico, faixa proibida e 1 lógico, garantindo as margens de ruído NM_L e NM_H entre saída e entrada.",
+  caption = "Figura 5.23: Limiares de tensão e margens de ruído da interface LVTTL/CMOS de 3,3 V (norma JEDEC JESD8C, Tabela 5.6) em escala vertical linear. A saída garante V_OL ≤ 0,4 V e V_OH ≥ 2,4 V, enquanto a entrada aceita V_IL ≤ 0,8 V e V_IH ≥ 2,0 V, abrindo margens NM_L = 0,4 V e NM_H = 0,4 V em torno da faixa proibida (0,8 V a 2,0 V).",
 }: DiagramProps) {
-  const prefix = useSvgPrefix("ch05-ohm");
+  const prefix = useSvgPrefix("ch05-nm");
+  const yOf = (v: number) => 274 - v * 60;
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 310" className="diagram-svg" role="img" aria-label={caption}>
-        <ArrowDefs prefix={prefix} />
-        <rect x="0" y="0" width="680" height="310" fill={PAPER} />
+      <svg viewBox="0 0 680 340" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <defs>
+          <pattern
+            id={`${prefix}-hatch`}
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <line x1="0" y1="0" x2="0" y2="6" stroke={RULE_STRONG} strokeWidth="0.9" opacity="0.55" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="680" height="340" fill={PAPER} />
 
-        {/* Cartão esquerdo: Malha elétrica fechada */}
-        <rect x="16" y="16" width="308" height="278" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="16" x2="324" y2="16" stroke={INK} strokeWidth="1.4" />
-        <line x1="16" y1="46" x2="324" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="28" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          MALHA ELÉTRICA FECHADA
+        {/* Moldura editorial única */}
+        <rect x="16" y="16" width="648" height="308" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+        <line x1="16" y1="16" x2="664" y2="16" stroke={COBALT} strokeWidth="1.5" />
+        <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
+        <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
+          MARGENS DE RUÍDO · LVTTL / CMOS 3,3 V
         </text>
-        <text x="312" y="35" textAnchor="end" fontFamily={MONO} fontSize="9" fontWeight="600" fill={COBALT_DARK}>
-          V = I · R
+        <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="600" fill={COBALT_DARK}>
+          JEDEC JESD8C · ESCALA LINEAR
         </text>
 
-        {/* Fio superior esquerdo até o resistor */}
-        <path d="M 96 132 L 96 82 L 146 82" fill="none" stroke={INK} strokeWidth="1.35" />
+        {/* Cabeçalhos das colunas */}
+        <text x="198" y="64" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
+          SAÍDA CMOS (Transmissor)
+        </text>
+        <text x="482" y="64" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
+          ENTRADA CMOS (Receptor)
+        </text>
 
-        {/* Resistor R em zigue-zague ortogonal */}
+        {/* Faixas sombreadas das margens de ruído entre as colunas */}
+        <rect x="256" y={yOf(2.4)} width="168" height={yOf(2.0) - yOf(2.4)} fill={COBALT_WASH} opacity="0.7" />
+        <rect x="256" y={yOf(0.8)} width="168" height={yOf(0.4) - yOf(0.8)} fill={PAPER_SUBTLE} opacity="0.9" />
+
+        {/* Linhas-guia horizontais proporcionais */}
+        <line x1="140" y1={yOf(3.3)} x2="540" y2={yOf(3.3)} stroke={RULE} strokeWidth="0.9" strokeDasharray="3 3" />
+        <line x1="256" y1={yOf(2.4)} x2="424" y2={yOf(2.4)} stroke={COBALT} strokeWidth="1" strokeDasharray="3 2.5" />
+        <line x1="256" y1={yOf(2.0)} x2="424" y2={yOf(2.0)} stroke={COBALT} strokeWidth="1" strokeDasharray="3 2.5" />
+        <line x1="256" y1={yOf(0.8)} x2="424" y2={yOf(0.8)} stroke={INK} strokeWidth="1" strokeDasharray="3 2.5" />
+        <line x1="256" y1={yOf(0.4)} x2="424" y2={yOf(0.4)} stroke={INK} strokeWidth="1" strokeDasharray="3 2.5" />
+        <line x1="140" y1={yOf(0.0)} x2="540" y2={yOf(0.0)} stroke={RULE} strokeWidth="0.9" strokeDasharray="3 3" />
+
+        {/* Barra esquerda: Saída CMOS (x=140..256) */}
+        <rect x="140" y={yOf(3.3)} width="116" height={yOf(2.4) - yOf(3.3)} fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.2" />
+        <text x="198" y="100" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          1 lógico
+        </text>
+        <text x="198" y="114" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={COBALT_DARK}>
+          2,4 V a 3,3 V
+        </text>
+
+        <rect x="140" y={yOf(2.4)} width="116" height={yOf(0.4) - yOf(2.4)} fill={PAPER} stroke={RULE_STRONG} strokeWidth="0.9" strokeDasharray="3 2" />
+        <text x="198" y="182" textAnchor="middle" fontFamily={SERIF} fontSize="9.8" fontStyle="italic" fill={MUTED}>
+          Faixa de transição
+        </text>
+        <text x="198" y="196" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={MUTED}>
+          (não garantida)
+        </text>
+
+        <rect x="140" y={yOf(0.4)} width="116" height={yOf(0.0) - yOf(0.4)} fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
+        <text x="198" y="265" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
+          0 lógico (≤ 0,4 V)
+        </text>
+
+        {/* Barra direita: Entrada CMOS (x=424..540) */}
+        <rect x="424" y={yOf(3.3)} width="116" height={yOf(2.0) - yOf(3.3)} fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.2" />
+        <text x="482" y="111" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          1 lógico
+        </text>
+        <text x="482" y="125" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={COBALT_DARK}>
+          2,0 V a 3,3 V
+        </text>
+
+        <rect x="424" y={yOf(2.0)} width="116" height={yOf(0.8) - yOf(2.0)} fill={`url(#${prefix}-hatch)`} stroke={RULE_STRONG} strokeWidth="1.1" strokeDasharray="3 2" />
+        <rect x="434" y="170" width="96" height="40" fill={PAPER} opacity="0.92" />
+        <text x="482" y="183" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>
+          FAIXA PROIBIDA
+        </text>
+        <text x="482" y="196" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="600" fill={MUTED}>
+          0,8 V – 2,0 V
+        </text>
+        <text x="482" y="207" textAnchor="middle" fontFamily={SERIF} fontSize="8.8" fontStyle="italic" fill={MUTED}>
+          estado indefinido
+        </text>
+
+        <rect x="424" y={yOf(0.8)} width="116" height={yOf(0.0) - yOf(0.8)} fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
+        <text x="482" y="247" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+          0 lógico
+        </text>
+        <text x="482" y="261" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={INK}>
+          0,0 V a 0,8 V
+        </text>
+
+        {/* Ticks lineares discretos na lateral externa da barra de saída */}
+        {[0.0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.3].map((v) => (
+          <line
+            key={v}
+            x1="135"
+            y1={yOf(v)}
+            x2="140"
+            y2={yOf(v)}
+            stroke={RULE_STRONG}
+            strokeWidth="0.9"
+          />
+        ))}
+
+        {/* Rótulos de tensão à esquerda (Saída) */}
+        <text x="130" y={yOf(3.3) + 3} textAnchor="end" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={INK}>
+          3,3 V · VDD
+        </text>
+        <text x="130" y={yOf(2.4) + 3} textAnchor="end" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText("2,4 V · V_OH")}
+        </text>
+        <text x="130" y={yOf(0.4) + 3} textAnchor="end" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={INK}>
+          {renderSvgText("0,4 V · V_OL")}
+        </text>
+        <text x="130" y={yOf(0.0) + 3} textAnchor="end" fontFamily={MONO} fontSize="8.3" fill={MUTED}>
+          0,0 V · GND
+        </text>
+
+        {/* Rótulos de tensão à direita (Entrada) */}
+        <text x="550" y={yOf(3.3) + 3} textAnchor="start" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={INK}>
+          3,3 V · VDD
+        </text>
+        <text x="550" y={yOf(2.0) + 3} textAnchor="start" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText("2,0 V · V_IH")}
+        </text>
+        <text x="550" y={yOf(0.8) + 3} textAnchor="start" fontFamily={MONO} fontSize="8.3" fontWeight="700" fill={INK}>
+          {renderSvgText("0,8 V · V_IL")}
+        </text>
+        <text x="550" y={yOf(0.0) + 3} textAnchor="start" fontFamily={MONO} fontSize="8.3" fill={MUTED}>
+          0,0 V · GND
+        </text>
+
+        {/* Chaves ortogonais e rótulos para NM_H e NM_L */}
         <path
-          d="M 146 82 L 152 73 L 160 91 L 168 73 L 176 91 L 184 73 L 192 91 L 198 82"
+          d={`M 270 ${yOf(2.4)} L 264 ${yOf(2.4)} L 264 ${yOf(2.0)} L 270 ${yOf(2.0)}`}
+          fill="none"
+          stroke={COBALT_DARK}
+          strokeWidth="1.25"
+        />
+        <path
+          d={`M 410 ${yOf(2.4)} L 416 ${yOf(2.4)} L 416 ${yOf(2.0)} L 410 ${yOf(2.0)}`}
+          fill="none"
+          stroke={COBALT_DARK}
+          strokeWidth="1.25"
+        />
+        <text x="340" y="145" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText("NM_H = 0,4 V")}
+        </text>
+
+        <path
+          d={`M 270 ${yOf(0.8)} L 264 ${yOf(0.8)} L 264 ${yOf(0.4)} L 270 ${yOf(0.4)}`}
           fill="none"
           stroke={INK}
-          strokeWidth="1.35"
+          strokeWidth="1.25"
         />
-        <text x="172" y="65" textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          R
-        </text>
-
-        {/* Fio superior direito e ramo direito até base */}
-        <path d="M 198 82 L 254 82 L 254 206 L 96 206 L 96 156" fill="none" stroke={INK} strokeWidth="1.35" />
-
-        {/* Seta de corrente I no ramo superior direito */}
-        <line
-          x1="208"
-          y1="72"
-          x2="244"
-          y2="72"
-          stroke={COBALT}
-          strokeWidth="1.3"
-          markerEnd={`url(#${prefix}-arrow-cobalt)`}
+        <path
+          d={`M 410 ${yOf(0.8)} L 416 ${yOf(0.8)} L 416 ${yOf(0.4)} L 410 ${yOf(0.4)}`}
+          fill="none"
+          stroke={INK}
+          strokeWidth="1.25"
         />
-        <text x="226" y="65" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={COBALT_DARK}>
-          I
+        <text x="340" y="241" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
+          {renderSvgText("NM_L = 0,4 V")}
         </text>
 
-        {/* Seta de corrente descendo no ramo direito */}
-        <line
-          x1="266"
-          y1="118"
-          x2="266"
-          y2="170"
-          stroke={COBALT}
-          strokeWidth="1.3"
-          markerEnd={`url(#${prefix}-arrow-cobalt)`}
-        />
-        <text x="244" y="147" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="600" fill={COBALT_DARK}>
-          I = VDD / R
-        </text>
-
-        {/* Fonte VDD à esquerda (bateria padrão de 2 células: 4 placas alternadas) */}
-        <line x1="80" y1="132" x2="112" y2="132" stroke={INK} strokeWidth="1.4" />
-        <line x1="87" y1="140" x2="105" y2="140" stroke={INK} strokeWidth="2.4" />
-        <line x1="80" y1="148" x2="112" y2="148" stroke={INK} strokeWidth="1.4" />
-        <line x1="87" y1="156" x2="105" y2="156" stroke={INK} strokeWidth="2.4" />
-        <text x="72" y="135" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-          +
-        </text>
-        <text x="72" y="158" textAnchor="end" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
-          −
-        </text>
-        <text x="58" y="147" textAnchor="end" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          VDD
-        </text>
-
-        {/* Símbolo GND na malha inferior */}
-        <circle cx="172" cy="206" r="2.5" fill={INK} />
-        <line x1="172" y1="206" x2="172" y2="218" stroke={INK} strokeWidth="1.3" />
-        <line x1="158" y1="218" x2="186" y2="218" stroke={INK} strokeWidth="1.5" />
-        <line x1="163" y1="223" x2="181" y2="223" stroke={INK} strokeWidth="1.3" />
-        <line x1="168" y1="228" x2="176" y2="228" stroke={INK} strokeWidth="1.2" />
-        <text x="172" y="242" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={MUTED}>
-          GND (0 V)
-        </text>
-
-        {/* Caixa de resumo da Lei de Ohm */}
-        <rect x="30" y="252" width="280" height="30" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.9" />
-        <text x="170" y="270" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={INK}>
-          I = VDD / R   ·   Potência: P = V · I = I² · R
-        </text>
-
-        {/* Cartão direito: Escala de níveis lógicos */}
-        <rect x="340" y="16" width="324" height="278" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="340" y1="16" x2="664" y2="16" stroke={COBALT} strokeWidth="1.4" />
-        <line x1="340" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="352" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          NÍVEIS LÓGICOS E MARGENS DE RUÍDO
-        </text>
-
-        {/* Cabeçalhos das colunas Saída / Entrada */}
-        <text x="415" y="64" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-          SAÍDA (Output)
-        </text>
-        <text x="585" y="64" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-          ENTRADA (Input)
-        </text>
-
-        {/* Barra de Saída: x=387..443 */}
-        <rect x="387" y="74" width="56" height="38" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.1" />
-        <text x="415" y="96" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-          1 lógico
-        </text>
-        <rect x="387" y="112" width="56" height="100" fill={PAPER} stroke={RULE} strokeWidth="0.9" strokeDasharray="3 2" />
-        <rect x="387" y="212" width="56" height="38" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.1" />
-        <text x="415" y="234" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-          0 lógico
-        </text>
-
-        {/* Barra de Entrada: x=557..613 */}
-        <rect x="557" y="74" width="56" height="60" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.1" />
-        <text x="585" y="107" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-          1 lógico
-        </text>
-        <rect x="557" y="134" width="56" height="54" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" strokeDasharray="3 2" />
-        <text x="585" y="158" textAnchor="middle" fontFamily={SERIF} fontSize="9.5" fontStyle="italic" fill={MUTED}>
-          Faixa
-        </text>
-        <text x="585" y="170" textAnchor="middle" fontFamily={SERIF} fontSize="9.5" fontStyle="italic" fill={MUTED}>
-          proibida
-        </text>
-        <rect x="557" y="188" width="56" height="62" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.1" />
-        <text x="585" y="222" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-          0 lógico
-        </text>
-
-        {/* Rótulos de tensão à esquerda da barra de saída */}
-        <text x="381" y="78" textAnchor="end" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-          VDD
-        </text>
-        <text x="381" y="115" textAnchor="end" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
-          V_OH
-        </text>
-        <text x="381" y="215" textAnchor="end" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-          V_OL
-        </text>
-        <text x="381" y="253" textAnchor="end" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
-          GND
-        </text>
-
-        {/* Rótulos de tensão à direita da barra de entrada */}
-        <text x="619" y="78" textAnchor="start" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-          VDD
-        </text>
-        <text x="619" y="137" textAnchor="start" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
-          V_IH
-        </text>
-        <text x="619" y="191" textAnchor="start" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-          V_IL
-        </text>
-        <text x="619" y="253" textAnchor="start" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
-          GND
-        </text>
-
-        {/* Chaves ortogonais de 90° para NM_H e NM_L */}
-        <line x1="443" y1="112" x2="504" y2="112" stroke={COBALT} strokeWidth="1" strokeDasharray="2.5 2" />
-        <line x1="496" y1="134" x2="557" y2="134" stroke={COBALT} strokeWidth="1" strokeDasharray="2.5 2" />
-        <path d="M 492 112 L 500 112 L 500 134 L 492 134" fill="none" stroke={COBALT_DARK} strokeWidth="1.25" />
-        <text x="506" y="126" textAnchor="start" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-          NM_H
-        </text>
-
-        <line x1="496" y1="188" x2="557" y2="188" stroke={INK} strokeWidth="1" strokeDasharray="2.5 2" />
-        <line x1="443" y1="212" x2="504" y2="212" stroke={INK} strokeWidth="1" strokeDasharray="2.5 2" />
-        <path d="M 492 188 L 500 188 L 500 212 L 492 212" fill="none" stroke={INK} strokeWidth="1.25" />
-        <text x="506" y="203" textAnchor="start" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-          NM_L
-        </text>
-
-        {/* Caixa de fórmulas das margens de ruído */}
-        <rect x="354" y="260" width="296" height="24" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.9" />
-        <text x="502" y="275.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="600" fill={INK}>
-          NM_H = V_OH − V_IH   ·   NM_L = V_IL − V_OL
+        {/* Faixa de rodapé com fórmulas */}
+        <rect x="30" y="288" width="620" height="24" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.9" />
+        <text x="340" y="303.5" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="600" fill={INK}>
+          {renderSvgText("Escala linear (60 px/V)   ·   NM_H = V_OH − V_IH = 2,4 − 2,0 = 0,4 V   ·   NM_L = V_IL − V_OL = 0,8 − 0,4 = 0,4 V")}
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
-    </figure>
-  );
-}
-
-/**
- * 5.3: Contraste entre nMOS (fecha com Gate = 1, strong 0 / weak 1), pMOS (fecha com Gate = 0, strong 1 / weak 0) e inversor com resistor pull-up.
- */
-export function MosfetSwitchDiagram({
-  caption = "O transistor nMOS conduz com Gate = 1 e entrega 0 forte (GND exato), mas 1 fraco (perda de Vth). O pMOS conduz com Gate = 0 e entrega 1 forte (VDD exato), mas 0 fraco. Usar resistor pull-up com nMOS funciona, mas dissipa corrente contínua quando a saída está em 0.",
-}: DiagramProps) {
-  const prefix = useSvgPrefix("ch05-mos");
-
-  return (
-    <figure className="diagram-figure">
-      <svg viewBox="0 0 680 315" className="diagram-svg" role="img" aria-label={caption}>
-        <ArrowDefs prefix={prefix} />
-        <rect x="0" y="0" width="680" height="315" fill={PAPER} />
-
-        {/* Cartão 1: nMOS */}
-        <g>
-          <rect x="16" y="16" width="206" height="283" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="16" y1="16" x2="222" y2="16" stroke={INK} strokeWidth="1.4" />
-          <line x1="16" y1="46" x2="222" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="28" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-            TRANSISTOR nMOS
-          </text>
-          <text x="210" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="600" fill={COBALT_DARK}>
-            Gate = 1
-          </text>
-
-          <text x="128" y="70" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            Dreno (D)
-          </text>
-          <line x1="128" y1="76" x2="128" y2="90" stroke={INK} strokeWidth="1.2" />
-          <MosSymbol cx={128} yTop={90} kind="nmos" gateLabel="G = 1" closed />
-          <line x1="128" y1="116" x2="128" y2="132" stroke={INK} strokeWidth="1.2" />
-          <text x="128" y="144" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            Fonte (S)
-          </text>
-
-          {/* Quadros Strong 0 / Weak 1 */}
-          <rect x="28" y="164" width="182" height="54" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1" />
-          <text x="38" y="182" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-            STRONG 0 (puxa para GND)
-          </text>
-          <text x="38" y="198" fontFamily={SERIF} fontSize="10.5" fill={INK}>
-            Conduz até 0 V exatos na saída.
-          </text>
-          <text x="38" y="211" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Ideal para ligar a saída ao GND
-          </text>
-
-          <rect x="28" y="228" width="182" height="56" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />
-          <text x="38" y="246" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={MUTED}>
-            WEAK 1 (puxa para VDD)
-          </text>
-          <text x="38" y="262" fontFamily={SERIF} fontSize="10.5" fill={INK}>
-            Degrada para VDD − Vth.
-          </text>
-          <text x="38" y="275" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Perde margem de ruído em nível alto
-          </text>
-        </g>
-
-        {/* Cartão 2: pMOS */}
-        <g>
-          <rect x="237" y="16" width="206" height="283" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="237" y1="16" x2="443" y2="16" stroke={COBALT} strokeWidth="1.4" />
-          <line x1="237" y1="46" x2="443" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="249" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-            TRANSISTOR pMOS
-          </text>
-          <text x="431" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="600" fill={COBALT_DARK}>
-            Gate = 0
-          </text>
-
-          <text x="349" y="70" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            Fonte (S)
-          </text>
-          <line x1="349" y1="76" x2="349" y2="90" stroke={INK} strokeWidth="1.2" />
-          <MosSymbol cx={349} yTop={90} kind="pmos" gateLabel="G = 0" closed />
-          <line x1="349" y1="116" x2="349" y2="132" stroke={INK} strokeWidth="1.2" />
-          <text x="349" y="144" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            Dreno (D)
-          </text>
-
-          {/* Quadros Strong 1 / Weak 0 */}
-          <rect x="249" y="164" width="182" height="54" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1" />
-          <text x="259" y="182" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-            STRONG 1 (puxa para VDD)
-          </text>
-          <text x="259" y="198" fontFamily={SERIF} fontSize="10.5" fill={INK}>
-            Conduz até VDD exato na saída.
-          </text>
-          <text x="259" y="211" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Ideal para ligar a saída ao VDD
-          </text>
-
-          <rect x="249" y="228" width="182" height="56" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />
-          <text x="259" y="246" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={MUTED}>
-            WEAK 0 (puxa para GND)
-          </text>
-          <text x="259" y="262" fontFamily={SERIF} fontSize="10.5" fill={INK}>
-            Não zera: estaciona em |Vth|.
-          </text>
-          <text x="259" y="275" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            Perde margem de ruído em nível baixo
-          </text>
-        </g>
-
-        {/* Cartão 3: Inversor com resistor pull-up */}
-        <g>
-          <rect x="458" y="16" width="206" height="283" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-          <line x1="458" y1="16" x2="664" y2="16" stroke={INK} strokeWidth="1.4" />
-          <line x1="458" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-          <text x="470" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-            INVERSOR + PULL-UP
-          </text>
-
-          {/* VDD -> Resistor -> Y -> nMOS -> GND */}
-          <text x="556" y="65" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-            VDD
-          </text>
-          <line x1="538" y1="70" x2="574" y2="70" stroke={COBALT_DARK} strokeWidth="1.6" />
-          <line x1="556" y1="70" x2="556" y2="80" stroke={INK} strokeWidth="1.2" />
-          <path
-            d="M 556 80 L 548 84 L 564 90 L 548 96 L 564 102 L 548 108 L 564 114 L 556 118"
-            fill="none"
-            stroke={INK}
-            strokeWidth="1.25"
-          />
-          <text x="536" y="102" textAnchor="end" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-            R
-          </text>
-
-          {/* Nó Y */}
-          <line x1="556" y1="118" x2="556" y2="142" stroke={INK} strokeWidth="1.2" />
-          <circle cx="556" cy="132" r="2.6" fill={INK} />
-          <line x1="556" y1="132" x2="606" y2="132" stroke={INK} strokeWidth="1.2" />
-          <text x="612" y="135" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
-            Y = 0
-          </text>
-
-          {/* nMOS fechado */}
-          <MosSymbol cx={556} yTop={142} kind="nmos" gateLabel="A = 1" closed />
-          <line x1="556" y1="168" x2="556" y2="184" stroke={INK} strokeWidth="1.2" />
-          <line x1="544" y1="184" x2="568" y2="184" stroke={INK} strokeWidth="1.4" />
-          <line x1="549" y1="189" x2="563" y2="189" stroke={INK} strokeWidth="1.2" />
-          <text x="556" y="201" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>
-            GND
-          </text>
-
-          {/* Seta de corrente contínua desperdiçada */}
-          <line
-            x1="582"
-            y1="78"
-            x2="582"
-            y2="176"
-            stroke={COBALT}
-            strokeWidth="1.35"
-            markerEnd={`url(#${prefix}-arrow-cobalt)`}
-          />
-          <text x="590" y="114" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-            I ≠ 0
-          </text>
-
-          {/* Caixa de conclusão */}
-          <rect x="470" y="216" width="182" height="68" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />
-          <text x="480" y="234" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
-            DISSIPAÇÃO ESTÁTICA
-          </text>
-          <text x="480" y="250" fontFamily={SERIF} fontSize="10.2" fill={INK}>
-            Quando A = 1, há caminho
-          </text>
-          <text x="480" y="264" fontFamily={SERIF} fontSize="10.2" fill={INK}>
-            direto VDD → R → nMOS → GND,
-          </text>
-          <text x="480" y="277" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
-            aquecendo o chip mesmo em repouso.
-          </text>
-        </g>
-      </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="diagram-caption">
+          {renderRichText(caption)}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -564,7 +339,7 @@ export function MosfetSwitchDiagram({
  * destacando o caminho ativo entre VDD/GND e o transistor aberto que isola o outro trilho.
  */
 export function CmosNotDiagram({
-  caption = "Inversor NOT CMOS (2T) nos dois estados estáveis: com A = 0, o pMOS (PUN) fecha e leva Y a VDD enquanto o nMOS abre; com A = 1, o nMOS (PDN) fecha e puxa Y para GND enquanto o pMOS abre. Nunca há caminho direto entre VDD e GND.",
+  caption = "Figura 5.21: Inversor NOT CMOS (2T) nos dois estados estáveis: com A = 0, o pMOS (PUN) fecha e leva Y a VDD enquanto o nMOS abre; com A = 1, o nMOS (PDN) fecha e puxa Y para GND enquanto o pMOS abre. Nunca há caminho direto entre VDD e GND.",
 }: DiagramProps) {
   const panels = [
     {
@@ -593,7 +368,7 @@ export function CmosNotDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 318" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 318" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="318" fill={PAPER} />
 
         {panels.map((p) => {
@@ -749,7 +524,11 @@ export function CmosNotDiagram({
           );
         })}
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="diagram-caption">
+          {renderRichText(caption)}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -758,7 +537,7 @@ export function CmosNotDiagram({
  * 5.4.2: Esquemas completos em CMOS para NAND (4T) e NOR (4T) com VDD no topo, GND na base e tabelas fechadas.
  */
 export function CmosGatesDiagram({
-  caption = "Por dualidade estrutural, NAND (4T) e NOR (4T) espelham suas redes: na NAND, os dois pMOS ficam em paralelo e os dois nMOS em série; na NOR, os dois pMOS ficam em série e os dois nMOS em paralelo. Em repouso, nunca há caminho direto de VDD a GND.",
+  caption = "Figura 5.22: Por dualidade estrutural, NAND (4T) e NOR (4T) espelham suas redes: na NAND, os dois pMOS ficam em paralelo e os dois nMOS em série; na NOR, os dois pMOS ficam em série e os dois nMOS em paralelo. Em repouso, nunca há caminho direto de VDD a GND.",
 }: DiagramProps) {
   const renderTable = (
     x: number,
@@ -831,7 +610,7 @@ export function CmosGatesDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 390" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 390" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="390" fill={PAPER} />
 
         {/* Painel 1: CMOS NAND (4T) */}
@@ -955,7 +734,11 @@ export function CmosGatesDiagram({
           )}
         </g>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="diagram-caption">
+          {renderRichText(caption)}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -964,11 +747,11 @@ export function CmosGatesDiagram({
  * 5.5: Comparação estrutural entre AND (6T = NAND + NOT), porta composta AOI ¬(A·B + C) em 1 estágio (6T) e XOR (16T vs. CMOS otimizado).
  */
 export function CmosCompoundXorDiagram({
-  caption = "Como portas CMOS são naturalmente inversoras, AND exige dois estágios (NAND + NOT = 6T). Portas compostas como AOI ¬(A·B + C) realizam funções complexas em 1 único estágio de 6T. Já o XOR custa 16T com 4 portas NAND, mas cai para 8T a 12T em topologias CMOS otimizadas.",
+  caption = "Figura 5.24: Como portas CMOS são naturalmente inversoras, AND exige dois estágios (NAND + NOT = 6T). Portas compostas como AOI ¬(A·B + C) realizam funções complexas em 1 único estágio de 6T. Já o XOR custa 16T com 4 portas NAND, mas cai para 8T a 12T em topologias CMOS otimizadas.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 340" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 340" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="340" fill={PAPER} />
 
         {/* Painel 1: AND = NAND + NOT (6T) */}
@@ -998,7 +781,7 @@ export function CmosCompoundXorDiagram({
           {/* NOT símbolo */}
           <polygon points="126,95 148,106 126,117" fill={PAPER} stroke={INK} strokeWidth="1.2" />
           <circle cx="151" cy="106" r="3" fill={PAPER} stroke={INK} strokeWidth="1.2" />
-          <text x="135" y="108.5" textAnchor="middle" fontFamily={MONO} fontSize="6.5" fontWeight="600" fill={MUTED}>
+          <text x="132.5" y="108.5" textAnchor="middle" fontFamily={MONO} fontSize="6.5" fontWeight="600" fill={MUTED}>
             2T
           </text>
           <line x1="154" y1="106" x2="180" y2="106" stroke={COBALT_DARK} strokeWidth="1.25" />
@@ -1133,8 +916,8 @@ export function CmosCompoundXorDiagram({
           <path d="M 578 86 L 590 86 L 590 107 L 598 107" fill="none" stroke={INK} strokeWidth="1.1" />
           <path d="M 578 138 L 590 138 L 590 117 L 598 117" fill="none" stroke={INK} strokeWidth="1.1" />
           <NandGate x={598} cy={112} label="4" highlight />
-          <line x1="628" y1="112" x2="640" y2="112" stroke={COBALT_DARK} strokeWidth="1.2" />
-          <text x="643" y="115" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+          <line x1="628" y1="112" x2="635" y2="112" stroke={COBALT_DARK} strokeWidth="1.2" />
+          <text x="638" y="115" fontFamily={MONO} fontSize="7.8" fontWeight="700" fill={COBALT_DARK}>
             A⊕B
           </text>
 
@@ -1187,7 +970,11 @@ export function CmosCompoundXorDiagram({
           <rect x="470" y="186" width="182" height="124" fill="none" stroke={RULE_STRONG} strokeWidth="1" />
         </g>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && (
+        <figcaption className="diagram-caption">
+          {renderRichText(caption)}
+        </figcaption>
+      )}
     </figure>
   );
 }

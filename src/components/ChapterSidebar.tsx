@@ -98,11 +98,39 @@ export function ChapterSidebar({
 
   useEffect(() => {
     if (activeChapterNum) {
+      // Ao navegar, deixa aberto apenas o capítulo da seção atual para a
+      // sidebar não acumular capítulos abertos e esconder o item ativo.
       setExpanded((prev) =>
-        prev[activeChapterNum] ? prev : { ...prev, [activeChapterNum]: true }
+        prev[activeChapterNum] && Object.keys(prev).length === 1
+          ? prev
+          : { [activeChapterNum]: true }
       );
     }
   }, [activeChapterNum]);
+
+  useEffect(() => {
+    if (isMobile && !open) return;
+    const aside = asideRef.current;
+    if (!aside) return;
+    const active = aside.querySelector<HTMLElement>(".sidebar-subitem--active");
+    if (!active) return;
+    const asideRect = aside.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const visible =
+      activeRect.top >= asideRect.top + 56 &&
+      activeRect.bottom <= asideRect.bottom - 24;
+    if (!visible) {
+      aside.scrollTo({
+        top:
+          aside.scrollTop +
+          activeRect.top -
+          asideRect.top -
+          aside.clientHeight / 2 +
+          activeRect.height / 2,
+        behavior: "auto",
+      });
+    }
+  }, [currentPath, open, isMobile, expanded]);
 
   const toggleChapter = (chapterNum: string) => {
     setExpanded((prev) => ({ ...prev, [chapterNum]: !prev[chapterNum] }));

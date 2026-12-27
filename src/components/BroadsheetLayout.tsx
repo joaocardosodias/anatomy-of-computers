@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChapterSidebar } from "./ChapterSidebar";
 import { SidebarArrowIcon, SiteLogo, ThemeToggleIcon } from "./SiteLogo";
 
@@ -29,22 +29,60 @@ export function BroadsheetLayout({
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth >= 1080 : true
   );
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth < 1080 : false
+  );
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [progress, setProgress] = useState<number>(0);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  const drawerOpen = sidebarOpen && isMobile;
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("aoc-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => {
+      let saved: string | null = null;
+      try {
+        saved = window.localStorage.getItem("aoc-theme");
+      } catch {
+        saved = null;
+      }
+      if (saved !== "dark" && saved !== "light") {
+        setTheme(e.matches ? "dark" : "light");
+      }
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1080px)");
     const onChange = (e: MediaQueryListEvent) => {
       setSidebarOpen(e.matches);
+      setIsMobile(!e.matches);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const content = contentRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    content?.setAttribute("inert", "");
+    content?.setAttribute("aria-hidden", "true");
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      content?.removeAttribute("inert");
+      content?.removeAttribute("aria-hidden");
+    };
+  }, [drawerOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -81,8 +119,17 @@ export function BroadsheetLayout({
     };
   }, [currentPath]);
 
-  const toggleTheme = () =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === "dark" ? "light" : "dark";
+      try {
+        window.localStorage.setItem("aoc-theme", next);
+      } catch {
+        // localStorage indisponível (modo privado, por exemplo)
+      }
+      return next;
+    });
+  };
 
   return (
     <div
@@ -90,13 +137,24 @@ export function BroadsheetLayout({
         sidebarOpen ? "app-shell" : "app-shell app-shell--sidebar-collapsed"
       }
     >
+      <button
+        type="button"
+        className="skip-link"
+        onClick={() => {
+          mainRef.current?.focus();
+          mainRef.current?.scrollIntoView({ block: "start" });
+        }}
+      >
+        Pular para o conteúdo
+      </button>
+
       <ChapterSidebar
         currentPath={currentPath}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
 
-      <div className="app-content">
+      <div className="app-content" ref={contentRef}>
         <header className="top-bar">
           <div className="top-bar-inner">
             <div className="top-bar-left">
@@ -148,7 +206,9 @@ export function BroadsheetLayout({
         </header>
 
         <div className="sheet">
-          <main>{children}</main>
+          <main id="conteudo" ref={mainRef} tabIndex={-1}>
+            {children}
+          </main>
 
           <footer className="sheet-footer">
             <span>Anatomy of Computers</span>

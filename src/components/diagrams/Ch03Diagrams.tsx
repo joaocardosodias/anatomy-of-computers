@@ -67,7 +67,7 @@ export function TwosComplementWheelDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 442" role="img" aria-label={caption}>
+      <svg viewBox="0 0 600 442" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="442" fill={PAPER} />
 
@@ -395,7 +395,7 @@ export function SignExtensionDiagram({
         viewBox="0 0 680 350"
         className="diagram-svg"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="680" height="350" fill={PAPER} />
@@ -911,7 +911,7 @@ export function SignedOverflowDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 302" className="diagram-svg" role="img" aria-label={caption}>
+      <svg viewBox="0 0 680 302" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="680" height="302" fill={PAPER} />
 
@@ -1001,7 +1001,7 @@ export function FloatingPointSpacingDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 232" role="img" aria-label={caption}>
+      <svg viewBox="0 0 600 232" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="232" fill={PAPER} />
 
@@ -1186,7 +1186,7 @@ export function Ieee754AnatomyDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 258" role="img" aria-label={caption}>
+      <svg viewBox="0 0 600 258" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="258" fill={PAPER} />
 
@@ -1509,7 +1509,7 @@ export function Utf8BitLayoutDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 326" role="img" aria-label={caption}>
+      <svg viewBox="0 0 600 326" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="326" fill={PAPER} />
 

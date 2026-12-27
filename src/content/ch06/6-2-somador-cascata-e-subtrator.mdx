@@ -1,0 +1,229 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.2</div>
+  <h1 className="masthead-title masthead-title--chapter">Somador em cascata e <span className="accent-word">subtrator</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Com um único somador completo de 1 bit (Seção 6.1), já sabemos somar uma
+      coluna binária qualquer levando em conta o vai-um da coluna anterior. A
+      forma mais direta de somar números de 4, 8, 32 ou 64 bits é enfileirar{" "}
+      <code>n</code> somadores completos lado a lado, conectando a
+      saída <code>C<sub>out</sub></code> de cada coluna à entrada <code>C<sub>in</sub></code> da
+      coluna imediatamente à esquerda.
+    </DropCapParagraph>
+
+    Essa montagem é o <strong>somador em cascata</strong> (<em>ripple-carry
+    adder</em>, ou RCA). Esta seção mede por que seu atraso cresce linearmente
+    com o número de bits, mostra como transformá-lo em um circuito unificado
+    que também <strong>subtrai</strong> usando complemento de 2 (Seção 3.1) e
+    deriva o circuito mínimo que detecta{" "}
+    <strong>overflow</strong> com sinal (Seção 3.2.3).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="6.2.1" title="Somador em cascata (Ripple-Carry Adder) O(n)" />
+
+    Em um somador em cascata de <code>n</code> bits, os operandos{" "}
+    <code>A = Aₙ₋₁…A₀</code> e <code>B = Bₙ₋₁…B₀</code> chegam em paralelo a
+    todos os estágios ao mesmo tempo. Denotamos por <code>Cᵢ</code> o vai-um
+    que entra na coluna <code>i</code> (<code>C₀</code> é o vai-um inicial) e
+    por <code>Cᵢ₊₁</code> o que sai dessa coluna. No instante inicial, cada
+    somador completo já consegue calcular sua soma parcial{" "}
+    <code>Aᵢ ⊕ Bᵢ</code> e seu vai-um local <code>Aᵢ · Bᵢ</code>.
+
+    O problema está no vai-um entre colunas. O bit <code>Sᵢ</code> e o vai-um{" "}
+    <code>Cᵢ₊₁</code> do estágio <code>i</code> só ficam confiáveis depois que{" "}
+    <code>Cᵢ</code> tiver chegado e atravessado o estágio <code>i</code>. Como
+    uma onda na superfície da água (daí o nome <em>ripple</em>), o vai-um pode
+    precisar se propagar desde <code>C₀</code> até <code>Cₙ</code>,
+    atravessando todos os <code>n</code> blocos em série. No pior caso (por
+    exemplo, somando <code>1111 + 0001</code>), o primeiro somador leva{" "}
+    <code>3Δ</code> para gerar <code>C₁</code> a partir de <code>A₀</code> e{" "}
+    <code>B₀</code> (Seção 6.1.4) e cada um dos <code>n − 1</code> estágios
+    seguintes acrescenta <code>2Δ</code> de <code>C<sub>in</sub></code> até{" "}
+    <code>C<sub>out</sub></code>. Logo:
+
+    <code>t<sub>RCA</sub>(n) = 3Δ + 2(n − 1)Δ = (2n + 1)Δ</code>
+
+    Ou seja, o atraso cresce linearmente, <strong><code>O(n)</code></strong>.
+    Para 4 bits, <code>t<sub>RCA</sub> = 9Δ</code>; para 64 bits, <code>129Δ</code>{" "}
+    (aproximadamente <strong>14 vezes</strong> o atraso de 4 bits). Se
+    contarmos também o <code>XOR</code> final que produz o último bit de soma,
+    some mais <code>1Δ</code>. Em palavras de 32 ou 64 bits, esse atraso
+    acumulado limita a frequência máxima do circuito.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.2.2" title="Subtrator unificado via XOR e complemento de 2" />
+
+    Precisamos construir um circuito separado para subtrair <code>A − B</code>?
+    Graças à representação em <strong>complemento de 2</strong> da Seção 3.1,
+    a resposta é não! Para calcular <code>−B</code>, basta inverter todos os
+    bits de <code>B</code> (complemento bit a bit, <code>¬B</code>) e somar{" "}
+    <code>1</code>:
+
+    <code>A − B = A + (−B) = A + (¬B) + 1</code>
+
+    O circuito usa uma linha de controle chamada{" "}
+    <strong><code>Sub</code></strong> (<code>0</code> para somar,{" "}
+    <code>1</code> para subtrair) combinada com uma porta <code>XOR</code> na
+    entrada <code>B<sub>i</sub></code> de cada coluna:
+
+    <ul>
+      <li>
+        <strong>Quando <code>Sub = 0</code> (Soma):</strong> como{" "}
+        <code>B<sub>i</sub> ⊕ 0 = B<sub>i</sub></code>, os bits de <code>B</code> passam intactos e{" "}
+        <code>C<sub>0</sub> = Sub = 0</code>. O circuito calcula{" "}
+        <code>A + B + 0 = A + B</code>.
+      </li>
+      <li>
+        <strong>Quando <code>Sub = 1</code> (Subtração):</strong> como{" "}
+        <code>B<sub>i</sub> ⊕ 1 = ¬B<sub>i</sub></code>, todas as portas <code>XOR</code> invertem{" "}
+        <code>B</code> em paralelo, e o mesmo fio injeta <code>C<sub>0</sub> = Sub = 1</code>{" "}
+        na coluna menos significativa. O circuito calcula{" "}
+        <code>A + (¬B) + 1 = A − B</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O custo adicional para ganhar a operação de subtração inteira é mínimo:
+    apenas <code>n</code> portas <code>XOR</code> (uma por bit) e um único fio
+    de controle <code>Sub</code>. Em vez de dois circuitos aritméticos
+    grandes, um único bloco somador-subtrator realiza ambas as operações
+    compartilhando toda a cadeia de vai-uns.
+
+    A <strong>Figura 6.5</strong> apresenta o esquemático completo de 4 bits:
+    note como a linha <code>Sub</code> alimenta simultaneamente as quatro
+    portas <code>XOR</code> na entrada de <code>B</code> e o pino{" "}
+    <code>C<sub>0</sub></code> do primeiro somador completo, enquanto uma porta{" "}
+    <code>XOR</code> extra na saída compara <code>C<sub>3</sub></code> e <code>C<sub>4</sub></code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <RippleAdderSubtractorDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.2.3" title="Overflow em hardware: C contra V" />
+
+    Na Seção 3.2.3, vimos que o estouro (<em>overflow</em>) depende da
+    interpretação que damos aos bits. Um somador de <code>n</code> bits nunca
+    sabe se os operandos são números <strong>sem sinal</strong> ou{" "}
+    <strong>com sinal em complemento de 2</strong>; ele apenas soma padrões de
+    bits e entrega dois sinais de aviso independentes:
+
+    <ul>
+      <li>
+        <strong>Flag <code>C</code> (<em>Carry</em>, vai-um final):</strong> é
+        o bit <code>C<sub>n</sub></code> que sai pela esquerda do último
+        somador completo. Na aritmética <strong>sem sinal</strong>,{" "}
+        <code>C = 1</code> durante uma soma indica overflow (o resultado passou
+        de <code>2ⁿ − 1</code>). Durante uma subtração <code>A − B</code>,{" "}
+        <code>C = 1</code> significa que <em>não</em> houve empréstimo{" "}
+        (<code>A ≥ B</code> sem sinal), enquanto <code>C = 0</code> indica que
+        houve empréstimo (<code>A &lt; B</code>).
+      </li>
+      <li>
+        <strong>Flag <code>V</code> (<em>Overflow</em> com sinal):</strong> em
+        complemento de 2, o estouro acontece apenas quando o resultado real foge
+        da faixa <code>[−2ⁿ⁻¹, +2ⁿ⁻¹ − 1]</code> (em 4 bits,{" "}
+        <code>[−8, +7]</code>). Isso ocorre exatamente quando o vai-um que{" "}
+        <strong>entra</strong> na coluna de sinal (<code>Cₙ₋₁</code>) é
+        diferente do vai-um que <strong>sai</strong> dela (<code>Cₙ</code>):
+        <br />
+        <strong><code>V = Cₙ₋₁ ⊕ Cₙ</code></strong>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Por que a regra <code>V = Cₙ₋₁ ⊕ Cₙ</code> funciona sempre? Há apenas dois
+    modos de provocar overflow em complemento de 2:
+
+    <ol>
+      <li>
+        <strong>Dois positivos geram negativo:</strong> ambos têm bit de sinal{" "}
+        <code>0</code>. Para a soma virar <code>1</code> no bit mais
+        significativo, precisa entrar <code>Cₙ₋₁ = 1</code>; com{" "}
+        <code>0 + 0 + 1</code>, sai <code>Cₙ = 0</code>. Como{" "}
+        <code>1 ⊕ 0 = 1</code>, o circuito sinaliza <code>V = 1</code>.
+      </li>
+      <li>
+        <strong>Dois negativos geram positivo:</strong> ambos têm bit de sinal{" "}
+        <code>1</code>. Se não entrar vai-um (<code>Cₙ₋₁ = 0</code>), a soma{" "}
+        <code>1 + 1 + 0</code> deixa <code>0</code> no bit de sinal e gera{" "}
+        <code>Cₙ = 1</code>. Novamente, <code>0 ⊕ 1 = 1</code>, sinalizando{" "}
+        <code>V = 1</code>. Se entrar vai-um (<code>Cₙ₋₁ = 1</code>), a soma{" "}
+        <code>1 + 1 + 1</code> deixa <code>1</code> no bit de sinal e gera{" "}
+        <code>Cₙ = 1</code>, sem overflow (os dois sinais coincidem).
+      </li>
+    </ol>
+
+    Em todos os casos válidos (sinais diferentes ou mesmo sinal sem invadir a
+    faixa proibida), <code>Cₙ₋₁</code> e <code>Cₙ</code> coincidem, resultando
+    em <code>V = 0</code>. A <strong>Tabela 6.3</strong> demonstra a diferença
+    entre <code>C</code> e <code>V</code> em seis operações de 4 bits.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Operação (4 bits)", "A", "B (entrada)", "Sub", "Resultado (bin.)", "Sem sinal", "Com sinal (compl. 2)", "C₃", "C₄ (C)", "V = C₃⊕C₄"]}
+    rows={[
+      ["5 + 2", <code>0101</code>, <code>0010</code>, <code>0</code>, <code>0111</code>, "7 (ok)", "+7 (ok)", <code>0</code>, <code>0</code>, <code>0</code>],
+      ["5 + 4", <code>0101</code>, <code>0100</code>, <code>0</code>, <code>1001</code>, "9 (ok)", "−7 (estouro!)", <code>1</code>, <code>0</code>, <strong key="v2" style={{ color: "var(--accent)" }}>1</strong>],
+      ["9 + 8", <code>1001</code>, <code>1000</code>, <code>0</code>, <code>0001</code>, "1 (estouro!)", "+1 (estouro!)", <code>0</code>, <strong key="c3" style={{ color: "var(--accent)" }}>1</strong>, <strong key="v3" style={{ color: "var(--accent)" }}>1</strong>],
+      ["15 + 1", <code>1111</code>, <code>0001</code>, <code>0</code>, <code>0000</code>, "0 (estouro!)", "0 (ok: −1+1)", <code>1</code>, <strong key="c4" style={{ color: "var(--accent)" }}>1</strong>, <code>0</code>],
+      ["7 − 3", <code>0111</code>, <code>0011</code>, <code>1</code>, <code>0100</code>, "4 (ok)", "+4 (ok)", <code>1</code>, <code>1</code>, <code>0</code>],
+      ["−6 − 4", <code>1010</code>, <code>0100</code>, <code>1</code>, <code>0110</code>, "6 (ok)", "+6 (estouro!)", <code>0</code>, <code>1</code>, <strong key="v6" style={{ color: "var(--accent)" }}>1</strong>],
+    ]}
+    caption="Tabela 6.3: Exemplos de soma e subtração de 4 bits evidenciando que C (vai-um final) e V (overflow com sinal) são sinais distintos. Em −6 − 4, observe que A = 1010 (−6) e ¬B = 1011, com C₀ = 1; em SUB, C = 1 indica ausência de empréstimo (A ≥ B) e C = 0 indica empréstimo."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  Teste qualquer combinação de operandos na <strong>Figura 6.6</strong>: altere
+  os bits de <code>A</code> e <code>B</code>, clique em <code>ADD</code> ou{" "}
+  <code>SUB</code> e acompanhe a inversão condicional pelas portas{" "}
+  <code>XOR</code>, a propagação de <code>C<sub>0</sub></code> até <code>C<sub>4</sub></code> e o
+  cálculo simultâneo de <code>C</code> e <code>V</code>.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <RippleAdderSubtractorLab />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      O somador em cascata encadeia <code>n</code> somadores completos, o que
+      dá custo linear de área e atraso <code>O(n)</code>. Uma linha{" "}
+      <code>Sub</code> com <code>n</code> portas <code>XOR</code> e{" "}
+      <code>C<sub>0</sub> = Sub</code> unifica soma e subtração em complemento de 2,
+      enquanto <code>V = Cₙ₋₁ ⊕ Cₙ</code> detecta estouro com sinal
+      independentemente de <code>C = Cₙ</code>.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Temos assim um único circuito de <code>n</code> bits que soma, subtrai e
+    sinaliza separadamente o estouro sem sinal (<code>C</code>) e o estouro
+    com sinal (<code>V</code>), com custo de área <code>O(n)</code> e atraso
+    <code>O(n)</code>. O custo dessa organização é o crescimento linear do
+    atraso com a largura, que limita a frequência em palavras de 32 ou 64 bits.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 5: ripple-carry adder, subtração em complemento de 2 e detecção de overflow.",
+    "Patterson, D. A.; Hennessy, J. L. Computer Organization and Design: RISC-V Edition, 2ª ed. (Morgan Kaufmann, 2020), Apêndice A: circuitos somadores/subtratores e condição V = Cₙ₋₁ ⊕ Cₙ.",
+  ]}
+/>

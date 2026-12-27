@@ -29,11 +29,32 @@ export function App() {
   const isNotFound = !isHome && !activeSubchapter;
 
   useEffect(() => {
-    document.title = activeSubchapter
+    const title = activeSubchapter
       ? `${activeSubchapter.number} · ${activeSubchapter.title} — Anatomy of Computers`
       : isNotFound
         ? "Seção não encontrada — Anatomy of Computers"
         : "Anatomy of Computers";
+    const description = activeSubchapter
+      ? `${activeSubchapter.number} · ${activeSubchapter.title}: anotações e diagramas interativos sobre arquitetura e organização de computadores.`
+      : isNotFound
+        ? "O endereço solicitado não corresponde a nenhuma seção publicada."
+        : "Anotações e diagramas interativos sobre arquitetura e organização de computadores.";
+    document.title = title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute("content", description);
   }, [activeSubchapter, isNotFound]);
 
   return (

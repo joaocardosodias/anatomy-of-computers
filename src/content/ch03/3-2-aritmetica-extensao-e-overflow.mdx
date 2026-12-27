@@ -24,7 +24,7 @@
     (como x86-64, ARM e RISC-V), existe apenas uma instrução{" "}
     <code>ADD</code> para somar inteiros, sem versão "com sinal" nem versão "sem
     sinal". O somador não pergunta qual é a convenção do programador. Ele
-    simplesmente executa a adição binária bit a bit da direita para a esquerda,
+    executa a adição binária bit a bit da direita para a esquerda,
     descartando o bit de transporte que ultrapassa a largura do{" "}
     <strong>registrador</strong> (a pequena caixa de <code>n</code> bits,
     dentro do processador, que guarda operandos e resultados).
@@ -92,10 +92,10 @@
     <code>−5</code>.
 
     O sentido inverso, copiar um valor largo para um recipiente mais estreito,
-    chama-se <strong>truncamento</strong>. O hardware simplesmente descarta os
-    bits mais significativos excedentes, mantendo os <code>k</code> bits da
-    direita. Como não há mágica capaz de enfiar <code>2¹⁶</code> combinações em{" "}
-    <code>2⁸</code> posições, o truncamento preserva o valor exato apenas se os
+    chama-se <strong>truncamento</strong>. O hardware descarta os bits mais
+    significativos excedentes, mantendo os <code>k</code> bits da direita. Como
+    <code>2¹⁶</code> combinações não cabem em <code>2⁸</code> posições, o
+    truncamento preserva o valor exato apenas se os
     bits descartados coincidirem com a extensão de sinal (ou de zero) do
     resultado; caso contrário, ocorre perda silenciosa de informação. Um exemplo
     concreto ilustra o perigo: tome o inteiro de 16 bits <code>+300</code> (
@@ -106,7 +106,7 @@
     inferiores formam <code>11001000₂</code>, que possui <code>MSB = 1</code> e
     é lido como <code>−56</code>. O truncamento nunca aciona uma exceção no
     somador; se o programador não verificar os limites antes da conversão, o
-    número simplesmente troca de valor e até de sinal.
+    número troca de valor e até de sinal.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -163,7 +163,7 @@
   <BroadsheetCol>
     <SectionHeading number="3.2.3" title="Vai-um final (C) versus overflow com sinal (V)" />
 
-    Até aqui, sempre supusemos que a soma de dois inteiros cabe nos bits
+    Nos exemplos anteriores, a soma de dois inteiros sempre cabia nos bits
     disponíveis. O que acontece quando não cabe? Pense no odômetro de cinco
     dígitos de um carro antigo: se ele marca <code>99.992</code> e você roda
     mais <code>100</code> quilômetros, o visor não mostra <code>100.092</code>,
@@ -178,10 +178,10 @@
     <code>−5 + (+7) = +2</code> em 8 bits (<code>11111011₂ + 00000111₂</code>),
     sobra um <code>1</code> além da oitava coluna (<code>C = 1</code>), mas os
     oito bits restantes formam <code>00000010₂</code> (<code>+2</code>),
-    perfeitamente exato.
+    exato.
 
-    O verdadeiro <strong>overflow com sinal</strong> (<strong>V</strong>) é
-    mais sutil. Imagine um tipo de apenas <strong>5 bits</strong> em complemento
+    O <strong>overflow com sinal</strong> (<strong>V</strong>) é mais sutil.
+    Considere um tipo de <strong>5 bits</strong> em complemento
     de 2, capaz de guardar inteiros de <code>−16</code> a <code>+15</code>. Se
     somarmos dois positivos cujo resultado passa de <code>+15</code>, como{" "}
     <code>+9 + (+11)</code> (<code>01001₂ + 01011₂</code>), obtemos{" "}

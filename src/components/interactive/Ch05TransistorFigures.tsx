@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { renderRichText, renderSvgText } from "../RichText";
 import { AnimatedWire, PetzoldBulb, PetzoldGround } from "./Ch05AnimatedCircuits";
 
 /* ==========================================================================
@@ -79,7 +80,7 @@ function Carrier({
 }
 
 /* ==========================================================================
-   Utilitários para as grades cristalinas 3×3 (Figuras 5.15, 5.16 e 5.17)
+   Utilitários para as grades cristalinas 3×3 (Figuras 5.14, 5.15 e 5.16)
    ========================================================================== */
 const LATTICE_COLS = 3;
 const LATTICE_ROWS = 3;
@@ -310,7 +311,7 @@ export function SiliconPureDiagram() {
 
         <div className="lab-readout">
           <span className="lab-readout-tag">SILÍCIO PURO</span>
-          Todos os elétrons estão ocupados fechando pares covalentes entre os átomos vizinhos. Sem elétrons livres nem lacunas, o cristal puro conduz muito mal.
+          Todos os elétrons estão ocupados fechando pares covalentes entre os átomos vizinhos. Sem elétrons livres, o cristal puro conduz muito mal.
         </div>
       </div>
     </div>
@@ -323,7 +324,20 @@ export function SiliconPureDiagram() {
 export function SiliconTypeNDiagram() {
   const [biasOn, setBiasOn] = useState(true);
   const rowY = (r: number) => 68 + r * 92;
-  const bonds = buildLatticeBonds(rowY);
+  const baseBonds = buildLatticeBonds(rowY);
+
+  // Afasta os pares de elétrons verticais entre a linha 0 e a linha 1
+  // para que o 5º elétron livre atravesse o corredor (y=114) sem sobreposição.
+  const bonds = baseBonds.map((b) => {
+    if (!b.key.startsWith("v-0-")) return b;
+    return {
+      ...b,
+      e: [
+        { x: b.x1, y: 98 },
+        { x: b.x1, y: 130 },
+      ] as [{ x: number; y: number }, { x: number; y: number }],
+    };
+  });
 
   // Corredor aberto entre a linha 0 (base y=90) e a linha 1 (topo y=138): centro y=114
   const nElectronBiasPath = "M 550 114 L 86 114";
@@ -396,7 +410,7 @@ export function SiliconTypeNDiagram() {
 
           {/* 5º elétron livre (−) deslizando suavemente pelos corredores abertos */}
           <g>
-            <Carrier x={0} y={0} kind="e" r={7.2} emphasis />
+            <Carrier x={0} y={0} kind="e" r={5.4} emphasis />
             <animateMotion
               key={biasOn ? "n-bias" : "n-free"}
               dur={biasOn ? "2.8s" : "7.2s"}
@@ -511,7 +525,7 @@ export function SiliconTypePDiagram() {
         <svg
           viewBox="0 0 640 342"
           role="img"
-          aria-label={`Cristal 3 por 3 dopado com boro (tipo P). Tensão ${biasOn ? "ligada: elétrons saltam continuamente de vaga em vaga para a esquerda, do polo negativo até o polo positivo, atravessando as seis lacunas estacionárias sem parar" : "desligada: a lacuna permanece vazia ao lado do átomo de boro"}.`}
+          aria-label={`Cristal 3 por 3 dopado com boro (tipo P). Tensão ${biasOn ? "ligada: elétrons saltam continuamente de vaga em vaga para a esquerda, do polo negativo até o polo positivo, garantindo condução entre o polo positivo e o polo negativo" : "desligada: a lacuna permanece vazia ao lado do átomo de boro"}.`}
           style={{ width: "100%", height: "auto", display: "block", marginTop: "0.5rem" }}
         >
           <rect x="0" y="0" width="640" height="342" fill={PAPER} />
@@ -528,7 +542,7 @@ export function SiliconTypePDiagram() {
               </text>
 
               <text x="320" y="304" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={ACCENT_DEEP}>
-                lacunas (+) estacionam nas vagas enquanto o fluxo cruza até o polo − →
+                elétrons saltam de vaga em vaga para conduzir entre polo + e polo − →
               </text>
             </g>
           )}
@@ -627,7 +641,7 @@ export function SiliconTypePDiagram() {
         <div className={biasOn ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
           <span className="lab-readout-tag">TIPO P</span>
           {biasOn
-            ? "Assim que um elétron (−) chega a uma vaga, ele já salta imediatamente para a próxima rumo ao polo +. Cinco elétrons percorrem o caminho em fluxo contínuo enquanto as vagas vazias (+) formam a ponte de condução até o polo −."
+            ? "Com a tensão ligada, elétrons (−) saltam continuamente de vaga em vaga ao longo da fileira, conduzindo a corrente entre o polo + e o polo − sem pausas."
             : "O boro tem apenas três elétrons de valência, deixando uma ligação incompleta (lacuna) vazia ao lado do átomo central."}
         </div>
       </div>
@@ -636,7 +650,7 @@ export function SiliconTypePDiagram() {
 }
 
 /* ==========================================================================
-   Componente compartilhado de corte MOSFET (Figuras 5.18 e 5.19)
+   Componente compartilhado de corte MOSFET (Figuras 5.17 e 5.18)
    Geometria rigorosa em viewBox="0 0 680 356", sem sobreposições.
    ========================================================================== */
 function MosCutawayBase({
@@ -746,12 +760,12 @@ function MosCutawayBase({
 
   const readoutText = isN
     ? step === 1
-      ? "Com Gate = 0 (0 V), não há campo no óxido. Nas fronteiras onde as ilhas Tipo N encostam no substrato Tipo P, forma-se uma barreira isolante (junção N–P) que bloqueia a passagem entre source e drain. Note que o substrato tem apenas lacunas (+)."
+      ? "Com Gate = 0 (0 V), não há campo no óxido. Nas fronteiras onde as ilhas Tipo N encostam no substrato Tipo P, forma-se uma barreira isolante (junção N–P) que bloqueia a passagem entre source e drain. O substrato tem apenas lacunas (+)."
       : step === 2
         ? "Com Gate = 1 (3,3 V), a placa fica positiva (+). Seu campo elétrico vertical atravessa o óxido (SiO₂), puxa elétrons (−) a partir do source (em 0 V) para formar o canal sob o óxido e empurra as lacunas (+) do substrato para baixo."
         : "O campo vertical do gate mantém os elétrons presos sob o óxido (I_gate = 0), formando o canal. Já na horizontal, a tensão mais positiva no drain puxa esses elétrons de source → drain e acende a lâmpada."
     : step === 1
-      ? "Com Gate = 1 (3,3 V), o gate está no mesmo nível do source (VDD). Nas fronteiras onde as ilhas Tipo P encostam no substrato Tipo N, a barreira isolante (junção P–N) bloqueia a passagem. Note que o substrato tem apenas elétrons (−)."
+      ? "Com Gate = 1 (3,3 V), o gate está no mesmo nível do source (VDD). Nas fronteiras onde as ilhas Tipo P encostam no substrato Tipo N, a barreira isolante (junção P–N) bloqueia a passagem. O substrato tem apenas elétrons (−)."
       : step === 2
         ? "Com Gate = 0 (0 V), a placa fica negativa (−) em relação ao source (VDD). Seu campo vertical atravessa o óxido (SiO₂), puxa lacunas (+) a partir do source para formar o canal sob o óxido e empurra elétrons (−) do substrato para baixo."
         : "O campo vertical do gate mantém as lacunas presas sob o óxido (I_gate = 0). Na horizontal, a diferença entre source (VDD) e drain faz as lacunas fluírem de source → drain e acende a lâmpada.";
@@ -778,8 +792,6 @@ function MosCutawayBase({
             paddingBottom: "0.75rem",
             borderBottom: "1px solid var(--rule)",
             gap: "0.5rem",
-            flexWrap: "nowrap",
-            overflowX: "auto",
           }}
         >
           {stepButtons.map((btn) => (
@@ -789,7 +801,6 @@ function MosCutawayBase({
               className={step === btn.id ? "editorial-btn editorial-btn--active" : "editorial-btn"}
               aria-pressed={step === btn.id}
               onClick={() => onStep(btn.id)}
-              style={{ whiteSpace: "nowrap" }}
             >
               {btn.label}
             </button>
@@ -799,7 +810,7 @@ function MosCutawayBase({
         <svg
           viewBox="0 0 680 384"
           role="img"
-          aria-label={`Corte transversal de um transistor ${isN ? "nMOS" : "pMOS"} com ${gateLabel}, etapa ${step}. ${readoutText}`}
+          aria-label={`Corte transversal de um transistor ${isN ? "nMOS" : "pMOS"} com ${gateLabel}, etapa ${step}. ${readoutText.replace(/_/g, " ")}`}
           style={{ width: "100%", height: "auto", display: "block", marginTop: "0.45rem" }}
         >
           <defs>
@@ -924,7 +935,7 @@ function MosCutawayBase({
             strokeWidth="1"
           />
           <text x="428" y="81" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-            I_gate = 0 (óxido isola)
+            {renderSvgText("I_gate = 0 (óxido isola)")}
           </text>
 
           {/* ==================== SUBSTRATO (y = 186..350) ==================== */}
@@ -1167,15 +1178,17 @@ function MosCutawayBase({
 
           {/* Resumo na base do SVG */}
           <text x="340" y="372" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={gateActive ? ACCENT_DEEP : MUTED}>
-            {step === 1
-              ? "etapa 1: chave aberta · sem canal condutor · corrente no gate = 0"
-              : step === 2
-                ? isN
-                  ? "etapa 2: placa + puxa elétrons (−) do source ao canal ↑ e repele lacunas (+) ↓"
-                  : "etapa 2: placa − puxa lacunas (+) do source ao canal ↑ e repele elétrons (−) ↓"
-                : isN
-                  ? "etapa 3: chave fechada · elétrons fluem de source → drain · I_gate = 0"
-                  : "etapa 3: chave fechada · lacunas fluem de source → drain · I_gate = 0"}
+            {renderSvgText(
+              step === 1
+                ? "etapa 1: chave aberta · sem canal condutor · corrente no gate = 0"
+                : step === 2
+                  ? isN
+                    ? "etapa 2: placa + puxa elétrons (−) do source ao canal ↑ e repele lacunas (+) ↓"
+                    : "etapa 2: placa − puxa lacunas (+) do source ao canal ↑ e repele elétrons (−) ↓"
+                  : isN
+                    ? "etapa 3: chave fechada · elétrons fluem de source → drain · I_gate = 0"
+                    : "etapa 3: chave fechada · lacunas fluem de source → drain · I_gate = 0"
+            )}
           </text>
         </svg>
 
@@ -1183,7 +1196,7 @@ function MosCutawayBase({
           <span className="lab-readout-tag">
             {step === 1 ? "ETAPA 1 · ABERTA" : step === 2 ? "ETAPA 2 · ATRAI E REPELE" : "ETAPA 3 · CONDUZINDO"}
           </span>
-          {readoutText}
+          {renderRichText(readoutText)}
         </div>
       </div>
     </div>

@@ -55,7 +55,7 @@
     Sheffer" acabou associado ao <code>NAND</code> pela tradição posterior.
 
     Cada um desses dois operadores é{" "}
-    <strong>universal</strong> (funcionalmente completo de forma isolada): a
+    <strong>universal</strong> (funcionalmente completo isoladamente): a
     partir de cópias exclusivamente de <code>NAND</code> (ou exclusivamente de{" "}
     <code>NOR</code>), podemos reconstruir <code>NOT</code>, <code>AND</code> e{" "}
     <code>OR</code> e, por consequência da Seção 4.3, sintetizar qualquer
@@ -67,9 +67,8 @@
   <BroadsheetCol>
     <SectionHeading number="4.4.2" title="Construindo NOT, AND, OR e XOR com NAND" />
 
-    Nesta seção, medimos o custo de cada construção em <strong>blocos</strong>:
-    cada bloco é uma porta <code>NAND</code> ou <code>NOR</code> de duas
-    entradas. Para provar a universalidade do{" "}
+    O custo de cada construção é medido em <strong>blocos</strong>: cada bloco
+    é uma porta <code>NAND</code> ou <code>NOR</code> de duas entradas. Para provar a universalidade do{" "}
     <code>NAND</code>, basta mostrar como montar com ele as três operações
     fundamentais e, como exemplo de função composta, o <code>XOR</code>:
 
@@ -239,7 +238,7 @@
       [<code>OR(A, B)</code>, "3", "2", "Dual exato de AND: para obter OR, inverte-se a saída da NOR"],
       [<code>XOR(A, B)</code>, "4", "5", "4 NANDs geram XOR; 4 NORs geram XNOR (mais 1 inversor)"],
     ]}
-    caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado de forma abstrata, sem considerar o custo físico de construir cada porta."
+    caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado em número abstrato de blocos, sem considerar o custo físico de construir cada porta."
   />
 </BroadsheetSpan>
 
@@ -258,13 +257,12 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com isso, encerramos a camada puramente algébrica do Capítulo 4. Partimos
-    dos valores verdadeiros e falsos, percorremos as identidades de Boole e as
-    leis de De Morgan, aprendemos a extrair expressões de qualquer tabela-verdade e
-    provamos que um único bloco lógico basta para tudo. Tudo isso vale no papel, sem
-    depender de nenhuma tecnologia: qualquer mecanismo capaz de realizar uma
-    única porta <code>NAND</code> ou <code>NOR</code> confiável realiza, por
-    consequência, toda a lógica booleana.
+    O Capítulo 4 tratou da álgebra booleana no papel: valores 0 e 1,
+    identidades, leis de De Morgan, extração de expressões a partir de
+    tabelas-verdade e prova de que um único tipo de bloco lógico basta para
+    construir qualquer função. Esses resultados independem da tecnologia:
+    qualquer mecanismo capaz de realizar uma porta <code>NAND</code> ou
+    <code>NOR</code> confiável implementa toda a lógica booleana.
   </BroadsheetCol>
 </BroadsheetColumns>
 

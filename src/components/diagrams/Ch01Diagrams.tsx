@@ -1,5 +1,6 @@
 import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
+import { renderSvgText } from "../RichText";
 
 const PAPER = "var(--paper)";
 const INK = "var(--ink)";
@@ -33,7 +34,7 @@ export function TelegraphCircuitDiagram({
       <svg
         viewBox="0 0 600 232"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="232" fill={PAPER} />
@@ -495,7 +496,7 @@ export function MorsePartitionsDiagram({
       <svg
         viewBox="0 0 560 342"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="560" height="342" fill={PAPER} />
@@ -688,7 +689,7 @@ export function NoiseMarginDiagram({
       <svg
         viewBox="0 0 600 344"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="344" fill={PAPER} />
@@ -1113,7 +1114,7 @@ export function ParityGrid2DDiagram({
       <svg
         viewBox="0 0 560 328"
         role="img"
-        aria-label={caption}
+        aria-label={caption.replace(/_/g, " ")}
       >
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="560" height="328" fill={PAPER} />
@@ -1142,7 +1143,7 @@ export function ParityGrid2DDiagram({
           fontWeight="600"
           fill={MUTED}
         >
-          P_linha
+          {renderSvgText("P_linha")}
         </text>
 
         {/* Rótulos de linha */}
@@ -1169,7 +1170,7 @@ export function ParityGrid2DDiagram({
           fontWeight="600"
           fill={MUTED}
         >
-          P_col
+          {renderSvgText("P_col")}
         </text>
 
         {/* Separadores entre dados e paridade */}

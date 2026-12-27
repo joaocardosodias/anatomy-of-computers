@@ -25,9 +25,8 @@
     era tão coerente do ponto de vista matemático que rapidamente se tornou a
     base de um comitê aberto do IEEE. Em 1985 foi aprovado o padrão{" "}
     <strong>IEEE 754</strong>, posteriormente revisado em 2008 e 2019. Pela
-    primeira vez, arquiteturas rivais concordaram não apenas sobre o arranjo dos
-    bits na memória, mas sobre o resultado exato bit a bit das operações
-    básicas.
+    primeira vez, arquiteturas rivais concordaram sobre o arranjo dos bits na
+    memória e sobre o resultado exato bit a bit das operações básicas.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -189,8 +188,8 @@
     padrão o modo <strong>round-to-nearest, ties-to-even</strong> (arredondar
     para o mais próximo; em caso de empate exato no meio do degrau, escolher o
     vizinho cujo bit menos significativo é <code>0</code>, isto é, par). Na
-    prática, imagine que o último bit retido está seguido exatamente por{" "}
-    <code>1000…</code>: se o último bit retido for <code>0</code>, mantemos{" "}
+    Considere que o último bit retido está seguido por <code>1000…</code>: se o
+    último bit retido for <code>0</code>, mantemos{" "}
     <code>0</code>; se for <code>1</code>, somamos <code>1</code> para
     alcançar o vizinho par. Essa regra, também conhecida como arredondamento de
     banqueiro, elimina o viés estatístico sistemático de sempre arredondar

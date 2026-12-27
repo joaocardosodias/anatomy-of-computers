@@ -1,168 +1,53 @@
+import { useEffect, useState } from "react";
 import { MDXProvider } from "@mdx-js/react";
 import {
-  AcademicTable,
-  BroadsheetCol,
-  BroadsheetColumns,
-  BroadsheetSpan,
-  DropCapParagraph,
-  EditorialPlate,
-  ExerciseBox,
-  FramedBox,
-  MilestoneTimeline,
-  ProcessFlow,
-  ProofPlate,
-  RuleBand,
-  SectionHeading,
-  SourcesFooter,
-  WorkedCalculation,
-} from "../components/EditorialPrimitives";
-import {
-  MorsePartitionsDiagram,
-  NoiseMarginDiagram,
-  ParityGrid2DDiagram,
-} from "../components/diagrams/Ch01Diagrams";
-import {
-  AbacusBoardDiagram,
-  HexColorAnatomyDiagram,
-  OverflowOdometerDiagram,
-} from "../components/diagrams/Ch02Diagrams";
-import {
-  FloatingPointSpacingDiagram,
-  Ieee754AnatomyDiagram,
-  SignExtensionDiagram,
-  SignedOverflowDiagram,
-  TwosComplementNegationDiagram,
-  TwosComplementWeightsDiagram,
-  TwosComplementWheelDiagram,
-  Utf8BitLayoutDiagram,
-} from "../components/diagrams/Ch03Diagrams";
-import {
-  BooleanOperatorsDiagram,
-  DeMorganDualityDiagram,
-  MintermsSopDiagram,
-  NandUniversalityDiagram,
-  NorUniversalityDiagram,
-} from "../components/diagrams/Ch04Diagrams";
-import {
-  CmosCompoundXorDiagram,
-  CmosGatesDiagram,
-  CmosNotDiagram,
-  OhmsLawCircuitDiagram,
-} from "../components/diagrams/Ch05Diagrams";
-import {
-  BatteryBulbCircuitDiagram,
-  JouleHeatingDiagram,
-  ParallelSwitchDiagram,
-  RelayCutawayActionDiagram,
-  RelayNandDiagram,
-  RelayNorDiagram,
-  RelayNotDiagram,
-  RelayParallelOrDiagram,
-  RelaySeriesAndDiagram,
-  RelayCascadeDiagram,
-  RelayXorDiagram,
-  SeriesSwitchDiagram,
-  ShortCircuitDiagram,
-} from "../components/interactive/Ch05AnimatedCircuits";
-import { AbstractionLayersDemo } from "../components/interactive/AbstractionLayersDemo";
-import { BrailleCellDemo } from "../components/interactive/BrailleCellDemo";
-import { Float32ExplorerDemo } from "../components/interactive/Float32ExplorerDemo";
-import { MorseTreeDemo } from "../components/interactive/MorseTreeDemo";
-import { PositionalBaseDemo } from "../components/interactive/PositionalBaseDemo";
-import { PositionalCounterDemo } from "../components/interactive/PositionalCounterDemo";
-import {
-  NmosCutawayDiagram,
-  PmosCutawayDiagram,
-  SiliconPureDiagram,
-  SiliconTypeNDiagram,
-  SiliconTypePDiagram,
-} from "../components/interactive/Ch05TransistorFigures";
-import {
-  PullUpVsCmosDemo,
-  StrongWeakComparisonDiagram,
-} from "../components/interactive/Ch05MosfetLab";
-import { SopSynthesizerDemo } from "../components/interactive/SopSynthesizerDemo";
-import { TextEncodingDemo } from "../components/interactive/TextEncodingDemo";
-import { TriStateBusDemo } from "../components/interactive/TriStateBusDemo";
-import { TwosComplementDemo } from "../components/interactive/TwosComplementDemo";
-import { VonNeumannCycleDemo } from "../components/interactive/VonNeumannCycleDemo";
+  getCachedChapter,
+  loadChapter,
+} from "../content/chapterRegistry";
+import type { ChapterModule } from "../content/chapterRegistry";
 import type { SubchapterMeta } from "../content/chapters";
 import { ALL_SUBCHAPTERS } from "../content/chapters";
-
-const MDX_COMPONENTS = {
-  BroadsheetColumns,
-  BroadsheetCol,
-  BroadsheetSpan,
-  SectionHeading,
-  DropCapParagraph,
-  RuleBand,
-  ExerciseBox,
-  FramedBox,
-  AcademicTable,
-  MilestoneTimeline,
-  ProcessFlow,
-  SourcesFooter,
-  EditorialPlate,
-  ProofPlate,
-  WorkedCalculation,
-  MorsePartitionsDiagram,
-  NoiseMarginDiagram,
-  ParityGrid2DDiagram,
-  AbacusBoardDiagram,
-  HexColorAnatomyDiagram,
-  OverflowOdometerDiagram,
-  TwosComplementWheelDiagram,
-  TwosComplementWeightsDiagram,
-  TwosComplementNegationDiagram,
-  SignExtensionDiagram,
-  SignedOverflowDiagram,
-  FloatingPointSpacingDiagram,
-  Ieee754AnatomyDiagram,
-  Utf8BitLayoutDiagram,
-  BooleanOperatorsDiagram,
-  DeMorganDualityDiagram,
-  MintermsSopDiagram,
-  NandUniversalityDiagram,
-  NorUniversalityDiagram,
-  BatteryBulbCircuitDiagram,
-  SeriesSwitchDiagram,
-  ParallelSwitchDiagram,
-  JouleHeatingDiagram,
-  ShortCircuitDiagram,
-  OhmsLawCircuitDiagram,
-  RelayCutawayActionDiagram,
-  RelayNotDiagram,
-  RelaySeriesAndDiagram,
-  RelayParallelOrDiagram,
-  RelayNandDiagram,
-  RelayNorDiagram,
-  RelayXorDiagram,
-  RelayCascadeDiagram,
-  SiliconPureDiagram,
-  SiliconTypeNDiagram,
-  SiliconTypePDiagram,
-  NmosCutawayDiagram,
-  PmosCutawayDiagram,
-  StrongWeakComparisonDiagram,
-  PullUpVsCmosDemo,
-  CmosNotDiagram,
-  CmosGatesDiagram,
-  CmosCompoundXorDiagram,
-  SopSynthesizerDemo,
-  MorseTreeDemo,
-  BrailleCellDemo,
-  PositionalCounterDemo,
-  PositionalBaseDemo,
-  TwosComplementDemo,
-  Float32ExplorerDemo,
-  TextEncodingDemo,
-  AbstractionLayersDemo,
-  TriStateBusDemo,
-  VonNeumannCycleDemo,
-};
+import { Code } from "../components/RichText";
 
 export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
-  const ChapterContent = chapter.component;
+  const [loaded, setLoaded] = useState<{
+    chapterNumber: string;
+    mod: ChapterModule | undefined;
+  } | null>(() => {
+    const mod = getCachedChapter(chapter.chapterNumber);
+    return mod ? { chapterNumber: chapter.chapterNumber, mod } : null;
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedChapter(chapter.chapterNumber);
+    if (cached) {
+      setLoaded({ chapterNumber: chapter.chapterNumber, mod: cached });
+      return;
+    }
+    setLoaded(null);
+    loadChapter(chapter.chapterNumber).then((mod) => {
+      if (!cancelled) {
+        setLoaded({ chapterNumber: chapter.chapterNumber, mod });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [chapter.chapterNumber]);
+
+  const cachedModule = getCachedChapter(chapter.chapterNumber);
+  const currentModule =
+    cachedModule ??
+    (loaded && loaded.chapterNumber === chapter.chapterNumber
+      ? loaded.mod
+      : undefined);
+
+  const ChapterContent = currentModule?.sections[chapter.slug];
+  const components = currentModule?.components
+    ? { ...currentModule.components, code: Code }
+    : undefined;
+
   const currentIdx = ALL_SUBCHAPTERS.findIndex((c) => c.slug === chapter.slug);
   const nextPublished = ALL_SUBCHAPTERS.slice(currentIdx + 1).find(
     (c) => c.status === "published"
@@ -171,12 +56,19 @@ export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
     .reverse()
     .find((c) => c.status === "published");
 
+  const isLoading =
+    chapter.status === "published" && !currentModule && loaded === null;
+
   return (
     <article>
-      {ChapterContent ? (
-        <MDXProvider components={MDX_COMPONENTS}>
-          <ChapterContent components={MDX_COMPONENTS} />
+      {ChapterContent && components ? (
+        <MDXProvider components={components}>
+          <ChapterContent components={components} />
         </MDXProvider>
+      ) : isLoading ? (
+        <p className="chapter-loading" role="status">
+          Carregando seção…
+        </p>
       ) : (
         <header className="masthead">
           <p className="masthead-eyebrow">Em breve</p>

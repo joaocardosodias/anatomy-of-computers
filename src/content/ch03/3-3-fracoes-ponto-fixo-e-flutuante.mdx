@@ -155,7 +155,7 @@
     <SectionHeading number="3.3.3" title="Ponto fixo Qm.n: simplicidade e compromisso rígido" />
 
     A maneira mais direta de guardar números fracionários em uma palavra de{" "}
-    <code>N</code> bits é simplesmente <em>imaginar</em> uma vírgula binária
+    <code>N</code> bits consiste em <em>imaginar</em> uma vírgula binária
     cravada em uma posição imutável entre dois bits. Essa convenção é chamada
     de <strong>aritmética de ponto fixo</strong> e costuma ser anotada como{" "}
     <code>Qm.n</code>: aqui, seguimos a convenção em que <code>m</code> indica a
@@ -163,15 +163,15 @@
     de 2) e <code>n</code> indica os bits da parte fracionária, totalizando{" "}
     <code>m + n</code> bits armazenados.
 
-    Na prática, o hardware não precisa de nenhum circuito especial para operar
-    em ponto fixo. Um número <code>Qm.n</code> nada mais é do que um inteiro
-    comum escalado pelo fator constante <code>2⁻ⁿ</code>. A menor diferença entre
+    O hardware não precisa de nenhum circuito especial para operar em ponto
+    fixo. Um número <code>Qm.n</code> é um inteiro comum escalado pelo fator
+    constante <code>2⁻ⁿ</code>. A menor diferença entre
     dois valores vizinhos (a <strong>resolução</strong> ou passo da grade) é
     sempre uniforme em toda a faixa numérica e vale exatamente <code>2⁻ⁿ</code>.
     Somar ou subtrair dois valores no mesmo formato usa exatamente a mesma
     adição de inteiros em complemento de 2 vista na Seção 3.2 (como se a
     vírgula não existisse durante a conta), tornando o ponto fixo simples,
-    rápido e perfeitamente previsível.
+    rápido e previsível.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -239,7 +239,7 @@
 
 <BroadsheetSpan>
   <EditorialPlate
-    src="plate-3-3-slide-rule.jpg"
+    src="plate-3-3-slide-rule.webp"
     figure="Prancha 3.1"
     caption="Régua de cálculo logarítmica: ao substituir uma escala linear por intervalos que se comprimem à medida que os valores crescem, o instrumento permite multiplicar grandezas de ordens muito distintas mantendo precisão relativa aproximadamente constante."
   />
@@ -259,9 +259,9 @@
     algarismos significativos normalizados), e um <em>expoente</em>, que desloca a vírgula para a
     esquerda ou para a direita conforme a ordem de grandeza.
 
-    Em termos mecânicos e eletromecânicos, o primeiro a levar essa ideia ao
-    coração de um computador programável foi o engenheiro civil alemão Konrad
-    Zuse. Entre 1938 e 1941, em Berlim, Zuse projetou e construiu o{" "}
+    O primeiro computador programável a usar ponto flutuante binário foi
+    projetado pelo engenheiro civil alemão Konrad Zuse. Entre 1938 e 1941, em
+    Berlim, Zuse construiu o{" "}
     <strong>Z1</strong> (mecânico) e o <strong>Z3</strong> (eletromecânico, com
     cerca de 2.600 relés). Frustrado pelos cálculos estruturais repetitivos da
     engenharia aeronáutica, ele escolheu não o ponto fixo, mas o{" "}
@@ -287,8 +287,8 @@
     <code>0,1₁₀ = 0,000110011…₂</code> desloca a vírgula quatro posições à
     direita para tornar-se <code>1,100110011…₂ × 2⁻⁴</code>.
 
-    A consequência geométrica dessa escolha é profunda e altera radicalmente a
-    reta numérica do computador. No ponto fixo, os números representáveis formam
+    Essa escolha altera a distribuição dos números representáveis na reta
+    numérica. No ponto fixo, os números representáveis formam
     uma grade uniforme: a distância entre dois vizinhos é idêntica perto de zero
     e perto do limite máximo. No ponto flutuante, o expoente <code>e</code>{" "}
     divide a reta em faixas (<em>binades</em>) entre potências consecutivas de
@@ -322,7 +322,7 @@
     <code>f</code> dentro de palavras padronizadas de 32 e 64 bits? Como
     arredondar resultados que caem entre dois degraus da reta numérica? E o que
     a máquina deve fazer quando uma operação divide por zero, ultrapassa o maior
-    expoente ou mergulha abaixo do menor número normalizado? Responder a essas
+    expoente ou cai abaixo do menor número normalizado? Responder a essas
     perguntas exigiu um esforço internacional de padronização na década de
     1980.
   </BroadsheetCol>

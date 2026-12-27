@@ -58,8 +58,8 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A resposta está na física imperfeita do mundo real e recebe o nome de{" "}
-    <strong>margem de ruído</strong>. Nenhum fio de cobre é totalmente
+    A resposta está no comportamento elétrico não ideal dos componentes e
+    recebe o nome de <strong>margem de ruído</strong>. Nenhum fio de cobre é
     silencioso. O calor faz os elétrons vibrarem aleatoriamente (ruído térmico),
     motores e lâmpadas próximos induzem interferências eletromagnéticas e a
     própria fonte de energia oscila levemente quando outros componentes entram em
@@ -76,8 +76,8 @@
     entre 0,0 V e 0,8 V é lida sem ambiguidade como <code>0</code>, enquanto
     qualquer tensão entre 2,0 V e 5,0 V é lida como <code>1</code>. O vão de
     0,8 V a 2,0 V não corresponde a nenhum símbolo válido: o emissor promete
-    nunca estacionar ali, e o receptor ganha uma folga enorme para tolerar
-    interferências antes de se confundir.
+    nunca estacionar ali, e o receptor tolera variações maiores antes de se
+    confundir.
 
     A escolha binária troca densidade por confiabilidade extrema. Em vez de
     tentar medir com precisão absoluta se uma tensão vale 2,37 V ou 2,82 V, o
@@ -97,7 +97,7 @@
     headers={["Meio", "Sinal físico", "Código (convenção)", "Representação", "Abstração lógica"]}
     rows={[
       ["Lanterna", "Luz acesa ou apagada", "Protocolo combinado", "1 clarão = sim", "1 bit (0 ou 1)"],
-      ["Telégrafo", "Pulso curto ou longo", "Morse internacional", "S = · · ·", "Inclui o silêncio (não é só 2 estados)"],
+      ["Telégrafo", "Pulso curto ou longo", "Morse internacional", "S = · · ·", "Inclui o silêncio (três estados: curto, longo e pausa)"],
       ["Braille", "Ponto liso ou em relevo", "Grade tátil 3×2", "S = ⠎", "Analogia limitada de 6 escolhas"],
       ["Fio digital", "Tensão baixa ou alta", "Padrão elétrico de 5 V", "ex.: 01010011 (S em um código de 8 bits)", "8 bits agrupados"],
     ]}
@@ -130,8 +130,8 @@
 
     Na primeira pergunta, restam 32 números possíveis. Na segunda, 16. Na
     terceira, 8. Na quarta, 4. Na quinta, 2. Na sexta pergunta, resta um único
-    número, seja qual for a escolha secreta inicial. Em outras palavras, seis
-    respostas binárias bastam para identificar qualquer um de 64 resultados,
+    número, seja qual for a escolha secreta inicial. Seis respostas binárias
+    bastam para identificar qualquer um de 64 resultados,
     porque <code>2⁶ = 64</code>. No vocabulário de Shannon, descobrir um valor
     entre 64 alternativas igualmente prováveis fornece exatamente 6 bits de
     informação.
@@ -213,7 +213,7 @@
   </RuleBand>
 
   Essa tabela mostra por que pequenos acréscimos na largura de um grupo
-  produzem saltos imensos de capacidade. Dobrar de 8 para 16 bits não dobra o
+  produzem crescimento exponencial de capacidade. Dobrar de 8 para 16 bits não dobra o
   número de combinações de 256 para 512: eleva o total ao quadrado, passando
   para 65.536. Dobrar novamente para 32 bits ultrapassa quatro bilhões de
   padrões únicos. Com os conceitos de sinal, código, representação, bit e byte

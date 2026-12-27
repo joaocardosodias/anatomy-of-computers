@@ -1,29 +1,3 @@
-import type { ComponentType } from "react";
-import Sec1_1 from "./ch01/1-1-comunicar-a-distancia.mdx";
-import Sec1_2 from "./ch01/1-2-telegrafo-e-morse.mdx";
-import Sec1_3 from "./ch01/1-3-arvore-prefixos-e-pausa.mdx";
-import Sec1_4 from "./ch01/1-4-braille-e-modos.mdx";
-import Sec1_5 from "./ch01/1-5-sinal-codigo-bit-e-byte.mdx";
-import Sec2_1 from "./ch02/2-1-romanos-e-abacos.mdx";
-import Sec2_2 from "./ch02/2-2-sistema-posicional-e-zero.mdx";
-import Sec2_3 from "./ch02/2-3-contagem-bases-e-vai-um.mdx";
-import Sec2_4 from "./ch02/2-4-binario-nibbles-e-hex.mdx";
-import Sec2_5 from "./ch02/2-5-conversoes-e-limites.mdx";
-import Sec2_6 from "./ch02/2-6-deteccao-de-erros-paridade-checksums.mdx";
-import Sec3_1 from "./ch03/3-1-negativos-e-complemento-de-2.mdx";
-import Sec3_2 from "./ch03/3-2-aritmetica-extensao-e-overflow.mdx";
-import Sec3_3 from "./ch03/3-3-fracoes-ponto-fixo-e-flutuante.mdx";
-import Sec3_4 from "./ch03/3-4-ieee-754-precisao-nan-subnormais.mdx";
-import Sec3_5 from "./ch03/3-5-texto-ascii-unicode-utf8.mdx";
-import Sec4_1 from "./ch04/4-1-algebra-booleana-e-tabelas-verdade.mdx";
-import Sec4_2 from "./ch04/4-2-identidades-e-leis-de-de-morgan.mdx";
-import Sec4_3 from "./ch04/4-3-da-tabela-verdade-a-expressao.mdx";
-import Sec4_4 from "./ch04/4-4-universalidade-nand-e-nor.mdx";
-import Sec5_1 from "./ch05/5-1-anatomia-de-um-circuito.mdx";
-import Sec5_2 from "./ch05/5-2-telegrafo-longa-distancia-e-rele.mdx";
-import Sec5_3 from "./ch05/5-3-transistores-nmos-e-pmos.mdx";
-import Sec5_4 from "./ch05/5-4-portas-not-nand-nor-cmos.mdx";
-import Sec5_5 from "./ch05/5-5-portas-compostas-e-xor-em-circuitos.mdx";
 
 export interface SubchapterMeta {
   slug: string;
@@ -31,7 +5,6 @@ export interface SubchapterMeta {
   title: string;
   chapterNumber: string;
   status: "published" | "planned";
-  component?: ComponentType<{ components?: Record<string, ComponentType<any>> }>;
 }
 
 export interface ChapterGroup {
@@ -53,7 +26,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Códigos e sinais à distância",
         chapterNumber: "01",
         status: "published",
-        component: Sec1_1,
       },
       {
         slug: "1-2-telegrafo-e-morse",
@@ -61,7 +33,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Telégrafo e código Morse",
         chapterNumber: "01",
         status: "published",
-        component: Sec1_2,
       },
       {
         slug: "1-3-arvore-prefixos-e-pausa",
@@ -69,7 +40,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Árvore binária e prefixos",
         chapterNumber: "01",
         status: "published",
-        component: Sec1_3,
       },
       {
         slug: "1-4-braille-e-modos",
@@ -77,7 +47,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Braille e indicadores de modo",
         chapterNumber: "01",
         status: "published",
-        component: Sec1_4,
       },
       {
         slug: "1-5-sinal-codigo-bit-e-byte",
@@ -85,7 +54,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Sinal, código, bit e byte",
         chapterNumber: "01",
         status: "published",
-        component: Sec1_5,
       },
     ],
   },
@@ -100,7 +68,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Algarismos romanos e ábacos",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_1,
       },
       {
         slug: "2-2-sistema-posicional-e-zero",
@@ -108,7 +75,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Sistema posicional e zero",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_2,
       },
       {
         slug: "2-3-contagem-bases-e-vai-um",
@@ -116,7 +82,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Bases 10, 8 e 2",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_3,
       },
       {
         slug: "2-4-binario-nibbles-e-hex",
@@ -124,7 +89,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Nibbles e hexadecimal",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_4,
       },
       {
         slug: "2-5-conversoes-e-limites",
@@ -132,7 +96,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Conversões e inteiros sem sinal",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_5,
       },
       {
         slug: "2-6-deteccao-de-erros-paridade-checksums",
@@ -140,7 +103,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Paridade e checksums",
         chapterNumber: "02",
         status: "published",
-        component: Sec2_6,
       },
     ],
   },
@@ -155,7 +117,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Sinal-magnitude e complemento de 2",
         chapterNumber: "03",
         status: "published",
-        component: Sec3_1,
       },
       {
         slug: "3-2-aritmetica-extensao-e-overflow",
@@ -163,7 +124,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Aritmética, extensão de sinal e overflow",
         chapterNumber: "03",
         status: "published",
-        component: Sec3_2,
       },
       {
         slug: "3-3-fracoes-ponto-fixo-e-flutuante",
@@ -171,7 +131,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Ponto fixo e ponto flutuante",
         chapterNumber: "03",
         status: "published",
-        component: Sec3_3,
       },
       {
         slug: "3-4-ieee-754-precisao-nan-subnormais",
@@ -179,7 +138,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "IEEE 754: precisão, NaN e subnormais",
         chapterNumber: "03",
         status: "published",
-        component: Sec3_4,
       },
       {
         slug: "3-5-texto-ascii-unicode-utf8",
@@ -187,7 +145,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "ASCII, Unicode e UTF-8",
         chapterNumber: "03",
         status: "published",
-        component: Sec3_5,
       },
     ],
   },
@@ -202,7 +159,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Álgebra booleana e tabelas-verdade",
         chapterNumber: "04",
         status: "published",
-        component: Sec4_1,
       },
       {
         slug: "4-2-identidades-e-leis-de-de-morgan",
@@ -210,7 +166,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Identidades e Leis de De Morgan",
         chapterNumber: "04",
         status: "published",
-        component: Sec4_2,
       },
       {
         slug: "4-3-da-tabela-verdade-a-expressao",
@@ -218,7 +173,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Da tabela-verdade à expressão (soma de produtos)",
         chapterNumber: "04",
         status: "published",
-        component: Sec4_3,
       },
       {
         slug: "4-4-universalidade-nand-e-nor",
@@ -226,7 +180,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Universalidade de NAND e NOR",
         chapterNumber: "04",
         status: "published",
-        component: Sec4_4,
       },
     ],
   },
@@ -241,7 +194,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Tensão, corrente e resistência",
         chapterNumber: "05",
         status: "published",
-        component: Sec5_1,
       },
       {
         slug: "5-2-telegrafo-longa-distancia-e-rele",
@@ -249,7 +201,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Relés eletromecânicos",
         chapterNumber: "05",
         status: "published",
-        component: Sec5_2,
       },
       {
         slug: "5-3-transistores-nmos-e-pmos",
@@ -257,7 +208,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Transistores nMOS e pMOS",
         chapterNumber: "05",
         status: "published",
-        component: Sec5_3,
       },
       {
         slug: "5-4-portas-not-nand-nor-cmos",
@@ -265,7 +215,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Portas NOT, NAND e NOR em CMOS",
         chapterNumber: "05",
         status: "published",
-        component: Sec5_4,
       },
       {
         slug: "5-5-portas-compostas-e-xor-em-circuitos",
@@ -273,7 +222,6 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         title: "Portas compostas, XOR e atraso",
         chapterNumber: "05",
         status: "published",
-        component: Sec5_5,
       },
     ],
   },
@@ -282,13 +230,48 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
     title: "Lógica Combinacional",
     part: "Parte II · Lógica Digital",
     subchapters: [
-      { slug: "6-1-minimizacao-e-mapas-de-karnaugh", number: "6.1", title: "Minimização e mapas de Karnaugh", chapterNumber: "06", status: "planned" },
-      { slug: "6-2-meio-somador-e-somador-completo", number: "6.2", title: "Meio-somador e somador completo", chapterNumber: "06", status: "planned" },
-      { slug: "6-3-somador-cascata-e-subtrator", number: "6.3", title: "Somador em cascata e subtrator", chapterNumber: "06", status: "planned" },
-      { slug: "6-4-carry-lookahead-multiplicador-shifter", number: "6.4", title: "Carry-lookahead, multiplicador e shifter", chapterNumber: "06", status: "planned" },
-      { slug: "6-5-decodificadores", number: "6.5", title: "Decodificadores", chapterNumber: "06", status: "planned" },
-      { slug: "6-6-multiplexadores", number: "6.6", title: "Multiplexadores", chapterNumber: "06", status: "planned" },
-      { slug: "6-7-alu-operacoes-bit-a-bit-flags", number: "6.7", title: "ALU, operações bit a bit e flags", chapterNumber: "06", status: "planned" },
+      {
+        slug: "6-1-meio-somador-e-somador-completo",
+        number: "6.1",
+        title: "Meio-somador e somador completo",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-2-somador-cascata-e-subtrator",
+        number: "6.2",
+        title: "Somador em cascata e subtrator",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-3-carry-lookahead-multiplicador-shifter",
+        number: "6.3",
+        title: "Carry-lookahead, multiplicador e shifter",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-4-decodificadores",
+        number: "6.4",
+        title: "Decodificadores",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-5-multiplexadores",
+        number: "6.5",
+        title: "Multiplexadores",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-6-alu-operacoes-bit-a-bit-flags",
+        number: "6.6",
+        title: "ALU, operações bit a bit e flags",
+        chapterNumber: "06",
+        status: "published",
+      },
     ],
   },
   {

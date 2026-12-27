@@ -1,0 +1,198 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.5</div>
+  <h1 className="masthead-title masthead-title--chapter">Multiplexadores</h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Se o decodificador transforma um código compacto em uma linha ativa entre
+      várias, o <strong>multiplexador</strong> (<strong>MUX</strong>) resolve o
+      problema complementar de roteamento: ele recebe várias entradas de dados e
+      escolhe apenas uma para conduzir até uma única saída, de acordo com um
+      sinal de seleção.
+    </DropCapParagraph>
+
+    No hardware combinacional, o multiplexador é a chave seletora digital. Em
+    vez de escolher mecanicamente entre fios diferentes, o MUX usa portas
+    lógicas ou chaves CMOS para decidir qual entrada aparece na saída{" "}
+    <code>Y</code>. Um MUX com <code>2ⁿ</code> entradas de dados precisa de{" "}
+    <code>n</code> bits de seleção (<code>Sₙ₋₁ … S₀</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="6.5.1" title="MUX 2:1 e MUX 4:1 em portas lógicas e chaves de transmissão" />
+
+    O menor multiplexador útil é o <strong>MUX 2:1</strong>. Ele recebe duas
+    entradas de dados (<code>D<sub>0</sub></code> e <code>D<sub>1</sub></code>) e um único bit de
+    seleção (<code>S</code>). Quando <code>S = 0</code>, a saída copia{" "}
+    <code>D<sub>0</sub></code>; quando <code>S = 1</code>, a saída copia{" "}
+    <code>D<sub>1</sub></code>. Sua expressão booleana em soma de produtos é direta:
+    <code>Y = ¬S · D<sub>0</sub> + S · D<sub>1</sub></code>. Esse seletor de 2
+    entradas é o bloco usado em cada estágio do barrel shifter da Seção 6.3.3.
+
+    Implementada em portas lógicas primitivas (Seção 4.1), essa equação exige
+    apenas um inversor <code>NOT</code> (para gerar <code>¬S</code>), duas
+    portas <code>AND</code> de 2 entradas (uma para cada produto) e uma porta{" "}
+    <code>OR</code> de 2 entradas na saída. Como <code>¬S</code> e{" "}
+    <code>S</code> são mutuamente exclusivos, uma das portas <code>AND</code>{" "}
+    sempre entrega <code>0</code>, deixando a outra repassar seu dado intacto
+    pela porta <code>OR</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em CMOS estático real, os projetistas também exploram uma alternativa bem
+    mais compacta usando <strong>portas de transmissão</strong> (<em>transmission
+    gates</em>), já apresentadas na Seção 5.5.2. Em vez de montar portas{" "}
+    <code>AND</code> e <code>OR</code> completas, ligamos duas chaves duplas
+    (nMOS em paralelo com pMOS) controladas pelos sinais opostos{" "}
+    <code>S</code> e <code>¬S</code>.
+
+    Quando <code>S = 0</code>, a chave ligada a <code>D<sub>0</sub></code> fecha e a
+    chave ligada a <code>D<sub>1</sub></code> abre, repassando <code>D<sub>0</sub></code>{" "}
+    diretamente à saída sem perda de tensão de limiar. Quando{" "}
+    <code>S = 1</code>, os papéis se invertem. Contando o inversor que gera{" "}
+    <code>¬S</code>, um MUX 2:1 com chaves de transmissão custa apenas{" "}
+    <strong>6 transistores</strong> (ou 8T a 10T com um estágio regenerador
+    na saída), economizando área e atraso.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O mesmo princípio se estende diretamente para o <strong>MUX 4:1</strong>,
+    que recebe quatro dados (<code>D<sub>0</sub>, D<sub>1</sub>, D<sub>2</sub>, D<sub>3</sub></code>) e dois bits de
+    seleção (<code>S<sub>1</sub>, S<sub>0</sub></code>). Em portas lógicas, cada entrada de dados é
+    combinada com o mintermo correspondente de <code>S<sub>1</sub>, S<sub>0</sub></code>:
+    <br />
+    <br />
+    <code>Y = ¬S<sub>1</sub>·¬S<sub>0</sub>·D<sub>0</sub> + ¬S<sub>1</sub>·S<sub>0</sub>·D<sub>1</sub> + S<sub>1</sub>·¬S<sub>0</sub>·D<sub>2</sub> + S<sub>1</sub>·S<sub>0</sub>·D<sub>3</sub></code>
+    <br />
+    <br />
+    Os sinais de seleção atuam como as entradas de um decodificador{" "}
+    <code>2 → 4</code> (Seção 6.4) que habilita apenas uma
+    das quatro portas <code>AND</code> de dados por vez.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["S_1", "S_0", "Saída Y (MUX 4:1)", "Caminho ativo", "Exemplo LUT: F(A, B) = A ⊕ B"]}
+    rows={[
+      ["0", "0", <code>D<sub>0</sub></code>, "Porta AND / chave 0", <code>D<sub>0</sub> = 0 (0 ⊕ 0)</code>],
+      ["0", "1", <code>D<sub>1</sub></code>, "Porta AND / chave 1", <code>D<sub>1</sub> = 1 (0 ⊕ 1)</code>],
+      ["1", "0", <code>D<sub>2</sub></code>, "Porta AND / chave 2", <code>D<sub>2</sub> = 1 (1 ⊕ 0)</code>],
+      ["1", "1", <code>D<sub>3</sub></code>, "Porta AND / chave 3", <code>D<sub>3</sub> = 0 (1 ⊕ 1)</code>],
+    ]}
+    caption="Tabela 6.7: Seleção do MUX 4:1 e exemplo de uso como tabela de consulta (LUT) para implementar A ⊕ B."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="6.5.2" title="Árvore 4:1 com três MUX 2:1 e o MUX como LUT" />
+
+    A forma mais modular de escalar um multiplexador é organizá-lo em{" "}
+    <strong>árvore</strong>. Um MUX <code>4:1</code> pode ser construído com
+    apenas <strong>três MUX 2:1</strong> dispostos em dois níveis:
+    <ul>
+      <li>
+        <strong>Primeiro nível (seleção por <code>S<sub>0</sub></code>):</strong> um MUX
+        2:1 escolhe entre <code>D<sub>0</sub></code> e <code>D<sub>1</sub></code>; um segundo MUX
+        2:1 escolhe entre <code>D<sub>2</sub></code> e <code>D<sub>3</sub></code>. Ambos recebem o
+        bit menos significativo <code>S<sub>0</sub></code>.
+      </li>
+      <li>
+        <strong>Segundo nível (seleção por <code>S<sub>1</sub></code>):</strong> um
+        terceiro MUX 2:1 recebe as saídas dos dois blocos anteriores e usa o
+        bit mais significativo <code>S<sub>1</sub></code> para entregar o vencedor final{" "}
+        <code>Y</code>.
+      </li>
+    </ul>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A <strong>Figura 6.11</strong> apresenta lado a lado o esquemático em
+    portas do MUX <code>2:1</code> e a árvore hierárquica de três blocos que
+    forma o MUX <code>4:1</code>. Essa construção em árvore generaliza-se para
+    qualquer potência de 2: um MUX <code>2ⁿ:1</code> pode ser montado com{" "}
+    <code>2ⁿ − 1</code> blocos <code>2:1</code> distribuídos em{" "}
+    <code>n</code> níveis de profundidade.
+
+    O MUX também pode ser usado como <strong>tabela de consulta</strong>{" "}
+    (<em>lookup table</em>, ou <strong>LUT</strong>): com as entradas de dados
+    fixadas em constantes <code>0</code> e <code>1</code>, um MUX{" "}
+    <code>2ⁿ:1</code> implementa qualquer função booleana de <code>n</code>{" "}
+    variáveis. A diferença em relação à universalidade de NAND e NOR (Seção
+    4.4) é que aqui a tabela-verdade fica armazenada nas entradas de dados, em
+    vez de ser decomposta em uma única porta básica.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MuxDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A LUT funciona como uma tabela-verdade endereçada, como ilustra a última
+    coluna da <strong>Tabela 6.7</strong>. Para implementar qualquer função de{" "}
+    <code>2</code> variáveis <code>F(A, B)</code> com um MUX <code>4:1</code>,
+    conectamos as variáveis <code>A</code> e <code>B</code> às entradas de
+    seleção (<code>S<sub>1</sub> = A</code>, <code>S<sub>0</sub> = B</code>) e fixamos nas
+    entradas de dados <code>D<sub>0</sub> … D<sub>3</sub></code> os valores constantes{" "}
+    <code>0</code> ou <code>1</code> da coluna de saída da tabela-verdade.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No exemplo <code>F(A, B) = A ⊕ B</code>, basta ligar{" "}
+    <code>D<sub>0</sub> = 0</code>, <code>D<sub>1</sub> = 1</code>, <code>D<sub>2</sub> = 1</code> e{" "}
+    <code>D<sub>3</sub> = 0</code>. Quando o usuário altera os bits <code>A</code> e{" "}
+    <code>B</code>, o MUX apenas lê a linha correspondente da tabela. A mesma
+    técnica funciona até com um MUX menor: para uma função de <code>3</code>{" "}
+    variáveis <code>F(A, B, C)</code> em um MUX <code>4:1</code>, ligamos{" "}
+    <code>A</code> e <code>B</code> na seleção e aplicamos em cada{" "}
+    <code>D<sub>k</sub></code> uma função simples da terceira variável (<code>0</code>,{" "}
+    <code>1</code>, <code>C</code> ou <code>¬C</code>). Por exemplo,{" "}
+    <code>F(A, B, C) = A ⊕ B ⊕ C</code> pode ser feito com{" "}
+    <code>S<sub>1</sub> = A</code>, <code>S<sub>0</sub> = B</code> e <code>D<sub>0</sub> = C</code>,{" "}
+    <code>D<sub>1</sub> = ¬C</code>, <code>D<sub>2</sub> = ¬C</code> e <code>D<sub>3</sub> = C</code>: para
+    cada par <code>(A, B)</code>, a saída é <code>C</code> ou <code>¬C</code>,
+    conforme a tabela-verdade pedir.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <MuxInteractiveLab />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Explore a <strong>Figura 6.12</strong> acima ajustando os seletores{" "}
+    <code>S<sub>1</sub>, S<sub>0</sub></code> e alternando os bits de dados <code>D<sub>0</sub> … D<sub>3</sub></code>.
+    Observe que alterar qualquer entrada não selecionada não afeta a saída{" "}
+    <code>Y</code>: apenas o caminho iluminado entre a entrada escolhida e{" "}
+    <code>Y</code> determina o resultado.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="SÍNTESE">
+      O multiplexador (MUX) seleciona uma entre <code>2ⁿ</code> entradas de
+      dados usando <code>n</code> bits de seleção. O bloco <code>2:1</code>{" "}
+      implementa <code>Y = ¬S·D<sub>0</sub> + S·D<sub>1</sub></code> e pode ser realizado em portas
+      lógicas ou com <em>transmission gates</em>, que usam menos transistores. Blocos{" "}
+      <code>2:1</code> compõem árvores <code>4:1</code> (e maiores), e um MUX{" "}
+      <code>2ⁿ:1</code> com entradas fixas funciona como uma tabela de consulta
+      (LUT) capaz de implementar qualquer função booleana de <code>n</code>{" "}
+      variáveis.
+    </RuleBand>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 2: multiplexadores em portas lógicas, árvores hierárquicas e lógica por LUT.",
+    "Weste, N. H. E.; Harris, D. M. CMOS VLSI Design: A Circuits and Systems Perspective, 4ª ed. (Addison-Wesley, 2011), cap. 1: multiplexadores 2:1 com portas de transmissão CMOS.",
+    "Mano, M. M.; Ciletti, M. D. Digital Design, 6ª ed. (Pearson, 2018), cap. 4: implementação de funções booleanas com multiplexadores.",
+  ]}
+/>

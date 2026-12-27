@@ -6,12 +6,12 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      A Lei de Ohm, que acabamos de estudar na Seção 5.1, explica não apenas o
-      que acontece dentro de uma placa de circuito, mas também o primeiro grande
-      obstáculo enfrentado pela comunicação elétrica no século XIX. Quando um
-      fio de cobre ou ferro se estende por dezenas de quilômetros entre duas
-      cidades, ele deixa de ser um condutor ideal e passa a se comportar como um
-      resistor gigante em série com a bateria.
+      A Lei de Ohm, estudada na Seção 5.1, explica tanto o que acontece dentro
+      de uma placa de circuito quanto o principal obstáculo da comunicação
+      elétrica no século XIX. Quando um fio de cobre ou ferro se estende por
+      dezenas de quilômetros entre duas cidades, ele deixa de ser um condutor
+      ideal e passa a se comportar como um resistor de valor significativo em
+      série com a bateria.
     </DropCapParagraph>
 
     Na <strong>Seção 1.2</strong>, vimos como Samuel Morse e Alfred Vail
@@ -83,8 +83,8 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Repare no corte acima que a bobina de entrada e os contatos de saída
-    pertencem a <strong>circuitos eletricamente independentes</strong>. Uma
+    No corte da <strong>Figura 5.6</strong>, a bobina de entrada e os contatos
+    de saída pertencem a <strong>circuitos eletricamente independentes</strong>. Uma
     corrente fraca, vinda de quilômetros de distância e insuficiente para
     acender uma lâmpada, só precisa gerar campo magnético bastante para
     atrair a armadura por uma fração de milímetro. Ao encostar no contato{" "}
@@ -112,7 +112,7 @@
     leis da álgebra booleana.
 
     Associando o estado energizado da bobina de entrada ao valor lógico{" "}
-    <code>1</code> e o estado em repouso ao valor lógico <code>0</code>, os
+    <code>1</code> e o estado em repouso ao valor lógico <code>0</code>, as
     portas do Capítulo 4 surgem de arranjos simples de contatos. Vamos
     vê-las uma por vez, começando pela que as chaves comuns da Seção 5.1.3
     não conseguiam fazer.
@@ -126,7 +126,7 @@
   desligada), a mola mantém a armadura encostada em <code>NC</code> e a lâmpada
   acende (<code>1</code>); quando a entrada vale <code>1</code> (bobina
   energizada), o núcleo puxa a armadura, abre <code>NC</code> e a saída cai
-  para <code>0</code>.
+  para <code>0</code> (<strong>Figura 5.7</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -138,7 +138,7 @@
   <code>NO</code> do relé <code>A</code> em sequência com o contato{" "}
   <code>NO</code> do relé <code>B</code> entre <code>VDD</code> e a lâmpada. A
   corrente só atravessa os dois relés se <code>A = 1</code> e{" "}
-  <code>B = 1</code> simultaneamente.
+  <code>B = 1</code> simultaneamente (<strong>Figura 5.8</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -150,7 +150,7 @@
   <code>NO</code> de <code>A</code> e o contato <code>NO</code> de{" "}
   <code>B</code> em ramos paralelos entre <code>VDD</code> e a lâmpada. Basta
   qualquer um dos dois relés fechar para que a saída receba <code>VDD</code>{" "}
-  (<code>1</code>).
+  (<code>1</code>), como mostra a <strong>Figura 5.9</strong>.
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -163,7 +163,7 @@
   <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados{" "}
   (<code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
   que pelo menos um relé está em repouso, e só apaga quando ambos são
-  energizados (<code>A = 1</code> e <code>B = 1</code>).
+  energizados (<code>A = 1</code> e <code>B = 1</code>), conforme a <strong>Figura 5.10</strong>.
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -175,7 +175,7 @@
   <code>¬(A + B) = ¬A · ¬B</code>. Ligando os contatos <code>NC</code> de dois
   relés em série, a lâmpada só acende quando ambos os relés estão em repouso{" "}
   (<code>A = 0</code> e <code>B = 0</code>); energizar qualquer um deles abre o
-  caminho e apaga a saída.
+  caminho e apaga a saída (<strong>Figura 5.11</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -188,7 +188,7 @@
   aos dois contatos do segundo. É o mesmo circuito do{" "}
   <em>interruptor paralelo</em> das escadas, que acende ou apaga uma lâmpada
   a partir de dois pontos diferentes. A lâmpada acende exatamente quando as
-  entradas são diferentes (<code>A ≠ B</code>).
+  entradas são diferentes (<code>A ≠ B</code>), como ilustra a <strong>Figura 5.12</strong>.
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -199,7 +199,7 @@
   Com <code>NOT</code>, <code>AND</code>, <code>OR</code>, <code>NAND</code>,{" "}
   <code>NOR</code> e <code>XOR</code> construídos com relés, qualquer função
   booleana passa a ter uma montagem física. Falta resolver a segunda
-  limitação apontada na Seção 5.1.3: em todas as figuras acima, as bobinas
+  limitação apontada na Seção 5.1.3: em todas as figuras acima (Figuras 5.7 a 5.12), as bobinas
   ainda são acionadas por chaves manuais.
 </BroadsheetSpan>
 
@@ -207,8 +207,8 @@
   <BroadsheetCol>
     <SectionHeading number="5.2.3" title="Um relé acionando o seguinte" />
 
-    O contato de saída de um relé pode alimentar não só uma lâmpada, mas
-    também a bobina de outro relé. Na figura abaixo, a chave de entrada
+    O contato de saída de um relé pode alimentar uma lâmpada ou a bobina de
+    outro relé. Na <strong>Figura 5.13</strong>, a chave de entrada
     aciona apenas o primeiro relé; quando ele fecha seu contato{" "}
     <code>NO</code>, a corrente da bateria local energiza a bobina do segundo,
     que por sua vez acende a lâmpada. Nenhuma mão toca o segundo relé.

@@ -84,8 +84,8 @@
     <SectionHeading number="2.4.2" title="Octal e hexadecimal: a prova algébrica" />
 
     A independência entre os grupos de bits não é uma coincidência de tabela,
-    nem um truque de memorização: ela decorre diretamente da distributividade da
-    multiplicação sobre a soma. Podemos provar o resultado para qualquer base
+    nem uma regra de memorização: decorre da distributividade da multiplicação
+    sobre a soma. Podemos provar o resultado para qualquer base
     que seja potência de 2, começando pela base 8 (octal) e passando em seguida
     para a base 16 (hexadecimal).
 
@@ -296,7 +296,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Repare como <code>#1B4F9C</code> revela a predominância do azul (
+    O código <code>#1B4F9C</code> revela a predominância do azul (
     <code>9C</code>), uma dose média de verde (<code>4F</code>) e pouco vermelho
     (<code>1B</code>). A mesma escala vale para palavras maiores: 16 bits ocupam
     4 dígitos hex (2 bytes), 32 bits ocupam 8 dígitos (4 bytes) e 64 bits ocupam
@@ -304,10 +304,11 @@
     <code>0x001B4F9C</code>: o mesmo azul-cobalto precedido por um byte zero.
 
     Em palavras muito extensas, como 32 ou 64 bits, é comum ainda separar os
-    dígitos em grupos de dois ou quatro usando espaços ou sublinhados (como{" "}
-    <code>0x001B_4F9C</code> ou <code>0b0100_1001</code>). Esses separadores não
-    alteram o valor numérico; apenas ajudam o olho a localizar imediatamente as
-    fronteiras de byte e de nibble.
+    dígitos em grupos de dois ou quatro usando espaços ou sublinhados. Neste
+    texto usamos espaços (como <code>0x001B 4F9C</code> ou{" "}
+    <code>0b0100 1001</code>). Esses separadores não alteram o valor numérico;
+    apenas ajudam o olho a localizar imediatamente as fronteiras de byte e de
+    nibble.
   </BroadsheetCol>
 </BroadsheetColumns>
 

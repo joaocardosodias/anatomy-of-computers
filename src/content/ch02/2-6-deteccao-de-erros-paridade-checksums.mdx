@@ -19,9 +19,9 @@
       mesmo que partiu.
     </DropCapParagraph>
 
-    Para detectar essas alterações silenciosas, a engenharia recorre a um
-    princípio simples e inevitável: a <strong>redundância</strong>. Em vez de
-    transmitir somente os dados úteis, o emissor acrescenta bits extras de
+    Para detectar essas alterações silenciosas, a engenharia usa
+    <strong>redundância</strong>. Em vez de transmitir somente os dados úteis,
+    o emissor acrescenta bits extras de
     verificação calculados a partir da própria mensagem. O receptor refaz a
     mesma conta ao receber o pacote; se o resultado não bater com o valor de
     controle anexado, ele sabe com certeza que algo mudou durante o percurso.
@@ -32,7 +32,7 @@
 
   <BroadsheetCol>
     A forma mais elementar de redundância é o <strong>bit de paridade</strong>.
-    Imagine que desejemos enviar uma carga útil de 7 bits (como um caractere
+    Suponha que desejemos enviar uma carga útil de 7 bits (como um caractere
     de texto em um código de 7 bits) dentro de um byte completo de 8 bits. O oitavo bit não carrega uma
     letra nova: sua única tarefa é garantir que a quantidade total de bits{" "}
     <code>1</code> no byte obedeça a uma regra combinada de antemão.
@@ -85,7 +85,7 @@
   sempre preservam a paridade: a contagem de uns muda em <code>+2</code>,{" "}
   <code>−2</code> ou <code>0</code>, e um total par continua par. Assim,
   qualquer quantidade <strong>par</strong> de erros (2, 4, 6 ou 8 bits) passa
-  completamente despercebida pelo receptor. Além disso, mesmo quando a paridade
+  despercebida pelo receptor. Além disso, mesmo quando a paridade
   simples denuncia um erro de 1 bit, ela não consegue dizer <em>qual</em>{" "}
   posição foi alterada. O receptor sabe que o byte está estragado e precisa
   descartá-lo ou pedir uma retransmissão.
@@ -106,22 +106,22 @@
     de 16 bits úteis dispostos em 4 linhas por 4 colunas: <code>L1 = 1011</code>,{" "}
     <code>L2 = 0100</code>, <code>L3 = 1101</code> e <code>L4 = 0010</code>.
     Sob a regra de paridade par, o transmissor calcula primeiro a coluna extra{" "}
-    <code>P_linha</code> contando os uns de cada linha: <code>L1</code> tem três
+    <code>P<sub>linha</sub></code> contando os uns de cada linha: <code>L1</code> tem três
     uns (recebe <code>1</code> para fechar quatro), <code>L2</code> tem um
     (recebe <code>1</code>), <code>L3</code> tem três (recebe <code>1</code>) e{" "}
     <code>L4</code> tem um (recebe <code>1</code>). Assim,{" "}
-    <code>P_linha = 1, 1, 1, 1</code>.
+    <code>P<sub>linha</sub> = 1, 1, 1, 1</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
     Em seguida, o transmissor repete exatamente a mesma conta na vertical para
-    montar a linha extra <code>P_col</code>: as colunas <code>C1</code> (
+    montar a linha extra <code>P<sub>col</sub></code>: as colunas <code>C1</code> (
     <code>1010</code>), <code>C2</code> (<code>0110</code>), <code>C3</code> (
     <code>1001</code>) e <code>C4</code> (<code>1010</code>) já têm dois uns
     cada uma (contagem par), logo todas recebem <code>0</code>, formando{" "}
-    <code>P_col = 0, 0, 0, 0</code>. No canto inferior direito entra o bit de
-    paridade das próprias paridades: tanto a coluna <code>P_linha</code> (quatro
-    uns) quanto a linha <code>P_col</code> (zero uns) são pares, então o canto
+    <code>P<sub>col</sub> = 0, 0, 0, 0</code>. No canto inferior direito entra o bit de
+    paridade das próprias paridades: tanto a coluna <code>P<sub>linha</sub></code> (quatro
+    uns) quanto a linha <code>P<sub>col</sub></code> (zero uns) são pares, então o canto
     vale <code>0</code>. Ao todo, seguem 25 bits pelo canal (16 úteis e 9 de
     controle).
 
@@ -153,13 +153,13 @@
     para <code>0</code> reconstrói o bloco original exato.
 
     E se o ruído inverter um dos próprios bits de paridade em vez de um bit de
-    dados? Com o bit de canto presente, inverter um bit de <code>P_linha</code>{" "}
+    dados? Com o bit de canto presente, inverter um bit de <code>P<sub>linha</sub></code>{" "}
     faz falharem <strong>duas</strong> verificações: a linha correspondente e a
-    coluna <code>P_linha</code> (conferida pelo bit de canto). De modo
-    simétrico, inverter um bit de <code>P_col</code> faz falharem a coluna
-    correspondente e a linha <code>P_col</code>; e inverter o próprio bit de
+    coluna <code>P<sub>linha</sub></code> (conferida pelo bit de canto). De modo
+    simétrico, inverter um bit de <code>P<sub>col</sub></code> faz falharem a coluna
+    correspondente e a linha <code>P<sub>col</sub></code>; e inverter o próprio bit de
     canto faz falharem apenas as duas linhas marginais de paridade (
-    <code>P_linha</code> e <code>P_col</code>). Como nenhuma célula de dados
+    <code>P<sub>linha</sub></code> e <code>P<sub>col</sub></code>). Como nenhuma célula de dados
     cruza duas falhas, o receptor sabe que o dado está intacto e o erro atingiu
     o controle. Por fim, a técnica tem dois limites claros: dois erros na mesma
     linha mantêm a contagem dessa linha par, mas tornam ímpares duas colunas
@@ -183,7 +183,7 @@
     (valores de 0 a 255), guardamos apenas o resto da divisão por 256, operação
     chamada de <strong>soma módulo 256</strong> (escrita{" "}
     <code>mod 256</code>). É o mesmo retorno a zero do contador de 8 bits da
-    Seção 2.5.4: tudo o que passa de 255 recomeça do zero. Imagine transmitir quatro bytes
+    Seção 2.5.4: tudo o que passa de 255 recomeça do zero. Suponha a transmissão de quatro bytes
     com os valores decimais <code>120</code>, <code>85</code>, <code>40</code> e{" "}
     <code>30</code>:
   </BroadsheetCol>
@@ -213,8 +213,8 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    É exatamente para superar essa limitação que protocolos modernos de
-    comunicação e armazenamento empregam verificações sensíveis à ordem dos
+    Para superar essa limitação, protocolos modernos de comunicação e
+    armazenamento empregam verificações sensíveis à ordem dos
     bits, como o <strong>CRC</strong> (<em>Cyclic Redundancy Check</em>, ou
     verificação cíclica de redundância). Em vez de apenas somar os bytes em uma
     fila plana, o CRC trata toda a sequência de bits como os coeficientes de um

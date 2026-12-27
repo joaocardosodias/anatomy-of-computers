@@ -47,8 +47,8 @@
     Cinco bits oferecem apenas <code>2⁵ = 32</code> combinações possíveis, o
     que não basta nem mesmo para reunir as 26 letras do alfabeto latino, os 10
     algarismos decimais e os sinais básicos de pontuação. A solução adotada
-    pelo ITA2 foi exatamente o truque dos <strong>indicadores de modo</strong>{" "}
-    que encontramos no Braille da Seção 1.4: dois códigos especiais alternavam
+    pelo ITA2 foi o mesmo mecanismo de <strong>indicadores de modo</strong>{" "}
+    usado no Braille da Seção 1.4: dois códigos especiais alternavam
     o estado da máquina entre o conjunto de letras (<code>LTRS</code>) e o
     conjunto de figuras e pontuação (<code>FIGS</code>). Assim, o mesmo padrão
     de cinco furos na fita de papel imprimia <code>Q</code> em um modo e{" "}
@@ -61,7 +61,7 @@
 
 <BroadsheetSpan>
   <EditorialPlate
-    src="plate-3-5-teletype.jpg"
+    src="plate-3-5-teletype.webp"
     figure="Prancha 3.2"
     caption="Terminal teletipo eletromecânico com teclado alfabético e leitor lateral de fita de papel perfurada, herdeiro direto da codificação fixa de Baudot e peça central na difusão do padrão ASCII."
   />
@@ -189,8 +189,8 @@
 
     A solução definitiva nasceu no fim dos anos 1980 com a iniciativa do{" "}
     <strong>Unicode</strong> (cuja primeira especificação saiu em 1991). A
-    ideia mais profunda do Unicode foi separar duas coisas que as tabelas
-    antigas misturavam: a <em>identidade abstrata</em> de um caractere e a{" "}
+    ideia central do Unicode foi separar duas coisas que as tabelas antigas
+    misturavam: a <em>identidade abstrata</em> de um caractere e a{" "}
     <em>maneira como ele é gravado em bytes</em>. O Unicode atribui a cada
     caractere do mundo um número inteiro abstrato chamado{" "}
     <strong>code point</strong>, escrito convencionalmente como{" "}
@@ -251,7 +251,7 @@
     codificação de largura variável baseada em unidades de 8 bits que preserva
     simultaneamente três qualidades.
 
-    Primeiro, ele é <strong>totalmente compatível com o ASCII</strong>: todo{" "}
+    Primeiro, ele é <strong>compatível com o ASCII</strong>: todo{" "}
     <em>code point</em> de <code>U+0000</code> a <code>U+007F</code> cabe em um
     único byte com o bit mais significativo igual a <code>0</code>{" "}
     (<code>0xxxxxxx</code>). Qualquer arquivo ASCII válido já é, sem alterar um
@@ -280,8 +280,7 @@
       <li><code>10xxxxxx</code>: byte de continuação (nunca inicia um caractere).</li>
     </ul>
 
-    Na prática, nenhum padrão de byte válido ocorre por
-    acaso dentro de outro caractere, e um programa que aterrisse no meio de um
+    Nenhum padrão de byte válido ocorre por acaso dentro de outro caractere, e um programa que aterrisse no meio de um
     fluxo corrompido ou de uma busca de texto precisa recuar ou avançar no
     máximo três bytes até encontrar um byte que não comece por <code>10</code>.
     Ali, e somente ali, começa o próximo caractere inteiro.
