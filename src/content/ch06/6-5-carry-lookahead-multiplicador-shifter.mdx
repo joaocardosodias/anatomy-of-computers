@@ -1,5 +1,5 @@
 <header className="masthead">
-  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.3</div>
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.5</div>
   <h1 className="masthead-title masthead-title--chapter">Carry-lookahead, multiplicador e <span className="accent-word">shifter</span></h1>
 </header>
 
@@ -9,24 +9,24 @@
       O somador em cascata da Seção 6.2 tem área <code>O(n)</code>, mas seu
       atraso também cresce com <code>n</code>: cada bit espera o vai-um do
       vizinho à direita. Em uma arquitetura de 64 bits, o sinal atravessa 64
-      estágios em série, o que não cabe em um único ciclo de clock.
+      estágios em série, exigindo <code>129Δ</code> de espera até que o
+      resultado completo fique disponível.
     </DropCapParagraph>
 
-    Esta seção trata de três blocos da aritmética combinacional: o cálculo
-    paralelo do vai-um com <strong>carry-lookahead</strong> (CLA); o
-    <strong>multiplicador em matriz</strong> (<em>array multiplier</em>); e os
-    <strong>deslocamentos</strong> lógicos e aritméticos implementados por um
-    <strong>barrel shifter</strong>.
+    Os blocos combinacionais construídos nas Seções 6.3 e 6.4 permitem atacar
+    três operações aritméticas mais exigentes em desempenho: acelerar o cálculo
+    do vai-um em paralelo, multiplicar dois números de <code>n</code> bits em
+    uma única malha combinacional e deslocar bits em profundidade logarítmica.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="6.3.1" title="Carry-lookahead (CLA): cálculo paralelo do vai-um" />
+    <SectionHeading number="6.5.1" title="Carry-lookahead (CLA): cálculo paralelo do vai-um" />
 
-    Para reduzir o atraso <code>O(n)</code>, observe que não precisamos esperar{" "}
-    <code>C<sub>i</sub></code> para saber como o estágio{" "}
-    <code>i</code> trata um vai-um. Olhando apenas para <code>A<sub>i</sub></code> e{" "}
-    <code>B<sub>i</sub></code> (que chegam todos juntos no instante zero), definimos dois
-    sinais locais para cada coluna:
+    A redução do atraso <code>O(n)</code> parte do fato de que não é necessário
+    esperar <code>C<sub>i</sub></code> para determinar como o estágio{" "}
+    <code>i</code> trata um vai-um. A partir apenas de <code>A<sub>i</sub></code>{" "}
+    e <code>B<sub>i</sub></code> (disponíveis simultaneamente no instante zero),
+    definem-se dois sinais locais por coluna:
 
     <ul>
       <li>
@@ -45,12 +45,14 @@
       </li>
     </ul>
 
-    Com essas definições, o vai-um que sai da coluna <code>i</code> obedece a
-    uma recorrência simples: <code>Cᵢ₊₁ = G<sub>i</sub> + P<sub>i</sub> · C<sub>i</sub></code> (confira: se{" "}
-    <code>A<sub>i</sub> = B<sub>i</sub> = 1</code>, <code>G<sub>i</sub> = 1</code> e a saída é{" "}
-    <code>1</code>; se <code>A<sub>i</sub> = B<sub>i</sub> = 0</code>, <code>G<sub>i</sub> = P<sub>i</sub> = 0</code>{" "}
-    e a saída é <code>0</code>; se os bits diferem, <code>P<sub>i</sub> = 1</code> e a
-    saída copia <code>C<sub>i</sub></code>).
+    Com essas definições, o vai-um que sai da coluna <code>i</code> obedece à
+    recorrência <code>Cᵢ₊₁ = G<sub>i</sub> + P<sub>i</sub> · C<sub>i</sub></code>.
+    Se <code>A<sub>i</sub> = B<sub>i</sub> = 1</code>, então{" "}
+    <code>G<sub>i</sub> = 1</code> e a saída é <code>1</code>; se{" "}
+    <code>A<sub>i</sub> = B<sub>i</sub> = 0</code>, então{" "}
+    <code>G<sub>i</sub> = P<sub>i</sub> = 0</code> e a saída é <code>0</code>;
+    se os bits diferem, <code>P<sub>i</sub> = 1</code> e a saída copia{" "}
+    <code>C<sub>i</sub></code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -143,24 +145,28 @@
     pede uma porta <code>AND</code> de <strong>5 entradas</strong> (e uma{" "}
     <code>OR</code> de 5 entradas). Em 64 bits, a equação de{" "}
     <code>C<sub>64</sub></code> exigiria uma porta <code>AND</code> de 65 entradas
-    (e uma <code>OR</code> de 64 termos), inviáveis em CMOS pelo fan-in e pelo
-    atraso.
+    e uma porta <code>OR</code> de 65 termos (os 64 termos com{" "}
+    <code>G<sub>i</sub></code> mais o termo{" "}
+    <code>P<sub>63</sub>…P<sub>0</sub>·C<sub>0</sub></code>), inviáveis em CMOS
+    pelo fan-in e pelo atraso.
 
     Por isso, os projetos limitam cada bloco CLA a{" "}
     <strong>4 bits</strong> (respeitando <em>fan-in</em> ≤ 4–5) e conectam os
     blocos em níveis hierárquicos: um segundo nível CLA gera os vai-uns entre
     blocos de 4 bits usando <code>G<sub>grupo</sub> = G₃ + P₃·G₂ + P₃·P₂·G₁ + P₃·P₂·P₁·G₀</code>{" "}
-    e <code>P<sub>grupo</sub> = P₃·P₂·P₁·P₀</code> — exatamente os termos que aparecem em{" "}
-    <code>C₄</code> —, atingindo atraso logarítmico{" "}
-    <strong><code>O(log n)</code></strong>.
+    e <code>P<sub>grupo</sub> = P₃·P₂·P₁·P₀</code> (exatamente os termos que
+    aparecem em <code>C₄</code>). O número de níveis hierárquicos cresce como o
+    logaritmo de <code>n</code> (<code>log<sub>2</sub>(n)</code>, que indica
+    quantas vezes <code>n</code> pode ser dividido por 2 até chegar a 1): o
+    atraso total cai de linear para logarítmico, <strong><code>O(log n)</code></strong>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Figura 6.7</strong> ilustra essa arquitetura: os geradores{" "}
+    A <strong>Figura 6.11</strong> ilustra essa arquitetura: os geradores{" "}
     <code>P<sub>i</sub></code> e <code>G<sub>i</sub></code> trabalham em paralelo e alimentam uma
     única unidade CLA que entrega <code>C₁, C₂, C₃</code> e{" "}
     <code>C₄</code> simultaneamente aos somadores de cada bit. Já a{" "}
-    <strong>Tabela 6.4</strong> compara o atraso estimado em níveis de porta (
+    <strong>Tabela 6.6</strong> compara o atraso estimado em níveis de porta (
     <code>Δ</code>) entre o somador em cascata (RCA) e o CLA hierárquico para
     larguras comuns, usando a contagem de 6.1.4 (<code>1Δ</code> por porta
     simples) e a hipótese de blocos CLA com fan-in de até 5.
@@ -180,48 +186,54 @@
       ["32 bits", "65Δ", "3 níveis (8 blocos → 2 grupos → topo)", "8Δ", "8,1×"],
       ["64 bits", "129Δ", "3 níveis (16 blocos → 4 grupos → topo)", "8Δ", "16,1×"],
     ]}
-    caption="Tabela 6.4: Comparação de atraso teórico em níveis unitários de porta (Δ) entre somador em cascata (RCA: 3Δ no primeiro estágio + 2Δ em cada um dos n−1 estágios restantes) e carry-lookahead (CLA) hierárquico com blocos de 4 bits. *Modelo didático idealizado: 1Δ para gerar P/G, 2Δ por nível de lógica CLA (AND–OR de fan-in até 5) e 1Δ para o XOR final da soma; em CMOS fabricado, portas compostas, fan-out e fios também influenciam."
+    caption="Tabela 6.6: Comparação de atraso teórico em níveis unitários de porta (Δ) entre somador em cascata (RCA: 3Δ no primeiro estágio + 2Δ em cada um dos n−1 estágios restantes) e carry-lookahead (CLA) hierárquico com blocos de 4 bits. *Modelo didático idealizado: 1Δ para gerar P/G, 2Δ por nível de lógica CLA (AND–OR de fan-in até 5) e 1Δ para o XOR final da soma; em CMOS fabricado, portas compostas, fan-out e fios também influenciam."
   />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="6.3.2" title="Multiplicador em matriz (Array Multiplier) O(n²)" />
+    <SectionHeading number="6.5.2" title="Multiplicador em matriz (Array Multiplier) O(n²)" />
 
     Em binário, a primeira etapa da multiplicação de dois números <code>A</code>{" "}
     e <code>B</code> de <code>n</code> bits é direta. Como cada bit de{" "}
     <code>B</code> vale <code>0</code> ou <code>1</code>, o
-    <strong>produto parcial</strong> da linha <code>j</code> é uma simples
-    cópia de <code>A</code> deslocada <code>j</code> posições para a esquerda
-    (se <code>B<sub>j</sub> = 1</code>) ou toda zerada (se <code>B<sub>j</sub> = 0</code>). Isso
-    significa que a tabuada binária inteira se reduz a uma grade de portas{" "}
-    <code>AND</code>: <code>pᵢⱼ = Aᵢ · Bⱼ</code>. A metade esquerda da{" "}
-    <strong>Figura 6.8</strong> mostra essas 16 portas para <code>n = 4</code>.
+    <strong>produto parcial</strong> da linha <code>j</code>, denotado por{" "}
+    <code>PP<sub>j</sub></code>, é uma cópia de <code>A</code> deslocada{" "}
+    <code>j</code> posições para a esquerda (se <code>B<sub>j</sub> = 1</code>)
+    ou toda zerada (se <code>B<sub>j</sub> = 0</code>). Isso significa que a
+    tabuada binária inteira se reduz a uma grade de portas <code>AND</code>:{" "}
+    <code>p<sub>ij</sub> = A<sub>i</sub> · B<sub>j</sub></code>. A{" "}
+    <strong>Figura 6.12</strong> mostra essas 16 portas para <code>n = 4</code>.
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     O trabalho pesado está na segunda etapa: somar todos os <code>n</code>{" "}
     produtos parciais alinhados. Um <strong>multiplicador em matriz</strong>{" "}
-    empilha <code>n − 1</code> fileiras de somadores (meio-somadores e
-    somadores completos) para reduzir os produtos parciais até obter o produto
-    final de <code>2n</code> bits — o produto de dois números de <code>n</code>{" "}
-    bits pode precisar de até <code>2n</code> bits para não estourar. Para
+    empilha <code>n − 1</code> fileiras de somadores (<code>HA</code> e{" "}
+    <code>FA</code>) para reduzir os produtos parciais até obter o produto final
+    de <code>2n</code> bits (<code>P<sub>2n−1</sub> … P<sub>0</sub></code>). Para
     operandos de <code>n</code> bits, a matriz consome <code>n²</code> portas{" "}
     <code>AND</code> e cerca de <code>n(n − 1)</code> somadores (para{" "}
     <code>n = 4</code>, <code>3</code> fileiras e <code>12</code> somadores):
     seu custo em área cresce como <strong><code>O(n²)</code></strong>.
 
-    Um exemplo numérico com <code>A = 1011₂</code> (<code>11</code>) e{" "}
-    <code>B = 0101₂</code> (<code>5</code>):
-    <br />
-    <code>PP0 = 0000 1011₂</code> (<code>B₀ = 1</code>) ·{" "}
-    <code>PP1 = 0000 0000₂</code> (<code>B₁ = 0</code>) ·{" "}
-    <code>PP2 = 0010 1100₂</code> (<code>B₂ = 1</code>, <code>A</code>{" "}
-    deslocado 2) · <code>PP3 = 0000 0000₂</code> (<code>B₃ = 0</code>).
-    <br />
+    Com <code>A = 1011₂</code> (<code>11</code>) e <code>B = 0101₂</code> (
+    <code>5</code>), os quatro produtos parciais são:{" "}
+    <code>PP<sub>0</sub> = 0000 1011₂</code> (<code>B₀ = 1</code>),{" "}
+    <code>PP<sub>1</sub> = 0000 0000₂</code> (<code>B₁ = 0</code>),{" "}
+    <code>PP<sub>2</sub> = 0010 1100₂</code> (<code>B₂ = 1</code>, <code>A</code>{" "}
+    deslocado 2) e <code>PP<sub>3</sub> = 0000 0000₂</code> (<code>B₃ = 0</code>).
     Somando as linhas alinhadas: <code>0000 1011₂ + 0010 1100₂ = 0011 0111₂ = 55 = 11 × 5</code>.
   </BroadsheetCol>
+</BroadsheetColumns>
 
+<BroadsheetSpan strong>
+  <ArrayMultiplierDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="6.3.3" title="Deslocamentos lógicos, aritméticos e barrel shifter" />
+    <SectionHeading number="6.5.3" title="Deslocamentos lógicos, aritméticos e barrel shifter" />
 
     Como cada posição binária vale uma potência de <code>2</code> (Seção 2.2),
     deslocar os bits de um número para a esquerda ou para a direita equivale a
@@ -253,7 +265,7 @@
 </BroadsheetColumns>
 
 <BroadsheetSpan>
-  A <strong>Tabela 6.5</strong> compara os três tipos de deslocamento aplicados
+  A <strong>Tabela 6.7</strong> compara os três tipos de deslocamento aplicados
   a números de 8 bits, mostrando como <code>SAR</code> preserva o bit de sinal
   em complemento de 2.
 </BroadsheetSpan>
@@ -268,7 +280,7 @@
       [<code>SAR</code>, <code>0001 0100</code>, "2", <code>0000 0101</code>, "+20 → +5 (÷ 4 em compl. 2)"],
       [<code>SAR</code>, <code>1111 1011</code>, "1", <code>1111 1101</code>, "−5 → −3 (÷ 2 arredondado para −∞)"],
     ]}
-    caption="Tabela 6.5: Comparação entre deslocamentos lógico à esquerda (SHL), lógico à direita (SHR) e aritmético à direita (SAR) em números de 8 bits. A última linha mostra um caso não exato: SAR de −5 em 1 posição dá −3, pois −5/2 = −2,5 é arredondado para menos infinito."
+    caption="Tabela 6.7: Comparação entre deslocamentos lógico à esquerda (SHL), lógico à direita (SHR) e aritmético à direita (SAR) em números de 8 bits. A última linha mostra um caso não exato: SAR de −5 em 1 posição dá −3, pois −5/2 = −2,5 é arredondado para menos infinito."
   />
 </BroadsheetSpan>
 
@@ -276,55 +288,33 @@
   <BroadsheetCol>
     Se quiséssemos deslocar um número de 32 bits em <code>k</code> posições
     usando apenas um shifter de 1 bit por vez, precisaríamos de até 31
-    estágios em série. O <strong>barrel shifter</strong> resolve o problema com
-    estágios em potência de 2:
-    ele decompõe o deslocamento <code>k</code> em
-    binário usando estágios com passos em potência de 2:{" "}
+    estágios em série. O <strong>barrel shifter</strong> decompõe o deslocamento{" "}
+    <code>k</code> em binário usando estágios com passos em potência de 2:{" "}
     <code>2⁰ = 1</code>, <code>2¹ = 2</code>, <code>2² = 4</code>,{" "}
     <code>2³ = 8</code>, <code>2⁴ = 16</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Cada estágio é um <strong>seletor de 2 entradas</strong> controlado por um
-    bit de <code>k</code>: se o bit vale <code>0</code>, os fios seguem retos;
-    se vale <code>1</code>, cada saída recebe o fio deslocado pela potência de{" "}
-    <code>2</code> correspondente (e zeros entram pelas pontas). Assim, um{" "}
-    barrel shifter de 32 bits executa <strong>qualquer</strong> deslocamento de{" "}
-    <code>0</code> a <code>31</code> posições em <strong><code>log₂(32) = 5</code>{" "}
-    estágios</strong> (e em 64 bits, em <code>6</code> estágios). A metade
-    direita da <strong>Figura 6.8</strong> mostra um barrel shifter de dois
-    estágios (
-    <code>2⁰</code> e <code>2¹</code>).
+    Cada estágio usa um banco de <strong>MUX 2:1</strong> (Seção 6.4.1)
+    controlado por um bit de <code>k</code>: se o bit vale <code>0</code>, os
+    fios seguem retos; se vale <code>1</code>, cada saída recebe o fio deslocado
+    pela potência de <code>2</code> correspondente (com zeros entrando nas
+    pontas livres). Assim, um barrel shifter de 32 bits executa qualquer
+    deslocamento de <code>0</code> a <code>31</code> posições em{" "}
+    <strong><code>log₂(32) = 5</code> estágios</strong> (pois{" "}
+    <code>2⁵ = 32</code>; em 64 bits, são <code>6</code> estágios). A{" "}
+    <strong>Figura 6.13</strong> mostra um barrel shifter lógico esquerdo de 4
+    bits com dois estágios (<code>2⁰</code> e <code>2¹</code>), onde{" "}
+    <code>d<sub>3</sub>…d<sub>0</sub></code> são os bits de entrada,{" "}
+    <code>y<sub>3</sub>…y<sub>0</sub></code> os de saída e{" "}
+    <code>s<sub>0</sub>, s<sub>1</sub></code> os bits binários do deslocamento{" "}
+    <code>k = 2·s<sub>1</sub> + s<sub>0</sub></code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan strong>
-  <MultiplierShifterDiagram />
+  <BarrelShifterDiagram />
 </BroadsheetSpan>
-
-<BroadsheetColumns>
-  <BroadsheetCol>
-    <RuleBand label="SÍNTESE">
-      Os sinais <code>G<sub>i</sub> = A<sub>i</sub> · B<sub>i</sub></code> e <code>P<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub></code>{" "}
-      permitem calcular vai-uns em paralelo nos somadores{" "}
-      com carry-lookahead (<code>O(log n)</code> em blocos hierárquicos de
-      4 bits). O multiplicador em matriz gera produtos parciais com{" "}
-      <code>n²</code> portas <code>AND</code> (<code>O(n²)</code>), enquanto o{" "}
-      barrel shifter executa <code>SHL</code>, <code>SHR</code> e{" "}
-      <code>SAR</code> em <code>log₂(n)</code> estágios de seletores
-      2:1 combinacionais.
-    </RuleBand>
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    Esses três blocos ilustram o mesmo compromisso de projeto: o CLA troca
-    área por paralelismo para encurtar o caminho do vai-um; o multiplicador em
-    matriz aceita crescimento quadrático de área para reduzir produtos
-    parciais em uma grade regular; e o barrel shifter troca um deslocamento sequencial
-    de até <code>n − 1</code> estágios por um número logarítmico de
-    seletores.
-  </BroadsheetCol>
-</BroadsheetColumns>
 
 <SourcesFooter
   items={[

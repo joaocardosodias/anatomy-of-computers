@@ -6,25 +6,22 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Nos capítulos anteriores, tratamos os sinais digitais como abstrações
-      limpas: zeros e uns manipulados por regras de complemento de 2, ponto
-      flutuante e álgebra booleana. No papel, um <code>1</code> não aquece, não
-      sofre queda de intensidade ao percorrer um fio comprido e não se confunde
-      com um <code>0</code> por causa de um ruído vizinho. Dentro de uma máquina
-      real, porém, cada bit precisa existir como um fenômeno físico mensurável,
-      sujeito às leis da eletricidade.
+      Nos circuitos digitais, um bit precisa existir como grandeza física
+      mensurável, sujeita às leis da eletricidade. No papel, um <code>1</code>{" "}
+      não aquece, não perde intensidade ao percorrer um fio longo e não se
+      confunde com um <code>0</code> por causa de ruído vizinho; no silício e
+      no cobre, cada um desses efeitos impõe limites de projeto.
     </DropCapParagraph>
 
-    Na <strong>Seção 1.5.1</strong>, adiantamos uma imagem intuitiva para
-    explicar por que a engenharia digital escolhe apenas dois estados: pensamos
-    a tensão elétrica como uma "pressão" que empurra cargas ao longo de um fio.
-    Agora é o momento de transformar essa analogia em grandezas quantitativas e
-    entender, passo a passo, como uma simples bateria ligada a uma lâmpada leva
-    até as portas lógicas do Capítulo 4.
+    A <strong>Seção 1.5.1</strong> apresentou uma imagem intuitiva para o uso de
+    apenas dois estados lógicos, comparando a tensão elétrica a uma "pressão"
+    que empurra cargas ao longo de um fio. Essa analogia ganha agora formulação
+    quantitativa, conectando uma bateria ligada a uma lâmpada às portas lógicas
+    do Capítulo 4.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="5.1.1" title="O circuito elementar: bateria, interruptor e lâmpada" />
+    <SectionHeading number="5.1.1" title="Circuito fechado: bateria, interruptor e lâmpada" />
 
     Considere uma lanterna simples sobre a mesa: uma <strong>bateria</strong>,
     um pedaço de fio de cobre, um <strong>interruptor</strong> e uma{" "}
@@ -65,7 +62,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Em circuitos digitais modernos, em vez de desenhar uma bateria inteira a
+    Em esquemas de circuitos digitais, em vez de desenhar uma bateria inteira a
     cada linha, damos nomes aos dois trilhos de referência:{" "}
     <strong>GND</strong> (<em>ground</em>, o terra ou referência de{" "}
     <code>0 V</code>, equivalente ao polo negativo) e <strong>VDD</strong> (a
@@ -87,10 +84,9 @@
   <BroadsheetCol>
     <SectionHeading number="5.1.2" title="Resistência elétrica, Lei de Ohm, calor e curto-circuito" />
 
-    Se a tensão empurra e a corrente flui, o que impede a corrente de crescer sem
-    limites? Todo material real oferece algum grau de oposição à passagem das
-    cargas, pois os elétrons em movimento colidem constantemente com os átomos
-    do condutor. Essa oposição chama-se <strong>resistência elétrica</strong>{" "}
+    Todo material condutor oferece algum grau de oposição à passagem das
+    cargas, pois os elétrons em movimento colidem continuamente com os átomos
+    do sólido. Essa oposição chama-se <strong>resistência elétrica</strong>{" "}
     (simbolizada por <code>R</code>). Em 1827, o físico alemão{" "}
     <strong>Georg Simon Ohm</strong> formulou a relação linear que governa a
     maioria dos condutores em temperatura constante, e em sua homenagem a
@@ -112,9 +108,9 @@
       <strong>watts</strong> (<code>W</code>).
     </RuleBand>
 
-    A leitura prática dessa equação é imediata. Para uma tensão fixa de
-    alimentação, dobrar a resistência reduz a corrente pela metade. Inversamente,
-    reduzir a resistência pela metade dobra a corrente exigida da fonte.
+    A resistência elétrica limita a corrente de forma previsível: para uma
+    tensão fixa de alimentação, dobrar a resistência reduz a corrente pela
+    metade; reduzir a resistência pela metade dobra a corrente exigida da fonte.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -125,9 +121,9 @@
   <strong>efeito Joule</strong>, é quantificado pela potência{" "}
   <code>P = V · I</code>. Substituindo <code>V = I · R</code>, obtemos{" "}
   <code>P = I² · R</code>: dobrar a corrente em um mesmo resistor quadruplica o
-  calor gerado a cada segundo. Em processadores modernos com bilhões de chaves
+  calor gerado a cada segundo. Em circuitos integrados com bilhões de chaves
   microscópicas, dissipar essa potência térmica sem superaquecer e danificar os
-  circuitos internos é um dos maiores desafios da engenharia de hardware (<strong>Figura 5.2</strong>).
+  circuitos internos é uma restrição central da engenharia de hardware (<strong>Figura 5.2</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -153,7 +149,7 @@
     uma porta bem construída nunca deve conectar a saída simultaneamente a{" "}
     <code>VDD</code> e a <code>GND</code> através de caminhos de baixa
     resistência. Sempre que um caminho fecha para o terra, o caminho para a
-    alimentação precisa estar aberto, e vice-versa. A <strong>Figura 5.3</strong>
+    alimentação precisa estar aberto, e vice-versa. A <strong>Figura 5.3</strong>{" "}
     ilustra esse cenário.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -187,20 +183,19 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="5.1.3" title="Das chaves à lógica: portas booleanas com interruptores" />
+    <SectionHeading number="5.1.3" title="Portas booleanas com interruptores" />
 
-    Com o comportamento de um circuito fechado definido e os curtos-circuitos
-    evitados, o próximo passo é passar da física à álgebra booleana do
-    <strong>Capítulo 4</strong>. Na Seção 5.1.1 tínhamos
-    apenas um interruptor (<code>0 = aberto</code>, <code>1 = fechado</code>)
-    controlando a lâmpada.
+    Definido o comportamento de um circuito fechado e estabelecido o risco de
+    curto-circuito, as chaves elétricas já podem representar a álgebra booleana
+    do <strong>Capítulo 4</strong>. Na Seção 5.1.1, apenas um interruptor
+    (<code>0 = aberto</code>, <code>1 = fechado</code>) controlava a lâmpada.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A análise a seguir considera <strong>uma ligação por vez</strong>: dois
-    interruptores (<code>A</code> e <code>B</code>) entre a
-    bateria e a lâmpada. A primeira configuração liga uma chave logo após a
-    outra no mesmo fio: chamamos isso de ligação em <strong>série</strong> (<strong>Figura 5.4</strong>).
+    A montagem seguinte usa dois interruptores (<code>A</code> e{" "}
+    <code>B</code>) entre a bateria e a lâmpada, examinando uma ligação por vez.
+    Na ligação em <strong>série</strong>, uma chave fica logo após a outra no
+    mesmo fio (<strong>Figura 5.4</strong>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -209,9 +204,9 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  Teste as quatro combinações acima. Quando a lâmpada acende? Ela só acende no
-  caso <code>A = 1</code> <strong>e</strong> <code>B = 1</code>, reproduzindo
-  exatamente a tabela-verdade da porta <code>AND</code> do{" "}
+  Nas quatro combinações de entrada da <strong>Tabela 5.1</strong>, a lâmpada
+  acende apenas quando <code>A = 1</code> <strong>e</strong> <code>B = 1</code>,
+  reproduzindo a tabela-verdade da porta <code>AND</code> do{" "}
   <strong>Capítulo 4</strong>. Se qualquer uma das chaves estiver aberta, o
   único caminho de retorno para a bateria é interrompido.
 </BroadsheetSpan>
@@ -230,9 +225,9 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  Agora vamos experimentar a segunda forma de ligar duas chaves: em caminhos
-  alternativos lado a lado, que se separam e depois voltam a se unir antes da
-  lâmpada. Chamamos essa configuração de ligação em <strong>paralelo</strong> (<strong>Figura 5.5</strong>).
+  Na segunda configuração, duas chaves ocupam caminhos alternativos lado a
+  lado, que se separam e voltam a se unir antes da lâmpada. Essa montagem
+  chama-se ligação em <strong>paralelo</strong> (<strong>Figura 5.5</strong>).
 </BroadsheetSpan>
 
 <BroadsheetSpan strong>
@@ -240,10 +235,10 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  Que tabela-verdade esse circuito lembra? Basta fechar <code>A = 1</code>{" "}
-  <strong>ou</strong> <code>B = 1</code> (ou ambas) para a corrente encontrar
-  um caminho até a lâmpada. Sem nenhum código nem software, dois interruptores
-  em paralelo implementam a porta <code>OR</code>.
+  Basta fechar <code>A = 1</code> <strong>ou</strong> <code>B = 1</code> (ou
+  ambas) para a corrente encontrar um caminho até a lâmpada. Dois interruptores
+  em paralelo implementam fisicamente a porta <code>OR</code>, conforme a{" "}
+  <strong>Tabela 5.2</strong>.
 </BroadsheetSpan>
 
 <BroadsheetSpan>
@@ -264,8 +259,8 @@
   as ligações em série e em paralelo implementam <code>AND</code> e
   <code>OR</code>. Restam duas limitações. A primeira é a inversão: nas
   ligações em série e em paralelo, abrir uma chave sempre corta corrente e
-  nunca a libera. Há uma alternativa — ligar a chave em paralelo com a lâmpada
-  para desviar a corrente quando ela fecha —, mas isso mantém um caminho direto entre{" "}
+  nunca a libera. Há uma alternativa (ligar a chave em paralelo com a lâmpada
+  para desviar a corrente quando ela fecha), mas isso mantém um caminho contínuo entre{" "}
   <code>VDD</code> e <code>GND</code> através de um resistor, desperdiçando
   energia enquanto a lâmpada estiver apagada. A segunda limitação é que
   todas essas chaves dependem de um dedo humano para mudar de estado, de

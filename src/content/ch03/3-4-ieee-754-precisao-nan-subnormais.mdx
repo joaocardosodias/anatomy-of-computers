@@ -30,13 +30,13 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="3.4.1" title="Anatomia de binary32, binary64 e expoente com viés" />
+    <SectionHeading number="3.4.1" title="Campos de binary32, binary64 e expoente com viés" />
 
     O padrão IEEE 754 define dois formatos binários dominantes na computação
     cotidiana: <code>binary32</code> (precisão simples, o <code>float</code> de
     C e Java) e <code>binary64</code> (precisão dupla, o <code>double</code> de
-    C e o tipo numérico padrão de JavaScript e Python). Ambos organizam a
-    palavra em três campos contíguos da esquerda para a direita: um único bit de{" "}
+    C e o tipo numérico padrão de JavaScript e Python). Ambos organizam o
+    formato em três campos contíguos da esquerda para a direita: um único bit de{" "}
     <strong>sinal</strong> (<code>s</code>, onde <code>0</code> é positivo e{" "}
     <code>1</code> é negativo), um campo de <strong>expoente</strong>{" "}
     (<code>E</code>) e um campo de <strong>fração</strong> (<code>f</code>), que
@@ -48,7 +48,7 @@
     (<em>bias</em>): <code>127</code> em <code>binary32</code> e{" "}
     <code>1023</code> em <code>binary64</code>. Assim, o valor armazenado é
     sempre um inteiro sem sinal <code>E = e + bias</code>. Essa escolha traz uma
-    vantagem de projeto engenhosa: como o bit de sinal está no topo, seguido
+    consequência prática de projeto: como o bit de sinal está no topo, seguido
     pelo expoente deslocado (que cresce monotonicamente de valores muito pequenos
     a muito grandes) e depois pela fração, dois floats não negativos podem ser{" "}
     <strong>comparados e ordenados exatamente como inteiros sem sinal</strong>{" "}
@@ -105,7 +105,7 @@
     <code>f</code> (descartando o bit implícito <code>1</code> à esquerda da
     vírgula). Como vimos na Seção 3.3, o valor <code>−13,625</code> tem módulo{" "}
     <code>1101,101₂ = 1,101101₂ × 2³</code> e cabe sem nenhuma perda em{" "}
-    <code>binary32</code>, produzindo a palavra hexadecimal exata{" "}
+    <code>binary32</code>, produzindo a representação hexadecimal exata{" "}
     <code>0xC15A0000</code>.
   </BroadsheetCol>
 
@@ -187,8 +187,8 @@
     resultado exato cai entre dois floats representáveis, o IEEE 754 exige por
     padrão o modo <strong>round-to-nearest, ties-to-even</strong> (arredondar
     para o mais próximo; em caso de empate exato no meio do degrau, escolher o
-    vizinho cujo bit menos significativo é <code>0</code>, isto é, par). Na
-    Considere que o último bit retido está seguido por <code>1000…</code>: se o
+    vizinho cujo bit menos significativo é <code>0</code>, isto é, par). Quando
+    o último bit retido é seguido exatamente por <code>1000…</code>: se o
     último bit retido for <code>0</code>, mantemos{" "}
     <code>0</code>; se for <code>1</code>, somamos <code>1</code> para
     alcançar o vizinho par. Essa regra, também conhecida como arredondamento de
@@ -230,7 +230,7 @@
     uniformemente pelo passo fixo <code>2⁻¹⁴⁹ ≈ 1,401 × 10⁻⁴⁵</code>,
     encolhendo gradualmente a precisão relativa à medida que o valor se aproxima
     de zero. Esse mecanismo, chamado de <strong>gradual underflow</strong>,
-    garante uma propriedade algébrica preciosa defendida por Kahan: para
+    garante uma propriedade algébrica útil defendida por Kahan: para
     quaisquer dois floats finitos <code>x</code> e <code>y</code>,{" "}
     <code>x − y === 0</code> se, e somente se, <code>x === y</code>. Sem ele,
     um programa poderia verificar <code>if (x !== y) return 1 / (x - y)</code>{" "}
@@ -328,10 +328,6 @@
       absoluto ou relativo dentro de uma tolerância adequada. Para dinheiro e
       quantidades contáveis, prefira inteiros escalados ou decimal exato.
     </RuleBand>
-
-    Encerramos aqui o percurso pelas representações numéricas fundamentais da
-    máquina moderna: naturais, inteiros negativos, frações em ponto fixo e reais
-    aproximados em ponto flutuante.
   </BroadsheetCol>
 </BroadsheetColumns>
 

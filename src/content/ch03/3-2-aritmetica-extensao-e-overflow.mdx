@@ -6,10 +6,8 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      A seção anterior deixou clara a razão pela qual o complemento de 2 venceu a
-      disputa histórica contra o sinal-magnitude e o complemento de 1: além de
-      eliminar o duplo zero, ele transforma a negação em uma operação modular
-      simples. Mas a verdadeira recompensa aparece quando olhamos para dentro da
+      Além de eliminar o duplo zero e reduzir a negação a uma operação modular
+      simples, o complemento de 2 simplifica diretamente o projeto da{" "}
       <strong>ALU</strong> (<em>Arithmetic Logic Unit</em>, a unidade lógica e
       aritmética) de um processador. Em vez de construir
       circuitos separados para números sem sinal, números com sinal e
@@ -33,8 +31,8 @@
   <BroadsheetCol>
     <SectionHeading number="3.2.1" title="Um único somador para somar e subtrair" />
 
-    Por que a mesma soma binária produz o resultado correto tanto para inteiros
-    sem sinal quanto para inteiros em complemento de 2? Porque a representação em
+    A mesma soma binária produz o resultado correto tanto para inteiros
+    sem sinal quanto para inteiros em complemento de 2 porque a representação em
     complemento de 2 preserva exatamente a congruência módulo <code>2ⁿ</code>.
     Somar <code>+5</code> e <code>−3</code> em 8 bits significa somar{" "}
     <code>00000101₂</code> e <code>11111101₂</code>. Em aritmética sem sinal,
@@ -73,12 +71,12 @@
     <code>00001011₂</code> (<code>11</code>) vira <code>00000000 00001011₂</code>{" "}
     em 16 bits, preservando o valor intacto.
 
-    Com números em complemento de 2, preencher com zeros um valor negativo seria
-    desastroso. Considere <code>11111011₂</code>, que vale <code>−5</code> em 8
+    Com números em complemento de 2, preencher com zeros um valor negativo é
+    incorreto. Considere <code>11111011₂</code>, que vale <code>−5</code> em 8
     bits (<code>−128 + 123 = −5</code>). Se acrescentarmos oito zeros à esquerda,
     obtemos <code>00000000 11111011₂</code>, onde o novo bit de sinal (
     <code>b₁₅</code>) vale <code>0</code> e o valor salta para{" "}
-    <code>+251</code>!
+    <code>+251</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -163,11 +161,10 @@
   <BroadsheetCol>
     <SectionHeading number="3.2.3" title="Vai-um final (C) versus overflow com sinal (V)" />
 
-    Nos exemplos anteriores, a soma de dois inteiros sempre cabia nos bits
-    disponíveis. O que acontece quando não cabe? Pense no odômetro de cinco
-    dígitos de um carro antigo: se ele marca <code>99.992</code> e você roda
-    mais <code>100</code> quilômetros, o visor não mostra <code>100.092</code>,
-    e sim <code>00.092</code>. O transporte que saiu da coluna mais à esquerda
+    Quando a soma de dois inteiros não cabe nos bits disponíveis, o
+    comportamento lembra o odômetro de cinco dígitos de um carro antigo: se ele
+    marca <code>99.992</code> e o carro roda mais <code>100</code> quilômetros,
+    o visor não mostra <code>100.092</code>, e sim <code>00.092</code>. O transporte que saiu da coluna mais à esquerda
     perdeu-se. Como a quilometragem só cresce para cima, esse transbordo é um
     exemplo direto de estouro <strong>sem sinal</strong>: em binário, ele é
     sinalizado pelo aviso <strong>C</strong> (<em>carry-out</em>, o vai-um
@@ -293,7 +290,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="3.2.4" title="Assimetria de INT_MIN e desastres reais" />
+    <SectionHeading number="3.2.4" title="Assimetria de INT_MIN e falhas de overflow" />
 
     A faixa assimétrica <code>[−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]</code> gera uma armadilha
     clássica na programação de sistemas. Em um inteiro com sinal de 32 bits
@@ -307,8 +304,8 @@
     da linguagem C não garante resultado algum e o compilador pode gerar
     código imprevisível.
 
-    Quando o overflow de inteiros deixa os exercícios de sala de aula e invade
-    sistemas críticos, as consequências podem ser catastróficas. Em 4 de junho
+    Quando o overflow de inteiros ocorre em sistemas críticos, o erro pode
+    derrubar a operação inteira. Em 4 de junho
     de 1996, apenas 37 segundos após o lançamento inaugural, o foguete europeu{" "}
     <strong>Ariane 5 (Voo 501)</strong> desviou-se violentamente da rota e foi
     destruído em voo. O relatório oficial da comissão de inquérito revelou a
@@ -322,7 +319,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Outro caso célebre já tem data marcada: o{" "}
+    Outro caso documentado já tem data marcada: o{" "}
     <strong>problema do ano 2038</strong>. Sistemas derivados do Unix
     representavam originalmente o tempo (<code>time_t</code>) como um inteiro
     com sinal de 32 bits contando os segundos transcorridos desde{" "}
@@ -346,15 +343,12 @@
     A alternativa adotada em processadores de sinais digitais (DSPs) e áudio é a{" "}
     <strong>aritmética saturada</strong>, na qual um resultado que ultrapassa{" "}
     <code>INT_MAX</code> trava no teto em vez de dar a volta para{" "}
-    <code>INT_MIN</code>, evitando estalos brutais em ondas sonoras, mas isso
+    <code>INT_MIN</code>, evitando estalos em ondas sonoras, mas isso
     exige instruções e hardware específicos além do somador modular padrão.
 
-    Com esta seção, encerramos o estudo dos números inteiros. Sabemos agora
-    contar em largura fixa, negar valores, estender sinais e flagrar estouros
-    antes que virem falhas silenciosas. Resta uma lacuna evidente: os inteiros
-    pulam de <code>1</code> em <code>1</code> e ignoram tudo o que existe entre
-    eles, como as frações, as medidas contínuas e as grandezas astronômicas ou
-    subatômicas.
+    Essas representações inteiras avançam de <code>1</code> em <code>1</code> e
+    não expressam valores intermediários, como frações, medidas contínuas e
+    grandezas em escalas muito distintas.
   </BroadsheetCol>
 </BroadsheetColumns>
 

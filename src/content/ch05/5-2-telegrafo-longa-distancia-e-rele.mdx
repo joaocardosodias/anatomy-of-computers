@@ -29,7 +29,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="5.2.1" title="Atenuação no telégrafo e anatomia do relé" />
+    <SectionHeading number="5.2.1" title="Atenuação no telégrafo e estrutura do relé" />
 
     Todo fio real possui resistência elétrica proporcional ao seu comprimento.
     Em uma linha telegráfica de cem quilômetros, a resistência somada do cabo
@@ -44,8 +44,8 @@
     mola para puxar a armadura. Aumentar indefinidamente a tensão da bateria na
     estação de origem não resolvia o problema, pois pilhas maiores eram caras,
     perigosas e aceleravam os vazamentos nos postes. A saída foi instalar
-    estações intermediárias capazes de receber o sinal fraco e
-    retransmiti-lo com uma bateria local nova em folha.
+    estações intermediárias capazes de receber o sinal fraco e retransmiti-lo
+    com uma bateria local carregada.
 
     Em meados da década de 1830, o físico americano{" "}
     <strong>Joseph Henry</strong> mostrou que um eletroímã alimentado por uma
@@ -56,24 +56,23 @@
     <strong>relé</strong> (do francês <em>relais</em>, a troca de cavalos
     descansados nas estações de correio).
 
-    Um relé eletromecânico compõe-se de cinco partes essenciais:
+    Um relé eletromecânico reúne cinco partes: uma <strong>bobina</strong> de
+    fio fino de cobre enrolado em centenas de espiras; um{" "}
+    <strong>núcleo de ferro</strong> no interior da bobina que concentra o campo
+    magnético quando há corrente; uma <strong>armadura</strong>, alavanca móvel
+    de ferro atraída pelo núcleo magnetizado; uma{" "}
+    <strong>mola de retorno</strong>, que puxa a armadura de volta à posição de
+    repouso assim que a bobina é desligada; e{" "}
+    <strong>contatos elétricos</strong>, lâminas condutoras ligadas
+    mecanicamente à armadura, mas isoladas eletricamente da bobina.
 
-    <ol>
-      <li><strong>Bobina</strong>: um fio fino de cobre enrolado em centenas de espiras;</li>
-      <li><strong>Núcleo de ferro</strong>: barra metálica no interior da bobina que concentra o campo magnético quando há corrente;</li>
-      <li><strong>Armadura</strong>: alavanca móvel de ferro atraída pelo núcleo magnetizado;</li>
-      <li><strong>Mola de retorno</strong>: puxa a armadura de volta à posição de repouso assim que a bobina é desligada;</li>
-      <li><strong>Contatos elétricos</strong>: lâminas condutoras ligadas mecanicamente à armadura, mas isoladas eletricamente da bobina.</li>
-    </ol>
-
-    A armadura é ligada a um terminal chamado <strong>comum</strong>{" "}
-    (<code>COM</code>). Conforme sua posição, ela encosta em um de dois
-    contatos fixos:
-
-    <ul>
-      <li><strong>Contato NO (<em>Normally Open</em>, normalmente aberto)</strong>: permanece aberto quando a bobina está sem corrente e fecha o circuito quando a bobina é energizada;</li>
-      <li><strong>Contato NC (<em>Normally Closed</em>, normalmente fechado)</strong>: permanece conduzindo corrente quando a bobina está em repouso e abre o circuito quando a bobina é energizada.</li>
-    </ul>
+    A armadura liga-se a um terminal chamado <strong>comum</strong>{" "}
+    (<code>COM</code>) e encosta em um de dois contatos fixos conforme seu
+    estado. O contato <strong>NO</strong> (<em>Normally Open</em>, normalmente
+    aberto) permanece aberto quando a bobina está sem corrente e fecha o
+    circuito quando ela é energizada. O contato <strong>NC</strong> (
+    <em>Normally Closed</em>, normalmente fechado) conduz corrente em repouso e
+    abre o circuito quando a bobina é energizada.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -103,7 +102,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="5.2.2" title="De relés à lógica booleana de Shannon" />
+    <SectionHeading number="5.2.2" title="Portas lógicas com relés" />
 
     Durante quase um século, o relé foi usado em telegrafia, sinalização
     ferroviária e centrais telefônicas automáticas. A virada veio em 1938,
@@ -113,9 +112,9 @@
 
     Associando o estado energizado da bobina de entrada ao valor lógico{" "}
     <code>1</code> e o estado em repouso ao valor lógico <code>0</code>, as
-    portas do Capítulo 4 surgem de arranjos simples de contatos. Vamos
-    vê-las uma por vez, começando pela que as chaves comuns da Seção 5.1.3
-    não conseguiam fazer.
+    portas do Capítulo 4 surgem de arranjos diretos de contatos, começando pela
+    inversão que as chaves comuns da Seção 5.1.3 não realizavam sem perda
+    estática.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -159,7 +158,7 @@
 
 <BroadsheetSpan>
   <strong>Porta NAND (contatos NC em paralelo):</strong> pelas{" "}
-  <strong>Leis de De Morgan</strong> (Seção 4.2), sabemos que{" "}
+  <strong>Leis de De Morgan</strong> (Seção 4.2), vale{" "}
   <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados{" "}
   (<code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
   que pelo menos um relé está em repouso, e só apaga quando ambos são
@@ -205,7 +204,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="5.2.3" title="Um relé acionando o seguinte" />
+    <SectionHeading number="5.2.3" title="Encadeamento de relés em cascata" />
 
     O contato de saída de um relé pode alimentar uma lâmpada ou a bobina de
     outro relé. Na <strong>Figura 5.13</strong>, a chave de entrada

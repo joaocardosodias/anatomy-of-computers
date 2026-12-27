@@ -170,7 +170,7 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
       {
         slug: "4-3-da-tabela-verdade-a-expressao",
         number: "4.3",
-        title: "Da tabela-verdade à expressão (soma de produtos)",
+        title: "Soma de produtos e síntese booleana",
         chapterNumber: "04",
         status: "published",
       },
@@ -245,23 +245,23 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
         status: "published",
       },
       {
-        slug: "6-3-carry-lookahead-multiplicador-shifter",
+        slug: "6-3-decodificadores",
         number: "6.3",
-        title: "Carry-lookahead, multiplicador e shifter",
-        chapterNumber: "06",
-        status: "published",
-      },
-      {
-        slug: "6-4-decodificadores",
-        number: "6.4",
         title: "Decodificadores",
         chapterNumber: "06",
         status: "published",
       },
       {
-        slug: "6-5-multiplexadores",
-        number: "6.5",
+        slug: "6-4-multiplexadores",
+        number: "6.4",
         title: "Multiplexadores",
+        chapterNumber: "06",
+        status: "published",
+      },
+      {
+        slug: "6-5-carry-lookahead-multiplicador-shifter",
+        number: "6.5",
+        title: "Carry-lookahead, multiplicador e shifter",
         chapterNumber: "06",
         status: "published",
       },
@@ -340,7 +340,7 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
   },
   {
     number: "12",
-    title: "De C até a Máquina",
+    title: "C e código de máquina",
     part: "Parte IV · Assembly, I/O & C",
     subchapters: [
       { slug: "12-1-variaveis-e-expressoes", number: "12.1", title: "Variáveis e expressões", chapterNumber: "12", status: "planned" },
@@ -369,7 +369,7 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
     subchapters: [
       { slug: "14-1-enderecos-virtuais-fisicos-isolamento", number: "14.1", title: "Endereços virtuais, físicos e isolamento", chapterNumber: "14", status: "planned" },
       { slug: "14-2-tabelas-paginas-multinivel-page-faults", number: "14.2", title: "Tabelas de páginas multinível e page faults", chapterNumber: "14", status: "planned" },
-      { slug: "14-3-tlb-e-traducao-rapida", number: "14.3", title: "TLB e tradução rápida", chapterNumber: "14", status: "planned" },
+      { slug: "14-3-tlb-e-traducao-rapida", number: "14.3", title: "TLB e tradução de endereços", chapterNumber: "14", status: "planned" },
       { slug: "14-4-interacao-memoria-virtual-caches", number: "14.4", title: "Interação entre memória virtual e caches", chapterNumber: "14", status: "planned" },
     ],
   },

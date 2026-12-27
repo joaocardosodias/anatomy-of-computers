@@ -20,14 +20,14 @@
     bits, o cansaço aparece: compare <code>10100101</code> e{" "}
     <code>10101001</code>. Ambos começam com <code>1010</code> e terminam com{" "}
     <code>01</code>; apenas dois bits vizinhos trocam de lugar no meio. Quando
-    a palavra cresce para 16, 32 ou 64 bits, o risco de erro sobe de maneira
+    o valor cresce para 16, 32 ou 64 bits, o risco de erro sobe de maneira
     desproporcional.
 
     Considere uma sequência de 32 bits, como{" "}
     <code>00000000000110110100111110011100</code>. Tentar copiá-la para outro
     caderno sem conferir duas vezes quase sempre gera erros: perde-se a conta
     dos onze zeros iniciais ou inverte-se um par <code>01</code> no centro. Em
-    palavras de 64 bits, a fileira ultrapassa a largura confortável de uma
+    números de 64 bits, a fileira ultrapassa a largura confortável de uma
     linha. Esses erros de transposição e de contagem não revelam desatenção:
     nascem do uso de apenas dois símbolos para codificar dezenas de posições.
 
@@ -40,7 +40,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="2.4.1" title="Por que a base 10 não serve como atalho" />
+    <SectionHeading number="2.4.1" title="Desalinhamento entre base 10 e base 2" />
 
     Um bom sistema de abreviação para binário precisa preservar uma propriedade
     estrutural rigorosa: cada algarismo da notação abreviada deve corresponder,
@@ -63,7 +63,7 @@
     <code>89</code>) produz <code>11011001₂</code> (<code>217</code>), mudando
     centenas, dezenas e unidades ao mesmo tempo. Não é possível olhar para o
     dígito das centenas de <code>217</code> e deduzir quais bits estão ligados
-    na ponta esquerda da palavra.
+    na ponta esquerda do byte.
 
     As bases <strong>8</strong> (<code>2³</code>) e <strong>16</strong> (
     <code>2⁴</code>), ao contrário, são potências puras de dois. Elas não
@@ -220,11 +220,11 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.3" title="Por que o hexadecimal venceu no byte de 8 bits" />
+    <SectionHeading number="2.4.3" title="Hexadecimal e alinhamento no byte de 8 bits" />
 
-    A base 8 foi muito usada quando máquinas antigas operavam com palavras de 12,
+    A base 8 foi muito usada quando máquinas antigas operavam com valores de 12,
     18 ou 36 bits (múltiplos de 3). Quando a indústria convergiu para o{" "}
-    <strong>byte de 8 bits</strong> e palavras de 16, 32 e 64 bits, a base 16
+    <strong>byte de 8 bits</strong> e valores de 16, 32 e 64 bits, a base 16
     assumiu vantagem clara.
 
     Em octal, como <code>3</code> não divide <code>8</code>, o fatiamento da
@@ -286,7 +286,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.4.4" title="Cores, palavras de vários bytes e leitura prática" />
+    <SectionHeading number="2.4.4" title="Cores, valores de vários bytes e leitura prática" />
 
     A notação hexadecimal aparece diariamente em folhas de estilo, redes e
     depuração. No tema claro desta página, o azul-cobalto dos destaques é{" "}
@@ -298,12 +298,12 @@
   <BroadsheetCol>
     O código <code>#1B4F9C</code> revela a predominância do azul (
     <code>9C</code>), uma dose média de verde (<code>4F</code>) e pouco vermelho
-    (<code>1B</code>). A mesma escala vale para palavras maiores: 16 bits ocupam
+    (<code>1B</code>). A mesma escala vale para valores maiores: 16 bits ocupam
     4 dígitos hex (2 bytes), 32 bits ocupam 8 dígitos (4 bytes) e 64 bits ocupam
     16 dígitos (8 bytes). A cadeia de 32 bits do início da seção era apenas{" "}
     <code>0x001B4F9C</code>: o mesmo azul-cobalto precedido por um byte zero.
 
-    Em palavras muito extensas, como 32 ou 64 bits, é comum ainda separar os
+    Em valores mais longos, como 32 ou 64 bits, é comum ainda separar os
     dígitos em grupos de dois ou quatro usando espaços ou sublinhados. Neste
     texto usamos espaços (como <code>0x001B 4F9C</code> ou{" "}
     <code>0b0100 1001</code>). Esses separadores não alteram o valor numérico;
@@ -327,11 +327,11 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Como antecipamos na Seção 2.3, textos de programação trocam o índice por{" "}
+    Como definido na Seção 2.3, textos de programação trocam o índice por{" "}
     <strong>prefixos literais</strong> antes do primeiro dígito, e eles já
     apareceram ao longo desta seção: <code>0b</code> para binário,{" "}
     <code>0o</code> para octal e <code>0x</code> para hexadecimal; sem prefixo,
-    subentende-se a base 10. A tabela abaixo reúne as quatro leituras dos
+    subentende-se a base 10. A <strong>Tabela 2.5</strong> reúne as quatro leituras dos
     mesmos três algarismos.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -353,9 +353,7 @@
   Na Figura 2.2,{" "}
   <code>01001001₂</code> equivale a <code>0x49</code> (e
   a <code>0o111</code> e <code>73₁₀</code>): o nibble superior vale{" "}
-  <code>4</code> e o inferior vale <code>9</code>. Na seção seguinte,
-  praticaremos as conversões sistemáticas entre bases e os limites da largura
-  fixa de bits.
+  <code>4</code> e o inferior vale <code>9</code>.
 </BroadsheetSpan>
 
 <SourcesFooter

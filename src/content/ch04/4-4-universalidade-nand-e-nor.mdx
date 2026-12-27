@@ -1,114 +1,94 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 4 · Seção 4.4</div>
-  <h1 className="masthead-title masthead-title--chapter">Universalidade: NAND e <span className="accent-word">NOR</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Universalidade de NAND e <span className="accent-word">NOR</span></h1>
 </header>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Na Seção 4.3, vimos que qualquer tabela-verdade
-      pode ser convertida mecanicamente em uma Soma de Produtos usando apenas
-      três operações elementares (<code>NOT</code>, <code>AND</code> e{" "}
-      <code>OR</code>). Em termos matemáticos, dizemos que o conjunto{" "}
+      Pela construção em Soma de Produtos (Seção 4.3), qualquer tabela-verdade
+      finita pode ser convertida em uma expressão booleana usando apenas três
+      operações elementares: <code>NOT</code>, <code>AND</code> e{" "}
+      <code>OR</code>. Em termos matemáticos, o conjunto{" "}
       <code>&#123;NOT, AND, OR&#125;</code> é{" "}
-      <strong>funcionalmente completo</strong>: ele basta para expressar toda
-      e qualquer função booleana. Esse conjunto, porém, tem sobras.
+      <strong>funcionalmente completo</strong>: ele expressa toda função
+      booleana. Esse conjunto, porém, contém redundância.
     </DropCapParagraph>
 
     Pela 1ª lei de De Morgan e pela dupla negação,{" "}
     <code>¬(¬A · ¬B) = ¬(¬A) + ¬(¬B) = A + B</code>; pela 2ª lei, do mesmo
-    modo, <code>¬(¬A + ¬B) = A · B</code>. Ou seja, o <code>OR</code> pode ser
-    escrito com <code>NOT</code> e <code>AND</code>, e o <code>AND</code> com{" "}
-    <code>NOT</code> e <code>OR</code>. Isso significa que tanto{" "}
+    modo, <code>¬(¬A + ¬B) = A · B</code>. O <code>OR</code> pode ser escrito
+    com <code>NOT</code> e <code>AND</code>, e o <code>AND</code> com{" "}
+    <code>NOT</code> e <code>OR</code>, de modo que tanto{" "}
     <code>&#123;NOT, AND&#125;</code> quanto <code>&#123;NOT, OR&#125;</code>{" "}
-    já são conjuntos completos por si sós. Mas é possível ir um passo além e
-    comprimir toda a álgebra booleana em <strong>um único operador</strong>?
+    já são conjuntos completos por si sós. Toda a álgebra booleana, porém, pode
+    ser comprimida em <strong>um único operador</strong> binário.
   </BroadsheetCol>
 
   <BroadsheetCol>
     <SectionHeading number="4.4.1" title="NAND, NOR e completude funcional" />
 
-    Sim. Em 1913, o lógico norte-americano <strong>Henry M. Sheffer</strong>{" "}
-    provou que toda a álgebra booleana pode ser construída a partir de uma
-    única operação de duas entradas. Charles Sanders Peirce já havia chegado
-    ao mesmo resultado por volta de 1880, em manuscritos publicados só décadas
-    depois. As duas operações candidatas são as que conhecemos na Seção 4.2,
-    que fundem a negação com a conjunção ou com a disjunção:
-
-    <ul>
-      <li>
-        <strong>NAND</strong> (<em>not AND</em>, conhecida como barra de Sheffer):{" "}
-        <code>A ↑ B = ¬(A · B)</code>. Vale <code>0</code> apenas quando{" "}
-        <code>A = 1</code> e <code>B = 1</code>; em todos os outros casos,
-        devolve <code>1</code>.
-      </li>
-      <li>
-        <strong>NOR</strong> (<em>not OR</em>, conhecida como flecha de Peirce):{" "}
-        <code>A ↓ B = ¬(A + B)</code>. Vale <code>1</code> apenas quando{" "}
-        <code>A = 0</code> e <code>B = 0</code>; se qualquer entrada for{" "}
-        <code>1</code>, devolve <code>0</code>.
-      </li>
-    </ul>
-
-    Um detalhe histórico: no artigo de 1913, Sheffer interpretou sua barra
-    como "nem… nem", isto é, como o <code>NOR</code>; o nome "barra de
-    Sheffer" acabou associado ao <code>NAND</code> pela tradição posterior.
+    Em 1913, o lógico norte-americano <strong>Henry M. Sheffer</strong> provou
+    que toda a álgebra booleana pode ser construída a partir de uma única
+    operação de duas entradas; Charles Sanders Peirce já havia chegado ao mesmo
+    resultado por volta de 1880, em manuscritos publicados décadas depois. As
+    duas operações que cumprem esse papel fundem a negação com a conjunção ou
+    com a disjunção (Seção 4.2). O <strong>NAND</strong> (<em>not AND</em>,
+    conhecido como barra de Sheffer) é definido por{" "}
+    <code>A ↑ B = ¬(A · B)</code> e vale <code>0</code> apenas quando{" "}
+    <code>A = 1</code> e <code>B = 1</code>, devolvendo <code>1</code> nos
+    outros três casos. O <strong>NOR</strong> (<em>not OR</em>, conhecido como
+    flecha de Peirce) é definido por <code>A ↓ B = ¬(A + B)</code> e vale{" "}
+    <code>1</code> apenas quando <code>A = 0</code> e <code>B = 0</code>,
+    devolvendo <code>0</code> se qualquer entrada for <code>1</code>. No artigo
+    de 1913, Sheffer interpretou sua barra como "nem… nem" (o{" "}
+    <code>NOR</code>); a associação do nome "barra de Sheffer" ao{" "}
+    <code>NAND</code> firmou-se na tradição posterior.
 
     Cada um desses dois operadores é{" "}
     <strong>universal</strong> (funcionalmente completo isoladamente): a
     partir de cópias exclusivamente de <code>NAND</code> (ou exclusivamente de{" "}
-    <code>NOR</code>), podemos reconstruir <code>NOT</code>, <code>AND</code> e{" "}
-    <code>OR</code> e, por consequência da Seção 4.3, sintetizar qualquer
-    função lógica de qualquer tamanho.
+    <code>NOR</code>), reconstroem-se <code>NOT</code>, <code>AND</code> e{" "}
+    <code>OR</code> e, pela Seção 4.3, qualquer função lógica de qualquer
+    tamanho.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="4.4.2" title="Construindo NOT, AND, OR e XOR com NAND" />
+    <SectionHeading number="4.4.2" title="NOT, AND, OR e XOR a partir de NAND" />
 
     O custo de cada construção é medido em <strong>blocos</strong>: cada bloco
-    é uma porta <code>NAND</code> ou <code>NOR</code> de duas entradas. Para provar a universalidade do{" "}
-    <code>NAND</code>, basta mostrar como montar com ele as três operações
-    fundamentais e, como exemplo de função composta, o <code>XOR</code>:
-
-    <ul>
-      <li>
-        <strong>NOT com 1 NAND:</strong> ligando as duas entradas ao mesmo sinal{" "}
-        <code>A</code>, temos <code>A NAND A = ¬(A · A) = ¬A</code> pela lei
-        da idempotência.
-      </li>
-      <li>
-        <strong>AND com 2 NANDs:</strong> aplicamos um <code>NAND</code> às
-        entradas e invertemos o resultado com um segundo <code>NAND</code>{" "}
-        ligado como inversor: <code>(A NAND B) NAND (A NAND B) = ¬(¬(A · B)) = A · B</code>.
-      </li>
-      <li>
-        <strong>OR com 3 NANDs:</strong> negamos cada entrada separadamente
-        (dois blocos) e alimentamos um terceiro <code>NAND</code>:{" "}
-        <code>(A NAND A) NAND (B NAND B) = ¬(¬A · ¬B) = A + B</code>.
-      </li>
-    </ul>
+    é uma porta <code>NAND</code> ou <code>NOR</code> de duas entradas. Para
+    provar a universalidade do <code>NAND</code>, basta montar com ele as três
+    operações fundamentais. Ligando as duas entradas de uma porta ao mesmo sinal{" "}
+    <code>A</code>, obtém-se <strong>NOT com 1 NAND</strong>:{" "}
+    <code>A NAND A = ¬(A · A) = ¬A</code>, pela idempotência. Um{" "}
+    <strong>AND exige 2 NANDs</strong>: aplica-se <code>NAND</code> às entradas
+    e inverte-se a saída com um segundo bloco ligado como inversor,{" "}
+    <code>(A NAND B) NAND (A NAND B) = ¬(¬(A · B)) = A · B</code>. Para o{" "}
+    <strong>OR, usam-se 3 NANDs</strong>: negam-se as entradas separadamente
+    (dois blocos) e alimenta-se um terceiro <code>NAND</code>, dando{" "}
+    <code>(A NAND A) NAND (B NAND B) = ¬(¬A · ¬B) = A + B</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A construção do <code>XOR</code> merece atenção. Se traduzíssemos a
-    fórmula <code>A·¬B + ¬A·B</code> operação por operação, usando as receitas
-    acima, gastaríamos <code>2 + 2·2 + 3 = 9</code> blocos: dois{" "}
-    <code>NOT</code>, dois <code>AND</code> e um <code>OR</code>. Reaproveitando
-    o termo intermediário <code>T = A NAND B</code>, bastam{" "}
-    <strong>4 blocos NAND</strong>:
-
-    <ul>
-      <li><strong>N1</strong>: <code>T = A NAND B = ¬(A · B)</code> (vale <code>0</code> somente quando <code>A = B = 1</code>);</li>
-      <li><strong>N2</strong>: <code>U = A NAND T = ¬(A · ¬B) = ¬A + B</code>;</li>
-      <li><strong>N3</strong>: <code>V = B NAND T = ¬(¬A · B) = A + ¬B</code>;</li>
-      <li><strong>N4</strong>: <code>S = U NAND V = A·¬B + ¬A·B = A ⊕ B</code>.</li>
-    </ul>
-
-    Passar de 9 para 4 blocos mostra um princípio central do projeto de
-    circuitos: reaproveitar um resultado intermediário em vários
-    lugares sai mais barato do que recalculá-lo.
+    Na construção do <code>XOR</code>, traduzir a fórmula{" "}
+    <code>A·¬B + ¬A·B</code> operação por operação com as receitas acima
+    custaria <code>2 + 2·2 + 3 = 9</code> blocos: dois <code>NOT</code>, dois{" "}
+    <code>AND</code> e um <code>OR</code>. Reaproveitando o termo intermediário{" "}
+    <code>T = A NAND B</code>, bastam <strong>4 blocos NAND</strong>. O
+    primeiro bloco (<strong>N1</strong>) calcula{" "}
+    <code>T = A NAND B = ¬(A · B)</code>, que vale <code>0</code> somente quando{" "}
+    <code>A = B = 1</code>. Em seguida, <strong>N2</strong> combina{" "}
+    <code>A</code> e <code>T</code> para produzir{" "}
+    <code>U = A NAND T = ¬(A · ¬B) = ¬A + B</code>, enquanto <strong>N3</strong>{" "}
+    faz o par simétrico <code>V = B NAND T = ¬(¬A · B) = A + ¬B</code>. Por fim,{" "}
+    <strong>N4</strong> entrega{" "}
+    <code>S = U NAND V = A·¬B + ¬A·B = A ⊕ B</code>. Passar de 9 para 4 blocos
+    ilustra um princípio direto de projeto: reaproveitar um resultado
+    intermediário em vários pontos reduz o número de portas em relação a
+    recalculá-lo.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -177,28 +157,24 @@
   <BroadsheetCol>
     <SectionHeading number="4.4.3" title="Equivalentes com NOR e custo em blocos" />
 
-    Pelo princípio da dualidade booleana, tudo o que fizemos com{" "}
-    <code>NAND</code> possui um espelho exato com <code>NOR</code>, invertendo
-    os papéis de <code>AND</code> e <code>OR</code>. O diagrama logo abaixo da
-    lista mostra as quatro construções no mesmo formato da rede{" "}
-    <code>NAND</code>:
-
-    <ul>
-      <li><strong>NOT (1 NOR):</strong> <code>A NOR A = ¬(A + A) = ¬A</code>;</li>
-      <li><strong>OR (2 NORs):</strong> <code>(A NOR B) NOR (A NOR B) = A + B</code>;</li>
-      <li><strong>AND (3 NORs):</strong> <code>(A NOR A) NOR (B NOR B) = ¬(¬A + ¬B) = A · B</code>;</li>
-      <li>
-        <strong>XOR (5 NORs):</strong> a rede de 4 blocos simétrica produz o{" "}
-        <strong>XNOR</strong> (<em>Exclusive-NOR</em>, ou equivalência lógica{" "}
-        <code>¬(A ⊕ B)</code>, que vale <code>1</code> quando{" "}
-        <code>A = B</code>): definindo <code>T' = A NOR B = ¬A·¬B</code>,{" "}
-        <code>U' = A NOR T' = ¬A·B</code> e{" "}
-        <code>V' = B NOR T' = A·¬B</code>, o 4º bloco entrega{" "}
-        <code>W = U' NOR V' = ¬(¬A·B + A·¬B) = ¬(A ⊕ B)</code>; um 5º bloco{" "}
-        <code>NOR</code> como inversor final (<code>W NOR W</code>) devolve{" "}
-        <code>A ⊕ B</code>.
-      </li>
-    </ul>
+    Pelo princípio da dualidade booleana, cada construção com <code>NAND</code>{" "}
+    tem um espelho exato com <code>NOR</code>, invertendo os papéis de{" "}
+    <code>AND</code> e <code>OR</code>. Assim, um <strong>NOT</strong> exige{" "}
+    <strong>1 NOR</strong> (<code>A NOR A = ¬(A + A) = ¬A</code>), um{" "}
+    <strong>OR</strong> exige <strong>2 NORs</strong> (
+    <code>(A NOR B) NOR (A NOR B) = A + B</code>) e um <strong>AND</strong>{" "}
+    exige <strong>3 NORs</strong> (
+    <code>(A NOR A) NOR (B NOR B) = ¬(¬A + ¬B) = A · B</code>). Para o{" "}
+    <strong>XOR</strong>, a rede simétrica de 4 blocos gera primeiro o{" "}
+    <strong>XNOR</strong> (<em>Exclusive-NOR</em>, ou equivalência lógica{" "}
+    <code>¬(A ⊕ B)</code>, que vale <code>1</code> quando <code>A = B</code>):
+    definindo <code>T' = A NOR B = ¬A·¬B</code>,{" "}
+    <code>U' = A NOR T' = ¬A·B</code> e <code>V' = B NOR T' = A·¬B</code>, o
+    quarto bloco entrega{" "}
+    <code>W = U' NOR V' = ¬(¬A·B + A·¬B) = ¬(A ⊕ B)</code>; um quinto bloco{" "}
+    <code>NOR</code> ligado como inversor final (<code>W NOR W</code>) devolve{" "}
+    <code>A ⊕ B</code>. O diagrama abaixo mostra as quatro construções no mesmo
+    formato da rede <code>NAND</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -208,7 +184,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Observe na Tabela 4.5 como a escolha entre <code>NAND</code> e{" "}
+    Na <strong>Tabela 4.5</strong>, a escolha entre <code>NAND</code> e{" "}
     <code>NOR</code> inverte a contagem relativa de blocos para{" "}
     <code>AND</code> e <code>OR</code>, mantendo ambas as famílias capazes de
     construir qualquer função lógica. Essa tabela mede o custo apenas como
@@ -241,30 +217,6 @@
     caption="Tabela 4.5: Menor número de blocos NAND e NOR de duas entradas necessário para cada função, contado em número abstrato de blocos, sem considerar o custo físico de construir cada porta."
   />
 </BroadsheetSpan>
-
-<BroadsheetColumns>
-  <BroadsheetCol>
-    <RuleBand label="SÍNTESE">
-      A completude funcional de <code>NAND</code> e <code>NOR</code> significa
-      que não precisamos inventar um mecanismo físico diferente para cada
-      operação lógica. Se soubermos construir uma única porta confiável, seja{" "}
-      <code>NAND</code>, seja <code>NOR</code>, poderemos montar somadores e
-      comparadores apenas replicando e interligando esse mesmo bloco. Com o
-      acréscimo de realimentação, em que a saída de um circuito volta à sua
-      entrada, o mesmo bloco também constrói memórias e,
-      finalmente, processadores inteiros.
-    </RuleBand>
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    O Capítulo 4 tratou da álgebra booleana no papel: valores 0 e 1,
-    identidades, leis de De Morgan, extração de expressões a partir de
-    tabelas-verdade e prova de que um único tipo de bloco lógico basta para
-    construir qualquer função. Esses resultados independem da tecnologia:
-    qualquer mecanismo capaz de realizar uma porta <code>NAND</code> ou
-    <code>NOR</code> confiável implementa toda a lógica booleana.
-  </BroadsheetCol>
-</BroadsheetColumns>
 
 <SourcesFooter
   items={[

@@ -1,18 +1,18 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 4 · Seção 4.2</div>
-  <h1 className="masthead-title masthead-title--chapter">Identidades algébricas e <span className="accent-word">leis de De Morgan</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Identidades e <span className="accent-word">Leis de De Morgan</span></h1>
 </header>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Construir a tabela-verdade de uma expressão funciona quando temos duas ou
-      três variáveis. Com dez variáveis, porém, a tabela já exige{" "}
+      Construir a tabela-verdade de uma expressão funciona com duas ou três
+      variáveis. Com dez variáveis, porém, a tabela já exige{" "}
       <code>1.024</code> linhas; com vinte, ultrapassa um milhão. Como cada nova
-      variável dobra o número de linhas, conferir tudo pela tabela logo se
-      torna impraticável. Precisamos de leis algébricas que permitam transformar e simplificar uma
-      fórmula diretamente na sua forma simbólica, preservando exatamente o mesmo
-      comportamento em todas as linhas da tabela-verdade.
+      variável dobra o número de linhas, verificar equivalências por enumeração
+      logo se torna impraticável. Leis algébricas permitem transformar e
+      simplificar uma fórmula diretamente na sua forma simbólica, preservando o
+      mesmo comportamento em todas as linhas da tabela-verdade.
     </DropCapParagraph>
 
     Essas regras de transformação são as <strong>identidades booleanas</strong>.
@@ -22,7 +22,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="4.2.1" title="Leis fundamentais e dualidade booleana" />
+    <SectionHeading number="4.2.1" title="Identidades booleanas e dualidade" />
 
     As leis mais simples descrevem o efeito das constantes e da negação. Pela{" "}
     <strong>identidade</strong>, <code>A · 1 = A</code> e{" "}
@@ -37,19 +37,20 @@
     valem como na aritmética: a ordem e o agrupamento dos termos de um{" "}
     <code>AND</code> ou de um <code>OR</code> não alteram o resultado.
 
-    Agora as diferenças. Na aritmética, somar um número a ele mesmo dobra seu
+    As propriedades seguintes não têm equivalente nos números reais. Na
+    aritmética, somar um número a ele mesmo dobra seu
     valor (<code>x + x = 2x</code>), e multiplicá-lo por ele mesmo eleva ao
     quadrado (<code>x · x = x²</code>). Na álgebra booleana, vale a{" "}
     <strong>idempotência</strong>: <code>A + A = A</code> e{" "}
     <code>A · A = A</code>. Repetir a mesma condição em um <code>AND</code> ou
     em um <code>OR</code> não acrescenta informação.
 
-    A <strong>distributividade</strong> também surpreende. Nos números reais, a
-    multiplicação distribui-se sobre a soma (<code>a·(b + c) = a·b + a·c</code>),
+    A <strong>distributividade</strong> também difere da aritmética real. Nos
+    números reais, a multiplicação distribui-se sobre a soma (<code>a·(b + c) = a·b + a·c</code>),
     mas a soma não se distribui sobre a multiplicação. Na álgebra booleana,
     as duas direções valem: além de <code>A · (B + C) = A · B + A · C</code>,
-    também vale <code>A + (B · C) = (A + B) · (A + C)</code>. Usaremos essa
-    segunda forma na simplificação do fim desta seção.
+    também vale <code>A + (B · C) = (A + B) · (A + C)</code>, o que permite
+    fatorar somas sobre produtos.
 
     Combinando identidade, distributividade e nulidade, deduz-se a lei da{" "}
     <strong>absorção</strong>:{" "}
@@ -63,9 +64,9 @@
     <code>+</code>, cada <code>+</code> por <code>·</code>, cada{" "}
     <code>0</code> por <code>1</code> e cada <code>1</code> por{" "}
     <code>0</code>, sem mexer nas variáveis nem nas negações. Aplicado à
-    absorção, ele entrega de graça a forma dual{" "}
-    <code>A · (A + B) = A</code>. A Tabela 4.3 reúne todas essas leis com seus
-    pares.
+    absorção, ele produz diretamente a forma dual{" "}
+    <code>A · (A + B) = A</code>. A <strong>Tabela 4.3</strong> reúne todas
+    essas leis com seus pares.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -130,8 +131,8 @@
   <BroadsheetCol>
     <SectionHeading number="4.2.2" title="As duas leis de De Morgan" />
 
-    A Tabela 4.3 mostra como combinar variáveis e desfazer redundâncias, mas
-    ainda deixa uma pergunta sem resposta: o que acontece quando a
+    A <strong>Tabela 4.3</strong> mostra como combinar variáveis e desfazer
+    redundâncias, mas não especifica o que ocorre quando a
     negação recai sobre uma expressão inteira entre parênteses, como{" "}
     <code>¬(A · B)</code> ou <code>¬(A + B)</code>? Um erro clássico de
     iniciantes é distribuir o sinal de negação mantendo o operador interno,
@@ -173,10 +174,10 @@
     (<code>¬A</code>) <strong>e</strong> também não seja negativo (<code>¬B</code>).
     Negar um "ou" exige que todas as alternativas falhem simultaneamente.
 
-    As leis de De Morgan também se generalizam de imediato para qualquer número
+    As leis de De Morgan também se generalizam para qualquer número
     de variáveis: <code>¬(A · B · C) = ¬A + ¬B + ¬C</code> e{" "}
-    <code>¬(A + B + C) = ¬A · ¬B · ¬C</code>. Aplicar De Morgan significa levar
-    a negação para dentro dos parênteses, negar cada termo
+    <code>¬(A + B + C) = ¬A · ¬B · ¬C</code>. Aplicar De Morgan consiste em
+    levar a negação para dentro dos parênteses, negar cada termo
     interno e trocar o operador que os ligava.
 
     As duas expressões negadas, <code>¬(A · B)</code> e{" "}
@@ -253,34 +254,32 @@
   <BroadsheetCol>
     <SectionHeading number="4.2.3" title="Simplificação algébrica de expressões" />
 
-    Combinando as leis de De Morgan com as identidades da Tabela 4.3, podemos
-    reduzir expressões booleanas extensas a formas mínimas equivalentes. O
+    Combinando as leis de De Morgan com as identidades da{" "}
+    <strong>Tabela 4.3</strong>, expressões booleanas extensas podem ser
+    reduzidas a formas equivalentes menores. O
     objetivo da simplificação algébrica é eliminar <strong>literais</strong>{" "}
     repetidos (literal é cada ocorrência de uma variável, negada ou não, como{" "}
     <code>A</code> ou <code>¬B</code>), termos redundantes e negações
-    aninhadas, mantendo rigorosamente intacta a
-    tabela-verdade original.
+    aninhadas, mantendo intacta a tabela-verdade original.
 
     Uma estratégia sistemática segue três movimentos básicos. Primeiro,
-    empurramos todas as negações compostas para dentro dos parênteses usando as{" "}
-    <strong>leis de De Morgan</strong> e eliminamos pares de negações com a{" "}
-    <strong>dupla negação</strong> (<code>¬(¬X) = X</code>). Segundo, aplicamos
+    empurram-se todas as negações compostas para dentro dos parênteses com as{" "}
+    <strong>leis de De Morgan</strong> e eliminam-se pares de negações pela{" "}
+    <strong>dupla negação</strong> (<code>¬(¬X) = X</code>). Segundo, aplica-se
     a <strong>distributividade</strong> para colocar variáveis comuns em
-    evidência ou expandir produtos. Terceiro, usamos o <strong>complemento</strong>{" "}
+    evidência ou expandir produtos. Terceiro, usam-se o <strong>complemento</strong>{" "}
     (<code>X + ¬X = 1</code>, <code>X · ¬X = 0</code>), a{" "}
     <strong>identidade</strong> e a <strong>absorção</strong> para cancelar os
-    termos que se neutralizam.
+    termos redundantes.
   </BroadsheetCol>
 
   <BroadsheetCol>
     Considere a expressão <code>F = ¬(¬A + B) + A · (B + ¬B) + ¬A · B</code>,
     que à primeira vista parece depender de combinações intricadas de{" "}
-    <code>A</code> e <code>B</code>. Antes de ler o quadro, tente prever a que
-    ela se reduz.
-
-    O quadro abaixo acompanha a simplificação linha a linha, indicando a lei
-    aplicada em cada passo. A manipulação algébrica exige escolher bem o
-    próximo passo, mas dispensa construir tabelas grandes.
+    <code>A</code> e <code>B</code>. O quadro abaixo acompanha a simplificação
+    linha a linha, indicando a lei aplicada em cada passo. A manipulação
+    algébrica exige escolher cada transformação com cuidado, mas dispensa
+    construir tabelas grandes.
   </BroadsheetCol>
 </BroadsheetColumns>
 

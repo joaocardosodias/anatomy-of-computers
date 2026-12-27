@@ -44,7 +44,7 @@
     <strong>paridade ímpar</strong>, a meta é exatamente oposta: o total de uns
     no conjunto transmitido deve ser sempre ímpar (1, 3, 5 ou 7).
 
-    <SectionHeading number="2.6.1" title="Paridade simples: o que detecta e o que escapa" />
+    <SectionHeading number="2.6.1" title="Paridade simples e limites de detecção" />
 
     Acompanhe o comportamento da paridade passo a passo sobre uma carga útil de
     7 bits: <code>1001011</code>. Contando os bits iguais a <code>1</code>,
@@ -54,9 +54,8 @@
     paridade ímpar, o emissor precisaria tornar a soma ímpar, anexando{" "}
     <code>1</code> para formar <code>10010111</code> (cinco uns ao todo).
 
-    Observe agora o que acontece quando o ruído atinge o byte{" "}
-    <code>10010110</code> (enviado em paridade par) no meio do caminho. Três
-    cenários distintos revelam tanto a força quanto o limite dessa técnica (nas linhas abaixo,
+    Três cenários distintos sobre o byte <code>10010110</code> (enviado em
+    paridade par) revelam tanto a força quanto o limite dessa técnica (nas linhas abaixo,
     numeramos as posições da esquerda para a direita, começando em 1, só para
     facilitar a leitura; os índices <code>b₀…b₇</code> das seções anteriores
     contam a partir da direita):
@@ -68,19 +67,19 @@
     title="TESTE BIT A BIT EM PARIDADE PAR (CARGA 1001011 + BIT 0)"
     rows={[
       { step: "Sem erro", expr: <code>1 0 0 1 0 1 1 | 0</code>, result: "4 uns (par) → ACEITO" },
-      { step: "1 bit inv.", expr: <><code>1 0 1 1 0 1 1 | 0</code> (pos. 3: 0→1)</>, result: "5 uns (ímpar) → DETECTADO!", highlight: true },
-      { step: "2 bits inv.", expr: <><code>1 0 1 0 0 1 1 | 0</code> (pos. 3: 0→1, pos. 4: 1→0)</>, result: "4 uns (par) → PASSA!" },
-      { step: "3 bits inv.", expr: <><code>1 1 1 1 0 0 1 | 0</code> (pos. 2: 0→1, pos. 3: 0→1, pos. 6: 1→0)</>, result: "5 uns (ímpar) → DETECTADO!", highlight: true },
+      { step: "1 bit inv.", expr: <><code>1 0 1 1 0 1 1 | 0</code> (pos. 3: 0→1)</>, result: "5 uns (ímpar) → DETECTADO", highlight: true },
+      { step: "2 bits inv.", expr: <><code>1 0 1 0 0 1 1 | 0</code> (pos. 3: 0→1, pos. 4: 1→0)</>, result: "4 uns (par) → PASSA" },
+      { step: "3 bits inv.", expr: <><code>1 1 1 1 0 0 1 | 0</code> (pos. 2: 0→1, pos. 3: 0→1, pos. 6: 1→0)</>, result: "5 uns (ímpar) → DETECTADO", highlight: true },
     ]}
     summary="A paridade simples denuncia qualquer quantidade ímpar de inversões, mas não percebe quantidades pares."
   />
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  O padrão fica claro de imediato. Cada bit invertido altera a contagem de uns
-  em exatamente <code>+1</code> ou <code>-1</code>, trocando sua paridade de
+  Cada bit invertido altera a contagem de uns
+  em exatamente <code>+1</code> ou <code>−1</code>, trocando sua paridade de
   par para ímpar ou de ímpar para par. Por isso, a paridade simples detecta
-  infalivelmente qualquer quantidade <strong>ímpar</strong> de inversões (1, 3,
+  qualquer quantidade <strong>ímpar</strong> de inversões (1, 3,
   5 ou 7 bits alterados). Em contrapartida, duas inversões simultâneas
   sempre preservam a paridade: a contagem de uns muda em <code>+2</code>,{" "}
   <code>−2</code> ou <code>0</code>, e um total par continua par. Assim,
@@ -93,7 +92,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.6.2" title="Paridade bidimensional: localizar e corrigir" />
+    <SectionHeading number="2.6.2" title="Paridade bidimensional e correção de erro único" />
 
     A paridade simples de uma única linha só responde a uma pergunta: "algo deu
     errado?". Ela não revela <strong>qual</strong> bit mudou, porque todos os
@@ -207,7 +206,7 @@
   <BroadsheetCol>
     O Cenário B expõe a fraqueza estrutural da soma simples: ela não se importa
     com a posição dos bytes nem com trocas compensatórias. Se um byte ganhar{" "}
-    <code>+1</code> e outro perder <code>-1</code>, ou se dois bytes forem
+    <code>+1</code> e outro perder <code>−1</code>, ou se dois bytes forem
     inteiramente trocados de ordem no pacote, o total final permanecerá idêntico
     e o checksum aceitará os dados corrompidos como íntegros.
   </BroadsheetCol>
@@ -220,7 +219,7 @@
     fila plana, o CRC trata toda a sequência de bits como os coeficientes de um
     grande polinômio e calcula o resto de sua divisão por um polinômio fixo.
     Assim, mesmo pequenas trocas de posição ou erros que se compensariam em uma
-    soma comum alteram drasticamente o resto obtido.
+    soma comum alteram o resto obtido.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -231,25 +230,11 @@
       ["Sem proteção", "0 bit", "Nenhuma", "Qualquer bit alterado passa em silêncio"],
       ["Paridade simples", "1 bit por bloco", "Qualquer número ímpar de inversões (1, 3, 5...)", "Inversões pares (2, 4, 6...) escapam; não localiza"],
       ["Paridade 2D (bloco)", "1 bit por linha + 1 linha extra", "Detecta e corrige qualquer erro isolado de 1 bit", "4 erros nos cantos de um retângulo passam"],
-      ["Checksum (mod 256)", "1 byte por pacote", "Mudanças que alterem a soma modular do bloco", "Erros compensatórios (+1 / -1) e trocas de ordem"],
+      ["Checksum (mod 256)", "1 byte por pacote", "Mudanças que alterem a soma modular do bloco", "Erros compensatórios (+1 / −1) e trocas de ordem"],
       ["CRC (conceitual)", "Tipicamente 16 ou 32 bits", "Alta confiança contra rajadas e erros posicionais", "Exige cálculo polinomial; detecta, não corrige"],
     ]}
     caption="Tabela 2.7: Comparação das principais estratégias de verificação e do custo de redundância."
   />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  <RuleBand label="REGRA">
-    Confiabilidade sobre canais imperfeitos exige redundância: quanto mais forte
-    a garantia de detecção ou correção, maior a quantidade de bits de controle
-    que precisa acompanhar os dados úteis.
-  </RuleBand>
-
-  Com esta seção, concluímos o percurso do Capítulo 2. Partimos das marcas de
-  contagem e da tábua de contar romana, atravessamos o salto do sistema
-  posicional com zero, comparamos as bases 10, 8, 2 e 16, aprendemos a converter
-  valores e a reconhecer os limites de largura fixa sem sinal e, por fim, vimos
-  como a redundância protege sequências binárias contra falhas físicas.
 </BroadsheetSpan>
 
 <SourcesFooter

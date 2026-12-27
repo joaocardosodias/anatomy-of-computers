@@ -59,9 +59,9 @@ export function HomePage() {
       <BroadsheetColumns>
         <BroadsheetCol>
           <DropCapParagraph>
-            Este repositório reúne minhas anotações de estudo em arquitetura e
-            organização de computadores. A ideia é documentar cada mecanismo
-            junto com um diagrama executável no navegador, onde dá para alterar
+            Este repositório reúne anotações de estudo em arquitetura e
+            organização de computadores. Cada mecanismo é documentado junto com
+            um diagrama executável no navegador, no qual é possível alterar
             bits, sinais de controle e instruções e observar o efeito direto no
             circuito.
           </DropCapParagraph>

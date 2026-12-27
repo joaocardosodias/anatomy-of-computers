@@ -18,7 +18,7 @@
     </DropCapParagraph>
 
     O desafio parece trivial à primeira vista, mas esconde uma restrição
-    física implacável. Dentro de um computador, não existe um terceiro símbolo
+    física do hardware. Dentro de um computador, não existe um terceiro símbolo
     para representar o sinal de menos. Há apenas <code>0</code> e <code>1</code>.
     Se quisermos exprimir números negativos em uma largura fixa de{" "}
     <code>n</code> bits, teremos de sacrificar parte das <code>2ⁿ</code>{" "}
@@ -34,7 +34,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="3.1.1" title="Das rodas dentadas aos primeiros computadores" />
+    <SectionHeading number="3.1.1" title="Complementos em calculadoras mecânicas e eletrônicas" />
 
     A ideia de representar um número negativo usando a própria capacidade finita
     de um contador não nasceu com a eletrônica digital. Em 1642, ao projetar a
@@ -56,9 +56,9 @@
     complemento de 10 é apenas o complemento de 9
     (<code>9.999 − 235 = 9.764</code>, obtido dígito a dígito sem nenhum
     empréstimo) acrescido de uma única unidade (<code>9.764 + 1 = 9.765</code>).
-    A mesma astúcia sobreviveu nas máquinas de somar de escritório e na célebre
-    calculadora cilíndrica Curta, do século XX, provando que a subtração pode
-    ser disfarçada de adição em aritmética modular.
+    A mesma técnica sobreviveu nas máquinas de somar de escritório e na
+    calculadora cilíndrica Curta, do século XX, mostrando que a subtração pode
+    ser realizada por meio de adição em aritmética modular.
 
     Quando os primeiros computadores eletrônicos foram construídos nas décadas de
     1940 e 1950, a indústria não adotou de imediato uma única convenção para o
@@ -105,7 +105,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Observe o ganho parcial e o preço persistente do complemento de 1. Se
+    O complemento de 1 traz um ganho parcial, mas mantém um custo persistente. Se
     somarmos <code>+42</code> e <code>−42</code>, obtemos{" "}
     <code>00101010₂ + 11010101₂ = 11111111₂</code>. O padrão de todos os bits em{" "}
     <code>1</code> representa <code>−0</code>, pois é o inverso exato de{" "}
@@ -188,8 +188,8 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Mas como encontrar o padrão de <code>−x</code> a partir de <code>+x</code>{" "}
-    sem montar a conta dos pesos? Acompanhe o exemplo de <code>+5</code> em 4
+    Para encontrar o padrão de <code>−x</code> a partir de <code>+x</code>{" "}
+    sem montar a conta dos pesos, acompanhe o exemplo de <code>+5</code> em 4
     bits (<code>0101₂ → 1011₂</code>) no diagrama a seguir. Quando invertemos todos os bits de um número,
     cada coluna passa a ter um <code>0</code> e um <code>1</code>, então a soma
     com o original acende todas as posições (<code>1111₂</code>), que vale{" "}
@@ -310,7 +310,7 @@
     surpreender iniciantes ao aplicar a regra <code>(~x) + 1</code> ao menor
     número representável, <code>−128</code> em 8 bits (<code>10000000₂</code>).
     Como <code>+128</code> não existe em um byte com sinal, negar{" "}
-    <code>−128</code> devolve o próprio <code>−128</code>! Não se trata de um
+    <code>−128</code> devolve o próprio <code>−128</code>. Não se trata de um
     erro de implementação, mas da consequência inevitável de{" "}
     <code>128 ≡ −128 (mod 256)</code> no anel de 8 bits.
 
@@ -325,7 +325,7 @@
     binário positivo sem passar por dois passos mentais separados: percorra os
     bits da direita para a esquerda copiando cada <code>0</code> e também o{" "}
     <strong>primeiro <code>1</code></strong> encontrado; a partir dali,
-    inverta todos os bits restantes. Teste em <code>+42 = 00101010₂</code>:
+    inverta todos os bits restantes. Em <code>+42 = 00101010₂</code>,
     copiamos <code>10</code> à direita (até o primeiro <code>1</code>) e
     invertemos <code>001010</code> para <code>110101</code>, chegando direto em{" "}
     <code>11010110₂</code>. A regra funciona porque os zeros à direita viram
@@ -341,7 +341,8 @@
     resultantes: em 16 bits, <code>int16_t</code> cobre{" "}
     <code>[−32.768, +32.767]</code>; em 32 bits, <code>int32_t</code> cobre{" "}
     <code>[−2.147.483.648, +2.147.483.647]</code>; em 64 bits,{" "}
-    <code>int64_t</code> alcança mais de nove quintilhões (<code>2⁶³ − 1</code>) para cada lado.
+    <code>int64_t</code> vai de <code>−2⁶³</code> (<code>−9.223.372.036.854.775.808</code>)
+    a <code>2⁶³ − 1</code> (<code>+9.223.372.036.854.775.807</code>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -383,12 +384,12 @@
       {
         step: "Negar −128",
         expr: "~(10000000₂) + 1 = 01111111₂ + 00000001₂",
-        result: "10000000₂ (−128!)",
+        result: "10000000₂ (−128)",
       },
     ]}
     summary={
       <>
-        Observe que em 8 bits <code>−128</code> é ponto fixo da negação:{" "}
+        Em 8 bits, <code>−128</code> é ponto fixo da negação:{" "}
         <code>+128</code> não cabe na faixa <code>[−128, +127]</code>.
       </>
     }

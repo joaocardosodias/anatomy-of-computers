@@ -5,9 +5,9 @@ import { renderRichText } from "../RichText";
    Laboratórios interativos do Capítulo 06 (Lógica Combinacional):
    - FIGURA 6.4:  FullAdderCircuitLab
    - FIGURA 6.6:  RippleAdderSubtractorLab
-   - FIGURA 6.10: DecoderInteractiveLab
-   - FIGURA 6.12: MuxInteractiveLab
-   - FIGURA 6.14: AluInteractiveLab
+   - FIGURA 6.8:  DecoderInteractiveLab
+   - FIGURA 6.10: MuxInteractiveLab
+   - FIGURA 6.15: AluInteractiveLab
 
    Regras: apenas variáveis CSS do tema (claro/escuro), sem timers,
    sem hex fixo, sem travessão longo, fiação ortogonal em 90°,
@@ -794,7 +794,7 @@ export function RippleAdderSubtractorLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.10 · Decodificador 2→4 Interativo
+   FIGURA 6.8 · Decodificador 2→4 Interativo
    ========================================================================== */
 
 export function DecoderInteractiveLab() {
@@ -814,7 +814,7 @@ export function DecoderInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.10 · DECODIFICADOR 2→4 INTERATIVO
+            FIGURA 6.8 · DECODIFICADOR 2→4 INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Ativação one-hot com Enable e trilhos complementares
@@ -962,7 +962,7 @@ export function DecoderInteractiveLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.12 · Multiplexador 4:1 Interativo
+   FIGURA 6.10 · Multiplexador 4:1 Interativo
    ========================================================================== */
 
 export function MuxInteractiveLab() {
@@ -981,7 +981,7 @@ export function MuxInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.12 · MULTIPLEXADOR 4:1 INTERATIVO
+            FIGURA 6.10 · MULTIPLEXADOR 4:1 INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Seleção de canal e rota ortogonal interna até Y
@@ -1124,7 +1124,7 @@ export function MuxInteractiveLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.14 · ALU de 4 bits Interativa
+   FIGURA 6.15 · ALU de 4 bits Interativa
    ========================================================================== */
 
 type AluOp = "ADD" | "SUB" | "AND" | "OR" | "XOR" | "NOT" | "SHL" | "SHR" | "SAR";
@@ -1190,7 +1190,7 @@ export function AluInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.14 · ALU DE 4 BITS INTERATIVA
+            FIGURA 6.15 · ALU DE 4 BITS INTERATIVA
           </div>
           <h3 className="interactive-lab-title">
             Unidades em paralelo, MUX de saída e flags N, Z, C, V

@@ -1,17 +1,16 @@
 <header className="masthead">
-  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.4</div>
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.3</div>
   <h1 className="masthead-title masthead-title--chapter">Decodificadores</h1>
 </header>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Nos circuitos aritméticos das seções anteriores, cada entrada numérica
-      carregava um peso posicional e era somada, subtraída, multiplicada ou
-      deslocada. Agora resolvemos um problema igualmente fundamental da lógica
-      combinacional: transformar um código binário compacto de <code>n</code>{" "}
-      bits em uma ativação exclusiva entre <code>2ⁿ</code> linhas físicas
-      distintas.
+      Nos circuitos aritméticos das Seções 6.1 e 6.2, cada entrada numérica
+      carregava um peso posicional e era somada ou subtraída. Outra função
+      central da lógica combinacional consiste em transformar um código binário
+      compacto de <code>n</code> bits em uma ativação exclusiva entre{" "}
+      <code>2ⁿ</code> linhas físicas distintas.
     </DropCapParagraph>
 
     O bloco que realiza essa tradução é o <strong>decodificador</strong>{" "}
@@ -23,7 +22,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="6.4.1" title="Decodificador n → 2ⁿ, saída one-hot e pino Enable" />
+    <SectionHeading number="6.3.1" title="Decodificador n → 2ⁿ, saída one-hot e pino Enable" />
 
     A característica definidora de um decodificador binário é sua saída{" "}
     <strong><em>one-hot</em></strong> (literalmente, "apenas um ativo"): para
@@ -93,30 +92,23 @@
       ["1", "1", "0", "0", "0", "1", "0", <code>m<sub>2</sub> = A<sub>1</sub> · ¬A<sub>0</sub></code>],
       ["1", "1", "1", "0", "0", "0", "1", <code>m<sub>3</sub> = A<sub>1</sub> · A<sub>0</sub></code>],
     ]}
-    caption="Tabela 6.6: Tabela-verdade do decodificador 2 → 4 com entrada de habilitação Enable ativo-alto (E = 1 habilita; E = 0 zera todas as saídas). X indica valor indiferente (don't-care): com E = 0, A₁ e A₀ não importam."
+    caption="Tabela 6.4: Tabela-verdade do decodificador 2 → 4 com entrada de habilitação Enable ativo-alto (E = 1 habilita; E = 0 zera todas as saídas). X indica valor indiferente (don't-care): com E = 0, A₁ e A₀ não importam."
   />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    O comportamento completo da <strong>Tabela 6.6</strong> pode ser observado
-    no laboratório interativo da <strong>Figura 6.10</strong>, mais abaixo.
-    Antes disso, a <strong>Figura 6.9</strong> exibe a estrutura interna em
-    portas <code>NOT</code> e <code>AND</code> do decodificador{" "}
-    <code>2 → 4</code> e mostra como o pino <code>Enable</code> permite compor
-    blocos maiores hierarquicamente.
-  </BroadsheetCol>
+    <SectionHeading number="6.3.2" title="Expansão hierárquica (3 → 8) e síntese de funções" />
 
-  <BroadsheetCol>
-    <SectionHeading number="6.4.2" title="Expansão hierárquica (3 → 8) e síntese de funções" />
-
-    A grande utilidade prática do pino <code>Enable</code> aparece quando
-    precisamos de um decodificador maior. Para construir um decodificador{" "}
-    <code>3 → 8</code> (com entradas <code>A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub></code> e saídas{" "}
+    A utilidade prática do pino <code>Enable</code> aparece na construção de
+    decodificadores maiores. Para montar um decodificador <code>3 → 8</code>{" "}
+    (entradas <code>A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub></code> e saídas{" "}
     <code>Y<sub>0</sub> … Y<sub>7</sub></code>) usando apenas dois módulos <code>2 → 4</code>,
     ligamos os dois bits menos significativos (<code>A<sub>1</sub></code> e{" "}
     <code>A<sub>0</sub></code>) em paralelo às entradas de ambos os decodificadores.
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     O bit mais significativo (<code>A<sub>2</sub></code>) atua como seletor de bloco:
     um inversor gera <code>¬A<sub>2</sub></code>, que vai ao <code>Enable</code> do
     decodificador inferior (responsável por <code>Y₀ … Y₃</code>), enquanto{" "}
@@ -124,7 +116,9 @@
     (responsável por <code>Y₄ … Y₇</code>). Quando <code>A<sub>2</sub> = 0</code>, apenas
     o bloco inferior responde; quando <code>A<sub>2</sub> = 1</code>, apenas o bloco
     superior é habilitado. Custo total: dois decodificadores <code>2 → 4</code>{" "}
-    e um inversor.
+    e um inversor. A <strong>Figura 6.7</strong> reúne o circuito interno{" "}
+    <code>2 → 4</code> com <code>Enable</code> (Tabela 6.4) e essa expansão para{" "}
+    <code>3 → 8</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -164,29 +158,14 @@
   <DecoderInteractiveLab />
 </BroadsheetSpan>
 
-<BroadsheetColumns>
-  <BroadsheetCol>
-    Na <strong>Figura 6.10</strong>, alterne <code>Enable</code>,{" "}
-    <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code> para verificar duas
-    propriedades: com <code>Enable = 0</code>, nenhum ramo interno conduz até as
-    saídas; com <code>Enable = 1</code>, mudar um único bit de entrada transfere
-    o nível lógico <code>1</code> de uma linha de saída para outra após o atraso
-    de propagação das portas, preservando a propriedade <em>one-hot</em>.
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    <RuleBand label="SÍNTESE">
-      Um decodificador <code>n → 2ⁿ</code> converte um código binário de{" "}
-      <code>n</code> bits em uma saída <em>one-hot</em>, ativando exatamente o
-      mintermo <code>Y<sub>k</sub> = E · m<sub>k</sub></code> correspondente ao índice{" "}
-      <code>k</code>. O pino <code>Enable</code> permite desligar o bloco e
-      empilhar decodificadores menores em árvores hierárquicas (como dois{" "}
-      <code>2 → 4</code> formando um <code>3 → 8</code>). Por expor todos os
-      mintermos, um decodificador seguido de portas <code>OR</code> sintetiza
-      qualquer função booleana de <code>n</code> variáveis.
-    </RuleBand>
-  </BroadsheetCol>
-</BroadsheetColumns>
+<BroadsheetSpan>
+  Na <strong>Figura 6.8</strong>, alterne <code>Enable</code>,{" "}
+  <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code> para verificar duas
+  propriedades: com <code>Enable = 0</code>, nenhum ramo interno conduz até as
+  saídas; com <code>Enable = 1</code>, mudar um único bit de entrada transfere o
+  nível lógico <code>1</code> de uma linha de saída para outra após o atraso de
+  propagação das portas, preservando a propriedade <em>one-hot</em>.
+</BroadsheetSpan>
 
 <SourcesFooter
   items={[

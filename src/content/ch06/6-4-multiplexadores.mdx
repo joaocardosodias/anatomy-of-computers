@@ -1,5 +1,5 @@
 <header className="masthead">
-  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.5</div>
+  <div className="masthead-eyebrow">Capítulo 6 · Seção 6.4</div>
   <h1 className="masthead-title masthead-title--chapter">Multiplexadores</h1>
 </header>
 
@@ -21,15 +21,14 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="6.5.1" title="MUX 2:1 e MUX 4:1 em portas lógicas e chaves de transmissão" />
+    <SectionHeading number="6.4.1" title="MUX 2:1 e MUX 4:1 com portas lógicas e transmission gates" />
 
     O menor multiplexador útil é o <strong>MUX 2:1</strong>. Ele recebe duas
     entradas de dados (<code>D<sub>0</sub></code> e <code>D<sub>1</sub></code>) e um único bit de
     seleção (<code>S</code>). Quando <code>S = 0</code>, a saída copia{" "}
     <code>D<sub>0</sub></code>; quando <code>S = 1</code>, a saída copia{" "}
     <code>D<sub>1</sub></code>. Sua expressão booleana em soma de produtos é direta:
-    <code>Y = ¬S · D<sub>0</sub> + S · D<sub>1</sub></code>. Esse seletor de 2
-    entradas é o bloco usado em cada estágio do barrel shifter da Seção 6.3.3.
+    <code>Y = ¬S · D<sub>0</sub> + S · D<sub>1</sub></code>.
 
     Implementada em portas lógicas primitivas (Seção 4.1), essa equação exige
     apenas um inversor <code>NOT</code> (para gerar <code>¬S</code>), duas
@@ -43,10 +42,10 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Em CMOS estático real, os projetistas também exploram uma alternativa bem
-    mais compacta usando <strong>portas de transmissão</strong> (<em>transmission
-    gates</em>), já apresentadas na Seção 5.5.2. Em vez de montar portas{" "}
-    <code>AND</code> e <code>OR</code> completas, ligamos duas chaves duplas
+    Em CMOS estático, uma alternativa mais compacta emprega{" "}
+    <strong>portas de transmissão</strong> (<em>transmission gates</em>),
+    apresentadas na Seção 5.5.2. Em vez de montar portas <code>AND</code> e{" "}
+    <code>OR</code> completas, ligamos duas chaves duplas
     (nMOS em paralelo com pMOS) controladas pelos sinais opostos{" "}
     <code>S</code> e <code>¬S</code>.
 
@@ -54,7 +53,7 @@
     chave ligada a <code>D<sub>1</sub></code> abre, repassando <code>D<sub>0</sub></code>{" "}
     diretamente à saída sem perda de tensão de limiar. Quando{" "}
     <code>S = 1</code>, os papéis se invertem. Contando o inversor que gera{" "}
-    <code>¬S</code>, um MUX 2:1 com chaves de transmissão custa apenas{" "}
+    <code>¬S</code>, um MUX 2:1 com <em>transmission gates</em> custa apenas{" "}
     <strong>6 transistores</strong> (ou 8T a 10T com um estágio regenerador
     na saída), economizando área e atraso.
   </BroadsheetCol>
@@ -70,27 +69,14 @@
     <br />
     <br />
     Os sinais de seleção atuam como as entradas de um decodificador{" "}
-    <code>2 → 4</code> (Seção 6.4) que habilita apenas uma
+    <code>2 → 4</code> (Seção 6.3) que habilita apenas uma
     das quatro portas <code>AND</code> de dados por vez.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  <AcademicTable
-    headers={["S_1", "S_0", "Saída Y (MUX 4:1)", "Caminho ativo", "Exemplo LUT: F(A, B) = A ⊕ B"]}
-    rows={[
-      ["0", "0", <code>D<sub>0</sub></code>, "Porta AND / chave 0", <code>D<sub>0</sub> = 0 (0 ⊕ 0)</code>],
-      ["0", "1", <code>D<sub>1</sub></code>, "Porta AND / chave 1", <code>D<sub>1</sub> = 1 (0 ⊕ 1)</code>],
-      ["1", "0", <code>D<sub>2</sub></code>, "Porta AND / chave 2", <code>D<sub>2</sub> = 1 (1 ⊕ 0)</code>],
-      ["1", "1", <code>D<sub>3</sub></code>, "Porta AND / chave 3", <code>D<sub>3</sub> = 0 (1 ⊕ 1)</code>],
-    ]}
-    caption="Tabela 6.7: Seleção do MUX 4:1 e exemplo de uso como tabela de consulta (LUT) para implementar A ⊕ B."
-  />
-</BroadsheetSpan>
-
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="6.5.2" title="Árvore 4:1 com três MUX 2:1 e o MUX como LUT" />
+    <SectionHeading number="6.4.2" title="Árvore 4:1 com três MUX 2:1 e o MUX como tabela de consulta" />
 
     A forma mais modular de escalar um multiplexador é organizá-lo em{" "}
     <strong>árvore</strong>. Um MUX <code>4:1</code> pode ser construído com
@@ -112,7 +98,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Figura 6.11</strong> apresenta lado a lado o esquemático em
+    A <strong>Figura 6.9</strong> apresenta lado a lado o esquemático em
     portas do MUX <code>2:1</code> e a árvore hierárquica de três blocos que
     forma o MUX <code>4:1</code>. Essa construção em árvore generaliza-se para
     qualquer potência de 2: um MUX <code>2ⁿ:1</code> pode ser montado com{" "}
@@ -133,10 +119,23 @@
   <MuxDiagram />
 </BroadsheetSpan>
 
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["S_1", "S_0", "Saída Y (MUX 4:1)", "Caminho ativo", "Exemplo LUT: F(A, B) = A ⊕ B"]}
+    rows={[
+      ["0", "0", <code>D<sub>0</sub></code>, "Porta AND / chave 0", <code>D<sub>0</sub> = 0 (0 ⊕ 0)</code>],
+      ["0", "1", <code>D<sub>1</sub></code>, "Porta AND / chave 1", <code>D<sub>1</sub> = 1 (0 ⊕ 1)</code>],
+      ["1", "0", <code>D<sub>2</sub></code>, "Porta AND / chave 2", <code>D<sub>2</sub> = 1 (1 ⊕ 0)</code>],
+      ["1", "1", <code>D<sub>3</sub></code>, "Porta AND / chave 3", <code>D<sub>3</sub> = 0 (1 ⊕ 1)</code>],
+    ]}
+    caption="Tabela 6.5: Seleção do MUX 4:1 e exemplo de uso como tabela de consulta (LUT) para implementar A ⊕ B."
+  />
+</BroadsheetSpan>
+
 <BroadsheetColumns>
   <BroadsheetCol>
     A LUT funciona como uma tabela-verdade endereçada, como ilustra a última
-    coluna da <strong>Tabela 6.7</strong>. Para implementar qualquer função de{" "}
+    coluna da <strong>Tabela 6.5</strong>. Para implementar qualquer função de{" "}
     <code>2</code> variáveis <code>F(A, B)</code> com um MUX <code>4:1</code>,
     conectamos as variáveis <code>A</code> e <code>B</code> às entradas de
     seleção (<code>S<sub>1</sub> = A</code>, <code>S<sub>0</sub> = B</code>) e fixamos nas
@@ -147,11 +146,11 @@
   <BroadsheetCol>
     No exemplo <code>F(A, B) = A ⊕ B</code>, basta ligar{" "}
     <code>D<sub>0</sub> = 0</code>, <code>D<sub>1</sub> = 1</code>, <code>D<sub>2</sub> = 1</code> e{" "}
-    <code>D<sub>3</sub> = 0</code>. Quando o usuário altera os bits <code>A</code> e{" "}
-    <code>B</code>, o MUX apenas lê a linha correspondente da tabela. A mesma
-    técnica funciona até com um MUX menor: para uma função de <code>3</code>{" "}
-    variáveis <code>F(A, B, C)</code> em um MUX <code>4:1</code>, ligamos{" "}
-    <code>A</code> e <code>B</code> na seleção e aplicamos em cada{" "}
+    <code>D<sub>3</sub> = 0</code>. Quando os bits <code>A</code> e{" "}
+    <code>B</code> mudam, o MUX lê diretamente a linha correspondente da tabela.
+    A mesma técnica funciona até com um MUX menor: para uma função de{" "}
+    <code>3</code> variáveis <code>F(A, B, C)</code> em um MUX <code>4:1</code>,
+    ligamos <code>A</code> e <code>B</code> na seleção e aplicamos em cada{" "}
     <code>D<sub>k</sub></code> uma função simples da terceira variável (<code>0</code>,{" "}
     <code>1</code>, <code>C</code> ou <code>¬C</code>). Por exemplo,{" "}
     <code>F(A, B, C) = A ⊕ B ⊕ C</code> pode ser feito com{" "}
@@ -166,28 +165,13 @@
   <MuxInteractiveLab />
 </BroadsheetSpan>
 
-<BroadsheetColumns>
-  <BroadsheetCol>
-    Explore a <strong>Figura 6.12</strong> acima ajustando os seletores{" "}
-    <code>S<sub>1</sub>, S<sub>0</sub></code> e alternando os bits de dados <code>D<sub>0</sub> … D<sub>3</sub></code>.
-    Observe que alterar qualquer entrada não selecionada não afeta a saída{" "}
-    <code>Y</code>: apenas o caminho iluminado entre a entrada escolhida e{" "}
-    <code>Y</code> determina o resultado.
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    <RuleBand label="SÍNTESE">
-      O multiplexador (MUX) seleciona uma entre <code>2ⁿ</code> entradas de
-      dados usando <code>n</code> bits de seleção. O bloco <code>2:1</code>{" "}
-      implementa <code>Y = ¬S·D<sub>0</sub> + S·D<sub>1</sub></code> e pode ser realizado em portas
-      lógicas ou com <em>transmission gates</em>, que usam menos transistores. Blocos{" "}
-      <code>2:1</code> compõem árvores <code>4:1</code> (e maiores), e um MUX{" "}
-      <code>2ⁿ:1</code> com entradas fixas funciona como uma tabela de consulta
-      (LUT) capaz de implementar qualquer função booleana de <code>n</code>{" "}
-      variáveis.
-    </RuleBand>
-  </BroadsheetCol>
-</BroadsheetColumns>
+<BroadsheetSpan>
+  Na <strong>Figura 6.10</strong>, ajuste os seletores{" "}
+  <code>S<sub>1</sub>, S<sub>0</sub></code> e os bits de dados{" "}
+  <code>D<sub>0</sub> … D<sub>3</sub></code>. Alterar qualquer entrada não
+  selecionada não afeta a saída <code>Y</code>: apenas o caminho iluminado entre
+  a entrada escolhida e <code>Y</code> determina o resultado.
+</BroadsheetSpan>
 
 <SourcesFooter
   items={[

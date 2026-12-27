@@ -4,6 +4,13 @@ import { ALL_SUBCHAPTERS } from "./content/chapters";
 import { ChapterPage } from "./pages/ChapterPage";
 import { HomePage } from "./pages/HomePage";
 
+const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
+  "6-3-carry-lookahead-multiplicador-shifter":
+    "6-5-carry-lookahead-multiplicador-shifter",
+  "6-4-decodificadores": "6-3-decodificadores",
+  "6-5-multiplexadores": "6-4-multiplexadores",
+};
+
 function getHashPath(): string {
   const raw = window.location.hash.replace(/^#/, "");
   return raw || "/";
@@ -23,10 +30,23 @@ export function App() {
 
   const isHome = path === "/" || path === "";
   const match = path.match(/^\/cap\/([^/]+)$/);
-  const activeSubchapter = match
-    ? ALL_SUBCHAPTERS.find((s) => s.slug === match[1])
+  const requestedSlug = match?.[1];
+  const redirectedSlug = requestedSlug
+    ? LEGACY_SLUG_REDIRECTS[requestedSlug]
+    : undefined;
+  const canonicalSlug = redirectedSlug ?? requestedSlug;
+  const canonicalPath = canonicalSlug ? `/cap/${canonicalSlug}` : path;
+  const activeSubchapter = canonicalSlug
+    ? ALL_SUBCHAPTERS.find((s) => s.slug === canonicalSlug)
     : undefined;
   const isNotFound = !isHome && !activeSubchapter;
+
+  useEffect(() => {
+    if (!redirectedSlug) return;
+    const targetPath = `/cap/${redirectedSlug}`;
+    window.history.replaceState(null, "", `#${targetPath}`);
+    setPath(targetPath);
+  }, [path, redirectedSlug]);
 
   useEffect(() => {
     const title = activeSubchapter
@@ -59,7 +79,7 @@ export function App() {
 
   return (
     <BroadsheetLayout
-      currentPath={path}
+      currentPath={canonicalPath}
       sectionLabel={
         activeSubchapter
           ? `${activeSubchapter.number} · ${activeSubchapter.title}`

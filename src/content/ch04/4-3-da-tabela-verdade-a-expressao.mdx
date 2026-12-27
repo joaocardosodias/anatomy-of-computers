@@ -1,27 +1,20 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 4 · Seção 4.3</div>
-  <h1 className="masthead-title masthead-title--chapter">Da tabela-verdade à <span className="accent-word">expressão</span> (soma de produtos)</h1>
+  <h1 className="masthead-title masthead-title--chapter">Soma de produtos e <span className="accent-word">síntese booleana</span></h1>
 </header>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Nas duas seções anteriores, o percurso foi da fórmula para a tabela ou
-      para uma expressão simplificada: preenchemos tabelas-verdade e reduzimos
-      expressões prontas usando as identidades e as leis de De Morgan.
-      Na síntese de funções lógicas, porém, raramente recebemos a fórmula pronta.
-      O ponto de partida costuma ser uma especificação de comportamento: uma
-      lista exata de todas as combinações possíveis de entradas e do valor
-      lógico (<code>0</code> ou <code>1</code>) que a saída deve produzir em
-      cada caso.
+      A síntese de funções lógicas raramente parte de uma fórmula pronta. Em
+      geral, o ponto de partida é uma especificação de comportamento: uma lista
+      exata de todas as combinações possíveis de entradas e do valor lógico (
+      <code>0</code> ou <code>1</code>) que a saída deve produzir em cada caso.
     </DropCapParagraph>
 
-    Precisamos, então, percorrer o <strong>caminho inverso</strong>: dada uma
-    tabela-verdade arbitrária, como construir
-    sistematicamente uma expressão booleana que a satisfaça sem depender de
-    palpites ou tentativa e erro? A resposta é um procedimento mecânico e
-    universal que transforma qualquer tabela finita em uma soma lógica de
-    termos elementares.
+    O <strong>caminho inverso</strong> da tabela-verdade para a fórmula resolve
+    esse problema sem tentativa e erro. Um procedimento mecânico transforma
+    qualquer tabela finita em uma soma lógica de termos elementares.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -42,14 +35,14 @@
     significativo (a linha <code>110</code>, por exemplo, é a de índice{" "}
     <code>6</code>).
 
-    Para capturar cada linha em que a saída é <code>1</code>, definimos um{" "}
+    Para capturar cada linha em que a saída é <code>1</code>, define-se um{" "}
     <strong>mintermo</strong> (<em>minterm</em>), denotado por{" "}
-    <code>mᵢ</code>. Um mintermo de <code>n</code> variáveis é um produto lógico
+    <code>m<sub>i</sub></code>. Um mintermo de <code>n</code> variáveis é um produto lógico
     (operação <code>AND</code>) em que cada uma das <code>n</code> variáveis
     aparece exatamente uma vez como literal: na forma normal (<code>X</code>) se o bit da
     variável naquela linha vale <code>1</code>, ou na forma negada{" "}
-    (<code>¬X</code>) se o bit vale <code>0</code>. Assim, cada mintermo é um
-    detector de uma única linha da tabela: ele avalia para{" "}
+    (<code>¬X</code>) se o bit vale <code>0</code>. Assim, cada mintermo atua
+    como detector de uma única linha da tabela: avalia para{" "}
     <code>1</code> exclusivamente na linha <code>i</code> e para{" "}
     <code>0</code> nas outras sete linhas.
   </BroadsheetCol>
@@ -59,14 +52,14 @@
   <AcademicTable
     headers={["Índice (i)", "A", "B", "C", "Maj(A, B, C)", "Mintermo (mᵢ)"]}
     rows={[
-      ["0", "0", "0", "0", "0", <code>m₀ = ¬A · ¬B · ¬C</code>],
-      ["1", "0", "0", "1", "0", <code>m₁ = ¬A · ¬B · C</code>],
-      ["2", "0", "1", "0", "0", <code>m₂ = ¬A · B · ¬C</code>],
-      ["3", "0", "1", "1", <strong>1</strong>, <code>m₃ = ¬A · B · C</code>],
-      ["4", "1", "0", "0", "0", <code>m₄ = A · ¬B · ¬C</code>],
-      ["5", "1", "0", "1", <strong>1</strong>, <code>m₅ = A · ¬B · C</code>],
-      ["6", "1", "1", "0", <strong>1</strong>, <code>m₆ = A · B · ¬C</code>],
-      ["7", "1", "1", "1", <strong>1</strong>, <code>m₇ = A · B · C</code>],
+      ["0", "0", "0", "0", "0", <code>m<sub>0</sub> = ¬A · ¬B · ¬C</code>],
+      ["1", "0", "0", "1", "0", <code>m<sub>1</sub> = ¬A · ¬B · C</code>],
+      ["2", "0", "1", "0", "0", <code>m<sub>2</sub> = ¬A · B · ¬C</code>],
+      ["3", "0", "1", "1", <strong>1</strong>, <code>m<sub>3</sub> = ¬A · B · C</code>],
+      ["4", "1", "0", "0", "0", <code>m<sub>4</sub> = A · ¬B · ¬C</code>],
+      ["5", "1", "0", "1", <strong>1</strong>, <code>m<sub>5</sub> = A · ¬B · C</code>],
+      ["6", "1", "1", "0", <strong>1</strong>, <code>m<sub>6</sub> = A · B · ¬C</code>],
+      ["7", "1", "1", "1", <strong>1</strong>, <code>m<sub>7</sub> = A · B · C</code>],
     ]}
     caption="Tabela 4.4: Tabela-verdade da função majoritária Maj(A, B, C) com o mintermo correspondente a cada linha."
   />
@@ -76,10 +69,10 @@
   <BroadsheetCol>
     <SectionHeading number="4.3.2" title="Soma de Produtos (SOP) e notação Σm" />
 
-    Se cada mintermo <code>mᵢ</code> vale <code>1</code> apenas na sua
-    respectiva linha <code>i</code>, construir a função completa torna-se
-    imediato: basta unir por meio de somas lógicas (operação <code>OR</code>)
-    todos os mintermos cujas linhas possuem saída igual a <code>1</code>. Como a
+    Se cada mintermo <code>m<sub>i</sub></code> vale <code>1</code> apenas na sua
+    respectiva linha <code>i</code>, a construção da função completa consiste
+    em unir por meio de somas lógicas (operação <code>OR</code>) todos os
+    mintermos cujas linhas possuem saída igual a <code>1</code>. Como a
     operação <code>OR</code> resulta em <code>1</code> sempre que pelo menos um
     de seus termos vale <code>1</code>, a expressão resultante devolverá{" "}
     <code>1</code> exatamente nas linhas selecionadas e <code>0</code> em todas
@@ -109,14 +102,14 @@
     Existe também uma construção dual chamada{" "}
     <strong>Produto de Somas</strong> (<strong>POS</strong>, <em>Product of
     Sums</em>), que agrupa os zeros da tabela por meio de{" "}
-    <strong>maxtermos</strong>, denotados <code>Mᵢ</code>. A notação
+    <strong>maxtermos</strong>, denotados <code>M<sub>i</sub></code>. A notação
     abreviada é <code>ΠM(...)</code>, em que <code>Π</code> (pi maiúsculo)
     indica uma sequência de <code>AND</code>. Nos maxtermos, a
     polaridade dos literais se inverte em relação aos mintermos: o bit{" "}
     <code>0</code> aparece na forma normal (<code>X</code>) e o bit{" "}
     <code>1</code> aparece negado (<code>¬X</code>), de modo que cada soma valha{" "}
     <code>0</code> exclusivamente na sua linha. Por exemplo, na linha{" "}
-    <code>000</code>, o maxtermo é <code>M₀ = A + B + C</code>, que se anula
+    <code>000</code>, o maxtermo é <code>M<sub>0</sub> = A + B + C</code>, que se anula
     apenas quando <code>A = B = C = 0</code>. Embora seja igualmente completa, a
     forma SOP costuma ser o ponto de partida mais natural por traduzir
     diretamente o raciocínio positivo: "a saída vale <code>1</code> quando
@@ -135,9 +128,9 @@
   preciso conferir que a ordem das operações não importa. Uma tabela de oito
   linhas mostra que <code>(A ⊕ B) ⊕ C</code> e <code>A ⊕ (B ⊕ C)</code>{" "}
   coincidem (o <code>XOR</code> é associativo), por isso os parênteses podem
-  ser omitidos. A leitura também é simples: cada <code>⊕</code> inverte o
+  ser omitidos. Além disso, cada <code>⊕</code> inverte o
   resultado acumulado quando a nova entrada vale <code>1</code> e o mantém
-  quando ela vale <code>0</code>. Assim, a saída final vale <code>1</code>{" "}
+  quando ela vale <code>0</code>; por isso, a saída final vale <code>1</code>{" "}
   exatamente quando há uma quantidade ímpar de entradas iguais a{" "}
   <code>1</code>.
 </BroadsheetSpan>
@@ -189,7 +182,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="4.3.3" title="Da forma canônica à minimização" />
+    <SectionHeading number="4.3.3" title="Forma canônica e minimização" />
 
     A forma SOP canônica resolve integralmente o problema inverso: ela prova que{" "}
     <strong>toda tabela-verdade finita pode ser expressa</strong> apenas com os
@@ -200,19 +193,19 @@
 
     Aplicando as leis distributiva, de complemento e identidade vistas na
     Seção 4.2, é possível fatorar pares de mintermos adjacentes que diferem em
-    apenas uma variável. Pela idempotência, replicamos <code>m₇</code> em três
-    cópias (<code>m₇ = m₇ + m₇ + m₇</code>) e combinamos cada uma com um dos
-    outros mintermos:
+    apenas uma variável. Pela idempotência, replica-se <code>m<sub>7</sub></code>{" "}
+    em três cópias (<code>m<sub>7</sub> = m<sub>7</sub> + m<sub>7</sub> + m<sub>7</sub></code>) e
+    combina-se cada uma com um dos outros mintermos:
 
     <ul>
       <li>
-        <code>m₃ + m₇ = ¬A·B·C + A·B·C = (¬A + A)·B·C = 1·B·C = B·C</code>;
+        <code>m<sub>3</sub> + m<sub>7</sub> = ¬A·B·C + A·B·C = (¬A + A)·B·C = 1·B·C = B·C</code>;
       </li>
       <li>
-        <code>m₅ + m₇ = A·¬B·C + A·B·C = A·(¬B + B)·C = A·1·C = A·C</code>;
+        <code>m<sub>5</sub> + m<sub>7</sub> = A·¬B·C + A·B·C = A·(¬B + B)·C = A·1·C = A·C</code>;
       </li>
       <li>
-        <code>m₆ + m₇ = A·B·¬C + A·B·C = A·B·(¬C + C) = A·B·1 = A·B</code>.
+        <code>m<sub>6</sub> + m<sub>7</sub> = A·B·¬C + A·B·C = A·B·(¬C + C) = A·B·1 = A·B</code>.
       </li>
     </ul>
 
@@ -222,13 +215,11 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <RuleBand label="NOTA">
-      Fazer essa simplificação algebricamente funciona bem para duas ou três
-      variáveis, mas torna-se trabalhoso e sujeito a falhas quando a função tem
-      quatro, cinco ou mais entradas. Para esses casos, existem métodos
-      sistemáticos, como os <strong>mapas de Karnaugh</strong>, que organizam a
-      busca por termos que diferem em uma única variável em uma grade visual.
-    </RuleBand>
+    Fazer essa simplificação algebricamente funciona bem para duas ou três
+    variáveis, mas torna-se trabalhoso e sujeito a falhas quando a função tem
+    quatro, cinco ou mais entradas. Para esses casos, existem métodos
+    sistemáticos, como os <strong>mapas de Karnaugh</strong>, que organizam a
+    busca por termos que diferem em uma única variável em uma grade visual.
   </BroadsheetCol>
 </BroadsheetColumns>
 

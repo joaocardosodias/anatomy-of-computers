@@ -6,24 +6,22 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Antes de falarmos de computadores, circuitos ou memória, vale dar um passo
-      atrás e observar uma situação muito mais simples e antiga: como fazer uma
-      ideia sair da mente de uma pessoa e chegar até outra quando a voz não
-      alcança. Enquanto estamos na mesma sala, a fala e os gestos resolvem o
-      problema sem esforço aparente. Quando há uma rua inteira, uma mata fechada
-      ou um rio entre os dois lados, porém, o som se dispersa no ar antes de
-      chegar ao ouvido alheio, e precisamos apoiar a mensagem em algum fenômeno
-      físico capaz de atravessar essa distância com clareza.
+      Transmitir uma ideia entre duas pessoas exige um fenômeno físico capaz de
+      atravessar o espaço que as separa. Na mesma sala, a fala e os gestos
+      resolvem a comunicação. Quando há uma rua, uma mata fechada ou um rio
+      entre os dois lados, porém, o som se dispersa no ar antes de chegar ao
+      ouvido do receptor, e a mensagem precisa apoiar-se em um meio capaz de
+      cruzar essa distância com clareza.
     </DropCapParagraph>
 
     Considere duas pessoas em janelas opostas de uma rua escura, sem telefone
     e longe demais para conversar em voz alta. Cada uma tem apenas uma lanterna
-    nas mãos. Diante desse cenário modesto, quase todo mundo faz três
-    tentativas intuitivas. A primeira é gritar mais forte. O resultado raramente
-    compensa: a intensidade sonora cai rapidamente conforme a onda se espalha
-    pelo espaço, o vento arrasta parte das frequências mais agudas e as fachadas
-    de pedra criam ecos que misturam o fim de uma sílaba com o começo da próxima.
-    Em poucos minutos, a garganta cansa e o vizinho ainda pede para repetir.
+    nas mãos. Diante desse cenário, três tentativas imediatas se impõem. A
+    primeira é gritar mais forte. O resultado raramente compensa: a intensidade
+    sonora cai rapidamente conforme a onda se espalha pelo espaço, o vento
+    arrasta parte das frequências mais agudas e as fachadas de pedra criam ecos
+    que misturam o fim de uma sílaba com o começo da próxima. Em poucos minutos,
+    a garganta cansa e o vizinho ainda pede para repetir.
 
     A segunda tentativa é acenar com os braços. Em uma rua escura e sem uma
     fonte de luz iluminando o emissor, esse gesto praticamente desaparece no
@@ -33,10 +31,9 @@
     metros, vemos cada dedo; do outro lado da avenida, a mão inteira vira um
     pequeno ponto escuro, insuficiente para soletrar nomes ou datas.
 
-    A terceira tentativa parece mais engenhosa: apontar a lanterna para a frente
-    e desenhar as letras no ar com o feixe luminoso. Por um ou dois segundos, a
-    ideia empolga, mas logo na primeira palavra comprida os limites fisiológicos
-    e geométricos se impõem. O rastro brilhante desaparece da retina em fração
+    A terceira tentativa é apontar a lanterna para a frente e desenhar as
+    letras no ar com o feixe luminoso. Logo na primeira palavra comprida, os
+    limites fisiológicos e geométricos se impõem. O rastro brilhante desaparece da retina em fração
     de segundo (fenômeno conhecido como persistência da visão), obrigando o
     receptor a reconstruir na memória uma forma que nunca esteve completa diante
     dos seus olhos. O braço do emissor cansa rápido, os traços ficam tortos e
@@ -77,8 +74,8 @@
     mantê-las abertas; em dias de calmaria, o pano pendia dobrado contra o cabo,
     tornando o desenho irreconhecível.
 
-    O ápice da engenharia óptica pré-elétrica surgiu em 1792, durante a
-    Revolução Francesa, com o telégrafo de semáforos de{" "}
+    O telégrafo óptico mais abrangente antes da eletricidade surgiu em 1792,
+    durante a Revolução Francesa, com os semáforos de{" "}
     <strong>Claude Chappe</strong>. Para ligar Paris a cidades estratégicas da
     fronteira, Chappe ergueu uma cadeia de torres altas em linha de visada, a
     primeira delas estendendo-se por mais de duzentos quilômetros até Lille. No
@@ -125,22 +122,22 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="1.1.2" title="Projetando um protocolo de lanterna do zero" />
+    <SectionHeading number="1.1.2" title="Projeto de um código com lanterna" />
 
     De volta às duas janelas escuras, o primeiro passo prático não é inventar
     um alfabeto inteiro, mas abandonar a ideia de imitar a forma gráfica das
     letras. Uma lanterna não foi feita para desenhar curvas no ar; o que ela
-    executa com precisão absoluta e baixo esforço é alternar entre aceso e
+    executa com nitidez e baixo esforço é alternar entre aceso e
     apagado. Um bom acordo deve usar essa capacidade natural do aparelho, em
     vez de exigir que ele produza formas para as quais não foi projetado.
 
-    Antes de enviar uma única palavra, porém, dois observadores cuidadosos
-    precisam resolver um problema operacional que costuma passar despercebido:
-    como saber que a outra pessoa está realmente olhando para a janela? Em uma
-    conversa presencial, olhamos nos olhos de quem ouve e percebemos no mesmo
-    instante se ele está atento ou distraído. À distância, essa confirmação
-    desaparece. Por isso, qualquer sistema de comunicação confiável começa por
-    pequenos avisos de coordenação, hoje chamados de sinais de protocolo.
+    Antes de enviar uma única palavra, porém, dois observadores precisam
+    resolver um problema operacional frequente: a falta de confirmação de que a
+    outra pessoa está olhando para a janela. Em uma conversa presencial, o olhar
+    de quem ouve indica no mesmo instante se ele está atento ou distraído. À
+    distância, essa confirmação desaparece. Por isso, qualquer sistema de
+    comunicação confiável começa por pequenos avisos de coordenação, chamados de
+    sinais de protocolo.
 
     Para montá-los, bastam os dois gestos mais fáceis de produzir com o
     polegar no botão da lanterna: um lampejo curto e um lampejo longo,
@@ -153,13 +150,12 @@
     no instante errado. Por fim, um <strong>sinal de encerramento</strong> (dois
     lampejos longos) fecha o diálogo com clareza.
 
-    Note um cuidado indispensável: esses sinais de controle são válidos apenas
-    fora do fluxo das letras, após uma pausa longa de fronteira (ou usando um
-    padrão reservado fora do alfabeto). Se fossem misturados no meio de uma
-    palavra sem separação clara, poderiam ser confundidos com letras: em
-    qualquer alfabeto de lampejos curtos e longos, sequências breves como um
-    ou dois curtos são justamente as mais baratas de enviar e tendem a ser
-    reservadas às letras mais comuns.
+    Esses sinais de controle só valem fora do fluxo das letras, após uma pausa
+    longa de fronteira (ou usando um padrão reservado fora do alfabeto). Se
+    fossem misturados no meio de uma palavra sem separação clara, poderiam ser
+    confundidos com letras: em qualquer alfabeto de lampejos curtos e longos,
+    sequências breves como um ou dois curtos são justamente as mais baratas de
+    enviar e tendem a ser reservadas às letras mais comuns.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -179,11 +175,10 @@
     inteiras. A luz não mudou em nada; mudou apenas a convenção usada para
     interpretá-la.
 
-    Observe como esse esquema resolve três falhas reais sem equipamento novo:
-    evita perder a primeira letra, permite pedir repetição apenas do trecho
-    duvidoso e encerra a conversa sem ambiguidade. Em miniatura, o diálogo já
-    reúne a sincronização e a verificação presentes em protocolos muito mais
-    velozes.
+    Sem equipamento novo, esse protocolo resolve três falhas práticas: evita
+    perder a primeira letra, permite pedir repetição apenas do trecho duvidoso
+    e encerra a conversa sem ambiguidade. Em escala reduzida, o diálogo já
+    reúne a sincronização e a verificação presentes em protocolos mais velozes.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -210,7 +205,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="1.1.3" title="Compromissos de todo código" />
+    <SectionHeading number="1.1.3" title="Eficiência, clareza e resistência a erros" />
 
     Quando duas pessoas decidem qual combinação de lampejos atribuir a cada
     letra, logo percebem que nenhuma escolha vence simultaneamente em todos os
@@ -222,8 +217,9 @@
     Suponha que a primeira ideia fosse contar lampejos curtos em ordem
     alfabética: um lampejo para <code>A</code>, dois para <code>B</code>, três
     para <code>C</code> e assim por diante até 26 lampejos para <code>Z</code>.
-    Na facilidade de memorizar, esse código é imbatível: basta saber a ordem do
-    alfabeto. Ele é lento e frágil diante de pequenas falhas. Enviar a letra <code>S</code> exige 19 clarões
+    Na facilidade de memorizar, esse código é o mais direto: basta saber a
+    ordem do alfabeto. Ele é lento e frágil diante de pequenas falhas. Enviar a
+    letra <code>S</code> exige 19 clarões
     seguidos; piscar os olhos uma única vez no meio da contagem transforma{" "}
     <code>S</code> em <code>R</code> sem que nenhum dos dois perceba o engano.
   </BroadsheetCol>
@@ -256,15 +252,6 @@
     ]}
     caption="Tabela 1.2: Compromissos práticos entre três formas de codificar mensagens com uma única fonte de luz."
   />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  <RuleBand label="IDEIA CENTRAL">
-    Um sinal físico isolado não carrega significado próprio. A mensagem só
-    existe quando emissor e receptor compartilham um código combinado que
-    equilibre velocidade, clareza e resistência a erros dentro dos limites do
-    meio utilizado.
-  </RuleBand>
 </BroadsheetSpan>
 
 <SourcesFooter

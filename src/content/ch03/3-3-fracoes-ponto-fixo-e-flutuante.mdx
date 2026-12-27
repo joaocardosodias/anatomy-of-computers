@@ -1,6 +1,6 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 3 · Seção 3.3</div>
-  <h1 className="masthead-title masthead-title--chapter">Frações, ponto fixo e <span className="accent-word">ponto flutuante</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Ponto fixo e <span className="accent-word">ponto flutuante</span></h1>
 </header>
 
 <BroadsheetColumns>
@@ -92,7 +92,7 @@
       },
       {
         step: "0,1 × 2 (passos 4–5)",
-        expr: "0,8 → 1,6 (bit 1, resto 0,6) → 1,2 (bit 1, resto 0,2 = ciclo!)",
+        expr: "0,8 → 1,6 (bit 1, resto 0,6) → 1,2 (bit 1, resto 0,2 = ciclo)",
         result: "0,0(0011)₂",
         highlight: true,
       },
@@ -110,7 +110,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="3.3.2" title="Por que 0,1 é uma dízima periódica em binário" />
+    <SectionHeading number="3.3.2" title="Representação binária de 0,1 e dízimas periódicas" />
 
     A descoberta de que <code>0,1</code> não possui representação finita em
     binário costuma surpreender programadores iniciantes, pois a escrita decimal
@@ -145,16 +145,16 @@
     essa sequência infinita em algum ponto e arredondar o resultado. O valor
     armazenado deixa de ser exatamente um décimo e passa a ser a fração diádica
     mais próxima que cabe na largura disponível. Essa diferença microscópica é a
-    raiz histórica de erros célebres em sistemas financeiros e medições digitais
+    raiz histórica de erros recorrentes em sistemas financeiros e medições digitais
     que misturam contabilidade decimal com aritmética binária ingênua.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="3.3.3" title="Ponto fixo Qm.n: simplicidade e compromisso rígido" />
+    <SectionHeading number="3.3.3" title="Ponto fixo Qm.n e limites de escala" />
 
-    A maneira mais direta de guardar números fracionários em uma palavra de{" "}
+    A maneira mais direta de guardar números fracionários em um formato de{" "}
     <code>N</code> bits consiste em <em>imaginar</em> uma vírgula binária
     cravada em uma posição imutável entre dois bits. Essa convenção é chamada
     de <strong>aritmética de ponto fixo</strong> e costuma ser anotada como{" "}
@@ -247,14 +247,14 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="3.3.4" title="De Zuse ao ponto flutuante normalizado" />
+    <SectionHeading number="3.3.4" title="Zuse e o ponto flutuante normalizado" />
 
     A solução para quebrar a camisa de força do ponto fixo já era familiar aos
     cientistas e engenheiros desde o século XVII, na forma da{" "}
     <strong>notação científica</strong> e das réguas de cálculo mostradas na
     Prancha 3.1. Em vez de escrever o raio médio da Terra como{" "}
     <code>6.371.000</code> metros e a carga elementar como{" "}
-    <code>0,0000000000000000001602</code> coulombs, separamos cada número em uma{" "}
+    <code>0,0000000000000000001602</code> coulombs, separamos cada número em um{" "}
     <em>significando</em> (ou <em>mantissa</em>, isto é, o número com seus
     algarismos significativos normalizados), e um <em>expoente</em>, que desloca a vírgula para a
     esquerda ou para a direita conforme a ordem de grandeza.
@@ -266,8 +266,8 @@
     cerca de 2.600 relés). Frustrado pelos cálculos estruturais repetitivos da
     engenharia aeronáutica, ele escolheu não o ponto fixo, mas o{" "}
     <strong>ponto flutuante binário</strong> de 22 bits: 1 bit de sinal, 7 bits
-    para o expoente e 14 bits para o significando normalizado. Curiosamente, o
-    Z3 já aplicava a mesma engenhosidade que reapareceria quatro décadas depois
+    para o expoente e 14 bits para o significando normalizado. O
+    Z3 já aplicava a mesma propriedade que reapareceria quatro décadas depois
     no padrão IEEE 754: como todo número binário normalizado não nulo começa com
     o dígito <code>1</code> antes da vírgula, Zuse percebeu que não era preciso
     armazenar esse bit inicial.
@@ -317,14 +317,13 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Restava, porém, uma questão prática decisiva: como empacotar o sinal, o
-    expoente (que pode ser positivo ou negativo) e o campo fracionário{" "}
-    <code>f</code> dentro de palavras padronizadas de 32 e 64 bits? Como
-    arredondar resultados que caem entre dois degraus da reta numérica? E o que
-    a máquina deve fazer quando uma operação divide por zero, ultrapassa o maior
-    expoente ou cai abaixo do menor número normalizado? Responder a essas
-    perguntas exigiu um esforço internacional de padronização na década de
-    1980.
+    Restavam três decisões de projeto para tornar o formato interoperável entre
+    arquiteturas distintas: como empacotar o sinal, o expoente (positivo ou
+    negativo) e o campo fracionário <code>f</code> em formatos padronizados de
+    32 e 64 bits; como arredondar resultados que caem entre dois degraus da reta
+    numérica; e como tratar divisão por zero, estouro de expoente e resultados
+    abaixo do menor número normalizado. Essas questões motivaram um esforço
+    internacional de padronização na década de 1980.
   </BroadsheetCol>
 </BroadsheetColumns>
 

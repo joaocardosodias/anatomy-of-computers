@@ -6,15 +6,14 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Na Seção 5.2, montamos todas as portas do Capítulo 4 com relés e vimos
-      um relé acionar a bobina do seguinte, sem nenhuma chave manual no meio do
-      caminho. Em princípio, isso basta para construir um computador inteiro.
-      Se é assim, por que os computadores atuais não são armários cheios de
-      bobinas estalando? Esta seção mostra como uma chave sem peças móveis
-      substituiu o relé e explica, passo a passo, como ela funciona por dentro.
+      Na Seção 5.2, todas as portas do Capítulo 4 foram montadas com relés,
+      encadeando a saída de um relé diretamente na bobina do seguinte. Em
+      princípio, isso basta para construir um computador inteiro. O abandono das
+      bobinas eletromecânicas decorreu de três limites físicos mensuráveis que
+      uma chave sem peças móveis viria a superar.
     </DropCapParagraph>
 
-    <SectionHeading number="5.3.1" title="Dos computadores de relés ao Prêmio Nobel de semicondutores" />
+    <SectionHeading number="5.3.1" title="Limitações dos relés e origem do transistor" />
 
     O exemplo mais conhecido de computador de relés é o{" "}
     <strong>Zuse Z3</strong>, concluído em Berlim em 1941 e já citado na{" "}
@@ -25,28 +24,19 @@
     <code>4.000 W</code>. A máquina executava apenas cerca de{" "}
     <strong>5 passos por segundo</strong>.
 
-    Três limites físicos impediam os computadores de relés de ir muito além:
-
-    <ol>
-      <li>
-        <strong>Velocidade:</strong> mover a armadura de metal leva de{" "}
-        <code>1 a 10 ms</code> (milissegundos), e os contatos ainda vibram por
-        um instante ao se tocar, efeito chamado <em>repique</em>. Por causa
-        dessa inércia mecânica, um relé não consegue alternar muito mais que
-        algumas dezenas ou centenas de vezes por segundo.
-      </li>
-      <li>
-        <strong>Desgaste mecânico:</strong> pequenas faíscas a cada abertura
-        oxidam e desgastam os contatos metálicos. Em máquinas com milhares de
-        relés, travamentos e falhas físicas faziam parte da rotina.
-      </li>
-      <li>
-        <strong>Consumo contínuo da bobina:</strong> manter um contato{" "}
-        <code>NO</code> fechado exige corrente o tempo inteiro. Pelo efeito
-        Joule (<code>P = I² · R</code>, Seção 5.1.2), cada relé energizado
-        dissipa de <code>0,1 a 2 W</code> em calor sem parar.
-      </li>
-    </ol>
+    Três limites físicos impediam os computadores de relés de avançar muito além
+    desse patamar. O primeiro era a <strong>velocidade</strong>: mover a
+    armadura de metal leva de <code>1 a 10 ms</code> (milissegundos), e os
+    contatos ainda vibram por um instante ao se tocar, efeito chamado{" "}
+    <em>repique</em>; por causa dessa inércia mecânica, um relé não alterna
+    muito mais que algumas dezenas ou centenas de vezes por segundo. O segundo
+    era o <strong>desgaste mecânico</strong>, pois pequenas faíscas a cada
+    abertura oxidam e desgastam os contatos metálicos, tornando travamentos e
+    falhas físicas rotineiros em máquinas com milhares de relés. O terceiro era
+    o <strong>consumo contínuo da bobina</strong>: manter um contato{" "}
+    <code>NO</code> fechado exige corrente o tempo inteiro e, pelo efeito Joule
+    (<code>P = I² · R</code>, Seção 5.1.2), cada relé energizado dissipa de{" "}
+    <code>0,1 a 2 W</code> em calor sem parar.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -136,7 +126,7 @@
   <BroadsheetCol>
     <SectionHeading number="5.3.2" title="Silício dopado: Tipo N e Tipo P" />
 
-    O material mais usado nos chips modernos é o <strong>silício</strong> (
+    O material mais usado em circuitos integrados é o <strong>silício</strong> (
     <code>Si</code>), extraído da areia e purificado até virar um cristal regular. Cada átomo de silício possui{" "}
     <strong>4 elétrons de valência</strong> (os elétrons da camada mais externa,
     que fazem as ligações químicas). Em um cristal puro, cada átomo divide seus
@@ -191,7 +181,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="5.3.3" title="Dentro do MOSFET: como o campo elétrico fecha a chave" />
+    <SectionHeading number="5.3.3" title="Funcionamento interno do MOSFET" />
 
     A sigla MOSFET significa{" "}
     <em>Metal-Oxide-Semiconductor Field-Effect Transistor</em> (transistor de
@@ -201,30 +191,16 @@
     canal Tipo N que conduz por elétrons) e o <strong>pMOS</strong> (
     <strong>P</strong>-type MOS, com canal Tipo P que conduz por lacunas).
 
-    Um transistor <strong>nMOS</strong> é montado peça por peça em quatro
-    partes bem simples:
-
-    <ul>
-      <li>
-        <strong>Substrato Tipo P:</strong> a base de silício tipo P onde o
-        transistor é construído, ligada ao <code>GND</code> (<code>0 V</code>).
-      </li>
-      <li>
-        <strong>Duas ilhas Tipo N (source e drain):</strong> duas regiões ricas
-        em elétrons livres nas laterais. Elas são as duas pontas da chave: o{" "}
-        <strong>source</strong> (fonte) e o <strong>drain</strong> (dreno).
-      </li>
-      <li>
-        <strong>Óxido isolante (<code>SiO₂</code>):</strong> uma película
-        finíssima de dióxido de silício (vidro puro) sobre o trecho de
-        substrato entre as duas ilhas.
-      </li>
-      <li>
-        <strong>Placa metálica de gate:</strong> o terminal de controle apoiado
-        acima do óxido. Usamos a palavra em inglês <em>gate</em> em vez de
-        "porta" para não confundir esse terminal com uma porta lógica.
-      </li>
-    </ul>
+    Um transistor <strong>nMOS</strong> é formado por quatro partes. A base é o{" "}
+    <strong>substrato Tipo P</strong>, ligado ao <code>GND</code> (
+    <code>0 V</code>). Sobre ele ficam duas <strong>ilhas Tipo N</strong> ricas
+    em elétrons livres nas laterais, que formam as duas pontas da chave: o{" "}
+    <strong>source</strong> (fonte) e o <strong>drain</strong> (dreno). Entre
+    as duas ilhas, sobre a superfície do substrato, há uma película fina de{" "}
+    <strong>óxido isolante</strong> (<code>SiO₂</code>, dióxido de silício).
+    Acima desse óxido apoia-se a placa metálica de <strong>gate</strong>, o
+    terminal de controle (mantém-se o termo em inglês <em>gate</em> para não
+    confundir esse terminal com uma porta lógica).
 
     Quando o gate está em <code>0 V</code>, a chave fica{" "}
     <strong>aberta</strong> por causa da fronteira onde cada ilha Tipo N
@@ -255,7 +231,7 @@
     ligada.
 
     Quando a tensão no gate sobe e ultrapassa a{" "}
-    <strong>tensão de limiar</strong> (<code>Vth</code>, cerca de{" "}
+    <strong>tensão de limiar</strong> (<code>V<sub>th</sub></code>, cerca de{" "}
     <code>0,7 V</code> nos exemplos deste livro), o{" "}
     <strong>campo elétrico vertical</strong> atravessa o óxido isolante,
     empurra as lacunas do substrato para baixo e atrai elétrons livres a
@@ -312,109 +288,88 @@
     (<code>0,0 V</code> para <code>GND</code> e <code>3,3 V</code> para{" "}
     <code>VDD</code>) e a <strong>faixa proibida</strong> entre{" "}
     <code>0,8 V</code> e <code>2,0 V</code> discutida na{" "}
-    <strong>Seção 1.5.1</strong>, dizemos que um sinal entregue na saída é:
+    <strong>Seção 1.5.1</strong>, um sinal entregue na saída classifica-se em
+    dois tipos. No <strong>nível forte</strong> (<code>0 forte</code> ou{" "}
+    <code>1 forte</code>), o transistor conduz a saída até o trilho exato (
+    <code>0,0 V</code> para o <code>0</code>, ou <code>3,3 V</code> para o{" "}
+    <code>1</code>), preservando a maior folga possível longe da faixa proibida
+    (a <strong>margem de ruído</strong>). No <strong>nível fraco</strong> (
+    <code>0 fraco</code> ou <code>1 fraco</code>), a tensão da saída trava antes
+    de alcançar o trilho (um <code>1</code> que para em <code>2,6 V</code> em
+    vez de <code>3,3 V</code>, ou um <code>0</code> que não desce abaixo de{" "}
+    <code>0,7 V</code> em vez de <code>0,0 V</code>); o sinal ainda pode ser
+    lido como <code>1</code> ou <code>0</code>, mas fica mais próximo da faixa
+    proibida e vulnerável a ruídos pequenos ou ao encadeamento de estágios.
 
-    <ul>
-      <li>
-        <strong>Nível forte (<code>0 forte</code> ou <code>1 forte</code>):</strong>{" "}
-        o transistor consegue levar a saída até o trilho exato (<code>0,0 V</code>{" "}
-        para o <code>0</code>, ou <code>3,3 V</code> para o <code>1</code>),
-        mantendo a maior folga possível longe da faixa proibida (a{" "}
-        <strong>margem de ruído</strong>).
-      </li>
-      <li>
-        <strong>Nível fraco (<code>0 fraco</code> ou <code>1 fraco</code>):</strong>{" "}
-        a tensão da saída <strong>trava antes de alcançar o trilho</strong> (um{" "}
-        <code>1</code> que para em <code>2,6 V</code> em vez de{" "}
-        <code>3,3 V</code>, ou um <code>0</code> que não desce abaixo de{" "}
-        <code>0,7 V</code> em vez de <code>0,0 V</code>). O sinal ainda pode ser
-        lido como <code>1</code> ou <code>0</code>, mas fica mais perto da faixa
-        proibida: qualquer ruído pequeno ou ligação em cadeia já pode corromper
-        o bit.
-      </li>
-    </ul>
-
-    Mas por que um transistor travaria no meio do caminho? Porque, como vimos
-    na <strong>Seção 5.1.1</strong>, tensão é sempre uma{" "}
-    <strong>diferença entre dois pontos</strong>. Na{" "}
+    O travamento ocorre porque, conforme a <strong>Seção 5.1.1</strong>,
+    tensão é sempre uma diferença entre dois pontos. Na{" "}
     <strong>Seção 5.3.3</strong>, o canal se formou graças ao campo elétrico
-    através do óxido. Portanto, o que importa para manter o canal aberto não é a
-    tensão do gate sozinha, e sim a diferença entre o <strong>gate</strong> e o{" "}
+    através do óxido. Portanto, o que mantém o canal aberto não é a tensão do
+    gate sozinha, e sim a diferença entre o <strong>gate</strong> e o{" "}
     <strong>source</strong> (o lado por onde os portadores entram no canal). O
-    valor mínimo dessa diferença chama-se <strong>tensão de limiar</strong> (
-    <code>Vth</code>, cerca de <code>0,7 V</code> nos nossos exemplos). Se a
-    diferença cair abaixo de <code>Vth</code>, o campo enfraquece demais, o
-    canal se desfaz e a chave <strong>corta</strong> (abre sozinha).
+    valor mínimo dessa diferença é a <strong>tensão de limiar</strong> (
+    <code>V<sub>th</sub></code>, cerca de <code>0,7 V</code> nos exemplos). Se
+    a diferença cair abaixo de <code>V<sub>th</sub></code>, o campo enfraquece,
+    o canal se desfaz e a chave <strong>corta</strong>.
   </BroadsheetCol>
 
   <BroadsheetCol>
     <FramedBox label="REGRA DO LIMIAR Vth">
       <strong>nMOS (conduz por elétrons):</strong> o lado de{" "}
       <em>menor</em> tensão atua como source. O canal só permanece fechado
-      enquanto <code>V<sub>gate</sub> − V<sub>source</sub> ≥ Vth</code> (o gate precisa estar pelo
+      enquanto <code>V<sub>gate</sub> − V<sub>source</sub> ≥ V<sub>th</sub></code> (o gate precisa estar pelo
       menos <code>0,7 V</code> <strong>acima</strong> do lado mais baixo).
       <br />
       <br />
       <strong>pMOS (conduz por lacunas):</strong> o lado de{" "}
       <em>maior</em> tensão atua como source. O canal só permanece fechado
-      enquanto <code>V<sub>source</sub> − V<sub>gate</sub> ≥ |Vth|</code> (o gate precisa estar pelo
+      enquanto <code>V<sub>source</sub> − V<sub>gate</sub> ≥ |V<sub>th</sub>|</code> (o gate precisa estar pelo
       menos <code>0,7 V</code> <strong>abaixo</strong> do lado mais alto; por
-      convenção, escreve-se <code>Vth = −0,7 V</code> para o pMOS e usa-se o
-      módulo <code>|Vth| = 0,7 V</code>).
+      convenção, escreve-se <code>V<sub>th</sub> = −0,7 V</code> para o pMOS e usa-se o
+      módulo <code>|V<sub>th</sub>| = 0,7 V</code>).
     </FramedBox>
 
-    Com essa regra, podemos acompanhar os quatro casos com{" "}
-    <code>VDD = 3,3 V</code> e <code>Vth = 0,7 V</code>:
+    Com <code>VDD = 3,3 V</code> e <code>V<sub>th</sub> = 0,7 V</code>, os
+    quatro casos seguem diretamente dessa desigualdade. Quando um{" "}
+    <strong>nMOS passa <code>0</code></strong> (<code>0</code> forte), um lado
+    fica no <code>GND</code> (<code>0,0 V</code>), o gate em <code>3,3 V</code>{" "}
+    e a saída <code>Y</code> parte de <code>3,3 V</code>. O source é o próprio{" "}
+    <code>GND</code>, fixo em <code>0,0 V</code>, de modo que{" "}
+    <code>V<sub>gate</sub> − V<sub>source</sub> = 3,3 − 0,0 = 3,3 V</code>{" "}
+    durante toda a descarga, levando <code>Y</code> a <code>0,0 V</code> exatos.
+    Quando um <strong>nMOS passa <code>1</code></strong> (<code>1</code> fraco),
+    um lado vai a <code>VDD</code> (<code>3,3 V</code>), o gate a{" "}
+    <code>3,3 V</code> e <code>Y</code> parte de <code>0,0 V</code>; agora o
+    lado de menor tensão (source) é a própria saída <code>Y</code>. À medida que{" "}
+    <code>Y</code> sobe (<code>0,0 → 1,0 → 2,0 V</code>),{" "}
+    <code>V<sub>gate</sub> − V<sub>Y</sub></code> encolhe (
+    <code>3,3 → 2,3 → 1,3 V</code>) até cair para{" "}
+    <code>3,3 − 2,6 = 0,7 V = V<sub>th</sub></code> em{" "}
+    <code>Y = 2,6 V</code>, onde o canal corta e trava a saída em{" "}
+    <code>VDD − V<sub>th</sub> = 2,6 V</code> (em transistores fabricados, o
+    chamado efeito de corpo eleva <code>V<sub>th</sub></code> quando o source se
+    afasta do substrato, reduzindo ainda mais esse nível).
 
-    <ul>
-      <li>
-        <strong>nMOS passando 0 (0 forte):</strong> um lado está no{" "}
-        <code>GND</code> (<code>0,0 V</code>), o gate em <code>3,3 V</code> e a
-        saída <code>Y</code> começa em <code>3,3 V</code>. O lado mais baixo (o
-        source) é o próprio <code>GND</code>, <strong>fixo em 0,0 V</strong>. A
-        diferença <code>V<sub>gate</sub> − V<sub>source</sub></code> fica em{" "}
-        <code>3,3 − 0,0 = 3,3 V</code> o tempo inteiro (muito acima de{" "}
-        <code>0,7 V</code>). O canal continua aberto até <code>Y</code> chegar a{" "}
-        <strong><code>0,0 V</code> exatos</strong>.
-      </li>
-      <li>
-        <strong>nMOS passando 1 (1 fraco):</strong> um lado está no{" "}
-        <code>VDD</code> (<code>3,3 V</code>), o gate em <code>3,3 V</code> e{" "}
-        <code>Y</code> parte de <code>0,0 V</code>. Agora o lado mais baixo (o
-        source) é a própria saída <code>Y</code>! Enquanto <code>Y</code> sobe (
-        <code>0,0 → 1,0 → 2,0 V</code>), a diferença{" "}
-        <code>V<sub>gate</sub> − V<sub>Y</sub></code> encolhe (<code>3,3 → 2,3 → 1,3 V</code>).
-        Quando <code>Y</code> chega a <strong><code>2,6 V</code></strong>, a
-        diferença cai para <code>3,3 − 2,6 = 0,7 V = Vth</code>: o canal corta e
-        a subida trava em <strong><code>VDD − Vth = 2,6 V</code></strong>.
-      </li>
-      <li>
-        <strong>pMOS passando 1 (1 forte):</strong> um lado fica fixo em{" "}
-        <code>VDD</code> (<code>3,3 V</code>) e o gate em <code>0,0 V</code>. O
-        source permanece travado em <code>3,3 V</code> do início ao fim: a
-        diferença <code>V<sub>source</sub> − V<sub>gate</sub></code> vale sempre{" "}
-        <code>3,3 V</code> (<code>≥ 0,7 V</code>), e <code>Y</code> alcança{" "}
-        <strong><code>3,3 V</code> exatos</strong>.
-      </li>
-      <li>
-        <strong>pMOS passando 0 (0 fraco):</strong> um lado vai ao{" "}
-        <code>GND</code> (<code>0,0 V</code>), o gate em <code>0,0 V</code> e{" "}
-        <code>Y</code> começa em <code>3,3 V</code>. Agora o lado mais alto (o
-        source) é a própria saída <code>Y</code>: conforme <code>Y</code> desce
-        (<code>3,3 → 1,5 → 0,7 V</code>), a diferença{" "}
-        <code>V<sub>Y</sub> − V<sub>gate</sub></code> cai junto. Em{" "}
-        <strong><code>0,7 V</code></strong>, ela atinge{" "}
-        <code>|Vth| = 0,7 V</code> e o canal corta, deixando sobrar{" "}
-        <code>0,7 V</code> na saída, a apenas <code>0,1 V</code> da faixa
-        proibida (<code>0,8 V</code>).
-      </li>
-    </ul>
+    Os dois casos do pMOS são simétricos. Quando um{" "}
+    <strong>pMOS passa <code>1</code></strong> (<code>1</code> forte), o source
+    fica fixo em <code>VDD</code> (<code>3,3 V</code>) e o gate em{" "}
+    <code>0,0 V</code>, mantendo{" "}
+    <code>V<sub>source</sub> − V<sub>gate</sub> = 3,3 V</code> do início ao fim
+    até <code>Y</code> alcançar <code>3,3 V</code> exatos. Quando um{" "}
+    <strong>pMOS passa <code>0</code></strong> (<code>0</code> fraco), um lado
+    vai ao <code>GND</code> (<code>0,0 V</code>), o gate a <code>0,0 V</code> e{" "}
+    <code>Y</code> parte de <code>3,3 V</code>; o source passa a ser{" "}
+    <code>Y</code>, e conforme a tensão desce (<code>3,3 → 1,5 → 0,7 V</code>),{" "}
+    <code>V<sub>Y</sub> − V<sub>gate</sub></code> atinge{" "}
+    <code>|V<sub>th</sub>| = 0,7 V</code> e o canal corta, deixando{" "}
+    <code>0,7 V</code> na saída, a apenas <code>0,1 V</code> da faixa proibida (
+    <code>0,8 V</code>).
 
-    A regra prática que levamos daqui em diante é simples:{" "}
+    A regra de projeto decorrente desses quatro casos é direta:{" "}
     <strong>use nMOS para puxar a saída até <code>GND</code> (0 forte)</strong>{" "}
     e <strong>use pMOS para puxar a saída até <code>VDD</code> (1 forte)</strong>.
-    Teste os dois modos lado a lado na <strong>Figura 5.19</strong> e compare
-    o resumo completo na <strong>Tabela 5.4</strong>.
+    A <strong>Figura 5.19</strong> exibe os modos lado a lado e a{" "}
+    <strong>Tabela 5.4</strong> resume o comportamento dos dois transistores.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -439,7 +394,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="5.3.5" title="Do resistor de pull-up ao par CMOS" />
+    <SectionHeading number="5.3.5" title="Resistor de pull-up e par CMOS" />
 
     Como o nMOS entrega um <code>0</code> excelente, a ideia mais simples para
     montar um inversor (porta NOT) usa um único nMOS entre a saída{" "}
@@ -460,10 +415,10 @@
     contínuo de corrente (<code>I ≈ VDD / R</code>) transformado inteiro em
     calor (<code>P ≈ VDD² / R</code>). Com <code>VDD = 3,3 V</code> e{" "}
     <code>R = 10 kΩ</code>, cada porta parada em <code>0</code> dissipa cerca
-    de <code>1 mW</code>; um milhão dessas portas gastariam{" "}
-    <code>1.000 W</code> sem fazer nenhum cálculo. Se diminuirmos{" "}
-    <code>R</code>, o calor piora; se aumentarmos <code>R</code>, o resistor
-    carrega a capacitância da saída devagar demais e a porta fica lenta.
+    de <code>1,09 mW</code>; um milhão dessas portas gastariam cerca de{" "}
+    <code>1.090 W</code> sem realizar nenhum cálculo. Diminuir <code>R</code>{" "}
+    agrava o calor; aumentar <code>R</code> torna mais lenta a carga da
+    capacitância da saída.
 
     Em 1963, <strong>Frank Wanlass</strong> resolveu o problema trocando o
     resistor por um transistor <strong>pMOS</strong> ligado à mesma entrada{" "}
@@ -478,20 +433,6 @@
 
 <BroadsheetSpan strong>
   <PullUpVsCmosDemo />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  <RuleBand label="SÍNTESE">
-    O MOSFET é uma chave sem peças móveis controlada por tensão. O gate,
-    isolado pelo óxido (<code>SiO₂</code>), forma um capacitor com o silício e
-    usa um campo elétrico para abrir um canal condutor assim que passa da
-    tensão de limiar <code>Vth</code>, com corrente nula no controle (
-    <code>I<sub>gate</sub> = 0</code>). O nMOS fecha com <code>Gate = 1</code> e entrega{" "}
-    <code>0</code> forte; o pMOS fecha com <code>Gate = 0</code> e entrega{" "}
-    <code>1</code> forte. Unidos em cima e embaixo, eles formam o par
-    complementar CMOS, que elimina o caminho contínuo entre <code>VDD</code> e{" "}
-    <code>GND</code> e o desperdício do resistor de pull-up.
-  </RuleBand>
 </BroadsheetSpan>
 
 <SourcesFooter

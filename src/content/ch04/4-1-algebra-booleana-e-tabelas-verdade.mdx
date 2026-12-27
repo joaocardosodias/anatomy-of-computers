@@ -6,31 +6,28 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Nos capítulos anteriores, aprendemos a representar inteiros, frações e
-      caracteres em sequências de zeros e uns, e chegamos a somar, negar e
-      comparar esses padrões no papel. Em todas essas contas, porém, era uma
-      pessoa quem decidia o que fazer com cada bit. Para que uma máquina faça o
-      mesmo sozinha, precisamos descrever, sem nenhuma ambiguidade, como cada
-      bit de saída depende dos bits de entrada. A linguagem para isso é uma
-      álgebra em que cada variável e cada resultado valem apenas{" "}
-      <code>0</code> (falso) ou <code>1</code> (verdadeiro).
+      Inteiros, frações e caracteres podem ser representados como sequências de
+      zeros e uns, mas somar, negar ou comparar esses padrões exige uma regra
+      sem ambiguidade que especifique como cada bit de saída depende dos bits de
+      entrada. A linguagem para expressar essa dependência é uma álgebra em que
+      cada variável e cada resultado assumem apenas <code>0</code> (falso) ou{" "}
+      <code>1</code> (verdadeiro).
     </DropCapParagraph>
 
-    Essa matemática chama-se <strong>álgebra booleana</strong>. Ao contrário da
-    aritmética escolar, em que somar e multiplicar produzem números cada vez
+    Essa matemática chama-se <strong>álgebra booleana</strong>. Diferentemente da
+    aritmética comum, em que somar e multiplicar produzem números cada vez
     maiores, a álgebra booleana opera dentro de um universo fechado de apenas
     dois valores. Toda variável assume <code>0</code> ou <code>1</code>, e toda
-    operação devolve obrigatoriamente <code>0</code> ou <code>1</code>. Em vez
-    de perguntar "quanto vale?", passamos a perguntar "esta afirmação é
-    verdadeira ou falsa?".
+    operação devolve <code>0</code> ou <code>1</code>; em vez de avaliar
+    magnitudes, cada expressão determina se uma proposição é verdadeira ou
+    falsa.
 
-    Um exemplo cotidiano mostra o tipo de regra que queremos escrever. Um
+    Um exemplo concreto mostra o tipo de regra expressa nesse universo. Um
     alarme residencial deve tocar quando a porta for aberta enquanto o sistema
     estiver armado, ou quando alguém apertar o botão de pânico. Cada condição é
-    uma afirmação que pode ser verdadeira ou falsa: <code>P</code> (a porta
-    está aberta), <code>S</code> (o sistema está armado) e <code>B</code> (o
-    botão foi apertado). Com os operadores desta seção, a regra inteira cabe
-    em uma linha de álgebra.
+    uma afirmação binária: <code>P</code> (a porta está aberta), <code>S</code>{" "}
+    (o sistema está armado) e <code>B</code> (o botão foi apertado). Com os
+    operadores definidos a seguir, a regra inteira cabe em uma única equação.
 
     <RuleBand label="PRINCÍPIO">
       Na álgebra booleana, o conjunto de valores possíveis reduz-se a{" "}
@@ -40,7 +37,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="4.1.1" title="Da lógica aristotélica à álgebra de dois valores" />
+    <SectionHeading number="4.1.1" title="Lógica proposicional e álgebra de dois valores" />
 
     Durante mais de dois milênios, o raciocínio dedutivo foi estudado com
     palavras. Desde os silogismos de Aristóteles, na Grécia Antiga, filósofos e
@@ -62,21 +59,19 @@
     <strong>William Stanley Jevons</strong>, na década de 1860, quem propôs a
     soma lógica inclusiva, com <code>1 + 1 = 1</code>, depois adotada por
     Charles Sanders Peirce e Ernst Schröder. É essa versão refinada, fechada
-    em <code>{"{0, 1}"}</code>, que hoje chamamos de álgebra booleana e que é
-    o assunto deste capítulo.
+    em <code>{"{0, 1}"}</code>, que hoje recebe o nome de álgebra booleana.
 
     Por quase um século, essa álgebra permaneceu como um ramo da filosofia e
     da matemática pura. A ligação com a engenharia veio em 1938, quando{" "}
     <strong>Claude Shannon</strong> (o mesmo autor que formalizaria o bit uma
-    década depois, como vimos na <strong>Seção 1.5.2</strong>) publicou o
+    década depois, na <strong>Seção 1.5.2</strong>) publicou o
     artigo <em>A Symbolic Analysis of Relay and Switching Circuits</em>, tirado
     da dissertação de mestrado que defendera no MIT no ano anterior. Shannon
     mostrou que chaves elétricas ligadas em série se comportam como um{" "}
     <code>AND</code> (a corrente só passa se todas estiverem fechadas) e que
     chaves em paralelo se comportam como um <code>OR</code> (basta uma estar
     fechada). A partir daí, um circuito podia ser projetado e simplificado no
-    papel, com as leis de Boole, antes de ser montado. Este capítulo trata
-    apenas da álgebra.
+    papel, com as leis de Boole, antes de ser montado.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -90,16 +85,16 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="4.1.2" title="Operadores fundamentais e precedência" />
+    <SectionHeading number="4.1.2" title="Operadores booleanos e precedência" />
 
     Assim como a aritmética comum organiza os números por meio de soma,
     subtração e multiplicação, a álgebra booleana apoia-se em um conjunto
     enxuto de operadores fundamentais. O único operador <strong>unário</strong>{" "}
     (que atua sobre uma única variável) é a negação, ou <strong>NOT</strong>,
     que neste livro escrevemos <code>¬A</code> (outros textos usam{" "}
-    <code>A'</code> ou uma barra sobre a letra, <code>Ā</code>). Sua função é imediata: inverter o estado
+    <code>A'</code> ou uma barra sobre a letra, <code>Ā</code>). O operador inverte o estado
     lógico da variável, transformando <code>0</code> em <code>1</code> e{" "}
-    <code>1</code> em <code>0</code>. Trata-se exatamente da mesma inversão bit
+    <code>1</code> em <code>0</code>: trata-se da mesma inversão bit
     a bit grafada como <code>~x</code> no complemento de 1 e no complemento de 2
     das <strong>Seções 3.1 e 3.2</strong>.
 
@@ -139,9 +134,9 @@
     3.2.3</strong>, que verificava se o vai-um que entra e o que sai da coluna
     do sinal eram iguais ou diferentes).
 
-    Quando vários operadores aparecem na mesma expressão sem parênteses,
-    precisamos de uma <strong>ordem de precedência</strong> para que todos
-    leiam a fórmula do mesmo jeito. Da maior para a menor prioridade:
+    Quando vários operadores aparecem na mesma expressão sem parênteses, uma{" "}
+    <strong>ordem de precedência</strong> garante leitura única. Da maior para
+    a menor prioridade:
 
     <ol>
       <li><strong>Parênteses</strong> <code>( )</code>, avaliados de dentro para fora;</li>
@@ -156,12 +151,12 @@
     posição do XOR, neste livro usamos sempre parênteses ao misturar{" "}
     <code>⊕</code> com outros operadores, como em <code>A ⊕ (B · C)</code>.
 
-    Agora o alarme cabe em uma linha: <code>T = P · S + B</code>, em que{" "}
-    <code>T = 1</code> significa "o alarme toca". Pela precedência, a fórmula
-    lê-se <code>(P · S) + B</code>: o botão dispara o alarme sozinho, e a porta
-    só o dispara com o sistema armado. Se quiséssemos a regra{" "}
-    <code>P · (S + B)</code>, os parênteses seriam obrigatórios, e o resultado
-    seria outro: com a porta fechada, o botão de pânico deixaria de
+    Com esses operadores, a regra do alarme se reduz a uma linha:{" "}
+    <code>T = P · S + B</code>, em que <code>T = 1</code> significa "o alarme
+    toca". Pela precedência, a fórmula lê-se <code>(P · S) + B</code>: o botão
+    dispara o alarme sozinho, e a porta só o dispara com o sistema armado. Para
+    expressar a regra distinta <code>P · (S + B)</code>, os parênteses são
+    obrigatórios: com a porta fechada, o botão de pânico deixaria de
     funcionar.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -235,15 +230,15 @@
     registro sistemático dessa regra: uma linha para cada combinação, com o
     valor da saída ao lado. Por convenção, as
     linhas são listadas na ordem crescente dos números binários de{" "}
-    <code>0</code> até <code>2ⁿ − 1</code>: com três variáveis, começamos em{" "}
-    <code>000</code> e avançamos linha a linha até <code>111</code>. Essa
+    <code>0</code> até <code>2ⁿ − 1</code>: com três variáveis, a listagem vai
+    de <code>000</code> até <code>111</code>. Essa
     organização mecânica garante que nenhum caso seja esquecido ou duplicado.
 
-    Para preencher a tabela de uma expressão composta sem cometer erros,
-    decompomos a fórmula em colunas intermediárias seguindo a ordem de
-    precedência. Primeiro calculamos as negações individuais (como{" "}
+    Para preencher a tabela de uma expressão composta sem erros,
+    decompõe-se a fórmula em colunas intermediárias seguindo a ordem de
+    precedência. Primeiro calculam-se as negações individuais (como{" "}
     <code>¬A</code> ou <code>¬C</code>), depois os produtos lógicos (<code>AND</code>)
-    e, na coluna final, combinamos os termos parciais com a soma lógica{" "}
+    e, na coluna final, combinam-se os termos parciais com a soma lógica{" "}
     (<code>OR</code>).
   </BroadsheetCol>
 
@@ -254,14 +249,14 @@
     suas colunas finais na tabela-verdade forem idênticas em todas as{" "}
     <code>2ⁿ</code> linhas.
 
-    Considere a expressão <code>F(A, B, C) = ¬A · B + A · ¬C</code>. A partir
-    da fórmula, sabemos exatamente quando <code>F</code> resulta em{" "}
+    Considere a expressão <code>F(A, B, C) = ¬A · B + A · ¬C</code>. A própria
+    fórmula determina quando <code>F</code> resulta em{" "}
     <code>1</code>: ou quando <code>A = 0</code> e <code>B = 1</code>{" "}
     (independentemente de <code>C</code>), ou quando <code>A = 1</code> e{" "}
-    <code>C = 0</code> (independentemente de <code>B</code>). Em termos
-    práticos, cada linha da tabela-verdade responde a uma combinação exata de
-    condições, permitindo verificar de imediato se duas especificações lógicas
-    dizem a mesma coisa.
+    <code>C = 0</code> (independentemente de <code>B</code>). Cada linha da
+    tabela-verdade registra o resultado de uma combinação de entradas,
+    permitindo verificar diretamente se duas especificações lógicas são
+    equivalentes.
 
     <RuleBand label="REGRA">
       Uma função booleana de <code>n</code> variáveis fica determinada por uma

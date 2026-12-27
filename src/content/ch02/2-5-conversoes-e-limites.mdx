@@ -32,11 +32,6 @@
     intuitivo para cálculos mentais em valores pequenos; o segundo é mecânico,
     exige menos esforço de memória e funciona sem adaptação para
     números arbitrariamente grandes.
-
-    <RuleBand label="REGRA">
-      Em qualquer base b, cada coluna à esquerda vale b vezes a coluna anterior.
-      Trocar de base altera apenas a notação, nunca a quantidade representada.
-    </RuleBand>
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -100,14 +95,13 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.2" title="Por que o primeiro resto é o bit menos significativo" />
+    <SectionHeading number="2.5.2" title="Ordem dos restos nas divisões sucessivas" />
 
     Quem aprende o método das divisões sucessivas por 2 costuma aceitar como
     regra prática a instrução de ler os restos <em>de baixo para cima</em> (ou,
     quando anotados em uma linha horizontal como no quadro acima,{" "}
-    <em>da direita para a esquerda</em>). Vale
-    entender o motivo algébrico exato dessa ordem, pois ele elimina qualquer
-    dúvida na hora de conferir um cálculo.
+    <em>da direita para a esquerda</em>). O motivo algébrico dessa ordem decorre
+    diretamente da decomposição polinomial.
 
     Qualquer inteiro não negativo <code>N</code> em binário é a soma{" "}
     <code>bₙ₋₁·2ⁿ⁻¹ + … + b₁·2¹ + b₀·2⁰</code>. Todos os termos a partir de{" "}
@@ -180,7 +174,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.3" title="Decimal direto para hex e pontes via binário" />
+    <SectionHeading number="2.5.3" title="Conversão entre decimal, binário e hexadecimal" />
 
     A mesma lógica de divisões sucessivas funciona para qualquer base{" "}
     <code>b</code>. Quando queremos ir direto de <strong>decimal para
@@ -194,8 +188,8 @@
   <BroadsheetCol>
     Para o número <code>2026</code>, apenas três divisões bastam para obter a
     forma hexadecimal completa, em vez de onze divisões por 2. O mesmo método
-    resolve <code>493</code> em três passos curtos. Sempre vale conferir a
-    resposta multiplicando cada dígito pela potência de 16 da sua coluna.
+    resolve <code>493</code> em três passos curtos. A conferência consiste em
+    multiplicar cada dígito pela potência de 16 da sua coluna.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -295,7 +289,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="2.5.4" title="Largura fixa, capacidade e estouro por retorno" />
+    <SectionHeading number="2.5.4" title="Largura fixa, capacidade e overflow sem sinal" />
 
     No papel, um número natural pode crescer indefinidamente: basta escrever
     mais um algarismo à esquerda. Em um sistema físico com armazenamento finito,
@@ -335,18 +329,16 @@
     retorna ao início. Em aritmética sem sinal, esse transporte para fora da
     largura disponível chama-se <strong>carry-out</strong> (estouro sem sinal).
 
-    <SectionHeading number="2.5.5" title="O limite entre o padrão e a convenção" />
+    <SectionHeading number="2.5.5" title="Padrões de bits e convenções de interpretação" />
 
-    A Tabela 2.6 e o exemplo de <code>255 + 1</code> fecham o ciclo básico da
-    aritmética posicional sem sinal. O capítulo parte de um princípio, a posição
-    determina o peso, e mostra que trocar de
-    base (binário, octal, decimal ou hexadecimal) reorganiza os mesmos dados sem
-    acrescentar nem perder informação.
+    Trocar de base (binário, octal, decimal ou hexadecimal) reorganiza os mesmos
+    dados sem acrescentar nem perder informação, e a largura fixa define o teto
+    de contagem. Ainda assim, nenhum desses limites numéricos está gravado
+    fisicamente nos próprios bits.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Ainda assim, há um ponto decisivo. Nenhum desses limites numéricos está gravado fisicamente nos
-    próprios bits. Assim como vimos no código Braille do Capítulo 1, em que uma
+    Assim como no código Braille do Capítulo 1, em que uma
     mesma configuração de pontos em relevo pode representar uma letra ou um
     algarismo dependendo do sinal de contexto que a precede, uma fileira de
     zeros e uns não carrega dentro de si o seu significado.

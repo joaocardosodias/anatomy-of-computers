@@ -13,17 +13,17 @@
       oferecem poucas opções bem distintas, quase sempre duas: aceso ou
       apagado, curto ou longo, liso ou em relevo. A exceção instrutiva é o
       silêncio: como vimos na Seção 1.3, a lanterna e o telégrafo dependem
-      dele como terceiro símbolo para separar as letras. Para encerrar o capítulo, precisamos
-      organizar esse vocabulário com precisão, separando cinco ideias que a conversa cotidiana
-      costuma misturar: sinal, código, representação, bit e byte.
+      dele como terceiro símbolo para separar as letras. Cinco conceitos
+      distintos costumam aparecer misturados na linguagem cotidiana: sinal,
+      código, representação, bit e byte.
     </DropCapParagraph>
 
-    O <strong>sinal</strong> é o fenômeno físico concreto que existe no mundo
-    real, viaja por um meio ou fica registrado em um suporte material. Pode ser
-    a intensidade de uma lâmpada, uma onda sonora no ar, uma depressão em uma
-    folha de papel grosso ou uma tensão elétrica medida em volts ao longo de um
-    fio de cobre. Sem um sinal físico, nenhuma mensagem pode ser enviada,
-    armazenada ou percebida por um sentido humano ou por um circuito.
+    O <strong>sinal</strong> é o fenômeno físico concreto que viaja por um meio
+    ou fica registrado em um suporte material. Pode ser a intensidade de uma
+    lâmpada, uma onda sonora no ar, uma depressão em uma folha de papel grosso
+    ou uma tensão elétrica medida em volts ao longo de um fio de cobre. Sem um
+    sinal físico, nenhuma mensagem pode ser enviada, armazenada ou percebida por
+    um sentido humano ou por um circuito.
 
     O <strong>código</strong> é a regra compartilhada, o acordo prévio entre
     quem envia e quem recebe a mensagem. Ele não existe no fio nem no papel, mas
@@ -46,21 +46,19 @@
     de cobre, nem o clarão de luz, nem a tinta preta no papel. Ele é o nome
     lógico que damos à escolha capturada a partir de um sinal físico.
 
-    <SectionHeading number="1.5.1" title="Por que a engenharia escolhe dois estados" />
+    <SectionHeading number="1.5.1" title="Sinais binários e margem de ruído" />
 
-    A essa altura, surge uma pergunta natural. Em um circuito digital, o sinal
-    é uma <strong>tensão elétrica</strong>, medida em volts: por ora, basta
-    pensá-la como a "pressão" que empurra a corrente pelo fio. Se um fio pode carregar qualquer valor contínuo de
-    tensão entre 0 e 5 volts, por que os engenheiros
-    desperdiçam quase todo esse intervalo para representar apenas dois estados,
-    <code>0</code> e <code>1</code>? Não seria muito mais econômico dividir os 5
-    volts em dez degraus decimais, correspondentes aos dígitos de 0 a 9?
+    Em um circuito digital, o sinal é uma <strong>tensão elétrica</strong>,
+    medida em volts: por ora, basta pensá-la como a "pressão" que empurra a
+    corrente pelo fio. Embora um fio admita qualquer valor contínuo entre 0 e 5
+    volts, os projetos digitais não dividem essa faixa em dez degraus decimais
+    correspondentes aos dígitos de 0 a 9, e sim em apenas dois estados,{" "}
+    <code>0</code> e <code>1</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A resposta está no comportamento elétrico não ideal dos componentes e
-    recebe o nome de <strong>margem de ruído</strong>. Nenhum fio de cobre é
-    silencioso. O calor faz os elétrons vibrarem aleatoriamente (ruído térmico),
+    A razão está no comportamento elétrico não ideal dos componentes e recebe o
+    nome de <strong>margem de ruído</strong>. Nenhum fio de cobre é silencioso. O calor faz os elétrons vibrarem aleatoriamente (ruído térmico),
     motores e lâmpadas próximos induzem interferências eletromagnéticas e a
     própria fonte de energia oscila levemente quando outros componentes entram em
     ação. Se um sistema tentasse acomodar dez níveis distintos entre 0,0 V e
@@ -79,12 +77,11 @@
     nunca estacionar ali, e o receptor tolera variações maiores antes de se
     confundir.
 
-    A escolha binária troca densidade por confiabilidade extrema. Em vez de
-    tentar medir com precisão absoluta se uma tensão vale 2,37 V ou 2,82 V, o
-    receptor precisa responder apenas a uma pergunta simples: o sinal está em
-    nível lógico baixo ou nível lógico alto? Essa simplificação física permite
-    restaurar o sinal a cada etapa do caminho, impedindo que pequenos ruídos se
-    acumulem ao longo de um sistema complexo.
+    A escolha binária troca densidade por margem de segurança. Em vez de medir
+    se uma tensão vale 2,37 V ou 2,82 V, o receptor distingue apenas duas
+    faixas: nível lógico baixo ou nível lógico alto. Essa simplificação física
+    permite restaurar o sinal a cada etapa do caminho, impedindo que pequenos
+    ruídos se acumulem ao longo de um sistema complexo.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -120,13 +117,13 @@
     palavra deixou de ser apenas um apelido para 0 ou 1 e passou a designar a
     unidade matemática que mede quantidade de informação.
 
-    Shannon percebeu que informar algo significa reduzir incerteza. Um ótimo
-    modo de enxergar essa ideia é pensar em um jogo de adivinhação. Suponha que
-    uma pessoa pense em um número inteiro entre 1 e 64 e você só possa fazer
-    perguntas cuja resposta seja sim ou não. Se você perguntar diretamente "é o
-    17?", na maioria das vezes eliminará apenas uma possibilidade. Contudo, se
-    você dividir o intervalo ao meio a cada tentativa ("é maior que 32?"), cada
-    resposta corta o espaço restante exatamente pela metade.
+    Shannon percebeu que informar algo significa reduzir incerteza. Um jogo de
+    adivinhação ilustra essa medida. Suponha que uma pessoa pense em um número
+    inteiro entre 1 e 64 e você só possa fazer perguntas cuja resposta seja sim
+    ou não. Se você perguntar diretamente "é o 17?", na maioria das vezes
+    eliminará apenas uma possibilidade. Contudo, se você dividir o intervalo ao
+    meio a cada tentativa ("é maior que 32?"), cada resposta corta o espaço
+    restante exatamente pela metade.
 
     Na primeira pergunta, restam 32 números possíveis. Na segunda, 16. Na
     terceira, 8. Na quarta, 4. Na quinta, 2. Na sexta pergunta, resta um único
@@ -136,12 +133,12 @@
     entre 64 alternativas igualmente prováveis fornece exatamente 6 bits de
     informação.
 
-    Note o que essa medida deixa propositalmente de fora. A teoria de Shannon
-    não avalia se a mensagem é poética, verdadeira, urgente ou engraçada. Dois
-    bits podem codificar as quatro estações do ano, os quatro pontos cardeais
-    ou os quatro naipes de um baralho. A quantidade de bits mede exclusivamente
-    o tamanho do espaço de escolhas possíveis; quem fornece o significado humano
-    continua sendo o código combinado entre remetente e destinatário.
+    Essa medida deixa propositalmente de fora o conteúdo semântico. A teoria de
+    Shannon não avalia se a mensagem é poética, verdadeira, urgente ou
+    engraçada. Dois bits podem codificar as quatro estações do ano, os quatro
+    pontos cardeais ou os quatro naipes de um baralho. A quantidade de bits mede
+    apenas o tamanho do espaço de escolhas possíveis; quem fornece o significado
+    humano continua sendo o código combinado entre remetente e destinatário.
 
     <SectionHeading number="1.5.3" title="O byte e a convergência para 8 bits" />
 
@@ -216,8 +213,7 @@
   produzem crescimento exponencial de capacidade. Dobrar de 8 para 16 bits não dobra o
   número de combinações de 256 para 512: eleva o total ao quadrado, passando
   para 65.536. Dobrar novamente para 32 bits ultrapassa quatro bilhões de
-  padrões únicos. Com os conceitos de sinal, código, representação, bit e byte
-  bem estabelecidos, encerramos este primeiro capítulo.
+  padrões únicos.
 </BroadsheetSpan>
 
 <SourcesFooter
