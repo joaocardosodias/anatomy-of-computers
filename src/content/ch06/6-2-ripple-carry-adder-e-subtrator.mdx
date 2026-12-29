@@ -1,45 +1,45 @@
 <header className="masthead">
   <div className="masthead-eyebrow">Capítulo 6 · Seção 6.2</div>
-  <h1 className="masthead-title masthead-title--chapter">Somador em cascata e <span className="accent-word">subtrator</span></h1>
+  <h1 className="masthead-title masthead-title--chapter">Ripple-carry adder e <span className="accent-word">subtrator</span></h1>
 </header>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      O somador completo da Seção 6.1 opera sobre uma única coluna binária,
-      combinando <code>A</code>, <code>B</code> e o vai-um vindo da direita.
+      O full-adder da Seção 6.1 opera sobre uma única coluna binária,
+      combinando <code>A</code>, <code>B</code> e o carry vindo da direita.
       Para somar dois números de 4, 8, 32 ou 64 bits, a construção mais direta
       enfileira <code>n</code> desses blocos lado a lado, ligando a saída{" "}
       <code>C<sub>out</sub></code> de cada coluna à entrada{" "}
       <code>C<sub>in</sub></code> da coluna imediatamente à esquerda.
     </DropCapParagraph>
 
-    Essa arquitetura recebe o nome de *ripple-carry adder* (RCA, somador em
-    cascata). Seu custo em número de portas e transistores (a <strong>área</strong>{" "}
+    Essa arquitetura recebe o nome de <em>ripple-carry adder</em> (<strong>RCA</strong>).
+    Seu custo em número de portas e transistores (a <strong>área</strong>{" "}
     ocupada no silício) cresce em proporção direta à largura dos operandos, mas
-    o encadeamento em série dos sinais de *carry* impõe uma dependência temporal
+    o encadeamento em série dos sinais de carry impõe uma dependência temporal
     entre colunas que limita a velocidade do circuito à medida que <code>n</code>{" "}
     aumenta.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    <SectionHeading number="6.2.1" title="Somador em cascata (Ripple-Carry Adder)" />
+    <SectionHeading number="6.2.1" title="Ripple-carry adder (RCA)" />
 
-    Em um somador em cascata de <code>n</code> bits, os operandos{" "}
+    Em um ripple-carry adder de <code>n</code> bits, os operandos{" "}
     <code>A = A<sub>n−1</sub>…A<sub>0</sub></code> e{" "}
     <code>B = B<sub>n−1</sub>…B<sub>0</sub></code> são aplicados em paralelo a
     todos os estágios no mesmo instante. Chamando de <code>C<sub>i</sub></code> o
-    vai-um que entra na coluna <code>i</code> (com <code>C<sub>0</sub></code> na
+    carry que entra na coluna <code>i</code> (com <code>C<sub>0</sub></code> na
     coluna menos significativa) e de <code>C<sub>i+1</sub></code> o que sai dela,
-    cada *full-adder* já consegue calcular em paralelo sua soma parcial{" "}
-    <code>A<sub>i</sub> ⊕ B<sub>i</sub></code> e seu vai-um local{" "}
+    cada full-adder já consegue calcular em paralelo sua soma parcial{" "}
+    <code>A<sub>i</sub> ⊕ B<sub>i</sub></code> e seu carry local{" "}
     <code>A<sub>i</sub> · B<sub>i</sub></code> logo que as entradas chegam.
 
     A espera acontece na fronteira entre colunas. O bit de soma{" "}
-    <code>S<sub>i</sub></code> e o vai-um <code>C<sub>i+1</sub></code> só
+    <code>S<sub>i</sub></code> e o carry <code>C<sub>i+1</sub></code> só
     estabilizam depois que <code>C<sub>i</sub></code> atravessa o estágio{" "}
-    <code>i</code>. Quando uma coluna recebe um vai-um e também repassa um
-    vai-um para a esquerda, o sinal percorre toda a fila de{" "}
+    <code>i</code>. Quando uma coluna recebe um carry e também repassa um
+    carry para a esquerda, o sinal percorre toda a fila de{" "}
     <code>C<sub>0</sub></code> até <code>C<sub>n</sub></code>, como uma onda
     propagando-se de bloco em bloco (origem do termo *ripple*). No pior caso
     geral, em que o primeiro estágio depende da entrada{" "}
@@ -48,33 +48,54 @@
     <code>C<sub>1</sub></code> fica pronto em <code>3Δ</code> (Seção 6.1.4).
     Cada um dos <code>n − 1</code> estágios seguintes acrescenta mais{" "}
     <code>2Δ</code> de <code>C<sub>in</sub></code> até{" "}
-    <code>C<sub>out</sub></code>:
+    <code>C<sub>out</sub></code>, como mostra a cascata da{" "}
+    <strong>Figura 6.6</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  <code>t<sub>RCA</sub>(n) = 3Δ + 2(n − 1)Δ = (2n + 1)Δ</code>
+<BroadsheetSpan strong>
+  <RippleCarry4BitDiagram />
+</BroadsheetSpan>
 
-  Em um somador de 4 bits, <code>C<sub>1</sub></code> estabiliza em{" "}
-  <code>3Δ</code>, <code>C<sub>2</sub></code> em <code>5Δ</code>,{" "}
-  <code>C<sub>3</sub></code> em <code>7Δ</code> e <code>C<sub>4</sub></code> em{" "}
-  <code>9Δ</code>. Já o bit mais significativo da soma,{" "}
-  <code>S<sub>n−1</sub></code>, depende de <code>C<sub>n−1</sub></code> (pronto
-  em <code>(2n − 1)Δ</code>) atravessando apenas a porta <code>XOR2</code>{" "}
-  (<code>1Δ</code>), portanto estabiliza em <code>2nΔ</code>, um atraso de porta
-  antes de <code>C<sub>n</sub></code>. Para 64 bits, o atraso até{" "}
-  <code>C<sub>64</sub></code> sobe para <code>129Δ</code> (cerca de 14 vezes o
-  atraso de 4 bits), e <code>S<sub>63</sub></code> fecha em <code>128Δ</code>.
-  Na notação assintótica <code>O(f(n))</code>, que expressa a ordem de
-  crescimento de um custo em função de <code>n</code> descartando constantes
-  multiplicativas e termos menores, esse tempo de propagação cresce linearmente,{" "}
-  <code>O(n)</code>. Assim, somar números de 32 ou 64 bits em cascata aumenta
-  proporcionalmente o intervalo mínimo que o circuito precisa aguardar antes de
-  entregar o resultado estável. (No caso{" "}
-  <code>1111₂ + 0001₂</code> com <code>C<sub>0</sub> = 0</code> dispara{" "}
-  <code>C<sub>1</sub></code> ainda em <code>1Δ</code> pela porta{" "}
-  <code>AND1</code>, pois <code>A<sub>0</sub> = B<sub>0</sub> = 1</code>,
-  resultando em <code>7Δ</code> em vez de <code>9Δ</code>.)
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="ATRASO DO RIPPLE-CARRY ADDER (RCA)">
+      <code>t<sub>RCA</sub>(n) = 3Δ + 2(n − 1)Δ = (2n + 1)Δ</code>
+    </RuleBand>
+
+    Em um somador de 4 bits, <code>C<sub>1</sub></code> estabiliza em{" "}
+    <code>3Δ</code>, <code>C<sub>2</sub></code> em <code>5Δ</code>,{" "}
+    <code>C<sub>3</sub></code> em <code>7Δ</code> e <code>C<sub>4</sub></code> em{" "}
+    <code>9Δ</code>. Já o bit mais significativo da soma,{" "}
+    <code>S<sub>n−1</sub></code>, depende de <code>C<sub>n−1</sub></code> (pronto
+    em <code>(2n − 1)Δ</code>) atravessando apenas a porta <code>XOR2</code>{" "}
+    (<code>1Δ</code>), portanto estabiliza em <code>2nΔ</code>, um atraso de porta
+    antes de <code>C<sub>n</sub></code>. Para 64 bits, o atraso até{" "}
+    <code>C<sub>64</sub></code> sobe para <code>129Δ</code> (cerca de 14 vezes o
+    atraso de 4 bits), e <code>S<sub>63</sub></code> fecha em <code>128Δ</code>.
+    Na notação assintótica <code>O(f(n))</code>, que expressa a ordem de
+    crescimento de um custo em função de <code>n</code> descartando constantes
+    multiplicativas e termos menores, esse tempo de propagação cresce linearmente,{" "}
+    <code>O(n)</code>. Assim, somar números de 32 ou 64 bits em cascata aumenta
+    proporcionalmente o intervalo mínimo que o circuito precisa aguardar antes de
+    entregar o resultado estável. (No caso <code>1111₂ + 0001₂</code>, com{" "}
+    <code>C<sub>0</sub> = 0</code>, o circuito dispara <code>C<sub>1</sub></code>{" "}
+    ainda em <code>1Δ</code> pela porta <code>AND1</code>, pois{" "}
+    <code>A<sub>0</sub> = B<sub>0</sub> = 1</code>, resultando em{" "}
+    <code>7Δ</code> em vez de <code>9Δ</code>.)
+
+    Mesmo esse somador de 4 bits já reúne 20 portas lógicas distribuídas nos
+    quatro blocos <code>FA</code>; em 32 ou 64 bits, seriam 160 ou 320 portas
+    ligadas em cadeia. Aplicando a mesma abstração em blocos adotada na Seção
+    6.1.2, toda a cascata da <strong>Figura 6.6</strong> pode ser encapsulada
+    em um único bloco <em>Somador de 4 bits</em> (<strong>Figura 6.7</strong>),
+    expondo apenas as entradas <code>A</code>, <code>B</code>, <code>CI</code>{" "}
+    e as saídas <code>S</code> e <code>CO</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <RippleCarry4BitBlockDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
@@ -86,9 +107,11 @@
     <code>B</code> é obtido invertendo todos os seus bits (<code>¬B</code>) e
     somando <code>1</code>, a subtração se reduz à mesma adição já implementada:
 
-    <code>A − B = A + (−B) = A + (¬B) + 1</code>
+    <RuleBand label="SUBTRAÇÃO EM COMPLEMENTO DE 2">
+      <code>A − B = A + (−B) = A + (¬B) + 1</code>
+    </RuleBand>
 
-    O circuito aproveita o somador em cascata adicionando uma linha de controle{" "}
+    O circuito aproveita o ripple-carry adder adicionando uma linha de controle{" "}
     <code>Sub</code> e uma porta <code>XOR</code> antes da entrada{" "}
     <code>B<sub>i</sub></code> de cada estágio. Quando <code>Sub = 0</code>, a
     identidade <code>B<sub>i</sub> ⊕ 0 = B<sub>i</sub></code> deixa o operando{" "}
@@ -96,9 +119,18 @@
     primeiro somador, produzindo <code>A + B</code>. Quando <code>Sub = 1</code>,
     a identidade <code>B<sub>i</sub> ⊕ 1 = ¬B<sub>i</sub></code> inverte todos
     os bits de <code>B</code> em paralelo enquanto o mesmo fio força{" "}
-    <code>C<sub>0</sub> = 1</code>, somando <code>A + (¬B) + 1</code>.
+    <code>C<sub>0</sub> = 1</code>, somando <code>A + (¬B) + 1</code>. A{" "}
+    <strong>Figura 6.8</strong> mostra essas quatro portas <code>XOR</code> em
+    paralelo e o bloco <em>Complemento de 1</em> que encapsula esse inversor
+    condicional.
   </BroadsheetCol>
+</BroadsheetColumns>
 
+<BroadsheetSpan strong>
+  <OnesComplementBlockDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     Na prática, o cálculo de <code>7 − 3</code> em 4 bits ilustra o percurso
     completo: com <code>A = 0111₂</code>, <code>B = 0011₂</code> e{" "}
@@ -113,13 +145,15 @@
 
     O custo em hardware para unificar soma e subtração é uma porta{" "}
     <code>XOR</code> por bit e um único fio de controle, compartilhando toda a
-    cadeia de *full-adders*. Na <strong>Figura 6.5</strong>, o sinal{" "}
-    <code>Sub</code> aciona o bloco <em>Complemento de 1</em> (quatro portas{" "}
-    <code>XOR</code> em paralelo) e entra simultaneamente no pino{" "}
-    <code>CI</code> (abreviação de <em>carry in</em>, isto é,{" "}
-    <code>C<sub>0</sub></code>) do somador de 4 bits, enquanto uma porta{" "}
-    <code>XOR</code> extra na saída compara <code>C<sub>3</sub></code> e{" "}
-    <code>C<sub>4</sub></code> (abreviado como <code>CO</code>, <em>carry out</em>).
+    cadeia de full-adders. A <strong>Figura 6.9</strong> combina os dois
+    blocos encapsulados: o <em>Somador de 4 bits</em> da{" "}
+    <strong>Figura 6.7</strong> e o <em>Complemento de 1</em> da{" "}
+    <strong>Figura 6.8</strong>. O sinal <code>Sub</code> aciona o inversor
+    condicional e entra simultaneamente no pino <code>CI</code> (abreviação de{" "}
+    <em>carry in</em>, isto é, <code>C<sub>0</sub></code>), e alimenta a porta{" "}
+    <code>XOR</code> ligada a <code>CO</code> (<em>carry out</em>,{" "}
+    <code>C<sub>4</sub></code>), que gera o sinal de erro sem sinal: overflow
+    na soma ou empréstimo na subtração.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -136,25 +170,36 @@
     expõe duas saídas de estado de 1 bit, chamadas <strong>flags</strong>{" "}
     (sinalizadores), para que o restante do sistema interprete o resultado.
 
-    A flag <code>C</code> (*carry*) é exatamente o bit{" "}
+    A flag <code>C</code> (carry) é exatamente o bit{" "}
     <code>C<sub>n</sub></code> que sai da coluna mais significativa. Na soma sem
     sinal, <code>C = 1</code> indica que o resultado excedeu{" "}
-    <code>2ⁿ − 1</code> (*overflow* sem sinal). Na subtração sem sinal{" "}
+    <code>2ⁿ − 1</code> (overflow sem sinal). Na subtração sem sinal{" "}
     <code>A − B</code>, a interpretação se inverte por causa da álgebra do
     complemento de 2: como <code>¬B = (2ⁿ − 1) − B</code>, o circuito calcula{" "}
     <code>A + (¬B) + 1 = 2ⁿ + (A − B)</code>. Se <code>A ≥ B</code>, o total
     fica em <code>[2ⁿ, 2ⁿ⁺¹ − 1]</code> e gera <code>C<sub>n</sub> = 1</code>{" "}
     (não houve empréstimo); se <code>A &lt; B</code>, o total cai abaixo de{" "}
     <code>2ⁿ</code> e deixa <code>C<sub>n</sub> = 0</code> (houve empréstimo).
+
+    A inversão de sentido entre soma e subtração não altera a definição da flag{" "}
+    <code>C</code>: ela continua sendo o bit <code>C<sub>n</sub></code> que sai
+    do somador, sem inversão. A porta <code>XOR</code> da{" "}
+    <strong>Figura 6.9</strong> (<code>CO ⊕ Sub</code>) produz um sinal
+    derivado de erro de faixa sem sinal. Em <code>ADD</code>{" "}
+    (<code>Sub = 0</code>), a saída copia <code>CO</code> e vai a <code>1</code>{" "}
+    quando a soma sem sinal excede <code>2ⁿ − 1</code>; em <code>SUB</code>{" "}
+    (<code>Sub = 1</code>), a porta inverte <code>CO</code> e vai a <code>1</code>{" "}
+    quando <code>CO = 0</code> (empréstimo em <code>A &lt; B</code>). Esse sinal
+    é independente de <code>C</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Já a flag <code>V</code> (*overflow* com sinal) sinaliza quando o resultado
+    Já a flag <code>V</code> (overflow com sinal) sinaliza quando o resultado
     verdadeiro em complemento de 2 sai da faixa{" "}
     <code>[−2ⁿ⁻¹, +2ⁿ⁻¹ − 1]</code> (em 4 bits, <code>[−8, +7]</code>). Em vez
     de inspecionar os sinais dos operandos de entrada, o hardware compara o
-    vai-um que entra na coluna de sinal (<code>C<sub>n−1</sub></code>) com o
-    vai-um que sai dela (<code>C<sub>n</sub></code>), por meio de uma única
+    carry que entra na coluna de sinal (<code>C<sub>n−1</sub></code>) com o
+    carry que sai dela (<code>C<sub>n</sub></code>), por meio de uma única
     porta <code>XOR</code>: <code>V = C<sub>n−1</sub> ⊕ C<sub>n</sub></code>.
 
     Três casos esgotam todas as possibilidades na coluna mais significativa. Se
@@ -175,23 +220,25 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  A assimetria do complemento de 2 também aparece diretamente nessa regra. Em 4
-  bits, a subtração <code>0 − (−8)</code> aplica <code>A = 0000₂</code>,{" "}
-  <code>B = 1000₂</code> e <code>Sub = 1</code>, gerando{" "}
-  <code>¬B = 0111₂</code> com <code>C<sub>0</sub> = 1</code>. O vai-um propaga
-  por todas as três primeiras colunas até chegar à coluna de sinal com{" "}
-  <code>C<sub>3</sub> = 1</code>; somando <code>0 + 0 + 1</code>, saem{" "}
-  <code>S<sub>3</sub> = 1</code> (resultado <code>1000₂ = −8</code>) e{" "}
-  <code>C<sub>4</sub> = 0</code>. A porta <code>XOR</code> ativa{" "}
-  <code>V = 1 ⊕ 0 = 1</code> porque <code>+8</code> ultrapassa o limite superior{" "}
-  <code>+7</code>. A <strong>Tabela 6.3</strong> reúne seis operações de 4 bits
-  que separam o comportamento de <code>C</code> e de <code>V</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A assimetria do complemento de 2 também aparece diretamente nessa regra. Em 4
+    bits, a subtração <code>0 − (−8)</code> aplica <code>A = 0000₂</code>,{" "}
+    <code>B = 1000₂</code> e <code>Sub = 1</code>, gerando{" "}
+    <code>¬B = 0111₂</code> com <code>C<sub>0</sub> = 1</code>. O carry propaga
+    por todas as três primeiras colunas até chegar à coluna de sinal com{" "}
+    <code>C<sub>3</sub> = 1</code>; somando <code>0 + 0 + 1</code>, saem{" "}
+    <code>S<sub>3</sub> = 1</code> (resultado <code>1000₂ = −8</code>) e{" "}
+    <code>C<sub>4</sub> = 0</code>. A porta <code>XOR</code> ativa{" "}
+    <code>V = 1 ⊕ 0 = 1</code> porque <code>+8</code> ultrapassa o limite superior{" "}
+    <code>+7</code>. A <strong>Tabela 6.3</strong> reúne seis operações de 4 bits
+    que separam o comportamento de <code>C</code> e de <code>V</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
-    headers={["Operação (4 bits)", "A", "B (entrada)", "Sub", "Resultado (bin.)", "Sem sinal", "Com sinal (compl. 2)", "C₃", "C₄ (C)", "V = C₃⊕C₄"]}
+    headers={["Operação (4 bits)", "A", "B (entrada)", "Sub", "Resultado (bin.)", "Sem sinal", "Com sinal (compl. 2)", "C₃", "C=C₄", "V = C₃⊕C₄"]}
     rows={[
       ["5 + 2", <code>0101</code>, <code>0010</code>, <code>0</code>, <code>0111</code>, "7 (ok)", "+7 (ok)", <code>0</code>, <code>0</code>, <code>0</code>],
       ["5 + 4", <code>0101</code>, <code>0100</code>, <code>0</code>, <code>1001</code>, "9 (ok)", "−7 (estouro)", <code>1</code>, <code>0</code>, <strong key="v2" style={{ color: "var(--accent)" }}>1</strong>],
@@ -200,20 +247,8 @@
       ["7 − 3", <code>0111</code>, <code>0011</code>, <code>1</code>, <code>0100</code>, "4 (ok)", "+4 (ok)", <code>1</code>, <code>1</code>, <code>0</code>],
       ["−6 − 4", <code>1010</code>, <code>0100</code>, <code>1</code>, <code>0110</code>, "6 (ok)", "+6 (estouro)", <code>0</code>, <code>1</code>, <strong key="v6" style={{ color: "var(--accent)" }}>1</strong>],
     ]}
-    caption="Tabela 6.3: Seis operações de 4 bits mostrando a independência entre C (vai-um final) e V (overflow com sinal). Em −6 − 4, A = 1010₂ (−6) e ¬B = 1011₂ com C₀ = 1; na subtração sem sinal, C = 1 indica ausência de empréstimo (A ≥ B) e C = 0 indica empréstimo."
+    caption={"Tabela 6.3: Seis operações de 4 bits mostrando a independência entre C = C₄ (carry final) e V (overflow com sinal). Em SUB, C = 1 indica ausência de empréstimo (A\u00A0≥\u00A0B) e C = 0 indica empréstimo."}
   />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  Altere os operandos <code>A</code> e <code>B</code> ou o modo{" "}
-  <code>ADD</code>/<code>SUB</code> na <strong>Figura 6.6</strong> para
-  acompanhar a inversão condicional nas portas <code>XOR</code>, o caminho de{" "}
-  <code>C<sub>0</sub></code> até <code>C<sub>4</sub></code> e os valores
-  simultâneos de <code>C</code> e <code>V</code>.
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
-  <RippleAdderSubtractorLab />
 </BroadsheetSpan>
 
 <SourcesFooter

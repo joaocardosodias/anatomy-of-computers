@@ -368,8 +368,8 @@ export function TextEncodingDemo() {
                                 : "Bits de prefixo"
                             }
                             style={{
-                              backgroundColor: "#1b4f9c",
-                              color: "#ffffff",
+                              backgroundColor: "var(--accent)",
+                              color: "var(--paper)",
                               padding: "0 2px",
                               fontWeight: 500,
                             }}
@@ -399,8 +399,8 @@ export function TextEncodingDemo() {
           Os bits destacados em{" "}
           <span
             style={{
-              backgroundColor: "#1b4f9c",
-              color: "#ffffff",
+              backgroundColor: "var(--accent)",
+              color: "var(--paper)",
               fontFamily: "var(--font-mono)",
               fontSize: "0.78rem",
               padding: "0 4px",

@@ -1,0 +1,174 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.5</div>
+  <h1 className="masthead-title masthead-title--chapter">Máquinas de estados <span className="accent-word">finitos</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Contadores avançam sempre na mesma ordem fixa de valores. Quando o controle
+      precisa ramificar conforme entradas externas (reconhecer um padrão serial
+      ou alternar entre fases de operação), combina-se um registrador da Seção
+      7.3 com redes combinacionais dos Capítulos 4 e 6 sob o orçamento temporal
+      da Seção 7.4. Essa estrutura recebe o nome de <strong>máquina de estados finitos</strong>{" "}
+      (<strong>FSM</strong>, de <em>Finite State Machine</em>).
+    </DropCapParagraph>
+
+    Toda FSM síncrona reúne três blocos acoplados em laço fechado: um{" "}
+    registrador de estado de <code>k</code> bits (capaz de codificar até{" "}
+    <code>2<sup>k</sup></code> estados <code>S</code> entre bordas de subida),
+    uma lógica combinacional de próximo estado que calcula{" "}
+    <code>S′ = f(S, X)</code> a partir do estado atual e das entradas{" "}
+    <code>X</code>, e uma lógica combinacional de saída que produz{" "}
+    <code>Y</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.5.1" title="Arquiteturas Moore e Mealy" />
+
+    As duas topologias clássicas diferem nas entradas que alimentam a rede de
+    saída (<strong>Figura 7.11</strong>). Em uma máquina de <strong>Moore</strong>,
+    a saída <code>Y = g(S)</code> depende apenas do estado armazenado no
+    registrador. Como os flip-flops só atualizam <code>S</code> na borda de
+    subida do clock, uma variação brusca em <code>X</code> durante o semiciclo
+    não se propaga diretamente para <code>Y</code> até a borda seguinte; ainda
+    assim, a lógica combinacional <code>g(S)</code> pode gerar transientes
+    curtos durante as trocas de estado quando mais de um bit de <code>S</code>{" "}
+    altera. Embora vários estados possam compartilhar o mesmo valor de saída,
+    vincular <code>Y</code> ao estado costuma exigir mais estados do que uma
+    máquina de Mealy para a mesma tarefa.
+
+    Em uma máquina de <strong>Mealy</strong>, a saída{" "}
+    <code>Y = g(S, X)</code> lê também a entrada presente <code>X</code>. Essa
+    ligação direta permite responder dentro do mesmo ciclo em que{" "}
+    <code>X</code> altera e costuma reduzir o número de estados necessários, mas
+    faz oscilações ou ruídos da entrada aparecerem em <code>Y</code> antes da
+    borda de clock.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <FsmArchitectureDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.5.2" title="Projeto completo: detector de sequência 101" />
+
+    Um detector de Moore que lê um fluxo serial <code>X</code> (1 bit por borda
+    de subida de <code>CLK</code>) e ativa <code>Y = 1</code> durante um ciclo
+    sempre que encontra a sequência <code>101</code> sem sobreposição ilustra o
+    método de síntese. Quatro estados bastam para registrar o progresso do
+    prefixo: <code>S<sub>0</sub></code> representa nenhum bit compatível ainda
+    (<code>Y = 0</code>); <code>S<sub>1</sub></code> indica que o último bit foi{" "}
+    <code>1</code> (<code>Y = 0</code>); <code>S<sub>2</sub></code> registra os
+    dois últimos bits como <code>10</code> (<code>Y = 0</code>); e{" "}
+    <code>S<sub>3</sub></code> sinaliza a detecção completa de <code>101</code>{" "}
+    (<code>Y = 1</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Codificar 4 estados em binário exige <code>k = ⌈log₂(4)⌉ = 2</code> D
+    flip-flops, rotulados <code>Q<sub>1</sub>Q<sub>0</sub></code>:{" "}
+    <code>S<sub>0</sub> = 00</code>, <code>S<sub>1</sub> = 01</code>,{" "}
+    <code>S<sub>2</sub> = 10</code> e <code>S<sub>3</sub> = 11</code>. Após
+    emitir <code>Y = 1</code> em <code>S<sub>3</sub></code>, a máquina descarta
+    o histórico na borda seguinte e reinicia a busca em{" "}
+    <code>S<sub>0</sub></code> quando <code>X = 0</code>, ou em{" "}
+    <code>S<sub>1</sub></code> quando <code>X = 1</code> (aproveitando o novo
+    bit como início da próxima tentativa).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <FsmStateGraphDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A conversão das arestas da <strong>Figura 7.12a</strong> para a{" "}
+    <strong>Tabela 7.4</strong> permite derivar as equações de próximo estado
+    pelos mintermos da Seção 4.3. Nas quatro linhas em que{" "}
+    <code>D<sub>0</sub> = 1</code> (entradas <code>001</code>, <code>011</code>,{" "}
+    <code>101</code> e <code>111</code>), o bit <code>X</code> vale{" "}
+    <code>1</code>; em todas as linhas com <code>X = 0</code>,{" "}
+    <code>D<sub>0</sub> = 0</code>. Logo, <code>D<sub>0</sub> = X</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para <code>D<sub>1</sub></code>, apenas os mintermos <code>010</code> (de{" "}
+    <code>S<sub>1</sub></code> para <code>S<sub>2</sub></code>) e{" "}
+    <code>101</code> (de <code>S<sub>2</sub></code> para{" "}
+    <code>S<sub>3</sub></code>) entregam <code>1</code>. Já a saída{" "}
+    <code>Y</code> vale <code>1</code> unicamente quando os dois flip-flops
+    codificam <code>S<sub>3</sub> = 11</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["Estado atual", "Q_1 Q_0", "Entrada X", "Próximo estado", "D_1 D_0", "Saída Y (do estado atual)"]}
+    rows={[
+      [<code>S₀</code>, <code>00</code>, "0", <code>S₀</code>, <code>00</code>, "0"],
+      [<code>S₀</code>, <code>00</code>, "1", <code>S₁</code>, <code>01</code>, "0"],
+      [<code>S₁</code>, <code>01</code>, "0", <code>S₂</code>, <code>10</code>, "0"],
+      [<code>S₁</code>, <code>01</code>, "1", <code>S₁</code>, <code>01</code>, "0"],
+      [<code>S₂</code>, <code>10</code>, "0", <code>S₀</code>, <code>00</code>, "0"],
+      [<code>S₂</code>, <code>10</code>, "1", <code>S₃</code>, <code>11</code>, "0"],
+      [<code>S₃</code>, <code>11</code>, "0", <code>S₀</code>, <code>00</code>, "1"],
+      [<code>S₃</code>, <code>11</code>, "1", <code>S₁</code>, <code>01</code>, "1"],
+    ]}
+    caption="Tabela 7.4: Tabela de transição codificada do detector Moore '101' sem sobreposição. Em Moore, Y depende somente de Q₁Q₀."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <RuleBand label="EQUAÇÕES DO DETECTOR MOORE 101">
+    <code>D<sub>1</sub> = ¬Q<sub>1</sub> · Q<sub>0</sub> · ¬X + Q<sub>1</sub> · ¬Q<sub>0</sub> · X</code>
+    <br />
+    <code>D<sub>0</sub> = X</code>
+    <br />
+    <code>Y = Q<sub>1</sub> · Q<sub>0</sub></code>
+  </RuleBand>
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <FsmCircuitDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.5.3" title="Codificação binária vs. one-hot" />
+
+    Representar <code>M</code> estados em binário compacto minimiza o número de
+    flip-flops para <code>⌈log₂(M)⌉</code> (3 bits cobrem 8 estados), mas exige
+    portas lógicas adicionais para decodificar cada combinação{" "}
+    <code>Q<sub>k−1</sub>…Q<sub>0</sub></code> na rede combinacional. Uma
+    alternativa direta é a codificação <em>one-hot</em>, já vista nos
+    decodificadores da Seção 6.3, que aloca <code>M</code> flip-flops mantendo
+    exatamente um bit igual a <code>1</code> por estado.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na codificação <em>one-hot</em>, cada linha de estado vem pronta do pino{" "}
+    <code>Q</code> de seu próprio flip-flop. Essa simplificação reduz o caminho
+    crítico <code>t<sub>pd</sub></code> da lógica de próximo estado e de saída,
+    permitindo frequências maiores em máquinas pequenas ao custo de mais área
+    em registradores. A <strong>Figura 7.13</strong> mostra a evolução ciclo a
+    ciclo de <code>Q<sub>1</sub>Q<sub>0</sub></code> e da saída <code>Y</code>{" "}
+    no detector <code>101</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <FsmSequenceLab />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 3: máquinas de estados Moore e Mealy, codificação e projeto.",
+    "Katz, R. H.; Borriello, G. Contemporary Logic Design, 2ª ed. (Pearson, 2005), cap. 8: síntese de máquinas sequenciais síncronas.",
+  ]}
+/>

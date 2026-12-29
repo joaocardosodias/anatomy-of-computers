@@ -182,27 +182,15 @@ export function TwosComplementDemo() {
                         </span>
                         <button
                           type="button"
+                          className={`bit-toggle bit-toggle--md bit-toggle--accent${isOne ? " bit-toggle--one" : ""}`}
                           aria-pressed={isOne}
                           aria-label={`Alternar bit b${bitIdx}, peso em complemento de 2 ${weight}, valor atual ${bit}`}
                           onClick={() => toggleBit(bitIdx)}
-                          style={{
-                            appearance: "none",
-                            fontFamily: "var(--font-mono)",
-                            fontSize: "1.05rem",
-                            fontWeight: 500,
-                            width: "2.1rem",
-                            height: "2.35rem",
-                            padding: 0,
-                            borderRadius: 0,
-                            cursor: "pointer",
-                            backgroundColor: isOne ? "#1b4f9c" : "var(--paper)",
-                            color: isOne ? "#ffffff" : "var(--ink)",
-                            border: isOne
-                              ? "1.5px solid #1b4f9c"
-                              : isMsb
-                                ? "1.5px solid var(--accent)"
-                                : "1px solid var(--rule-strong)",
-                          }}
+                          style={
+                            !isOne && isMsb
+                              ? { border: "1.5px solid var(--accent)" }
+                              : undefined
+                          }
                         >
                           {bit}
                         </button>

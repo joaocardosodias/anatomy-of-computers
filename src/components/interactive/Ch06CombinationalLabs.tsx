@@ -1,28 +1,38 @@
 import { useState } from "react";
 import { renderRichText } from "../RichText";
+import {
+  ACCENT,
+  ACCENT_DEEP,
+  ACCENT_WASH,
+  INK,
+  MUTED,
+  PAPER,
+  PAPER_SUBTLE,
+  RULE,
+  RULE_STRONG,
+} from "../diagrams/diagramTheme";
+import {
+  AndGate,
+  Junction,
+  NotGate,
+  OrGate,
+  SignalDot,
+  Wire,
+  XorGate,
+} from "../diagrams/LogicGates";
 
 /* ==========================================================================
    Laboratórios interativos do Capítulo 06 (Lógica Combinacional):
-   - FIGURA 6.4:  FullAdderCircuitLab
-   - FIGURA 6.6:  RippleAdderSubtractorLab
-   - FIGURA 6.8:  DecoderInteractiveLab
-   - FIGURA 6.10: MuxInteractiveLab
-   - FIGURA 6.15: AluInteractiveLab
+   - FIGURA 6.5:  FullAdderCircuitLab
+   - FIGURA 6.11: DecoderInteractiveLab
+   - FIGURA 6.13: MuxInteractiveLab
+   - FIGURA 6.18: AluInteractiveLab
 
    Regras: apenas variáveis CSS do tema (claro/escuro), sem timers,
    sem hex fixo, sem travessão longo, fiação ortogonal em 90°,
    controles responsivos com quebra de linha e aria-pressed nos toggles.
    ========================================================================== */
 
-const PAPER = "var(--paper)";
-const PAPER_SUBTLE = "var(--paper-subtle)";
-const INK = "var(--ink)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-const RULE_STRONG = "var(--rule-strong)";
-const ACCENT = "var(--accent)";
-const ACCENT_DEEP = "var(--accent-deep)";
-const ACCENT_WASH = "var(--accent-wash)";
 const MONO = "var(--font-mono)";
 
 type Bit = 0 | 1;
@@ -44,112 +54,11 @@ function toggleBit(val: number, bitIdx: number): number {
   return (val ^ (1 << bitIdx)) & 0xf;
 }
 
-/* ==========================================================================
-   Primitivas SVG compartilhadas (fiação ortogonal + portas IEEE)
-   ========================================================================== */
-
-function Wire({
-  d,
-  active,
-  selected = false,
-  width,
-}: {
-  d: string;
-  active: boolean;
-  selected?: boolean;
-  width?: number;
-}) {
-  const stroke = active ? ACCENT : selected ? ACCENT_DEEP : RULE_STRONG;
-  const strokeWidth = width ?? (active ? 2.4 : selected ? 1.9 : 1.35);
-  return (
-    <path
-      d={d}
-      fill="none"
-      stroke={stroke}
-      strokeWidth={strokeWidth}
-      strokeDasharray={selected && !active ? "5 3" : undefined}
-      strokeLinejoin="miter"
-      strokeLinecap="square"
-      style={{ transition: "stroke 0.16s ease, stroke-width 0.16s ease" }}
-    />
-  );
-}
-
-function Junction({
-  x,
-  y,
-  active,
-  r = 3,
-}: {
-  x: number;
-  y: number;
-  active: boolean;
-  r?: number;
-}) {
-  return (
-    <circle
-      cx={x}
-      cy={y}
-      r={r}
-      fill={active ? ACCENT : RULE_STRONG}
-      style={{ transition: "fill 0.16s ease" }}
-    />
-  );
-}
-
-function SignalDot({
-  x,
-  y,
-  value,
-  label,
-  labelOffset = 14,
-  align = "middle",
-}: {
-  x: number;
-  y: number;
-  value: Bit;
-  label?: string;
-  labelOffset?: number;
-  align?: "start" | "middle" | "end";
-}) {
-  const active = value === 1;
-  return (
-    <g>
-      <circle
-        cx={x}
-        cy={y}
-        r={10}
-        fill={active ? ACCENT : PAPER}
-        stroke={active ? ACCENT_DEEP : RULE_STRONG}
-        strokeWidth={1.6}
-        style={{ transition: "fill 0.16s ease, stroke 0.16s ease" }}
-      />
-      <text
-        x={x}
-        y={y + 3.5}
-        textAnchor="middle"
-        fontFamily={MONO}
-        fontSize="9.5"
-        fontWeight="700"
-        fill={active ? PAPER : INK}
-      >
-        {value}
-      </text>
-      {label && (
-        <text
-          x={align === "start" ? x + labelOffset : align === "end" ? x - labelOffset : x}
-          y={align === "middle" ? y - labelOffset : y + 3.5}
-          textAnchor={align}
-          fontFamily={MONO}
-          fontSize="9"
-          fontWeight="700"
-          fill={INK}
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  );
+function formatSigned4(n: number): string {
+  const s = toSigned4(n);
+  if (s > 0) return `+${s}`;
+  if (s < 0) return `−${Math.abs(s)}`;
+  return "0";
 }
 
 function GateAnd({
@@ -167,35 +76,7 @@ function GateAnd({
   active: boolean;
   label?: string;
 }) {
-  const left = x - w / 2;
-  const top = y - h / 2;
-  const r = h / 2;
-  const straightW = w - r;
-  const d = `M ${left} ${top} L ${left + straightW} ${top} A ${r} ${r} 0 0 1 ${left + straightW} ${top + h} L ${left} ${top + h} Z`;
-  return (
-    <g>
-      <path
-        d={d}
-        fill={active ? ACCENT_WASH : PAPER}
-        stroke={active ? ACCENT_DEEP : INK}
-        strokeWidth={active ? 2 : 1.5}
-        style={{ transition: "fill 0.16s ease, stroke 0.16s ease" }}
-      />
-      {label && (
-        <text
-          x={x - 2}
-          y={y + 3.2}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.4"
-          fontWeight="700"
-          fill={active ? ACCENT_DEEP : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  );
+  return <AndGate x={x} y={y} w={w} h={h} anchor="center" active={active} label={label} strokeWidth={active ? 2 : 1.5} />;
 }
 
 function GateOr({
@@ -213,35 +94,7 @@ function GateOr({
   active: boolean;
   label?: string;
 }) {
-  const left = x - w / 2;
-  const right = x + w / 2;
-  const top = y - h / 2;
-  const bot = y + h / 2;
-  const d = `M ${left} ${top} Q ${left + 12} ${y} ${left} ${bot} Q ${left + w * 0.56} ${bot} ${right} ${y} Q ${left + w * 0.56} ${top} ${left} ${top} Z`;
-  return (
-    <g>
-      <path
-        d={d}
-        fill={active ? ACCENT_WASH : PAPER}
-        stroke={active ? ACCENT_DEEP : INK}
-        strokeWidth={active ? 2 : 1.5}
-        style={{ transition: "fill 0.16s ease, stroke 0.16s ease" }}
-      />
-      {label && (
-        <text
-          x={x + 1}
-          y={y + 3.2}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.4"
-          fontWeight="700"
-          fill={active ? ACCENT_DEEP : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  );
+  return <OrGate x={x} y={y} w={w} h={h} anchor="center" active={active} label={label} strokeWidth={active ? 2 : 1.5} />;
 }
 
 function GateXor({
@@ -259,22 +112,7 @@ function GateXor({
   active: boolean;
   label?: string;
 }) {
-  const left = x - w / 2;
-  const top = y - h / 2;
-  const bot = y + h / 2;
-  const bar = `M ${left - 6} ${top} Q ${left + 6} ${y} ${left - 6} ${bot}`;
-  return (
-    <g>
-      <path
-        d={bar}
-        fill="none"
-        stroke={active ? ACCENT_DEEP : INK}
-        strokeWidth={active ? 1.9 : 1.4}
-        style={{ transition: "stroke 0.16s ease" }}
-      />
-      <GateOr x={x} y={y} w={w} h={h} active={active} label={label} />
-    </g>
-  );
+  return <XorGate x={x - 3} y={y} w={w + 6} h={h} anchor="center" active={active} label={label} strokeWidth={active ? 2 : 1.5} />;
 }
 
 function GateNotSmall({
@@ -286,24 +124,7 @@ function GateNotSmall({
   y: number;
   active: boolean;
 }) {
-  return (
-    <g>
-      <polygon
-        points={`${x - 8},${y - 7} ${x - 8},${y + 7} ${x + 5},${y}`}
-        fill={active ? ACCENT_WASH : PAPER}
-        stroke={active ? ACCENT_DEEP : INK}
-        strokeWidth={1.4}
-      />
-      <circle
-        cx={x + 8.5}
-        cy={y}
-        r={3.2}
-        fill={PAPER}
-        stroke={active ? ACCENT_DEEP : INK}
-        strokeWidth={1.4}
-      />
-    </g>
-  );
+  return <NotGate x={x - 8} y={y} w={19} h={14} bubbleR={3.2} active={active} strokeWidth={1.4} />;
 }
 
 function BitToggleRow({
@@ -364,7 +185,7 @@ function BitToggleRow({
             marginLeft: "0.25rem",
           }}
         >
-          ({value} / {toSigned4(value) >= 0 ? `+${toSigned4(value)}` : toSigned4(value)})
+          ({value} / {formatSigned4(value)})
         </span>
       )}
     </div>
@@ -372,7 +193,7 @@ function BitToggleRow({
 }
 
 /* ==========================================================================
-   FIGURA 6.4 · Somador Completo Interativo
+   FIGURA 6.5 · Full-Adder Interativo
    ========================================================================== */
 
 export function FullAdderCircuitLab() {
@@ -392,7 +213,7 @@ export function FullAdderCircuitLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.4 · SOMADOR COMPLETO INTERATIVO
+            FIGURA 6.5 · FULL-ADDER INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Circuito interno dos blocos HA 1 e HA 2: as cinco portas
@@ -455,7 +276,7 @@ export function FullAdderCircuitLab() {
         <svg
           viewBox="0 0 680 264"
           role="img"
-          aria-label={`Somador completo com A=${a}, B=${b}, C de entrada=${cin}. Saídas S=${sum} e C de saída=${cout}.`}
+          aria-label={`Full-adder com A=${a}, B=${b}, C de entrada=${cin}. Saídas S=${sum} e C de saída=${cout}.`}
           style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
         >
           <rect x="0" y="0" width="680" height="264" fill={PAPER} />
@@ -471,7 +292,7 @@ export function FullAdderCircuitLab() {
             strokeDasharray="4 3"
           />
           <text x="211" y="36" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={MUTED}>
-            MEIO-SOMADOR 1
+            HALF-ADDER 1
           </text>
 
           <rect
@@ -484,33 +305,33 @@ export function FullAdderCircuitLab() {
             strokeDasharray="4 3"
           />
           <text x="387" y="36" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={MUTED}>
-            MEIO-SOMADOR 2
+            HALF-ADDER 2
           </text>
 
           {/* Fios de entrada A e B até XOR1 e AND1 */}
-          <Wire d="M 64 66 L 188 66" active={a === 1} />
+          <Wire d="M 64 66 L 185 66" active={a === 1} />
           <Wire d="M 108 66 L 108 186 L 190 186" active={a === 1} />
           <Junction x={108} y={66} active={a === 1} />
 
-          <Wire d="M 64 90 L 188 90" active={b === 1} />
+          <Wire d="M 64 90 L 185 90" active={b === 1} />
           <Wire d="M 134 90 L 134 206 L 190 206" active={b === 1} />
           <Junction x={134} y={90} active={b === 1} />
 
           {/* Entrada C_in */}
-          <Wire d="M 64 148 L 304 148 L 304 94 L 364 94" active={cin === 1} />
+          <Wire d="M 64 148 L 304 148 L 304 94 L 362.5 94" active={cin === 1} />
           <Wire d="M 304 148 L 366 148" active={cin === 1} />
           <Junction x={304} y={148} active={cin === 1} />
 
           {/* Saída S₁ = A XOR B */}
-          <Wire d="M 234 78 L 364 78" active={s1 === 1} />
+          <Wire d="M 234 78 L 362.5 78" active={s1 === 1} />
           <Wire d="M 286 78 L 286 128 L 366 128" active={s1 === 1} />
           <Junction x={286} y={78} active={s1 === 1} />
 
           {/* Saída C₁ = A AND B */}
-          <Wire d="M 232 196 L 512 196 L 512 182 L 520 182" active={c1 === 1} />
+          <Wire d="M 232 196 L 512 196 L 512 182 L 522 182" active={c1 === 1} />
 
           {/* Saída C₂ = S₁ AND Cin */}
-          <Wire d="M 408 138 L 494 138 L 494 162 L 520 162" active={c2 === 1} />
+          <Wire d="M 408 138 L 494 138 L 494 162 L 522 162" active={c2 === 1} />
 
           {/* Saída S */}
           <Wire d="M 410 86 L 602 86" active={sum === 1} />
@@ -556,13 +377,16 @@ export function FullAdderCircuitLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.6 · Somador e Subtrator de 4 bits em cascata
+   FIGURA 6.10 · Ripple-Carry Adder e Subtrator de 4 bits
    ========================================================================== */
 
 export function RippleAdderSubtractorLab() {
   const [a, setA] = useState(5);
-  const [b, setB] = useState(3);
+  const [b, setB] = useState(2);
   const [sub, setSub] = useState<Bit>(0);
+
+  const SUB = ["₀", "₁", "₂", "₃", "₄"];
+  const SERIF = "var(--font-serif)";
 
   const bXor: Bit[] = [0, 1, 2, 3].map((i) => (((b >> i) & 1) ^ sub) as Bit);
   const carries: Bit[] = [sub, 0, 0, 0, 0];
@@ -579,22 +403,22 @@ export function RippleAdderSubtractorLab() {
   const vFlag = (carries[3] ^ carries[4]) as Bit;
 
   // Posições X dos 4 somadores (MSB à esquerda, LSB à direita)
-  const faX = [176, 294, 412, 530]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
+  const faX = [184, 300, 416, 532]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
 
   return (
     <div className="interactive-lab">
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.6 · SOMADOR E SUBTRATOR DE 4 BITS
+            FIGURA 6.10 · RIPPLE-CARRY ADDER E SUBTRATOR DE 4 BITS
           </div>
           <h3 className="interactive-lab-title">
-            Inversão condicional por XOR, cascata de carry e distinção C vs. V
+            Inversão condicional por XOR, cadeia de carry e distinção C vs. V
           </h3>
         </div>
         <span className="interactive-lab-hint">
           {renderRichText(
-            "Alterne ADD/SUB e veja o vai-um C_0→C_4 e o flag V = C_3 ⊕ C_4."
+            "Alterne ADD/SUB e acompanhe C = C₄ (sem inversão) e V = C₃ ⊕ C₄."
           )}
         </span>
       </div>
@@ -608,54 +432,82 @@ export function RippleAdderSubtractorLab() {
             borderTop: "none",
             paddingBottom: "0.75rem",
             borderBottom: "1px solid var(--rule)",
-            gap: "0.8rem",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: "0.65rem",
           }}
         >
-          <BitToggleRow prefix="A[3:0]" value={a} onChange={setA} showDec />
-          <BitToggleRow prefix="B[3:0]" value={b} onChange={setB} showDec />
-          <button
-            type="button"
-            className={sub === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={sub === 1}
-            onClick={() => setSub(sub === 1 ? 0 : 1)}
-          >
-            {sub === 1 ? "SUB (Sub = 1)" : "ADD (Sub = 0)"}
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => {
-              setA(7);
-              setB(2);
-              setSub(0);
-            }}
-          >
-            7 + 2 (V=1)
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => {
-              setA(5);
-              setB(8);
-              setSub(1);
-            }}
-          >
-            5 - 8
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.1rem" }}>
+            <BitToggleRow prefix="A[3:0]" value={a} onChange={setA} showDec />
+            <BitToggleRow prefix="B[3:0]" value={b} onChange={setB} showDec />
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.55rem" }}>
+            <button
+              type="button"
+              className={sub === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
+              aria-pressed={sub === 1}
+              onClick={() => setSub(sub === 1 ? 0 : 1)}
+            >
+              {sub === 1 ? "SUB (Sub = 1)" : "ADD (Sub = 0)"}
+            </button>
+            <button
+              type="button"
+              className="editorial-btn"
+              onClick={() => {
+                setA(7);
+                setB(2);
+                setSub(0);
+              }}
+            >
+              7 + 2 (V=1)
+            </button>
+            <button
+              type="button"
+              className="editorial-btn"
+              onClick={() => {
+                setA(5);
+                setB(8);
+                setSub(1);
+              }}
+            >
+              5 − 8
+            </button>
+          </div>
         </div>
 
         <svg
-          viewBox="0 0 680 286"
+          viewBox="0 0 680 310"
           role="img"
-          aria-label={`Somador/subtrator de 4 bits: A=${a}, B=${b}, modo ${sub ? "SUB" : "ADD"}, resultado binário ${toBin4(result)}, C=${cFlag}, V=${vFlag}`}
+          aria-label={`Ripple-carry adder e subtrator de 4 bits interativo: A=${a}, B=${b}, modo ${sub ? "SUB" : "ADD"}, resultado binário ${toBin4(result)}, C=${cFlag}, V=${vFlag}`}
           style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
         >
-          <rect x="0" y="0" width="680" height="286" fill={PAPER} />
+          <rect x="0" y="0" width="680" height="310" fill={PAPER} />
 
-          {/* Barramento horizontal compartilhado Sub (entra em todos os XOR e em C0) */}
-          <Wire d="M 60 56 L 606 56 L 606 168 L 564 168" active={sub === 1} />
-          <SignalDot x={50} y={56} value={sub} label="Sub" align="end" labelOffset={14} />
+          {/* Barramento horizontal compartilhado Sub (entra nos 4 XOR e em C₀) */}
+          <Wire d="M 82 54 L 614 54 L 614 179 L 569 179" active={sub === 1} />
+          <g>
+            <ellipse
+              cx="54"
+              cy="54"
+              rx="28"
+              ry="12"
+              fill={sub === 1 ? ACCENT_WASH : PAPER_SUBTLE}
+              stroke={sub === 1 ? ACCENT_DEEP : INK}
+              strokeWidth={sub === 1 ? 1.6 : 1.3}
+            />
+            <text
+              x="54"
+              y="57.5"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="8.6"
+              fontWeight="700"
+              fill={sub === 1 ? ACCENT_DEEP : INK}
+            >
+              {`Sub=${sub}`}
+            </text>
+          </g>
 
           {[3, 2, 1, 0].map((bit, col) => {
             const cx = faX[col];
@@ -663,122 +515,203 @@ export function RippleAdderSubtractorLab() {
             const bi = ((b >> bit) & 1) as Bit;
             const bxi = bXor[bit];
             const si = sums[bit];
-            const xorX = cx + 18;
-            const xorY = 98;
+            const xorX = cx + 19;
             return (
               <g key={bit}>
-                {/* A_i descendo direto no FA */}
-                <Wire d={`M ${cx - 18} 34 L ${cx - 18} 142`} active={ai === 1} />
-                <text x={cx - 18} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={ai === 1 ? ACCENT_DEEP : INK}>
-                  {`A${bit}=${ai}`}
+                {/* A_i descendo direto no FA (halo PAPER separa do barramento Sub em y=54) */}
+                <path d={`M ${cx - 19} 32 L ${cx - 19} 148`} fill="none" stroke={PAPER} strokeWidth={5.5} />
+                <Wire d={`M ${cx - 19} 32 L ${cx - 19} 148`} active={ai === 1} />
+                <text
+                  x={cx - 19}
+                  y="23"
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="8.8"
+                  fontWeight="700"
+                  fill={ai === 1 ? ACCENT_DEEP : INK}
+                >
+                  {`A${SUB[bit]}=${ai}`}
                 </text>
 
-                {/* B_i entrando no XOR */}
-                <Wire d={`M ${xorX + 8} 34 L ${xorX + 8} 82`} active={bi === 1} />
-                <text x={xorX + 10} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={bi === 1 ? ACCENT_DEEP : INK}>
-                  {`B${bit}=${bi}`}
+                {/* B_i entrando no XOR (halo PAPER separa do barramento Sub em y=54) */}
+                <path d={`M ${xorX + 7} 32 L ${xorX + 7} 84.5`} fill="none" stroke={PAPER} strokeWidth={5.5} />
+                <Wire d={`M ${xorX + 7} 32 L ${xorX + 7} 84.5`} active={bi === 1} />
+                <text
+                  x={xorX + 8}
+                  y="23"
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="8.8"
+                  fontWeight="700"
+                  fill={bi === 1 ? ACCENT_DEEP : INK}
+                >
+                  {`B${SUB[bit]}=${bi}`}
                 </text>
 
-                {/* Derivação da linha Sub até o XOR */}
-                <Wire d={`M ${xorX - 8} 56 L ${xorX - 8} 82`} active={sub === 1} />
-                <Junction x={xorX - 8} y={56} active={sub === 1} />
+                {/* Derivação da linha Sub até o XOR (para no arco externo em y=84.5) */}
+                <Wire d={`M ${xorX - 7} 54 L ${xorX - 7} 84.5`} active={sub === 1} />
+                <Junction x={xorX - 7} y={54} active={sub === 1} />
 
-                {/* Símbolo compacto XOR */}
-                <rect
-                  x={xorX - 18}
-                  y={xorY - 14}
-                  width={36}
-                  height={24}
-                  rx={4}
-                  fill={bxi === 1 ? ACCENT_WASH : PAPER}
-                  stroke={bxi === 1 ? ACCENT_DEEP : INK}
-                  strokeWidth={sub === 1 ? 1.8 : 1.3}
-                />
-                <text x={xorX} y={xorY + 1} textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={bxi === 1 ? ACCENT_DEEP : MUTED}>
-                  XOR
-                </text>
+                {/* Porta XOR vertical real (B_i ⊕ Sub) */}
+                <g>
+                  <path
+                    d={`M ${xorX - 15} 82 Q ${xorX} 91 ${xorX + 15} 82`}
+                    fill="none"
+                    stroke={bxi === 1 ? ACCENT_DEEP : INK}
+                    strokeWidth={sub === 1 || bxi === 1 ? 1.55 : 1.3}
+                  />
+                  <path
+                    d={`M ${xorX - 15} 87 Q ${xorX} 96 ${xorX + 15} 87 L ${xorX + 15} 99 Q ${xorX + 13} 115 ${xorX} 123 Q ${xorX - 13} 115 ${xorX - 15} 99 Z`}
+                    fill={bxi === 1 ? ACCENT_WASH : PAPER_SUBTLE}
+                    stroke={bxi === 1 ? ACCENT_DEEP : INK}
+                    strokeWidth={sub === 1 || bxi === 1 ? 1.55 : 1.3}
+                  />
+                  <text
+                    x={xorX}
+                    y="107"
+                    textAnchor="middle"
+                    fontFamily={MONO}
+                    fontSize="6.8"
+                    fontWeight="700"
+                    fill={bxi === 1 ? ACCENT_DEEP : MUTED}
+                  >
+                    XOR
+                  </text>
+                </g>
 
                 {/* Saída do XOR para o FA */}
-                <Wire d={`M ${xorX} ${xorY + 10} L ${xorX} 142`} active={bxi === 1} />
+                <Wire d={`M ${xorX} 123 L ${xorX} 148`} active={bxi === 1} />
 
-                {/* Bloco Somador Completo FA_i */}
+                {/* Bloco Full-Adder FA_i (cantos retos 0px) */}
                 <rect
-                  x={cx - 34}
-                  y={142}
-                  width={68}
-                  height={54}
+                  x={cx - 37}
+                  y={148}
+                  width={74}
+                  height={62}
                   fill={si === 1 ? ACCENT_WASH : PAPER_SUBTLE}
                   stroke={si === 1 ? ACCENT_DEEP : INK}
-                  strokeWidth={1.6}
+                  strokeWidth={1.5}
                 />
-                <text x={cx} y={166} textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={INK}>
-                  {`FA${bit}`}
+                <text
+                  x={cx}
+                  y={175}
+                  textAnchor="middle"
+                  fontFamily={SERIF}
+                  fontSize="14.5"
+                  fill={INK}
+                >
+                  {`FA${SUB[bit]}`}
                 </text>
-                <text x={cx} y={182} textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={MUTED}>
-                  {`${ai}+${bxi}+${carries[bit]}`}
+                <text
+                  x={cx}
+                  y={194}
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="7.8"
+                  fill={MUTED}
+                >
+                  {`${ai} + ${bxi} + ${carries[bit]}`}
                 </text>
 
                 {/* Saída S_i */}
-                <Wire d={`M ${cx} 196 L ${cx} 226`} active={si === 1} />
-                <SignalDot x={cx} y={236} value={si} />
-                <text x={cx} y={260} textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-                  {`S${bit}`}
+                <Wire d={`M ${cx} 210 L ${cx} 244`} active={si === 1} />
+                <SignalDot x={cx} y={254} value={si} />
+                <text
+                  x={cx}
+                  y={278}
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="8.8"
+                  fontWeight="700"
+                  fill={INK}
+                >
+                  {`S${SUB[bit]}`}
                 </text>
               </g>
             );
           })}
 
-          {/* Cadeia de Carry C0 -> C1 -> C2 -> C3 -> C4 */}
-          <text x="588" y="160" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fontWeight="700" fill={carries[0] === 1 ? ACCENT_DEEP : MUTED}>
-            {`C0=${carries[0]}`}
+          {/* Cadeia de Carry C₀ -> C₁ -> C₂ -> C₃ -> C₄ */}
+          <text
+            x="592"
+            y="170"
+            textAnchor="middle"
+            fontFamily={MONO}
+            fontSize="7.9"
+            fontWeight="700"
+            fill={carries[0] === 1 ? ACCENT_DEEP : MUTED}
+          >
+            {`C₀=${carries[0]}`}
           </text>
           {[0, 1, 2].map((col) => {
             const cIdx = 3 - col;
             const cVal = carries[cIdx];
-            const xRight = faX[col + 1] - 34;
-            const xLeft = faX[col] + 34;
+            const xRight = faX[col + 1] - 37;
+            const xLeft = faX[col] + 37;
             return (
               <g key={`c-${cIdx}`}>
-                <Wire d={`M ${xRight} 168 L ${xLeft} 168`} active={cVal === 1} />
+                <Wire d={`M ${xRight} 179 L ${xLeft} 179`} active={cVal === 1} />
                 <text
                   x={(xLeft + xRight) / 2}
-                  y="159"
+                  y="170"
                   textAnchor="middle"
                   fontFamily={MONO}
-                  fontSize="7.8"
+                  fontSize="7.9"
                   fontWeight="700"
                   fill={cVal === 1 ? ACCENT_DEEP : MUTED}
                 >
-                  {`C${cIdx}=${cVal}`}
+                  {`C${SUB[cIdx]}=${cVal}`}
                 </text>
               </g>
             );
           })}
 
-          {/* Saída C4 (Carry/Borrow) */}
-          <Wire d="M 142 168 L 76 168" active={cFlag === 1} />
-          <SignalDot x={66} y={168} value={cFlag} label="C4" align="end" labelOffset={14} />
+          {/* Saída C = C₄ (Carry/Borrow bruto) */}
+          <Wire d="M 147 179 L 68 179" active={cFlag === 1} />
+          <SignalDot x={58} y={179} value={cFlag} label="C = C₄" align="end" labelOffset={14} />
 
-          {/* Detector de overflow com sinal: V = C3 XOR C4 */}
-          <Wire d="M 235 168 L 235 212 L 116 212 L 116 226" active={carries[3] === 1} />
-          <Junction x={235} y={168} active={carries[3] === 1} />
-          <Wire d="M 96 168 L 96 226" active={cFlag === 1} />
-          <Junction x={96} y={168} active={cFlag === 1} />
-          <rect
-            x="76"
-            y="226"
-            width="60"
-            height="24"
-            rx={4}
-            fill={vFlag === 1 ? ACCENT_WASH : PAPER}
-            stroke={vFlag === 1 ? ACCENT_DEEP : RULE_STRONG}
-            strokeWidth={vFlag === 1 ? 2 : 1.3}
-          />
-          <text x="106" y="241" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={vFlag === 1 ? ACCENT_DEEP : INK}>
-            {`V = ${vFlag}`}
-          </text>
-          <text x="106" y="264" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={MUTED}>
-            C3 ⊕ C4
+          {/* Detector de overflow com sinal: porta XOR vertical V = C₃ ⊕ C₄ (fios param no arco externo em y=234) */}
+          <line x1={176} y1={222} x2={192} y2={222} stroke={PAPER} strokeWidth={7} />
+          <Wire d="M 242 179 L 242 222 L 114 222 L 114 234" active={carries[3] === 1} />
+          <Junction x={242} y={179} active={carries[3] === 1} />
+          <Wire d="M 94 179 L 94 234" active={cFlag === 1} />
+          <Junction x={94} y={179} active={cFlag === 1} />
+          <g>
+            <path
+              d="M 85 231 Q 104 242 123 231"
+              fill="none"
+              stroke={vFlag === 1 ? ACCENT_DEEP : INK}
+              strokeWidth={vFlag === 1 ? 1.8 : 1.4}
+            />
+            <path
+              d="M 85 237 Q 104 248 123 237 L 123 251 Q 121 267 104 275 Q 87 267 85 251 Z"
+              fill={vFlag === 1 ? ACCENT_WASH : PAPER_SUBTLE}
+              stroke={vFlag === 1 ? ACCENT_DEEP : INK}
+              strokeWidth={vFlag === 1 ? 1.8 : 1.4}
+            />
+            <text
+              x="104"
+              y="258"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="7.8"
+              fontWeight="700"
+              fill={vFlag === 1 ? ACCENT_DEEP : INK}
+            >
+              XOR
+            </text>
+          </g>
+          <Wire d="M 104 275 L 104 286" active={vFlag === 1} />
+          <text
+            x="104"
+            y="299"
+            textAnchor="middle"
+            fontFamily={MONO}
+            fontSize="8.2"
+            fontWeight="700"
+            fill={vFlag === 1 ? ACCENT_DEEP : INK}
+          >
+            {`V = ${vFlag} (C₃ ⊕ C₄)`}
           </text>
         </svg>
 
@@ -786,7 +719,18 @@ export function RippleAdderSubtractorLab() {
           <span className="lab-readout-tag">
             {`${toBin4(result)}₂ · C=${cFlag} · V=${vFlag}`}
           </span>
-          Sem sinal (módulo 16): <strong>{a} {sub ? "-" : "+"} {b} → {result}</strong> (C4 = {cFlag}{sub ? (cFlag === 1 ? " — sem empréstimo: A ≥ B" : " — com empréstimo: A < B") : ""}). Com sinal (complemento de 2): <strong>{toSigned4(a)} {sub ? "-" : "+"} {toSigned4(b)} → {toSigned4(result)}</strong>{vFlag === 1 ? " (OVERFLOW: o resultado real não cabe em -8..+7)." : " (sem overflow)."}
+          {(() => {
+            const fmtSigned = (n: number) => (n < 0 ? `−${Math.abs(n)}` : String(n));
+            const sA = fmtSigned(toSigned4(a));
+            const sbVal = toSigned4(b);
+            const sB = sub === 1 && sbVal < 0 ? `(${fmtSigned(sbVal)})` : fmtSigned(sbVal);
+            const sR = fmtSigned(toSigned4(result));
+            return (
+              <>
+                Sem sinal (módulo 16): <strong>{a} {sub ? "−" : "+"} {b} → {result}</strong> (C = C₄ = {cFlag}{sub ? (cFlag === 1 ? ": sem empréstimo, A ≥ B" : ": com empréstimo, A < B") : ""}; erro sem sinal = C₄ ⊕ Sub = {cFlag ^ sub}). Com sinal (complemento de 2): <strong>{sA} {sub ? "−" : "+"} {sB} → {sR}</strong>{vFlag === 1 ? " (OVERFLOW: o resultado real não cabe em −8..+7)." : " (sem overflow)."}
+              </>
+            );
+          })()}
         </div>
       </div>
     </div>
@@ -794,7 +738,7 @@ export function RippleAdderSubtractorLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.8 · Decodificador 2→4 Interativo
+   FIGURA 6.11 · Decodificador 2→4 Interativo
    ========================================================================== */
 
 export function DecoderInteractiveLab() {
@@ -814,7 +758,7 @@ export function DecoderInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.8 · DECODIFICADOR 2→4 INTERATIVO
+            FIGURA 6.11 · DECODIFICADOR 2→4 INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Ativação one-hot com Enable e trilhos complementares
@@ -962,7 +906,7 @@ export function DecoderInteractiveLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.10 · Multiplexador 4:1 Interativo
+   FIGURA 6.13 · Multiplexador 4:1 Interativo
    ========================================================================== */
 
 export function MuxInteractiveLab() {
@@ -981,7 +925,7 @@ export function MuxInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.10 · MULTIPLEXADOR 4:1 INTERATIVO
+            FIGURA 6.13 · MULTIPLEXADOR 4:1 INTERATIVO
           </div>
           <h3 className="interactive-lab-title">
             Seleção de canal e rota ortogonal interna até Y
@@ -1061,44 +1005,47 @@ export function MuxInteractiveLab() {
             MUX 4:1
           </text>
 
-          {/* 4 caminhos internos ortogonais */}
-          {[0, 1, 2, 3].map((idx) => {
-            const isSel = idx === sel;
-            const dVal = data[idx];
-            const y = inY[idx];
-            const midX = 335;
-            return (
-              <g key={idx}>
-                <Wire d={`M 134 ${y} L 250 ${y}`} active={dVal === 1 && isSel} selected={isSel} />
-                <SignalDot
-                  x={124}
-                  y={y}
-                  value={dVal}
-                  label={`D${idx}`}
-                  align="end"
-                  labelOffset={16}
-                />
-                {/* Etiqueta da porta dentro do trapézio */}
-                <text
-                  x="262"
-                  y={y + 3.5}
-                  fontFamily={MONO}
-                  fontSize="8.2"
-                  fontWeight={isSel ? "700" : "500"}
-                  fill={isSel ? ACCENT_DEEP : MUTED}
-                >
-                  {idx.toString(2).padStart(2, "0")}
-                </text>
-                {/* Fio interno ortogonal até a saída */}
-                <Wire
-                  d={`M 282 ${y} L ${midX} ${y} L ${midX} ${outY} L 420 ${outY}`}
-                  active={isSel && dVal === 1}
-                  selected={isSel}
-                  width={isSel ? 2.6 : 1.05}
-                />
-              </g>
-            );
-          })}
+          {/* 4 caminhos internos ortogonais (inativos primeiro; selecionado por último para z-order limpo) */}
+          {[0, 1, 2, 3]
+            .filter((idx) => idx !== sel)
+            .concat([sel])
+            .map((idx) => {
+              const isSel = idx === sel;
+              const dVal = data[idx];
+              const y = inY[idx];
+              const midX = 335;
+              return (
+                <g key={idx}>
+                  <Wire d={`M 134 ${y} L 250 ${y}`} active={dVal === 1 && isSel} selected={isSel} />
+                  <SignalDot
+                    x={124}
+                    y={y}
+                    value={dVal}
+                    label={`D${idx}`}
+                    align="end"
+                    labelOffset={16}
+                  />
+                  {/* Etiqueta da porta dentro do trapézio */}
+                  <text
+                    x="262"
+                    y={y + 3.5}
+                    fontFamily={MONO}
+                    fontSize="8.2"
+                    fontWeight={isSel ? "700" : "500"}
+                    fill={isSel ? ACCENT_DEEP : MUTED}
+                  >
+                    {idx.toString(2).padStart(2, "0")}
+                  </text>
+                  {/* Fio interno ortogonal até a saída */}
+                  <Wire
+                    d={`M 282 ${y} L ${midX} ${y} L ${midX} ${outY} L 420 ${outY}`}
+                    active={isSel && dVal === 1}
+                    selected={isSel}
+                    width={isSel ? 2.6 : 1.05}
+                  />
+                </g>
+              );
+            })}
 
           {/* Linhas de seleção S1 e S0 */}
           <Wire d="M 314 246 L 314 209" active={s1 === 1} />
@@ -1124,7 +1071,7 @@ export function MuxInteractiveLab() {
 }
 
 /* ==========================================================================
-   FIGURA 6.15 · ALU de 4 bits Interativa
+   FIGURA 6.18 · ALU de 4 bits Interativa
    ========================================================================== */
 
 type AluOp = "ADD" | "SUB" | "AND" | "OR" | "XOR" | "NOT" | "SHL" | "SHR" | "SAR";
@@ -1190,7 +1137,7 @@ export function AluInteractiveLab() {
       <div className="interactive-lab-header">
         <div>
           <div className="interactive-lab-eyebrow">
-            FIGURA 6.15 · ALU DE 4 BITS INTERATIVA
+            FIGURA 6.18 · ALU DE 4 BITS INTERATIVA
           </div>
           <h3 className="interactive-lab-title">
             Unidades em paralelo, MUX de saída e flags N, Z, C, V
@@ -1245,12 +1192,12 @@ export function AluInteractiveLab() {
         </div>
 
         <svg
-          viewBox="0 0 680 278"
+          viewBox="0 0 680 286"
           role="img"
           aria-label={`ALU de 4 bits executando ${op} com A=${toBin4(a)}, B=${toBin4(b)}. Resultado R=${toBin4(result)}, flags N=${flagN}, Z=${flagZ}, C=${flagC}, V=${flagV}`}
           style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
         >
-          <rect x="0" y="0" width="680" height="278" fill={PAPER} />
+          <rect x="0" y="0" width="680" height="286" fill={PAPER} />
 
           {/* Entradas A e B */}
           <rect x="20" y="66" width="76" height="36" fill={PAPER_SUBTLE} stroke={INK} strokeWidth={1.4} />
@@ -1269,15 +1216,17 @@ export function AluInteractiveLab() {
             {toBin4(b)}
           </text>
 
-          {/* Barramentos A e B para as 3 unidades */}
+          {/* Barramentos A e B para as 3 unidades (halo PAPER separa cruzamento em (148, 132)) */}
           <Wire d="M 96 84 L 128 84 L 128 66 L 176 66" active={isArith} />
           <Wire d="M 128 84 L 128 132 L 176 132" active={isLogic} />
           <Wire d="M 128 132 L 128 206 L 176 206" active={isShift} />
           <Junction x={128} y={84} active={isArith || isLogic || isShift} />
+          <Junction x={128} y={132} active={isLogic || isShift} />
 
+          <path d="M 96 174 L 148 174 L 148 82 L 176 82" fill="none" stroke={PAPER} strokeWidth={5} />
           <Wire d="M 96 174 L 148 174 L 148 82 L 176 82" active={isArith} />
-          <Wire d="M 148 148 L 176 148" active={isLogic} />
-          <Junction x={148} y={148} active={isLogic} />
+          <Wire d="M 148 148 L 176 148" active={isLogic && op !== "NOT"} />
+          <Junction x={148} y={148} active={isLogic && op !== "NOT"} />
 
           {/* Unidade 1: Somador/Subtrator */}
           <rect
@@ -1285,9 +1234,9 @@ export function AluInteractiveLab() {
             y="48"
             width="150"
             height="52"
-            fill={isArith ? ACCENT_WASH : PAPER}
+            fill={isArith ? ACCENT_WASH : PAPER_SUBTLE}
             stroke={isArith ? ACCENT_DEEP : RULE_STRONG}
-            strokeWidth={isArith ? 2 : 1.2}
+            strokeWidth={isArith ? 1.8 : 1.2}
           />
           <text x="251" y="69" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={isArith ? ACCENT_DEEP : INK}>
             {isArith ? `SOM/SUB (${op})` : "SOM / SUB"}
@@ -1302,9 +1251,9 @@ export function AluInteractiveLab() {
             y="114"
             width="150"
             height="52"
-            fill={isLogic ? ACCENT_WASH : PAPER}
+            fill={isLogic ? ACCENT_WASH : PAPER_SUBTLE}
             stroke={isLogic ? ACCENT_DEEP : RULE_STRONG}
-            strokeWidth={isLogic ? 2 : 1.2}
+            strokeWidth={isLogic ? 1.8 : 1.2}
           />
           <text x="251" y="135" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={isLogic ? ACCENT_DEEP : INK}>
             {isLogic ? `LÓGICA (${op})` : "LÓGICA BIT A BIT"}
@@ -1319,9 +1268,9 @@ export function AluInteractiveLab() {
             y="180"
             width="150"
             height="52"
-            fill={isShift ? ACCENT_WASH : PAPER}
+            fill={isShift ? ACCENT_WASH : PAPER_SUBTLE}
             stroke={isShift ? ACCENT_DEEP : RULE_STRONG}
-            strokeWidth={isShift ? 2 : 1.2}
+            strokeWidth={isShift ? 1.8 : 1.2}
           />
           <text x="251" y="201" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={isShift ? ACCENT_DEEP : INK}>
             {isShift ? `SHIFTER (${op})` : "SHIFTER"}
@@ -1331,44 +1280,57 @@ export function AluInteractiveLab() {
           </text>
 
           {/* Fios das 3 unidades até o MUX */}
-          <Wire d="M 326 74 L 392 74" active={isArith} />
-          <Wire d="M 326 140 L 392 140" active={isLogic} />
-          <Wire d="M 326 206 L 392 206" active={isShift} />
+          <Wire d="M 326 74 L 390 74" active={isArith} />
+          <Wire d="M 326 140 L 390 140" active={isLogic} />
+          <Wire d="M 326 206 L 390 206" active={isShift} />
 
-          {/* MUX de saída */}
+          {/* MUX 3:1 de saída (trapézio limpo, sem linha interna) */}
           <polygon
-            points="392,50 456,82 456,198 392,230"
+            points="390,54 454,84 454,196 390,226"
             fill={PAPER_SUBTLE}
             stroke={INK}
-            strokeWidth={1.7}
+            strokeWidth={1.55}
           />
-          <Wire d={`M 392 ${activeUnitY} L 424 ${activeUnitY} L 424 140 L 456 140`} active={true} width={2.5} />
-          <rect x="408" y="132" width="32" height="16" rx={2} fill={PAPER_SUBTLE} />
-          <text x="424" y="143" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
+          <text x="400" y="77" fontFamily={MONO} fontSize="8" fontWeight="700" fill={isArith ? ACCENT_DEEP : MUTED}>
+            0
+          </text>
+          <text x="400" y="143" fontFamily={MONO} fontSize="8" fontWeight="700" fill={isLogic ? ACCENT_DEEP : MUTED}>
+            1
+          </text>
+          <text x="400" y="209" fontFamily={MONO} fontSize="8" fontWeight="700" fill={isShift ? ACCENT_DEEP : MUTED}>
+            2
+          </text>
+          <circle cx="390" cy={activeUnitY} r="3.2" fill={ACCENT_DEEP} style={{ transition: "cy 0.16s ease" }} />
+          <text x="425" y="138" textAnchor="middle" fontFamily="var(--font-serif)" fontSize="14" fill={INK}>
             MUX
           </text>
+          <text x="425" y="152" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+            3:1
+          </text>
 
-          {/* Controle ALUOp entrando no MUX */}
-          <Wire d="M 424 252 L 424 214" active={true} />
-          <text x="424" y="266" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={ACCENT_DEEP}>
+          {/* Controle ALUOp em pílula entrando pela base do MUX */}
+          <Wire d="M 423 246 L 423 211" active={true} />
+          <ellipse cx="423" cy="259" rx="64" ry="12.5" fill={ACCENT_WASH} stroke={ACCENT_DEEP} strokeWidth={1.3} />
+          <text x="423" y="262.5" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={ACCENT_DEEP}>
             {`ALUOp = ${ALU_CODES[op]} (${op})`}
           </text>
 
-          {/* Saída R[3:0] */}
-          <Wire d="M 456 140 L 502 140" active={true} />
-          <rect x="502" y="106" width="102" height="68" fill={ACCENT_WASH} stroke={ACCENT_DEEP} strokeWidth={1.8} />
-          <text x="553" y="124" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={ACCENT_DEEP}>
+          {/* Saída R[3:0] centralizada em x=563 sobre a fileira das flags */}
+          <Wire d="M 454 140 L 508 140" active={true} />
+          <rect x="508" y="104" width="110" height="68" fill={ACCENT_WASH} stroke={ACCENT_DEEP} strokeWidth={1.7} />
+          <text x="563" y="122" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={ACCENT_DEEP}>
             R[3:0]
           </text>
-          <text x="553" y="143" textAnchor="middle" fontFamily={MONO} fontSize="13.5" fontWeight="700" fill={INK}>
+          <text x="563" y="142" textAnchor="middle" fontFamily={MONO} fontSize="14" fontWeight="700" fill={INK}>
             {toBin4(result)}
           </text>
-          <text x="553" y="160" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fill={MUTED}>
-            {`${toHex1(result)} · ${result} / ${toSigned4(result)}`}
+          <text x="563" y="160" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+            {`${toHex1(result)} · ${result} (${formatSigned4(result)})`}
           </text>
 
-          {/* Bloco de Flags N, Z, C, V */}
-          <Wire d="M 553 174 L 553 200" active={flagN === 1 || flagZ === 1 || flagC === 1 || flagV === 1} />
+          {/* Barramento de distribuição para as 4 flags N, Z, C, V (centro x=563) */}
+          <Wire d="M 563 172 L 563 190" active={true} />
+          <Wire d="M 503 190 L 623 190" active={true} width={1.35} />
           {[
             { name: "N", val: flagN, x: 486 },
             { name: "Z", val: flagZ, x: 526 },
@@ -1376,18 +1338,19 @@ export function AluInteractiveLab() {
             { name: "V", val: flagV, x: 606 },
           ].map((fl) => (
             <g key={fl.name}>
+              <Wire d={`M ${fl.x + 17} 190 L ${fl.x + 17} 202`} active={fl.val === 1} />
               <rect
                 x={fl.x}
-                y="200"
+                y="202"
                 width="34"
                 height="44"
-                fill={fl.val === 1 ? ACCENT : PAPER}
+                fill={fl.val === 1 ? ACCENT : PAPER_SUBTLE}
                 stroke={fl.val === 1 ? ACCENT_DEEP : RULE_STRONG}
                 strokeWidth={1.4}
               />
               <text
                 x={fl.x + 17}
-                y="216"
+                y="218"
                 textAnchor="middle"
                 fontFamily={MONO}
                 fontSize="8.2"
@@ -1398,7 +1361,7 @@ export function AluInteractiveLab() {
               </text>
               <text
                 x={fl.x + 17}
-                y="234"
+                y="236"
                 textAnchor="middle"
                 fontFamily={MONO}
                 fontSize="12"
@@ -1411,11 +1374,31 @@ export function AluInteractiveLab() {
           ))}
         </svg>
 
-        <div className={flagV === 1 || flagZ === 1 ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
+        <div className={flagV === 1 ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
           <span className="lab-readout-tag">
             {`${op}: ${toBin4(result)}₂ · N=${flagN} Z=${flagZ} C=${flagC} V=${flagV}`}
           </span>
-          <strong>N</strong> indica MSB = 1 (negativo em complemento de 2); <strong>Z</strong> acende quando R = 0000; <strong>C</strong> em ADD é o vai-um final (1 = overflow sem sinal), em SUB é 1 quando não há empréstimo (A ≥ B sem sinal) e nos deslocamentos é o bit descartado; <strong>V</strong> sinaliza overflow com sinal apenas em ADD/SUB (0 nas operações lógicas e nos deslocamentos).
+          {(() => {
+            const sR = toSigned4(result);
+            const sRText = sR >= 0 ? `+${sR}` : `−${Math.abs(sR)}`;
+            const cMeaning =
+              op === "ADD"
+                ? flagC === 1 ? "overflow sem sinal" : "sem overflow sem sinal"
+                : op === "SUB"
+                  ? flagC === 1 ? "sem empréstimo (A ≥ B)" : "com empréstimo (A < B)"
+                  : isShift
+                    ? `bit descartado = ${flagC}`
+                    : "forçada em 0";
+            return (
+              <>
+                Resultado: <strong>{result}</strong> (sem sinal) ou <strong>{sRText}</strong> (compl. 2).{" "}
+                <strong>N={flagN}</strong> ({flagN === 1 ? "negativo" : "não negativo"}),{" "}
+                <strong>Z={flagZ}</strong> ({flagZ === 1 ? "zero" : "diferente de zero"}),{" "}
+                <strong>C={flagC}</strong> ({cMeaning}),{" "}
+                <strong>V={flagV}</strong> ({isArith ? (flagV === 1 ? "overflow com sinal" : "sem overflow com sinal") : "forçada em 0"}).
+              </>
+            );
+          })()}
         </div>
       </div>
     </div>

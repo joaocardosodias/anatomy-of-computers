@@ -1,0 +1,186 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.4</div>
+  <h1 className="masthead-title masthead-title--chapter">Propagação, <span className="accent-word">setup, hold</span> e metaestabilidade</h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Um circuito sequencial só se comporta como na abstração booleana quando
+      todos os sinais respeitam os tempos físicos de carregamento das
+      capacitâncias internas. Entre dois registradores acionados pelo mesmo
+      clock, <code>R<sub>1</sub></code> lança um dado por{" "}
+      <code>Q<sub>1</sub></code>, uma rede combinacional do Capítulo 6 calcula o
+      próximo valor e o entrega em <code>D<sub>2</sub></code> para que{" "}
+      <code>R<sub>2</sub></code> o capture na borda seguinte (<strong>Figura 7.9</strong>).
+      Duas desigualdades temporais determinam se esse percurso funciona sem erro.
+    </DropCapParagraph>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.4.1" title="Janela de abertura e atrasos do flip-flop" />
+
+    Para que o latch <em>master</em> de um flip-flop grave o nível lógico
+    correto sem ambiguidade, a entrada <code>D</code> não pode mudar muito perto
+    da borda de subida. O intervalo mínimo antes da borda durante o qual{" "}
+    <code>D</code> já precisa estar estável é o <em>setup time</em> (<code>t<sub>setup</sub></code>);
+    o intervalo mínimo após a borda durante o qual <code>D</code> ainda deve
+    permanecer imóvel enquanto o <em>master</em> fecha é o <em>hold time</em>{" "}
+    (<code>t<sub>hold</sub></code>). Juntos, esses dois trechos formam a janela
+    de abertura ao redor da borda.
+
+    Na saída do flip-flop, o tempo mínimo após a borda até <code>Q</code>{" "}
+    começar a deixar o valor antigo é o atraso de contaminação{" "}
+    <code>t<sub>ccq</sub></code>, enquanto o tempo máximo até <code>Q</code>{" "}
+    estabilizar no novo nível lógico é o atraso de propagação{" "}
+    <code>t<sub>pcq</sub></code>. Na lógica combinacional entre{" "}
+    <code>R<sub>1</sub></code> e <code>R<sub>2</sub></code>, definem-se de modo
+    análogo o trajeto mais curto (<code>t<sub>cd</sub></code>, contaminação) e o
+    caminho crítico mais longo (<code>t<sub>pd</sub></code>, propagação).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.4.2" title="Restrição de setup e frequência máxima" />
+
+    O que acontece quando um sinal lógico atrasa e chega à entrada{" "}
+    <code>D<sub>2</sub></code> depois da janela exigida antes da borda
+    seguinte? O latch <em>master</em> de <code>R<sub>2</sub></code> fecha antes
+    de estabilizar o novo nível e pode capturar o bit anterior ou entrar em um
+    estado indefinido. Depois que uma borda de subida dispara{" "}
+    <code>R<sub>1</sub></code>, o novo dado demora até <code>t<sub>pcq</sub></code>{" "}
+    para estabilizar em <code>Q<sub>1</sub></code> e até <code>t<sub>pd</sub></code>{" "}
+    para atravessar a lógica combinacional até <code>D<sub>2</sub></code>. Para
+    que <code>R<sub>2</sub></code> capture esse resultado na borda seguinte (<code>T<sub>c</sub></code>{" "}
+    segundos depois), o sinal deve chegar ao menos <code>t<sub>setup</sub></code>{" "}
+    antes do próximo pulso:
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="RESTRIÇÃO DE SETUP E CLOCK MÁXIMO">
+      <code>T<sub>c</sub> ≥ t<sub>pcq</sub> + t<sub>pd</sub> + t<sub>setup</sub></code>
+      <br />
+      <code>f<sub>max</sub> = 1 / (t<sub>pcq</sub> + t<sub>pd</sub> + t<sub>setup</sub>)</code>
+    </RuleBand>
+
+    Em chips maiores, o comprimento desigual dos fios de distribuição faz a
+    borda chegar ligeiramente defasada entre dois registradores, diferença
+    chamada <em>clock skew</em> (<code>t<sub>skew</sub></code>). No pior caso
+    para setup, quando o clock chega adiantado em <code>R<sub>2</sub></code>,{" "}
+    <code>t<sub>skew</sub></code> soma-se ao lado direito da desigualdade e
+    encurta o tempo útil do ciclo. Como <code>t<sub>pcq</sub></code> e{" "}
+    <code>t<sub>setup</sub></code> são fixados pela célula do flip-flop,
+    encurtar <code>t<sub>pd</sub></code> na lógica combinacional (por exemplo,
+    trocando um <em>ripple-carry adder</em> por um <em>carry-lookahead</em> de
+    64 bits da Tabela 6.6 na Seção 6.5.1) reduz diretamente{" "}
+    <code>T<sub>c</sub></code> e eleva <code>f<sub>max</sub></code>{" "}
+    (<strong>Tabela 7.3</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <SetupTimingDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <FrequencyComparisonDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={[
+      "Caminho combinacional (64 bits)",
+      <span key="ff">t<sub>pcq</sub> + t<sub>setup</sub></span>,
+      <span key="pd">t<sub>pd</sub> (lógica)</span>,
+      <span key="tc">T<sub>c</sub> mínimo</span>,
+      <span key="fm">f<sub>max</sub> aproximada</span>,
+    ]}
+    rows={[
+      ["RCA (129Δ, 1Δ = 15 ps)", "90 ps", "1.935 ps", "2.025 ps", "494 MHz"],
+      ["CLA em árvore (8Δ, 1Δ = 15 ps)", "90 ps", "120 ps", "210 ps", "4,76 GHz"],
+    ]}
+    caption="Tabela 7.3: Impacto do caminho crítico combinacional de 64 bits (atrasos em Δ da Tabela 6.6) sobre a frequência máxima, assumindo 1Δ = 15 ps, t_pcq = 50 ps, t_setup = 40 ps e t_skew = 0."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.4.3" title="Restrição de hold e caminho mínimo" />
+
+    A segunda restrição impede que o novo dado disparado por{" "}
+    <code>R<sub>1</sub></code> na borda atual atravesse um caminho rápido demais
+    e sobrescreva o dado anterior em <code>D<sub>2</sub></code> antes que o{" "}
+    <em>hold time</em> de <code>R<sub>2</sub></code> termine. O sinal novo
+    começa a contaminar <code>Q<sub>1</sub></code> em <code>t<sub>ccq</sub></code>{" "}
+    e alcança <code>D<sub>2</sub></code> após <code>t<sub>cd</sub></code>. Para
+    garantir a captura do dado antigo mesmo sob <code>t<sub>skew</sub></code>{" "}
+    (clock atrasado em <code>R<sub>2</sub></code>), o circuito precisa satisfazer:
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <RuleBand label="RESTRIÇÃO DE HOLD">
+      <code>t<sub>ccq</sub> + t<sub>cd</sub> ≥ t<sub>hold</sub> + t<sub>skew</sub></code>
+    </RuleBand>
+
+    O período <code>T<sub>c</sub></code> não aparece nessa equação porque a
+    disputa ocorre dentro da mesma borda de clock. Por essa razão, diminuir a
+    frequência de operação nunca corrige uma violação de <em>hold</em>: quando
+    um chip fabricado viola <em>hold</em> em um caminho interno, o circuito
+    falha a qualquer frequência. A correção ocorre ainda no projeto físico,
+    inserindo buffers em série para aumentar <code>t<sub>cd</sub></code> ou
+    balanceando a árvore de distribuição de clock para reduzir{" "}
+    <code>t<sub>skew</sub></code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <HoldTimingDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.4.4" title="Metaestabilidade e sincronizadores" />
+
+    Sinais externos provenientes de botões mecânicos, sensores ou de circuitos
+    com outro clock são assíncronos em relação ao clock local e podem transitar
+    dentro da janela <code>[−t<sub>setup</sub>, +t<sub>hold</sub>]</code>. Quando
+    isso acontece, o latch <em>master</em> fecha sobre uma tensão intermediária
+    perto de <code>V<sub>DD</sub> / 2</code>, onde os dois inversores cruzados
+    se equilibram em um ponto instável chamado <em>metastability</em>{" "}
+    (metaestabilidade, <strong>Figura 7.10</strong>, esquerda).
+
+    A situação lembra uma esfera pousada no topo simétrico de um morro: qualquer
+    perturbação a faz rolar para um dos lados, mas se ficar próxima demais do
+    cume, o tempo de queda cresce sem limite fixo. A analogia tem limite físico
+    claro: nos inversores CMOS, o ganho em malha fechada amplifica o ruído
+    térmico de forma exponencial, de modo que a probabilidade de o nó continuar
+    indefinido decai exponencialmente com o tempo de resolução{" "}
+    <code>T<sub>res</sub></code> concedido antes da leitura seguinte.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Nenhuma porta lógica elimina a metaestabilidade em entradas assíncronas, mas
+    um <strong>sincronizador de dois flip-flops</strong> reduz a chance de
+    falha a níveis desprezíveis (<strong>Figura 7.10</strong>, direita). O
+    primeiro flip-flop (<code>FF<sub>1</sub></code>) recebe o sinal assíncrono e
+    pode entrar em metaestabilidade após a borda. Como não existe lógica
+    combinacional entre <code>FF<sub>1</sub></code> e <code>FF<sub>2</sub></code>,
+    o nó intermediário dispõe de <code>T<sub>res</sub> = T<sub>c</sub> − t<sub>setup</sub> − t<sub>pcq</sub></code>{" "}
+    para decair até <code>0</code> ou <code>1</code> antes de ser amostrado por{" "}
+    <code>FF<sub>2</sub></code> e entregue ao restante do sistema.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <MetastabilitySynchronizerDiagram />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 3: timing sequencial, clock skew, metaestabilidade e sincronizadores.",
+    "Wakerly, J. F. Digital Design: Principles and Practices, 5ª ed. (Pearson, 2018), cap. 7–8: janelas de setup/hold e comportamento metaestável.",
+  ]}
+/>

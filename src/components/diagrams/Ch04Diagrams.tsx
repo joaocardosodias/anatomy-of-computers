@@ -1,25 +1,27 @@
-import React from "react";
-
-const PAPER = "var(--paper)";
-const PAPER_SUBTLE = "var(--paper-subtle)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-const RULE_STRONG = "var(--rule-strong)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function useSvgPrefix(base: string): string {
-  return `${base}-${React.useId().replace(/:/g, "")}`;
-}
+import { renderRichText } from "../RichText";
+import {
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  PAPER_SUBTLE,
+  RULE,
+  RULE_STRONG,
+  SERIF,
+  useSvgPrefix,
+} from "./diagramTheme";
+import {
+  AndGate,
+  NandGate as SharedNandGate,
+  NorGate as SharedNorGate,
+  NotGate,
+  OrGate,
+  XorGate,
+} from "./LogicGates";
 
 function ArrowDefs({ prefix }: { prefix: string }) {
   return (
@@ -62,8 +64,7 @@ function ArrowDefs({ prefix }: { prefix: string }) {
 }
 
 /**
- * Símbolo geométrico de porta NAND (apenas linhas e arcos circulares, sem Q/C).
- * Largura total: 33px (corpo 26px + bolha 7px). Pinos de entrada em (x, cy±6), saída em (x+33, cy).
+ * Símbolo geométrico de porta NAND (33×28) delegando à biblioteca compartilhada.
  */
 function NandGate({
   x,
@@ -76,38 +77,16 @@ function NandGate({
   label?: string;
   highlight?: boolean;
 }) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
   return (
-    <g>
-      <path
-        d={`M ${x} ${cy - 14} L ${x + 12} ${cy - 14} A 14 14 0 0 1 ${x + 12} ${cy + 14} L ${x} ${cy + 14} Z`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.25"
-      />
-      <circle
-        cx={x + 29.5}
-        cy={cy}
-        r="3.5"
-        fill={PAPER}
-        stroke={stroke}
-        strokeWidth="1.25"
-      />
-      {label && (
-        <text
-          x={x + 12}
-          y={cy + 2.8}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.2"
-          fontWeight="600"
-          fill={highlight ? COBALT_DARK : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
+    <SharedNandGate
+      x={x}
+      y={cy}
+      w={33}
+      h={28}
+      bubbleR={3.5}
+      highlight={highlight}
+      label={label}
+    />
   );
 }
 
@@ -115,7 +94,7 @@ function NandGate({
  * 4.1: Operadores booleanos fundamentais: NOT, AND, OR e XOR, com destaque na divergência em (1, 1).
  */
 export function BooleanOperatorsDiagram({
-  caption = "Os três operadores fundamentais e o XOR, com suas portas e tabelas-verdade: NOT inverte uma entrada; AND exige ambas em 1; OR e XOR coincidem nas três primeiras linhas e divergem apenas em (1, 1), onde o OR inclusivo resulta em 1 e o XOR exclusivo em 0.",
+  caption = "Portas e tabelas-verdade de NOT, AND, OR e XOR; OR e XOR só diferem em (1, 1).",
 }: DiagramProps) {
   const panelW = 153;
   const panelXs = [16, 181, 346, 511];
@@ -171,13 +150,7 @@ export function BooleanOperatorsDiagram({
       return (
         <g>
           <line x1={x + 26} y1={cy} x2={gx} y2={cy} stroke={INK} strokeWidth="1.2" />
-          <path
-            d={`M ${gx} ${cy - 13} L ${gx + 26} ${cy} L ${gx} ${cy + 13} Z`}
-            fill={PAPER}
-            stroke={INK}
-            strokeWidth="1.25"
-          />
-          <circle cx={gx + 29.5} cy={cy} r="3.5" fill={PAPER} stroke={INK} strokeWidth="1.25" />
+          <NotGate x={gx} y={cy} w={33} h={26} bubbleR={3.5} />
           <line x1={gx + 33} y1={cy} x2={x + 126} y2={cy} stroke={INK} strokeWidth="1.2" />
           <text x={x + 16} y={cy + 3} textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
             A
@@ -194,12 +167,7 @@ export function BooleanOperatorsDiagram({
         <g>
           <line x1={x + 26} y1={cy - 7} x2={gx} y2={cy - 7} stroke={INK} strokeWidth="1.2" />
           <line x1={x + 26} y1={cy + 7} x2={gx} y2={cy + 7} stroke={INK} strokeWidth="1.2" />
-          <path
-            d={`M ${gx} ${cy - 14} L ${gx + 14} ${cy - 14} A 14 14 0 0 1 ${gx + 14} ${cy + 14} L ${gx} ${cy + 14} Z`}
-            fill={PAPER}
-            stroke={INK}
-            strokeWidth="1.25"
-          />
+          <AndGate x={gx} y={cy} w={28} h={28} />
           <line x1={gx + 28} y1={cy} x2={x + 120} y2={cy} stroke={INK} strokeWidth="1.2" />
           <text x={x + 16} y={cy - 4} textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
             A
@@ -215,14 +183,12 @@ export function BooleanOperatorsDiagram({
     }
 
     const isXor = kind === "XOR";
-    const stroke = isXor ? COBALT_DARK : INK;
-    const fill = isXor ? COBALT_WASH : PAPER;
     return (
       <g>
         <line
           x1={x + 26}
           y1={cy - 7}
-          x2={isXor ? gx - 0.3 : gx + 4.7}
+          x2={isXor ? gx - 0.5 : gx + 4.7}
           y2={cy - 7}
           stroke={INK}
           strokeWidth="1.2"
@@ -230,25 +196,16 @@ export function BooleanOperatorsDiagram({
         <line
           x1={x + 26}
           y1={cy + 7}
-          x2={isXor ? gx - 0.3 : gx + 4.7}
+          x2={isXor ? gx - 0.5 : gx + 4.7}
           y2={cy + 7}
           stroke={INK}
           strokeWidth="1.2"
         />
-        {isXor && (
-          <path
-            d={`M ${gx - 5} ${cy - 14} A 16 18 0 0 1 ${gx - 5} ${cy + 14}`}
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.25"
-          />
+        {isXor ? (
+          <XorGate x={gx - 5} y={cy} w={37} h={28} highlight />
+        ) : (
+          <OrGate x={gx} y={cy} w={32} h={28} />
         )}
-        <path
-          d={`M ${gx} ${cy - 14} L ${gx + 13} ${cy - 14} A 24 18 0 0 1 ${gx + 32} ${cy} A 24 18 0 0 1 ${gx + 13} ${cy + 14} L ${gx} ${cy + 14} A 16 18 0 0 0 ${gx} ${cy - 14} Z`}
-          fill={fill}
-          stroke={stroke}
-          strokeWidth="1.25"
-        />
         <line x1={gx + 32} y1={cy} x2={x + 120} y2={cy} stroke={INK} strokeWidth="1.2" />
         <text x={x + 16} y={cy - 4} textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
           A
@@ -263,7 +220,7 @@ export function BooleanOperatorsDiagram({
           fontFamily={MONO}
           fontSize="8.5"
           fontWeight={isXor ? "600" : "400"}
-          fill={stroke}
+          fill={isXor ? COBALT_DARK : INK}
         >
           {isXor ? "A⊕B" : "A+B"}
         </text>
@@ -462,7 +419,7 @@ export function BooleanOperatorsDiagram({
           Em (1, 1): OR = 1  ≠  XOR = 0
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -471,7 +428,7 @@ export function BooleanOperatorsDiagram({
  * 4.2: Simetria dual das duas Leis de De Morgan alinhando as 4 linhas (0,0) a (1,1).
  */
 export function DeMorganDualityDiagram({
-  caption = "Simetria dual de De Morgan: negar um produto equivale à soma das negações (NAND equivale a um OR com as entradas invertidas), e negar uma soma equivale ao produto das negações (NOR equivale a um AND com as entradas invertidas) nas quatro combinações de entrada.",
+  caption = "Simetria de De Morgan: NAND equivale a OR com entradas invertidas; NOR equivale a AND com entradas invertidas.",
 }: DiagramProps) {
   const renderHalf = (opts: {
     x: number;
@@ -557,15 +514,7 @@ export function DeMorganDualityDiagram({
         {opts.leftGate === "NAND" ? (
           <NandGate x={gxL} cy={cy} />
         ) : (
-          <g>
-            <path
-              d={`M ${gxL} ${cy - 14} L ${gxL + 11} ${cy - 14} A 22 18 0 0 1 ${gxL + 29} ${cy} A 22 18 0 0 1 ${gxL + 11} ${cy + 14} L ${gxL} ${cy + 14} A 15 18 0 0 0 ${gxL} ${cy - 14} Z`}
-              fill={PAPER}
-              stroke={INK}
-              strokeWidth="1.25"
-            />
-            <circle cx={gxL + 32.5} cy={cy} r="3.5" fill={PAPER} stroke={INK} strokeWidth="1.25" />
-          </g>
+          <SharedNorGate x={gxL} y={cy} w={36} h={28} bubbleR={3.5} />
         )}
         <line x1={leftOutX1} y1={cy} x2={leftWireEnd} y2={cy} stroke={INK} strokeWidth="1.15" />
         <text x={gxL + 16} y={cy + 23} textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={MUTED}>
@@ -596,22 +545,10 @@ export function DeMorganDualityDiagram({
         <line x1={gxR - 26} y1={cy + 7} x2={rightInX2} y2={cy + 7} stroke={INK} strokeWidth="1.15" />
 
         {isRightOr ? (
-          <path
-            d={`M ${gxR} ${cy - 14} L ${gxR + 11} ${cy - 14} A 22 18 0 0 1 ${gxR + 29} ${cy} A 22 18 0 0 1 ${gxR + 11} ${cy + 14} L ${gxR} ${cy + 14} A 15 18 0 0 0 ${gxR} ${cy - 14} Z`}
-            fill={COBALT_WASH}
-            stroke={COBALT_DARK}
-            strokeWidth="1.25"
-          />
+          <OrGate x={gxR} y={cy} w={29} h={28} highlight inputBubbles />
         ) : (
-          <path
-            d={`M ${gxR} ${cy - 14} L ${gxR + 14} ${cy - 14} A 14 14 0 0 1 ${gxR + 14} ${cy + 14} L ${gxR} ${cy + 14} Z`}
-            fill={COBALT_WASH}
-            stroke={COBALT_DARK}
-            strokeWidth="1.25"
-          />
+          <AndGate x={gxR} y={cy} w={28} h={28} highlight inputBubbles />
         )}
-        <circle cx={bubbleCx} cy={cy - 7} r="3.2" fill={PAPER} stroke={COBALT_DARK} strokeWidth="1.2" />
-        <circle cx={bubbleCx} cy={cy + 7} r="3.2" fill={PAPER} stroke={COBALT_DARK} strokeWidth="1.2" />
         <line x1={rightOutX1} y1={cy} x2={gxR + 50} y2={cy} stroke={COBALT_DARK} strokeWidth="1.15" />
         <text x={gxR + 14} y={cy + 23} textAnchor="middle" fontFamily={MONO} fontSize="7.6" fill={COBALT_DARK}>
           {opts.rightOpLabel}
@@ -739,7 +676,7 @@ export function DeMorganDualityDiagram({
           Princípio da dualidade: trocar ( · ↔ + ) e ( 0 ↔ 1 ) preserva a identidade lógica em todas as linhas
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -748,7 +685,7 @@ export function DeMorganDualityDiagram({
  * 4.3: Anatomia da Soma de Produtos (SOP) para a função maioria Maj(A, B, C).
  */
 export function MintermsSopDiagram({
-  caption = "Construção da Soma de Produtos (SOP) para a função maioria Maj(A, B, C): apenas as quatro linhas com saída 1 geram mintermos (produtos AND), que são então somados (OR) na expressão canônica.",
+  caption = "Soma de produtos (SOP) de Maj(A, B, C): as quatro linhas com saída 1 geram mintermos somados por OR.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("minterms-sop");
 
@@ -1029,15 +966,13 @@ export function MintermsSopDiagram({
           Anatomia SOP: cada linha com saída 1 vira um produto AND; a função é a soma OR desses mintermos
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
 
 /**
- * Símbolo geométrico de porta NOR com a mesma geometria de pinos da NandGate:
- * entradas em (x, cy±6), saída em (x+33, cy). O dorso côncavo recebe pequenos
- * prolongamentos dos fios de entrada até a curva (x+4,7).
+ * Símbolo geométrico de porta NOR (33×28) delegando à biblioteca compartilhada.
  */
 function NorGate({
   x,
@@ -1050,33 +985,16 @@ function NorGate({
   label?: string;
   highlight?: boolean;
 }) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
   return (
-    <g>
-      <line x1={x} y1={cy - 6} x2={x + 4.7} y2={cy - 6} stroke={stroke} strokeWidth="1.2" />
-      <line x1={x} y1={cy + 6} x2={x + 4.7} y2={cy + 6} stroke={stroke} strokeWidth="1.2" />
-      <path
-        d={`M ${x} ${cy - 14} L ${x + 8} ${cy - 14} A 20 18 0 0 1 ${x + 26} ${cy} A 20 18 0 0 1 ${x + 8} ${cy + 14} L ${x} ${cy + 14} A 15 18 0 0 0 ${x} ${cy - 14} Z`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.25"
-      />
-      <circle cx={x + 29.5} cy={cy} r="3.5" fill={PAPER} stroke={stroke} strokeWidth="1.25" />
-      {label && (
-        <text
-          x={x + 13}
-          y={cy + 2.8}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7.2"
-          fontWeight="600"
-          fill={highlight ? COBALT_DARK : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
+    <SharedNorGate
+      x={x}
+      y={cy}
+      w={33}
+      h={28}
+      bubbleR={3.5}
+      highlight={highlight}
+      label={label}
+    />
   );
 }
 
@@ -1383,7 +1301,7 @@ function UniversalityDiagram({ family, caption }: { family: GateFamily; caption:
         {renderThreeGate()}
         {renderXor()}
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1392,7 +1310,7 @@ function UniversalityDiagram({ family, caption }: { family: GateFamily; caption:
  * 4.4: Universalidade da porta NAND: NOT (1), AND (2), OR (3) e XOR (4).
  */
 export function NandUniversalityDiagram({
-  caption = "Universalidade funcional da porta NAND: todos os operadores booleanos básicos podem ser construídos exclusivamente com NANDs: NOT exige 1 porta, AND exige 2, OR exige 3 e XOR exige 4.",
+  caption = "Universalidade da NAND: NOT com 1 porta, AND com 2, OR com 3 e XOR com 4.",
 }: DiagramProps) {
   return <UniversalityDiagram family="NAND" caption={caption} />;
 }
@@ -1401,7 +1319,7 @@ export function NandUniversalityDiagram({
  * 4.4: Universalidade da porta NOR: NOT (1), OR (2), AND (3) e XOR (5).
  */
 export function NorUniversalityDiagram({
-  caption = "Universalidade funcional da porta NOR, dual da NAND: NOT exige 1 porta, OR exige 2, AND exige 3 e XOR exige 5, pois a rede de quatro NORs com termo compartilhado entrega o XNOR (W), e um quinto bloco, com as entradas unidas, o inverte.",
+  caption = "Universalidade da NOR: NOT com 1 porta, OR com 2, AND com 3 e XOR com 5.",
 }: DiagramProps) {
   return <UniversalityDiagram family="NOR" caption={caption} />;
 }

@@ -1,0 +1,132 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.7</div>
+  <h1 className="masthead-title masthead-title--chapter">Organização da RAM e <span className="accent-word">endianness</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Saber construir uma célula de 1 bit (<code>SRAM</code> ou{" "}
+      <code>DRAM</code>) ainda não explica como endereçar milhões ou bilhões
+      delas em um único chip. Uma memória de apenas <code>1 MiB</code> (<code>2<sup>20</sup></code>{" "}
+      posições de 8 bits) com decodificação linear exigiria um único
+      decodificador <code>20 → 1.048.576</code> (Seção 6.3), composto por mais
+      de um milhão de portas <code>AND</code> de 20 entradas. Essa montagem é
+      inviável tanto pelo limite físico de <em>fan-in</em> (Seção 5.5.3) quanto
+      pelo empilhamento de fios em uma só dimensão.
+    </DropCapParagraph>
+
+    Para manter os circuitos periféricos compactos, as células são dispostas em
+    uma matriz bidimensional (2D) aproximadamente quadrada de linhas por
+    colunas, combinando os dois blocos roteadores do Capítulo 6: um
+    decodificador de linha (Seção 6.3) e um multiplexador de coluna (Seção 6.4).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.7.1" title="Matriz 2D: decodificador de linha e MUX de coluna" />
+
+    O endereço <code>Addr[k−1:0]</code> de <code>k</code> bits divide-se em
+    duas partes (<strong>Figura 7.15</strong>). Os bits mais significativos
+    entram no decodificador de linha, ativando exclusivamente uma única{" "}
+    <em>wordline</em> (<em>one-hot</em>). Essa linha abre todas as células
+    correspondentes sobre as <em>bitlines</em> verticais, permitindo que os{" "}
+    <em>sense amplifiers</em> capturem a linha inteira em paralelo.
+
+    Os bits menos significativos do endereço controlam o <code>MUX</code> de
+    coluna, que seleciona apenas os <code>m</code> bits do valor solicitado e os
+    encaminha ao barramento <code>Dados[m−1:0]</code>. Dois pinos de controle
+    coordenam o acesso: <code>CS</code> (<em>Chip Select</em>) habilita ou isola
+    o chip no barramento, e <code>WE</code> (<em>Write Enable</em>) alterna
+    entre leitura (<code>WE = 0</code>) e escrita (<code>WE = 1</code>). No
+    exemplo de <code>1 MiB</code> (<code>2<sup>20</sup></code> bytes), dividir
+    os 20 bits em 10 de linha e 10 de coluna produz uma matriz de{" "}
+    <code>1.024 × 1.024</code> posições com 8 bits por coluna (8 planos de{" "}
+    <em>bitlines</em> em paralelo, totalizando{" "}
+    <code>1.048.576 × 8 bits = 1 MiB</code>), reduzindo a seleção a um
+    decodificador <code>10 → 1.024</code> e um seletor de <code>1.024</code>{" "}
+    colunas por plano.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <RamMatrixOrganizationDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.7.2" title="Endereçamento por byte vs. palavras multibyte" />
+
+    Na maioria das arquiteturas, a menor unidade com endereço próprio na RAM é o
+    byte (8 bits, Seção 1.5), organização chamada de memória{" "}
+    <em>byte-addressable</em> (endereçável por byte). Em um espaço de{" "}
+    <code>2<sup>32</sup></code> endereços, cada número sequencial (<code>0x00000000</code>,{" "}
+    <code>0x00000001</code>, <code>0x00000002</code>) aponta para 1 byte
+    distinto.
+
+    Valores inteiros e aritméticos, porém, costumam ter 16, 32 ou 64 bits,
+    ocupando 2, 4 ou 8 bytes consecutivos. Gravar uma palavra de 32 bits como{" "}
+    <code>0x12345678</code> a partir do endereço <code>0x100</code> exige uma
+    convenção fixa para decidir em qual ordem os bytes <code>0x12</code>,{" "}
+    <code>0x34</code>, <code>0x56</code> e <code>0x78</code> ocupam as
+    posições <code>0x100</code> a <code>0x103</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.7.3" title="Big-endian e little-endian na memória" />
+
+    A convenção de ordenação de bytes, já encontrada na codificação de texto
+    UTF-16/UTF-32 da Seção 3.5, recebe o nome de <em>endianness</em> e possui
+    duas formas principais (<strong>Tabela 7.6</strong>). Na ordem{" "}
+    <strong>big-endian</strong>, o byte mais significativo (MSB,{" "}
+    <code>0x12</code>) ocupa o menor endereço (<code>0x100</code>), seguido por{" "}
+    <code>0x34</code>, <code>0x56</code> e pelo byte menos significativo (LSB,{" "}
+    <code>0x78</code>) em <code>0x103</code>; essa disposição acompanha a ordem
+    de leitura hexadecimal humana e é adotada em cabeçalhos de protocolos de
+    rede. Na ordem <strong>little-endian</strong>, ocorre o inverso: o LSB (
+    <code>0x78</code>) fica no menor endereço (<code>0x100</code>) e o MSB (
+    <code>0x12</code>) fica em <code>0x103</code>, convenção empregada por x86 e
+    pela maior parte dos sistemas RISC-V e ARM.
+
+    A troca afeta apenas a ordem entre bytes inteiros, nunca a posição dos 8
+    bits dentro de cada byte (<code>0x12</code> permanece{" "}
+    <code>0001 0010₂</code> nas duas convenções). Além da ordenação, os
+    controladores de memória operam em um único ciclo quando o endereço base é
+    múltiplo da largura do dado, regra chamada de <strong>alinhamento</strong>:
+    uma palavra de 4 bytes iniciada em <code>0x100</code> ou <code>0x104</code>{" "}
+    respeita a fronteira de palavra do barramento, enquanto um endereço
+    desalinhado pode ser atendido em hardware, dividido em dois acessos ou
+    gerar uma exceção, conforme a arquitetura.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["Endereço", "Big-Endian (0x12345678)", "Little-Endian (0x12345678)"]}
+    rows={[
+      [<code>0x100</code>, <code>0x12 (MSB)</code>, <code>0x78 (LSB)</code>],
+      [<code>0x101</code>, <code>0x34</code>, <code>0x56</code>],
+      [<code>0x102</code>, <code>0x56</code>, <code>0x34</code>],
+      [<code>0x103</code>, <code>0x78 (LSB)</code>, <code>0x12 (MSB)</code>],
+    ]}
+    caption="Tabela 7.6: Disposição dos quatro bytes da palavra de 32 bits 0x12345678 a partir do endereço 0x100."
+  />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  A <strong>Figura 7.16</strong> permite alternar entre{" "}
+  <em>big-endian</em> e <em>little-endian</em> e inspecionar como uma palavra de
+  32 bits é distribuída byte a byte a partir do endereço base.
+</BroadsheetSpan>
+
+<BroadsheetSpan strong>
+  <EndiannessMemoryLab />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Bryant, R. E.; O'Hallaron, D. R. Computer Systems: A Programmer's Perspective, 3ª ed. (Pearson, 2016), cap. 2: ordenação de bytes (big-endian e little-endian) e alinhamento.",
+    "Patterson, D. A.; Hennessy, J. L. Computer Organization and Design, RISC-V Edition, 2ª ed. (Morgan Kaufmann, 2021), cap. 2 e apêndice A: organização de matrizes de memória.",
+  ]}
+/>

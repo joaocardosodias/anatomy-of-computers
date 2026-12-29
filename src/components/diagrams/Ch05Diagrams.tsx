@@ -1,26 +1,20 @@
-import React from "react";
 import { renderRichText, renderSvgText } from "../RichText";
-
-const PAPER = "var(--paper)";
-const PAPER_SUBTLE = "var(--paper-subtle)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-const RULE_STRONG = "var(--rule-strong)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function useSvgPrefix(base: string): string {
-  return `${base}-${React.useId().replace(/:/g, "")}`;
-}
+import {
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  PAPER_SUBTLE,
+  RULE,
+  RULE_STRONG,
+  SERIF,
+  useSvgPrefix,
+} from "./diagramTheme";
+import { NandGate as SharedNandGate, NotGate } from "./LogicGates";
 
 /**
  * Símbolo compacto de MOSFET vertical (apenas linhas ortogonais e bolha circular para pMOS).
@@ -89,8 +83,7 @@ function MosSymbol({
 }
 
 /**
- * Símbolo geométrico de porta NAND (apenas linhas e arco circular, sem Q/C).
- * Largura total: 30px (corpo 24px + bolha 6px). Entradas em (x, cy±5), saída em (x+30, cy).
+ * Símbolo geométrico de porta NAND (30×24, bolha 6px) delegando à biblioteca compartilhada.
  */
 function NandGate({
   x,
@@ -103,38 +96,16 @@ function NandGate({
   label?: string;
   highlight?: boolean;
 }) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
   return (
-    <g>
-      <path
-        d={`M ${x} ${cy - 12} L ${x + 12} ${cy - 12} A 12 12 0 0 1 ${x + 12} ${cy + 12} L ${x} ${cy + 12} Z`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-      <circle
-        cx={x + 27}
-        cy={cy}
-        r="3"
-        fill={PAPER}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-      {label && (
-        <text
-          x={x + 11}
-          y={cy + 2.6}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="6.8"
-          fontWeight="600"
-          fill={highlight ? COBALT_DARK : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
+    <SharedNandGate
+      x={x}
+      y={cy}
+      w={30}
+      h={24}
+      bubbleR={3}
+      highlight={highlight}
+      label={label}
+    />
   );
 }
 
@@ -142,7 +113,7 @@ function NandGate({
  * 5.4.3: Margens de ruído e limiares de tensão LVTTL/CMOS de 3,3 V em escala vertical linear (60 px/V).
  */
 export function OhmsLawCircuitDiagram({
-  caption = "Figura 5.23: Limiares de tensão e margens de ruído da interface LVTTL/CMOS de 3,3 V (norma JEDEC JESD8C, Tabela 5.6) em escala vertical linear. A saída garante V_OL ≤ 0,4 V e V_OH ≥ 2,4 V, enquanto a entrada aceita V_IL ≤ 0,8 V e V_IH ≥ 2,0 V, abrindo margens NM_L = 0,4 V e NM_H = 0,4 V em torno da faixa proibida (0,8 V a 2,0 V).",
+  caption = "Figura 5.23: Limiares e margens de ruído da interface LVTTL/CMOS de 3,3 V (JEDEC JESD8C).",
 }: DiagramProps) {
   const prefix = useSvgPrefix("ch05-nm");
   const yOf = (v: number) => 274 - v * 60;
@@ -339,7 +310,7 @@ export function OhmsLawCircuitDiagram({
  * destacando o caminho ativo entre VDD/GND e o transistor aberto que isola o outro trilho.
  */
 export function CmosNotDiagram({
-  caption = "Figura 5.21: Inversor NOT CMOS (2T) nos dois estados estáveis: com A = 0, o pMOS (PUN) fecha e leva Y a VDD enquanto o nMOS abre; com A = 1, o nMOS (PDN) fecha e puxa Y para GND enquanto o pMOS abre. Nunca há caminho direto entre VDD e GND.",
+  caption = "Figura 5.21: Inversor NOT CMOS (2T): A = 0 leva Y a VDD pelo pMOS; A = 1 leva Y a GND pelo nMOS.",
 }: DiagramProps) {
   const panels = [
     {
@@ -537,7 +508,7 @@ export function CmosNotDiagram({
  * 5.4.2: Esquemas completos em CMOS para NAND (4T) e NOR (4T) com VDD no topo, GND na base e tabelas fechadas.
  */
 export function CmosGatesDiagram({
-  caption = "Figura 5.22: Por dualidade estrutural, NAND (4T) e NOR (4T) espelham suas redes: na NAND, os dois pMOS ficam em paralelo e os dois nMOS em série; na NOR, os dois pMOS ficam em série e os dois nMOS em paralelo. Em repouso, nunca há caminho direto de VDD a GND.",
+  caption = "Figura 5.22: NAND (4T) e NOR (4T): na NAND, pMOS em paralelo e nMOS em série; na NOR, o inverso.",
 }: DiagramProps) {
   const renderTable = (
     x: number,
@@ -747,7 +718,7 @@ export function CmosGatesDiagram({
  * 5.5: Comparação estrutural entre AND (6T = NAND + NOT), porta composta AOI ¬(A·B + C) em 1 estágio (6T) e XOR (16T vs. CMOS otimizado).
  */
 export function CmosCompoundXorDiagram({
-  caption = "Figura 5.24: Como portas CMOS são naturalmente inversoras, AND exige dois estágios (NAND + NOT = 6T). Portas compostas como AOI ¬(A·B + C) realizam funções complexas em 1 único estágio de 6T. Já o XOR custa 16T com 4 portas NAND, mas cai para 8T a 12T em topologias CMOS otimizadas.",
+  caption = "Figura 5.24: Custo em transistores: AND com 6T, AOI com 6T em um estágio e XOR de 16T (ou 8–12T em CMOS otimizado).",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
@@ -779,11 +750,7 @@ export function CmosCompoundXorDiagram({
           <line x1="94" y1="106" x2="126" y2="106" stroke={INK} strokeWidth="1.2" />
 
           {/* NOT símbolo */}
-          <polygon points="126,95 148,106 126,117" fill={PAPER} stroke={INK} strokeWidth="1.2" />
-          <circle cx="151" cy="106" r="3" fill={PAPER} stroke={INK} strokeWidth="1.2" />
-          <text x="132.5" y="108.5" textAnchor="middle" fontFamily={MONO} fontSize="6.5" fontWeight="600" fill={MUTED}>
-            2T
-          </text>
+          <NotGate x={126} y={106} w={28} h={22} bubbleR={3} label="2T" />
           <line x1="154" y1="106" x2="180" y2="106" stroke={COBALT_DARK} strokeWidth="1.25" />
           <text x="184" y="109" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
             A·B

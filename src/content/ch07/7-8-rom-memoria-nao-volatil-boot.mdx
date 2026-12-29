@@ -1,0 +1,138 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.8</div>
+  <h1 className="masthead-title masthead-title--chapter">ROM, memória não volátil e <span className="accent-word">boot</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Tanto a <code>SRAM</code> quanto a <code>DRAM</code> da Seção 7.6 são{" "}
+      <strong>voláteis</strong>: quando a alimentação é desligada (<code>V<sub>DD</sub> = 0</code>),
+      os capacitores da DRAM descarregam e os inversores cruzados da SRAM perdem
+      o ganho elétrico que sustentava seus nós. Ao religar a energia, todos os
+      endereços da RAM assumem valores arbitrários.
+    </DropCapParagraph>
+
+    Os primeiros códigos que colocam o sistema em funcionamento não podem
+    depender dessa RAM vazia. A partida do hardware exige uma memória{" "}
+    <strong>não volátil</strong>, capaz de preservar padrões binários sem
+    alimentação elétrica contínua.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.8.1" title="Mask ROM: decodificador + matriz NOR fixa" />
+
+    A forma mais simples de memória não volátil é a <strong>ROM</strong> (<em>Read-Only Memory</em>),
+    em especial a <em>Mask ROM</em> gravada na litografia da fábrica. Sua
+    estrutura reproduz diretamente a síntese por decodificador da Seção 6.3.2
+    (<strong>Figura 7.17a</strong>): um decodificador de linha{" "}
+    <code>n → 2<sup>n</sup></code> ativa uma única <em>wordline</em> conforme
+    o endereço, e as <em>bitlines</em> verticais, equipadas com resistor de{" "}
+    <em>pull-up</em> (ou pré-carga) e inversor de saída, leem a presença ou
+    ausência de transistores fixados em cada cruzamento.
+
+    Na topologia NOR, quando existe um transistor conectando a <em>wordline</em>{" "}
+    ativa à <em>bitline</em>, ele puxa a linha para nível baixo e o inversor de
+    saída entrega <code>1</code>. Onde a conexão foi omitida na máscara, a{" "}
+    <em>bitline</em> permanece em nível alto pelo <em>pull-up</em> e o inversor
+    entrega <code>0</code>. Por depender da geometria física de silício e metal,
+    a informação sobrevive indefinidamente sem energia, mas não admite alteração
+    após a fabricação.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <MaskRomDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.8.2" title="PROM, EPROM, EEPROM e Flash" />
+
+    A necessidade de gravar e corrigir dados depois da fabricação levou a
+    gerações sucessivas de memórias não voláteis programáveis. A{" "}
+    <code>PROM</code> (<em>Programmable Read-Only Memory</em>) permitia queimar
+    fusíveis microscópicos uma única vez em campo; a <code>EPROM</code>{" "}
+    (<em>Erasable Programmable Read-Only Memory</em>) substituiu os fusíveis
+    por células apagáveis sob exposição prolongada à luz ultravioleta através de
+    uma janela de quartzo no encapsulamento.
+
+    A <code>EEPROM</code> (<em>Electrically Erasable Programmable Read-Only Memory</em>)
+    e a memória <code>Flash</code> eliminaram o apagamento óptico. No modelo
+    didático clássico, usa-se o <strong>MOSFET de porta flutuante</strong> (<em>floating-gate</em>,{" "}
+    <strong>Figura 7.17b</strong>): entre o substrato de silício e o gate de
+    controle comum (Seção 5.3), existe uma segunda placa condutora isolada por
+    óxido de silício ultrafino. Durante a gravação, um pulso de tensão elevada
+    faz elétrons atravessarem essa barreira por efeito túnel e ficarem presos na{" "}
+    <em>floating gate</em> por anos (na prática, a NOR Flash costuma programar
+    por injeção de elétrons quentes, e memórias 3D NAND modernas empregam
+    células <em>charge-trap</em> isolantes em vez de porta condutora).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A carga negativa aprisionada na porta flutuante desloca a tensão de limiar{" "}
+    <code>V<sub>th</sub></code> necessária para abrir o canal sob o gate de
+    controle. Leituras normais aplicam uma tensão intermediária que conduz
+    corrente apenas quando a porta flutuante está descarregada, distinguindo
+    eletricamente <code>0</code> e <code>1</code> sem perturbar os elétrons
+    armazenados.
+
+    A família <strong>Flash</strong> adaptou essa célula para maiores
+    capacidades em duas topologias distintas. Na <em>NOR Flash</em>, cada célula
+    se conecta em paralelo às <em>bitlines</em>, garantindo acesso aleatório
+    rápido por byte ou palavra, adequado para ler código de inicialização
+    diretamente por endereço. Na <em>NAND Flash</em>, dezenas de células ficam
+    ligadas em série, elevando a densidade para gigabytes e terabytes em{" "}
+    <code>SSD</code>s (<em>Solid-State Drives</em>) ao custo de exigir leituras
+    e apagamentos agrupados em páginas e blocos.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <FloatingGateDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.8.3" title="O problema do boot e o reset vector" />
+
+    A união entre memória volátil rápida (<code>SRAM</code> e <code>DRAM</code>)
+    e memória não volátil permanente (<code>NOR Flash</code> ou{" "}
+    <code>Mask ROM</code>) viabiliza a partida do computador, processo chamado
+    de <em>boot</em> (de <em>bootstrap</em>). Quando a fonte estabiliza e o
+    sinal global de <code>Reset</code> (Seção 7.3) é liberado, o hardware
+    direciona a primeira leitura para um endereço fixado pela arquitetura e
+    mapeado em hardware para a memória não volátil, o <em>reset vector</em>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    As instruções de partida residem nessa memória não volátil, nunca na DRAM
+    ainda sem conteúdo válido. Esse firmware inicial estabiliza os sinais de
+    clock, configura o controlador de DRAM e seus ciclos de <em>refresh</em>{" "}
+    (Seção 7.6) e só então transfere o programa principal do armazenamento
+    massivo para a RAM pronta para operação.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Tecnologia", "Volátil?", "Regravável?", "Granularidade de escrita/apagamento", "Uso típico no sistema"]}
+    rows={[
+      ["SRAM (6T)", "Sim", "Sim (imediato)", "Palavra", "Bancos de registradores densos e caches internos"],
+      ["DRAM (1T1C)", "Sim (exige refresh)", "Sim (imediato)", "Palavra / linha", "Memória principal de trabalho (gigabytes)"],
+      ["Mask ROM", "Não", "Não", "Gravada na fabricação", "Tabelas fixas e código imutável de hardware"],
+      ["EEPROM", "Não", "Sim (elétrica)", "Byte a byte", "Parâmetros de calibração e configuração"],
+      ["NOR Flash", "Não", "Sim (elétrica)", "Escrita byte/palavra · apaga bloco", "Firmware de boot (leitura direta por endereço)"],
+      ["NAND Flash", "Não", "Sim (elétrica)", "Página e bloco", "Armazenamento massivo de arquivos (SSDs, cartões)"],
+    ]}
+    caption="Tabela 7.7: Panorama comparativo entre memórias voláteis e não voláteis."
+  />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 5: matrizes ROM e lógica programável.",
+    "Micheloni, R.; Marelli, A.; Eshghi, K. Inside Solid State Drives (Springer, 2013), cap. 1–3: transistores floating-gate, NOR vs. NAND Flash.",
+  ]}
+/>

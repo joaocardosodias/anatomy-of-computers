@@ -14,9 +14,9 @@
     </DropCapParagraph>
 
     O bloco que realiza essa tradução é o <strong>decodificador</strong>{" "}
-    (<em>decoder</em>) <code>n → 2ⁿ</code>. Como vimos na Seção 2.4,{" "}
-    <code>n</code> bits representam exatamente <code>2ⁿ</code> combinações
-    numéricas distintas, de <code>0</code> até <code>2ⁿ − 1</code>. Em vez de
+    (<em>decoder</em>) <code>n → 2ⁿ</code>. Com <code>n</code> bits, existem
+    exatamente <code>2ⁿ</code> combinações numéricas distintas, de{" "}
+    <code>0</code> até <code>2ⁿ − 1</code> (Seção 2.4). Em vez de
     manter essa informação codificada em <code>n</code> bits, o decodificador
     dedica um fio de saída separado para cada combinação possível.
   </BroadsheetCol>
@@ -65,19 +65,15 @@
   <BroadsheetCol>
     <FramedBox label="PROPRIEDADE ONE-HOT">
       Em um decodificador <code>n → 2ⁿ</code> habilitado (<code>E = 1</code>),
-      cada combinação de entrada seleciona exatamente um mintermo:
-      <br />
-      <br />
-      A soma aritmética dos níveis de todas as saídas é exatamente{" "}
-      <code>1</code> (uma única saída em <code>1</code>; as demais em{" "}
-      <code>0</code>).
-      <br />
-      <code>E = 0 ⇒ Y₀ = Y₁ = … = Y(2ⁿ − 1) = 0</code>
-      <br />
-      <br />
-      Essa exclusividade garante que duas linhas nunca sejam ativadas ao mesmo
-      tempo, propriedade essencial para seleção de blocos, endereçamento e
-      ativação controlada de linhas de controle.
+      cada combinação de entrada ativa um único mintermo: uma saída vale{" "}
+      <code>1</code> e todas as outras <code>2ⁿ − 1</code> permanecem em{" "}
+      <code>0</code>.
+
+      Quando desabilitado, todas as saídas ficam zeradas:{" "}
+      <code>E = 0 ⇒ Y<sub>0</sub> = Y<sub>1</sub> = … = Y<sub>2ⁿ−1</sub> = 0</code>.
+
+      Essa exclusividade impede conflitos na seleção de blocos, no endereçamento
+      e na ativação de linhas de controle.
     </FramedBox>
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -104,8 +100,8 @@
     decodificadores maiores. Para montar um decodificador <code>3 → 8</code>{" "}
     (entradas <code>A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub></code> e saídas{" "}
     <code>Y<sub>0</sub> … Y<sub>7</sub></code>) usando apenas dois módulos <code>2 → 4</code>,
-    ligamos os dois bits menos significativos (<code>A<sub>1</sub></code> e{" "}
-    <code>A<sub>0</sub></code>) em paralelo às entradas de ambos os decodificadores.
+    os dois bits menos significativos (<code>A<sub>1</sub></code> e{" "}
+    <code>A<sub>0</sub></code>) entram em paralelo nas entradas de ambos os decodificadores.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -116,7 +112,7 @@
     (responsável por <code>Y₄ … Y₇</code>). Quando <code>A<sub>2</sub> = 0</code>, apenas
     o bloco inferior responde; quando <code>A<sub>2</sub> = 1</code>, apenas o bloco
     superior é habilitado. Custo total: dois decodificadores <code>2 → 4</code>{" "}
-    e um inversor. A <strong>Figura 6.7</strong> reúne o circuito interno{" "}
+    e um inversor. A <strong>Figura 6.10</strong> reúne o circuito interno{" "}
     <code>2 → 4</code> com <code>Enable</code> (Tabela 6.4) e essa expansão para{" "}
     <code>3 → 8</code>.
   </BroadsheetCol>
@@ -141,14 +137,14 @@
     mintermos verdadeiros de <code>F</code> às entradas de uma única porta{" "}
     <code>OR</code> externa. Um único decodificador <code>3 → 8</code>{" "}
     acoplado a portas <code>OR</code> distintas consegue sintetizar, ao mesmo
-    tempo, várias funções de 3 variáveis (por exemplo, a soma e o vai-um do
-    somador completo da Seção 6.1) sem duplicar a lógica de geração dos
+    tempo, várias funções de 3 variáveis (por exemplo, a soma e o carry do
+    full-adder da Seção 6.1) sem duplicar a lógica de geração dos
     mintermos.
 
-    Para o somador completo, com entradas <code>(A, B, C<sub>in</sub>)</code> ligadas a{" "}
+    Para o full-adder, com entradas <code>(A, B, C<sub>in</sub>)</code> ligadas a{" "}
     <code>(A<sub>2</sub>, A<sub>1</sub>, A<sub>0</sub>)</code>, a soma é a OR dos mintermos ímpares{" "}
     <code>S = m₁ + m₂ + m₄ + m₇</code> (ligando <code>Y₁, Y₂, Y₄, Y₇</code> a
-    uma porta <code>OR</code>), e o vai-um é{" "}
+    uma porta <code>OR</code>), e o carry é{" "}
     <code>C<sub>out</sub> = m₃ + m₅ + m₆ + m₇</code> (ligando{" "}
     <code>Y₃, Y₅, Y₆, Y₇</code> a outra porta <code>OR</code>).
   </BroadsheetCol>
@@ -159,12 +155,12 @@
 </BroadsheetSpan>
 
 <BroadsheetSpan>
-  Na <strong>Figura 6.8</strong>, alterne <code>Enable</code>,{" "}
+  Na <strong>Figura 6.11</strong>, alterne <code>Enable</code>,{" "}
   <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code> para verificar duas
   propriedades: com <code>Enable = 0</code>, nenhum ramo interno conduz até as
   saídas; com <code>Enable = 1</code>, mudar um único bit de entrada transfere o
   nível lógico <code>1</code> de uma linha de saída para outra após o atraso de
-  propagação das portas, preservando a propriedade <em>one-hot</em>.
+  propagação das portas, preservando a propriedade one-hot.
 </BroadsheetSpan>
 
 <SourcesFooter

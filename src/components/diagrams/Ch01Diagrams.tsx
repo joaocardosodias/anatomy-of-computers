@@ -1,31 +1,24 @@
-import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
-import { renderSvgText } from "../RichText";
-
-const PAPER = "var(--paper)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function useSvgPrefix(base: string): string {
-  return `${base}-${React.useId().replace(/:/g, "")}`;
-}
+import { renderRichText, renderSvgText } from "../RichText";
+import {
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  RULE,
+  SERIF,
+  useSvgPrefix,
+} from "./diagramTheme";
 
 /**
  * 1.2 — Fluxo físico do sinal no telégrafo: Estação A → Estação B.
  */
 export function TelegraphCircuitDiagram({
-  caption = "Esquema elétrico simplificado da linha telegráfica de 1844: a chave fecha o circuito na Estação A e energiza o eletroímã na Estação B, usando o solo úmido como retorno.",
+  caption = "Linha telegráfica de 1844: a chave fecha o circuito, alimenta o eletroímã e retorna pelo solo úmido.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("tel");
 
@@ -33,6 +26,7 @@ export function TelegraphCircuitDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 600 232"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -435,7 +429,7 @@ export function TelegraphCircuitDiagram({
           fechada → atrai armadura (estalo baixo)   ·   aberta → mola puxa (estalo alto)
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -483,7 +477,7 @@ function MorseGlyph({
  * 1.3 — Todas as 8 partições válidas de · — · · sem pausas entre letras.
  */
 export function MorsePartitionsDiagram({
-  caption = "As 8 leituras válidas da sequência contínua · — · · quando as pausas de três unidades entre letras desaparecem.",
+  caption = "As 8 leituras possíveis de · — · · sem as pausas entre letras.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("morse-part");
 
@@ -495,6 +489,7 @@ export function MorsePartitionsDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 560 342"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -660,7 +655,7 @@ export function MorsePartitionsDiagram({
           );
         })}
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -669,7 +664,7 @@ export function MorsePartitionsDiagram({
  * 1.5 — Comparação de margem de ruído em um barramento de 0 a 5 V.
  */
 export function NoiseMarginDiagram({
-  caption = "Em 0–5 V, um ruído de +0,6 V permanece dentro da faixa lógica 0 no esquema binário, mas empurra o dígito 3 para dentro do 4 no esquema decimal de dez níveis.",
+  caption = "Ruído de +0,6 V em 0–5 V: a lógica binária ignora a variação; a decimal de dez níveis confunde 3 e 4.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("noise");
 
@@ -688,6 +683,7 @@ export function NoiseMarginDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 600 344"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -1073,7 +1069,7 @@ export function NoiseMarginDiagram({
           borda próxima → dígito trocado
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1093,7 +1089,7 @@ const CORNER_PARITY = 0;
  * 2.6 — Grade 4×4 com paridade par bidimensional (5×5) localizando o erro em L2 × C3.
  */
 export function ParityGrid2DDiagram({
-  caption = "Paridade par bidimensional sobre o bloco recebido: somente a linha L2 e a coluna C3 ficam ímpares, apontando a célula (L2, C3) para correção de 1 para 0.",
+  caption = "Paridade par bidimensional: linha L2 e coluna C3 ímpares localizam o erro na célula (L2, C3).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("parity2d");
 
@@ -1113,6 +1109,7 @@ export function ParityGrid2DDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 560 328"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -1411,7 +1408,7 @@ export function ParityGrid2DDiagram({
           interseção L2 × C3 → o bit recebido [1] deve voltar a ser 0
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }

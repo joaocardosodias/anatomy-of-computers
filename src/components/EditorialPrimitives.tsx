@@ -593,21 +593,24 @@ export function AcademicTable({
   rows,
   caption,
   alignRightLast = false,
+  centered = false,
 }: {
   headers: string[];
   rows: React.ReactNode[][];
   caption?: string;
   alignRightLast?: boolean;
+  centered?: boolean;
 }) {
+  const cls = [
+    "academic-table",
+    alignRightLast ? "academic-table--align-right" : "",
+    centered ? "academic-table--centered" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <div className="academic-table-wrap">
-      <table
-        className={
-          alignRightLast
-            ? "academic-table academic-table--align-right"
-            : "academic-table"
-        }
-      >
+      <table className={cls}>
         <thead>
           <tr>
             {headers.map((h) => (

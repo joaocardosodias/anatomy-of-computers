@@ -6,9 +6,8 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Ao longo deste capítulo, construímos separadamente somadores e
-      subtratores, decodificadores, multiplexadores, o carry-lookahead (CLA) e
-      shifters. A{" "}
+      Somadores, subtratores, decodificadores, multiplexadores, carry-lookahead
+      (CLA) e shifters resolvem operações isoladas. A{" "}
       <strong>Unidade Lógica e Aritmética</strong> (<strong>ALU</strong>, do
       inglês <em>Arithmetic Logic Unit</em>) reúne esses blocos em um único
       circuito combinacional.
@@ -17,8 +16,8 @@
     Uma ALU recebe duas entradas de <code>n</code> bits (<code>A</code> e{" "}
     <code>B</code>), um código de operação{" "}
     <strong><code>ALUOp</code></strong> e entrega um resultado{" "}
-    <code>R</code> de <code>n</code> bits acompanhado por um pequeno conjunto
-    de saídas de estado de 1 bit, as <strong>flags</strong> já apresentadas na
+    <code>R</code> de <code>n</code> bits acompanhado por quatro saídas de
+    estado de 1 bit, as <strong>flags</strong> já apresentadas na
     Seção 6.2.3. A ALU é combinacional: assim que as entradas e{" "}
     <code>ALUOp</code> se estabilizam, o resultado e as flags aparecem na saída
     após o atraso de propagação do caminho selecionado.
@@ -30,7 +29,7 @@
     Além da aritmética, uma ALU precisa manipular padrões de bits diretamente.
     As operações <strong>bit a bit</strong> (<em>bitwise</em>) aplicam as portas
     lógicas básicas da Seção 4.1 em paralelo, uma por coluna, sem nenhum
-    vai-um (<em>carry</em>) passando de um bit para o vizinho. Na operação{" "}
+    carry passando de um bit para o vizinho. Na operação{" "}
     <code>AND</code> (<code>R<sub>i</sub> = A<sub>i</sub> · B<sub>i</sub></code>),
     o segundo operando funciona como máscara: onde <code>B<sub>i</sub> = 0</code>,
     o resultado é forçado a <code>0</code>; onde <code>B<sub>i</sub> = 1</code>,
@@ -64,7 +63,7 @@
     <strong>multiplexador</strong> de saída (Seção 6.4) escolhe qual resultado
     chega a <code>R</code> de acordo com o código <code>ALUOp</code>. Usando 4
     bits para <code>ALUOp</code> (9 operações, códigos <code>0000</code> a{" "}
-    <code>1000</code>), um pequeno decodificador de controle (Seção 6.3) traduz
+    <code>1000</code>), um decodificador de controle <code>4 → 9</code> (Seção 6.3) traduz
     esse código em: o bit <code>Sub</code> do somador/subtrator, a operação
     selecionada dentro da unidade lógica, o tipo de deslocamento e a seleção do
     MUX de saída.
@@ -77,7 +76,7 @@
     carry-lookahead da Seção 6.5.1. A unidade lógica reúne os bancos paralelos de
     portas <code>AND</code>, <code>OR</code>, <code>XOR</code> e{" "}
     <code>NOT</code>. A unidade de deslocamento (Seção 6.5.3) corresponde ao{" "}
-    <em>shifter</em> responsável por <code>SHL</code>, <code>SHR</code> e{" "}
+    shifter responsável por <code>SHL</code>, <code>SHR</code> e{" "}
     <code>SAR</code>, cada um por 1 bit nesta ALU didática.
   </BroadsheetCol>
 </BroadsheetColumns>
@@ -88,7 +87,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    A <strong>Figura 6.14</strong> mostra esse arranjo completo em um diagrama
+    A <strong>Figura 6.17</strong> mostra esse arranjo completo em um diagrama
     de blocos. O decodificador de controle a partir de <code>ALUOp</code>{" "}
     distribui os sinais para todas as unidades (bit <code>Sub</code>, operação
     lógica, tipo de deslocamento) e para as entradas de seleção do{" "}
@@ -99,8 +98,8 @@
   <BroadsheetCol>
     <SectionHeading number="6.6.3" title="Circuitos combinacionais das flags N, Z, C e V" />
 
-    Junto com o resultado <code>R</code>, a saída da ALU passa por pequenos
-    circuitos combinacionais que resumem propriedades numéricas para comparações
+    Junto com o resultado <code>R</code>, a saída da ALU passa por circuitos
+    combinacionais dedicados que resumem propriedades numéricas para comparações
     e detecção de limites. A flag <strong><code>N</code></strong> (
     <em>Negative</em>) indica se o resultado é negativo em complemento de 2
     (Seção 3.2) e não exige porta lógica: basta ligar diretamente o bit mais
@@ -111,8 +110,8 @@
     <code>Z = ¬(R₀ + R₁ + … + Rₙ₋₁)</code>.
 
     As duas flags seguintes dependem da operação selecionada. A flag{" "}
-    <strong><code>C</code></strong> (<em>Carry</em>) copia o vai-um final{" "}
-    <code>Cₙ</code> em <code>ADD</code> (indicando <em>overflow</em> sem sinal)
+    <strong><code>C</code></strong> (<em>Carry</em>) copia o carry final{" "}
+    <code>Cₙ</code> em <code>ADD</code> (indicando overflow sem sinal)
     e em <code>SUB</code> (onde <code>Cₙ = 1</code> indica ausência de
     empréstimo, <code>A ≥ B</code> sem sinal, conforme a Seção 6.2.3); nas
     operações bit a bit <code>C</code> é forçado a <code>0</code>, e nos
@@ -149,42 +148,35 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <FramedBox label="COMPARAÇÃO COM SINAL: A < B">
-      Para testar se <code>A &lt; B</code> em complemento de 2, executamos uma
-      subtração <code>R = A − B</code> (<code>SUB</code>). Seria tentador olhar
-      apenas para o sinal do resultado (<code>N = 1</code>), mas isso falha
-      quando ocorre <em>overflow</em> com sinal.
-      <br />
-      <br />
-      Por exemplo, em 4 bits (<code>−8</code> a <code>+7</code>), faça{" "}
-      <code>A = −5</code> (<code>1011</code>) e <code>B = +4</code> (
-      <code>0100</code>): matematicamente <code>−5 &lt; +4</code>, mas a
-      operação <code>A − B = −5 − (+4) = −9</code>, reescrita como{" "}
-      <code>A + (¬B) + 1 = 1011 + 1011 + 1</code> (resultado{" "}
-      <code>0111</code> com vai-um extra), sofre <em>overflow</em> e produz{" "}
-      <code>R = +7</code> (<code>0111</code>), deixando <code>N = 0</code> e{" "}
-      <code>V = 1</code>.
-      <br />
-      <br />
-      A expressão exata que corrige o estouro usa apenas uma porta{" "}
-      <code>XOR</code>:
-      <br />
-      <strong><code>A &lt; B ⇔ N ⊕ V = 1</code></strong>.
-      <br />
-      No exemplo acima, <code>N ⊕ V = 0 ⊕ 1 = 1</code>, confirmando corretamente
-      que <code>−5 &lt; +4</code>.
+      Para testar se <code>A &lt; B</code> em complemento de 2, o circuito
+      executa a subtração <code>R = A − B</code> (<code>SUB</code>). Verificar
+      apenas o sinal do resultado (<code>N = 1</code>) falha quando ocorre
+      overflow com sinal.
+
+      Em 4 bits (<code>−8</code> a <code>+7</code>), tome{" "}
+      <code>A = 1011₂</code> (<code>−5</code>) e <code>B = 0100₂</code> (
+      <code>+4</code>). Matematicamente <code>−5 &lt; +4</code>, mas{" "}
+      <code>A + (¬B) + 1 = 1011 + 1011 + 1 = 1 0111₂</code> sofre overflow e
+      produz <code>R = 0111₂</code> (<code>+7</code>), deixando{" "}
+      <code>N = 0</code> e <code>V = 1</code>.
+
+      <RuleBand>A &lt; B ⇔ N ⊕ V = 1</RuleBand>
+
+      A porta <code>XOR</code> corrige o overflow: no exemplo,{" "}
+      <code>N ⊕ V = 0 ⊕ 1 = 1</code>, confirmando <code>−5 &lt; +4</code>.
     </FramedBox>
   </BroadsheetCol>
 
   <BroadsheetCol>
     A codificação de controle da <strong>Tabela 6.8</strong> resume todas as
     operações reunidas nessa ALU combinacional. O hardware de comparação não
-    exige um circuito comparador dedicado separado do subtrator: reutilizando a subtração
+    exige um comparador separado do subtrator: reutilizando a subtração
     da própria ALU e uma única porta <code>XOR</code> entre <code>N</code> e{" "}
     <code>V</code>, obtém-se <code>A &lt; B</code> com sinal (e, usando{" "}
     <code>Z</code>, também <code>A = B</code> via <code>Z = 1</code> e{" "}
     <code>A ≤ B</code> via <code>Z + (N ⊕ V) = 1</code>).
 
-    Na <strong>Figura 6.15</strong>, selecione <code>SUB</code>, configure{" "}
+    Na <strong>Figura 6.18</strong>, selecione <code>SUB</code>, configure{" "}
     <code>A = 1011 (−5)</code> e <code>B = 0100 (+4)</code> para acompanhar as
     flags <code>N</code>, <code>Z</code>, <code>C</code> e <code>V</code> e o
     caminho interno selecionado.

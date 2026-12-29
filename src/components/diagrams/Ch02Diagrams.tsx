@@ -1,24 +1,18 @@
-import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
-
-const PAPER = "var(--paper)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function useSvgPrefix(base: string): string {
-  return `${base}-${React.useId().replace(/:/g, "")}`;
-}
+import { renderRichText } from "../RichText";
+import {
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  RULE,
+  SERIF,
+  useSvgPrefix,
+} from "./diagramTheme";
 
 interface AbacusRowData {
   label: string;
@@ -65,7 +59,7 @@ const ABACUS_COLS = [
  * 2.1 — Tábua de contar romana com calculi: XLIV (44) + XXVII (27) = LXXI (71).
  */
 export function AbacusBoardDiagram({
-  caption = "Soma na tábua de contar romana (calculi): cada troca local agrupa fichas da direita e deposita uma ficha equivalente na coluna à esquerda, até produzir LXXI (71).",
+  caption = "Soma com calculi romanos: trocas locais de fichas produzem LXXI (71).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("abacus");
 
@@ -123,6 +117,7 @@ export function AbacusBoardDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 600 344"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -300,7 +295,7 @@ export function AbacusBoardDiagram({
           resultado: 1×L + 2×X + 1×I = LXXI (71)
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -349,7 +344,7 @@ const COBALT_CHANNELS: ColorChannel[] = [
  * 2.4 — Anatomia hexadecimal da cor azul-cobalto #1B4F9C (3 bytes / 6 nibbles).
  */
 export function HexColorAnatomyDiagram({
-  caption = "Decomposição de #1B4F9C em três canais de 8 bits (R, G, B): cada par de dígitos hexadecimais corresponde diretamente a dois nibbles de 4 bits.",
+  caption = "#1B4F9C separado em R, G e B: cada par hexadecimal vira dois nibbles de 4 bits.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("hex-color");
 
@@ -359,6 +354,7 @@ export function HexColorAnatomyDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 600 250"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -715,7 +711,7 @@ export function HexColorAnatomyDiagram({
           cada byte = 2 dígitos hex
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -724,7 +720,7 @@ export function HexColorAnatomyDiagram({
  * 2.5 — Estouro de 8 bits (overflow): 255 + 1 em largura fixa.
  */
 export function OverflowOdometerDiagram({
-  caption = "Estouro de 8 bits (255 + 1): o vai-um se propaga da direita para a esquerda por todas as células; o 9º bit cai fora do registrador e é descartado, retornando o valor para 00000000₂ (0).",
+  caption = "Estouro de 8 bits (255 + 1): o carry atravessa as células e o 9º bit descartado zera o resultado.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("overflow");
 
@@ -744,6 +740,7 @@ export function OverflowOdometerDiagram({
     <figure className="diagram-figure">
       <svg
         viewBox="0 0 600 264"
+        className="diagram-svg"
         role="img"
         aria-label={caption.replace(/_/g, " ")}
       >
@@ -1038,7 +1035,7 @@ export function OverflowOdometerDiagram({
           8 bits guardados: 00000000₂ (retorno ao zero)
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }

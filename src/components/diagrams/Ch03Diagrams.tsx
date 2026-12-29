@@ -1,26 +1,20 @@
-import React from "react";
 import { RedHatchDefs } from "../EditorialPrimitives";
-
-const PAPER = "var(--paper)";
-const PAPER_SUBTLE = "var(--paper-subtle)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-const RULE_STRONG = "var(--rule-strong)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function useSvgPrefix(base: string): string {
-  return `${base}-${React.useId().replace(/:/g, "")}`;
-}
+import { renderRichText } from "../RichText";
+import {
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  PAPER_SUBTLE,
+  RULE,
+  RULE_STRONG,
+  SERIF,
+  useSvgPrefix,
+} from "./diagramTheme";
 
 function polarToCartesian(cx: number, cy: number, r: number, angleRad: number) {
   return {
@@ -54,7 +48,7 @@ function ringSectorPath(
  * 3.1 — Círculo modular de 4 bits: sem sinal (0..15) vs complemento de 2 (-8..+7).
  */
 export function TwosComplementWheelDiagram({
-  caption = "Círculo modular de 4 bits (mod 16): os 16 padrões são os mesmos nos dois anéis, mas o complemento de 2 atribui a metade esquerda aos negativos (−8 a −1) e preserva um único zero (0000). A fronteira crítica fica entre +7 (0111) e −8 (1000).",
+  caption = "Círculo modular de 4 bits: o complemento de 2 atribui a metade esquerda a −8…−1 e mantém um único zero.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-wheel");
   const cx = 300;
@@ -67,7 +61,7 @@ export function TwosComplementWheelDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 442" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="0 0 600 442" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="442" fill={PAPER} />
 
@@ -333,7 +327,7 @@ export function TwosComplementWheelDiagram({
           não negativos
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -342,7 +336,7 @@ export function TwosComplementWheelDiagram({
  * 3.2 — Extensão por zero vs extensão de sinal de 8 para 16 bits (11111011₂ = -5).
  */
 export function SignExtensionDiagram({
-  caption = "Expansão de 11111011₂ (−5 em 8 bits) para 16 bits: preencher os 8 novos bits à esquerda com zero transforma o número em +251; replicar o bit de sinal (1) preserva o valor −5.",
+  caption = "Extensão de 11111011₂ (−5) para 16 bits: zeros à esquerda dão +251; replicar o bit de sinal preserva −5.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("sign-ext");
   const lowBits = ["1", "1", "1", "1", "1", "0", "1", "1"];
@@ -635,7 +629,7 @@ export function SignExtensionDiagram({
           −2¹⁵ + 2¹⁴ + … + 2⁷ = −32768 + 32640 = −128   ·   mesmo peso do b₇ original
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -644,7 +638,7 @@ export function SignExtensionDiagram({
  * 3.2 — Vai-um final (C) vs overflow com sinal (V) em 8 bits.
  */
 export function SignedOverflowDiagram({
-  caption = "Comparação lado a lado em 8 bits (complemento de 2): em (−5) + (+7) = +2 o vai-um que entra em b₇ (1) é igual ao que sai de b₇ (1), logo V = 0 (resultado válido). Em (+100) + (+50) = −106 entra 1 em b₇ mas sai 0, logo V = 1 (overflow).",
+  caption = "Comparação em 8 bits: em (−5) + (+7) = +2, V = 0; em (+100) + (+50) = −106, V = 1 (overflow).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("signed-ovf");
 
@@ -966,7 +960,7 @@ export function SignedOverflowDiagram({
           Regra: há overflow com sinal (V = 1) quando o vai-um que entra em b₇ difere do que sai de b₇
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -975,7 +969,7 @@ export function SignedOverflowDiagram({
  * 3.4 — Espaçamento uniforme (ponto fixo) vs espaçamento logarítmico (ponto flutuante).
  */
 export function FloatingPointSpacingDiagram({
-  caption = "Comparação de densidade na reta [0, 8]: no ponto fixo o passo Δ é constante em toda a faixa; no mini ponto flutuante (mantissa de 2 bits) os valores se concentram perto de zero e o passo dobra a cada potência de 2.",
+  caption = "Densidade em [0, 8]: no ponto fixo o passo Δ é constante; no ponto flutuante ele dobra a cada potência de 2.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("fp-spacing");
   const x0 = 42;
@@ -1001,7 +995,7 @@ export function FloatingPointSpacingDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 232" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="0 0 600 232" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="232" fill={PAPER} />
 
@@ -1160,7 +1154,7 @@ export function FloatingPointSpacingDiagram({
           Cada potência de 2 dobra a faixa coberta, mantendo o mesmo número de subintervalos (erro relativo constante).
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1169,7 +1163,7 @@ export function FloatingPointSpacingDiagram({
  * 3.5 — Anatomia IEEE 754 binary32 de -13,625 (0xC15A0000).
  */
 export function Ieee754AnatomyDiagram({
-  caption = "Dissecação IEEE 754 (binary32) de −13,625 (0xC15A0000): 1 bit de sinal (S), 8 bits de expoente com viés 127 (E) e 23 bits de fração (F), precedidos pelo bit implícito 1, não armazenado.",
+  caption = "IEEE 754 (binary32) de −13,625 (0xC15A0000): sinal (S), expoente (E) e fração (F), com bit implícito 1.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("ieee754");
   const sBit = "1";
@@ -1186,7 +1180,7 @@ export function Ieee754AnatomyDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 258" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="0 0 600 258" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="258" fill={PAPER} />
 
@@ -1442,7 +1436,7 @@ export function Ieee754AnatomyDiagram({
           (−1) × 1,703125 × 2³  =  −1,703125 × 8  =  −13,625
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1497,7 +1491,7 @@ const UTF8_ROWS: Utf8Row[] = [
  * 3.6 — Gabarito de bits dos formatos de 1, 2, 3 e 4 bytes em UTF-8.
  */
 export function Utf8BitLayoutDiagram({
-  caption = "Gabarito UTF-8 para 1, 2, 3 e 4 bytes: os prefixos destacados em azul-cobalto (0, 110, 1110, 11110 e 10) tornam o código autossincronizante e compatível com ASCII.",
+  caption = "Gabarito UTF-8 de 1 a 4 bytes: prefixos que tornam o código autossincronizante e compatível com ASCII.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("utf8-layout");
   const startX = 114;
@@ -1509,7 +1503,7 @@ export function Utf8BitLayoutDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 600 326" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="0 0 600 326" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="326" fill={PAPER} />
 
@@ -1665,7 +1659,7 @@ export function Utf8BitLayoutDiagram({
           bits de dado (code point)
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1674,7 +1668,7 @@ export function Utf8BitLayoutDiagram({
  * 3.1 — Como o peso negativo (−8) da coluna da esquerda determina o valor em 4 bits.
  */
 export function TwosComplementWeightsDiagram({
-  caption = "Pesos posicionais em complemento de 2 de 4 bits: somente a coluna da esquerda (b₃) muda de +8 para −8. Somar os pesos onde há bit 1 produz o valor final.",
+  caption = "Pesos posicionais em complemento de 2 de 4 bits: apenas b₃ passa de +8 para −8; somar os bits ativos dá o valor.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-weights");
   const weights = [
@@ -1953,7 +1947,7 @@ export function TwosComplementWeightsDiagram({
           Em 8 bits a regra é idêntica: apenas b₇ recebe peso negativo (−128) e b₆…b₀ mantêm +64, +32, +16, +8, +4, +2, +1.
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }
@@ -1962,7 +1956,7 @@ export function TwosComplementWeightsDiagram({
  * 3.1 — Passo a passo visual da regra "inverter todos os bits e somar 1" (+5 → −5 em 4 bits).
  */
 export function TwosComplementNegationDiagram({
-  caption = "Por que inverter e somar 1 funciona: somar um número com seu inverso (~x) sempre produz 1111₂ (−1). O +1 final fecha a volta exatamente em 0000₂ (0).",
+  caption = "Por que inverter e somar 1 funciona: x + ~x = 1111₂ (−1); somar 1 zera o resultado.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-neg");
   const startX = 166;
@@ -2194,7 +2188,7 @@ export function TwosComplementNegationDiagram({
           Conferência: 0101₂ (+5) + 1011₂ (−5) = (1)0000₂ → 0000₂ (0)
         </text>
       </svg>
-      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
   );
 }

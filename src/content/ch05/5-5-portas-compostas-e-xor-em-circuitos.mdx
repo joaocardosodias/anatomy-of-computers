@@ -133,7 +133,7 @@
     <code>A ⊕ B = ¬(A·B + ¬A·¬B)</code> usando uma única porta composta AOI22 (
     <code>¬(A·B + C·D)</code>, 8T) alimentada por dois inversores para gerar{" "}
     <code>¬A</code> e <code>¬B</code> (4T). Já com{" "}
-    <strong>portas de transmissão</strong> (<em>transmission gates</em>, 8T a
+    <strong><em>transmission gates</em></strong> (chaves duplas, 8T a
     12T), em vez de redes <code>PUN</code>/<code>PDN</code> separadas, liga-se
     um nMOS e um pMOS em paralelo, controlados por sinais opostos (
     <code>S</code> no nMOS e <code>¬S</code> no pMOS); essa chave dupla deixa
@@ -142,7 +142,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Com portas de transmissão, o <code>XOR</code> fica bem mais enxuto: quando{" "}
+    Com transmission gates, o <code>XOR</code> fica bem mais enxuto: quando{" "}
     <code>B = 0</code>, uma chave repassa <code>A</code> para o nó interno;
     quando <code>B = 1</code>, outra chave repassa <code>¬A</code>. Se a célula
     usa apenas <strong>um</strong> inversor na saída como <em>buffer</em> (um
@@ -151,7 +151,7 @@
     a inversão final entregue o <code>XOR</code>; caso contrário, usa-se um{" "}
     <em>buffer</em> de dois inversores após o estágio <code>XOR</code>.
     Contando também os inversores que geram os sinais complementares, o{" "}
-    <code>XOR</code> baseado em <em>transmission gates</em> cai para{" "}
+    <code>XOR</code> baseado em transmission gates cai para{" "}
     <strong>8 a 12 transistores</strong>, ocupando menos silício e consumindo
     menos energia do que a rede clássica de 4 portas <code>NAND</code>. Veja as
     implementações lado a lado na <strong>Figura 5.24</strong>.

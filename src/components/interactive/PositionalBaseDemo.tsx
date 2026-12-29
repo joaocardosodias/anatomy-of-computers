@@ -208,8 +208,8 @@ export function PositionalBaseDemo() {
                   y="53"
                   width="64"
                   height="46"
-                  fill={isOne ? "#1b4f9c" : "var(--paper)"}
-                  stroke={isOne ? "#1b4f9c" : "var(--ink)"}
+                  fill={isOne ? "var(--accent)" : "var(--paper)"}
+                  stroke={isOne ? "var(--accent)" : "var(--ink)"}
                   strokeWidth={isOne ? "1.4" : "1.1"}
                 />
                 <text
@@ -219,7 +219,7 @@ export function PositionalBaseDemo() {
                   fontFamily="IBM Plex Mono, monospace"
                   fontSize="22"
                   fontWeight="500"
-                  fill={isOne ? "#ffffff" : "var(--ink)"}
+                  fill={isOne ? "var(--paper)" : "var(--ink)"}
                 >
                   {bit}
                 </text>
@@ -393,8 +393,8 @@ export function PositionalBaseDemo() {
             y="236"
             width="48"
             height="42"
-            fill={hiVal > 0 ? "#1b4f9c" : "var(--paper)"}
-            stroke={hiVal > 0 ? "#1b4f9c" : "var(--ink)"}
+            fill={hiVal > 0 ? "var(--accent)" : "var(--paper)"}
+            stroke={hiVal > 0 ? "var(--accent)" : "var(--ink)"}
             strokeWidth="1.2"
           />
           <text
@@ -404,7 +404,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="22"
             fontWeight="500"
-            fill={hiVal > 0 ? "#ffffff" : "var(--ink)"}
+            fill={hiVal > 0 ? "var(--paper)" : "var(--ink)"}
           >
             {hiHex}
           </text>
@@ -413,8 +413,8 @@ export function PositionalBaseDemo() {
             y="236"
             width="48"
             height="42"
-            fill={loVal > 0 ? "#1b4f9c" : "var(--paper)"}
-            stroke={loVal > 0 ? "#1b4f9c" : "var(--ink)"}
+            fill={loVal > 0 ? "var(--accent)" : "var(--paper)"}
+            stroke={loVal > 0 ? "var(--accent)" : "var(--ink)"}
             strokeWidth="1.2"
           />
           <text
@@ -424,7 +424,7 @@ export function PositionalBaseDemo() {
             fontFamily="IBM Plex Mono, monospace"
             fontSize="22"
             fontWeight="500"
-            fill={loVal > 0 ? "#ffffff" : "var(--ink)"}
+            fill={loVal > 0 ? "var(--paper)" : "var(--ink)"}
           >
             {loHex}
           </text>

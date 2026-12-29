@@ -12,6 +12,7 @@ const LOADERS: Record<string, () => Promise<ChapterModule>> = {
   "04": () => import("./registry/ch04"),
   "05": () => import("./registry/ch05"),
   "06": () => import("./registry/ch06"),
+  "07": () => import("./registry/ch07"),
 };
 
 const cache = new Map<string, ChapterModule>();

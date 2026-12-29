@@ -1,0 +1,124 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.6</div>
+  <h1 className="masthead-title masthead-title--chapter">SRAM, DRAM e <span className="accent-word">refresh</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Um D flip-flop <em>master-slave</em> da Seção 7.3 consome cerca de 20 a 24
+      transistores para armazenar um único bit. Essa estrutura atende bem a
+      registradores pequenos, mas não escala em área de silício para gigabytes:
+      armazenar <code>8 GiB</code> (<code>2<sup>36</sup> ≈ 6,87 × 10<sup>10</sup></code>{" "}
+      bits) exigiria cerca de 1,4 a 1,6 trilhão de transistores apenas nas células
+      de retenção, fora fios e decodificadores.
+    </DropCapParagraph>
+
+    Para alcançar alta densidade, memórias de acesso aleatório (<strong>RAM</strong>,
+    de <em>Random-Access Memory</em>) abandonam o disparo por borda individual e
+    organizam células muito menores em matrizes que compartilham circuitos de
+    seleção e amplificação. Duas células físicas dominam essa categoria: a{" "}
+    <strong>SRAM</strong> (estática) e a <strong>DRAM</strong> (dinâmica).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.6.1" title="Célula SRAM de 6 transistores (6T)" />
+
+    A <strong>SRAM</strong> (<em>Static RAM</em>) retoma o par de inversores
+    CMOS cruzados da Seção 7.1 (4 transistores) e acrescenta dois transistores
+    nMOS de acesso (<code>M<sub>5</sub></code> e <code>M<sub>6</sub></code>),
+    formando a célula 6T (<strong>Figura 7.14a</strong>). As portas de{" "}
+    <code>M<sub>5</sub></code> e <code>M<sub>6</sub></code> ligam-se a uma linha
+    horizontal de seleção chamada <em>wordline</em> (<code>WL</code>), e seus
+    terminais externos conectam-se a duas linhas verticais complementares
+    chamadas <em>bitlines</em> (<code>BL</code> e <code>¬BL</code>).
+
+    Com <code>WL = 0</code>, os transistores de acesso permanecem cortados e os
+    inversores cruzados sustentam o bit enquanto houver <code>V<sub>DD</sub></code>.
+    Na leitura, as duas <em>bitlines</em> são pré-carregadas em nível alto antes
+    de <code>WL</code> subir para <code>1</code>; o lado do par biestável que
+    guarda <code>0</code> puxa levemente sua <em>bitline</em> para baixo,
+    produzindo uma pequena diferença de tensão amplificada na saída. Os
+    transistores internos são dimensionados para não perder o estado durante
+    esse leve descarregamento, tornando a leitura não destrutiva. Na escrita,
+    drivers externos muito mais fortes impõem <code>BL = 0</code> e{" "}
+    <code>¬BL = 1</code> (ou o inverso) com <code>WL = 1</code>, vencendo o par
+    cruzado e gravando o novo bit.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <SramCellDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.6.2" title="Célula DRAM 1T1C, leitura destrutiva e refresh" />
+
+    Um capacitor minúsculo retém carga elétrica por um tempo finito: mesmo
+    isolado por um transistor em corte, correntes de fuga esvaziam sua tensão
+    em dezenas de milissegundos. Apesar desse vazamento, substituir os seis
+    transistores da SRAM por um único transistor nMOS de acesso e um capacitor
+    (Seção 5.3) forma a célula <strong>DRAM</strong> (<em>Dynamic RAM</em>){" "}
+    <strong>1T1C</strong> (<strong>Figura 7.14b</strong>). A <code>WL</code>{" "}
+    controla a conexão entre a <code>BL</code> e o capacitor, cuja carga codifica
+    o bit: carregado equivale a <code>1</code>, descarregado perto de{" "}
+    <code>GND</code> equivale a <code>0</code>. Essa economia multiplica a
+    densidade por área de silício tipicamente em mais de 5 vezes frente à SRAM,
+    conforme o nó de fabricação e a geometria do capacitor, mas impõe duas
+    limitações físicas diretas.
+
+    A primeira é a leitura destrutiva. Como a <em>bitline</em> percorre milhares
+    de células, sua capacitância parasita <code>C<sub>BL</sub></code> é dezenas
+    de vezes maior que a capacitância do capacitor da célula{" "}
+    <code>C<sub>cell</sub></code>. Ao ativar <code>WL = 1</code>, a carga do
+    capacitor se redistribui pela <em>bitline</em> e altera apenas uma fração de
+    volt em torno de <code>V<sub>DD</sub> / 2</code>. Um amplificador sensível
+    na base da coluna, chamado <em>sense amplifier</em>, detecta esse pequeno
+    desvio, restaura o nível lógico cheio e regrava imediatamente o capacitor
+    antes de desligar <code>WL</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A segunda limitação é a reposição periódica da carga perdida por fuga. Para
+    evitar que um <code>1</code> decaia até parecer <code>0</code>, cada linha
+    da matriz precisa passar por ciclos regulares de <em>refresh</em> (leitura e
+    regravação automática pelo <em>sense amplifier</em>). Nos padrões JEDEC de
+    DRAM, a janela típica de retenção na faixa comercial de temperatura é de{" "}
+    <code>64 ms</code>, frequentemente reduzida para <code>32 ms</code> acima de{" "}
+    <code>85 °C</code>.
+
+    Essas leituras de manutenção consomem energia em repouso e competem com o
+    tempo disponível para acessos normais, contribuindo para a maior latência da
+    DRAM em relação à SRAM. Em contrapartida, a SRAM dispensa <em>refresh</em> e
+    responde em poucos nanossegundos, mas cobra mais área de silício e custo por
+    bit por causa de seus 6 transistores.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <DramCellDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    headers={["Característica", "D Flip-Flop", "SRAM (6T)", "DRAM (1T1C)"]}
+    rows={[
+      ["Elementos por bit", "20–24 transistores", "6 transistores", "1 transistor + 1 capacitor"],
+      ["Armazenamento físico", "2 latches master-slave", "Inversores cruzados ativos", "Carga elétrica no capacitor"],
+      ["Precisa de refresh?", "Não", "Não", "Sim (tipicamente 64 ms em temp. comercial)"],
+      ["Leitura destrutiva?", "Não", "Não", "Sim (exige regravação pelo sense amplifier)"],
+      ["Acesso típico", "Sub-nanossegundo (na borda)", "Poucos nanossegundos", "Dezenas de nanossegundos"],
+      ["Densidade e custo/bit", "Muito baixa densidade / maior custo", "Média densidade", "Muito alta densidade / menor custo"],
+    ]}
+    caption="Tabela 7.5: Comparação estrutural entre elemento sequencial por borda (flip-flop) e as células de memória RAM."
+  />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 5: matrizes de memória SRAM e DRAM.",
+    "Jacob, B.; Ng, S. W.; Wang, D. T. Memory Systems: Cache, DRAM, Disk (Morgan Kaufmann, 2008), cap. 7–8: célula 1T1C, leitura destrutiva e refresh.",
+  ]}
+/>

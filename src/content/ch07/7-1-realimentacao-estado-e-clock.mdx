@@ -1,0 +1,162 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.1</div>
+  <h1 className="masthead-title masthead-title--chapter">Realimentação e sinal de <span className="accent-word">clock</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      Nos circuitos combinacionais do Capítulo 6, toda saída é função exclusiva
+      das entradas presentes. Quando a tensão nas entradas muda ou é removida,
+      as redes pMOS e nMOS das portas CMOS (Seção 5.4) reconectam os nós
+      internos a <code>V<sub>DD</sub></code> ou a <code>GND</code> após o atraso
+      de propagação, apagando qualquer vestígio do resultado anterior. Somadores,
+      decodificadores e multiplexadores calculam rápido, mas não guardam um
+      único bit entre duas operações consecutivas.
+    </DropCapParagraph>
+
+    Executar uma sequência de contas exige que resultados intermediários
+    permaneçam disponíveis depois que os operandos originais deixam de ser
+    aplicados. Circuitos capazes de preservar informação ao longo do tempo
+    constituem a <strong>lógica sequencial</strong>: suas saídas dependem tanto
+    das entradas atuais quanto do valor previamente armazenado, chamado de{" "}
+    <strong>estado</strong>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <SectionHeading number="7.1.1" title="Realimentação: biestável e ring oscillator" />
+
+    A diferença estrutural entre um circuito sem memória e um circuito com
+    estado está na presença de um caminho fechado ligando uma saída de volta a
+    uma entrada anterior, mecanismo chamado de <em>feedback</em> (realimentação).
+    Em redes combinacionais acíclicas, o sinal propaga sempre das entradas para
+    as saídas. Ao fechar um laço, a própria saída passa a alimentar as portas
+    que a geram.
+
+    Ligar dois inversores <code>NOT</code> em anel produz o caso mais simples
+    de memória elétrica (<strong>Figura 7.1a</strong>). Se o nó{" "}
+    <code>Q</code> estiver em <code>V<sub>DD</sub></code> (<code>1</code>), o
+    inversor superior puxa <code>¬Q</code> para <code>GND</code> (<code>0</code>);
+    esse nível baixo chega à entrada do inversor inferior, que mantém seu
+    transistor pMOS conduzindo e mantém <code>Q</code> em{" "}
+    <code>V<sub>DD</sub></code>. Na configuração oposta, <code>Q = 0</code>{" "}
+    força <code>¬Q = 1</code>, que por sua vez mantém o nMOS do inversor
+    inferior ligado a <code>GND</code>. Os dois estados se autorreforçam
+    enquanto houver alimentação elétrica. Por possuir dois pontos de equilíbrio
+    estáveis, esse par cruzado é um elemento <em>bistable</em> e armazena 1 bit.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <BistableLoopDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O comportamento muda quando o anel contém um número ímpar de
+    inversores. Em uma cadeia fechada de três portas <code>NOT</code>{" "}
+    (<strong>Figura 7.1b</strong>), um nível <code>1</code> na entrada
+    da primeira porta atravessa três inversões e retorna como <code>0</code>{" "}
+    após o atraso combinado de carga e descarga das capacitâncias internas
+    (Seção 5.5.3). Esse <code>0</code> percorre novamente o laço e retorna como{" "}
+    <code>1</code>. Em vez de repousar em um estado fixo, a saída <code>Y</code>{" "}
+    alterna entre <code>0</code> e <code>1</code>, formando um{" "}
+    <em>ring oscillator</em>.
+
+    Se cada inversor introduz um atraso <code>t<sub>NOT</sub></code>, a onda
+    percorre as três portas uma vez para inverter de <code>0</code> para{" "}
+    <code>1</code> e outra vez para retornar de <code>1</code> para{" "}
+    <code>0</code>, completando um ciclo em{" "}
+    <code>T = 2 · 3 · t<sub>NOT</sub> = 6 · t<sub>NOT</sub></code>. O anel
+    par guarda um bit nos nós <code>Q</code> e <code>¬Q</code>, que existem
+    fisicamente, mas não dispõe de uma entrada de controle capaz de impor um
+    novo estado sem disputar contra a própria realimentação; o anel ímpar gera
+    uma oscilação periódica, mas sua frequência varia com a temperatura do
+    silício e com flutuações na tensão <code>V<sub>DD</sub></code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <FramedBox label="POR QUE O CLOCK USA CRISTAL DE QUARTZO">
+      Embora um <em>ring oscillator</em> demonstre como o atraso finito das
+      portas cria uma onda periódica, circuitos reais não dependem dele como
+      clock principal porque <code>t<sub>NOT</sub></code> deriva conforme o
+      chip aquece. Para manter o intervalo entre pulsos estável na casa de
+      partes por milhão, placas e processadores usam um ressonador mecânico de
+      cristal de quartzo (que vibra em frequência fixa sob tensão elétrica)
+      acoplado a multiplicadores eletrônicos de frequência.
+    </FramedBox>
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <RingOscillatorDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.1.2" title="Período, frequência e bordas do clock" />
+
+    Sinais percorrem caminhos de comprimentos distintos dentro de um circuito
+    integrado. Se cada elemento de memória aceitasse gravações a qualquer
+    momento, valores parciais que ainda atravessam somadores e multiplexadores
+    seriam armazenados por engano. Para coordenar todas as atualizações de
+    estado, um sinal periódico global chamado <em>clock</em> divide o tempo
+    contínuo em passos discretos (<strong>Figura 7.2</strong>).
+
+    O intervalo entre duas repetições idênticas da onda, como duas subidas
+    consecutivas, é o <strong>período</strong> <code>T</code>, medido em
+    segundos (<code>s</code>) e em seus submúltiplos: milissegundos (<code>1 ms = 10<sup>−3</sup> s</code>),
+    microssegundos (<code>1 μs = 10<sup>−6</sup> s</code>), nanossegundos (<code>1 ns = 10<sup>−9</sup> s</code>)
+    e picossegundos (<code>1 ps = 10<sup>−12</sup> s</code>). O inverso do
+    período define a <strong>frequência</strong> <code>f = 1 / T</code>, medida
+    em <strong>hertz</strong> (<code>Hz</code>), que indica o número de ciclos
+    completos por segundo (<code>1 kHz = 10<sup>3</sup> Hz</code>,{" "}
+    <code>1 MHz = 10<sup>6</sup> Hz</code>, <code>1 GHz = 10<sup>9</sup> Hz</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A relação <code>T = 1 / f</code> impõe um teto físico para o tempo
+    disponível em cada ciclo. A <code>1 GHz</code>, o ciclo inteiro dura{" "}
+    <code>1 ns</code>, intervalo durante o qual a própria luz percorre cerca
+    de 30 centímetros no vácuo (e menos de 20 centímetros em trilhas de cobre
+    sobre fibra de vidro). A <code>4 GHz</code>, o orçamento cai para{" "}
+    <code>250 ps</code>.
+
+    Além de <code>T</code> e <code>f</code>, a forma da onda especifica a fração
+    do período passada em nível alto, chamada <em>duty cycle</em> (geralmente
+    50%, com <code>t<sub>alto</sub> = t<sub>baixo</sub> = T / 2</code>), e os
+    dois instantes de transição: a transição de <code>0</code> para{" "}
+    <code>1</code> é a <em>rising edge</em> (borda de subida), e a queda de{" "}
+    <code>1</code> para <code>0</code> é a <em>falling edge</em> (borda de
+    descida). Como os fios possuem capacitância, nenhuma borda física é
+    vertical; ela leva alguns picossegundos para cruzar a faixa entre{" "}
+    <code>V<sub>IL</sub></code> e <code>V<sub>IH</sub></code> da Seção 5.4.4.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <ClockWaveformDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["Frequência (f)", "Período (T = 1/f)", "Referência física"]}
+    rows={[
+      ["1 Hz", "1 s", "Um pulso por segundo; escala de relés eletromecânicos lentos"],
+      ["1 kHz", "1 ms", "Subsistema de áudio e controle eletromecânico"],
+      ["1 MHz", "1 μs", "Microprocessadores de 8 bits da década de 1970"],
+      ["1 GHz", "1 ns", "A luz percorre ~30 cm no vácuo durante um único ciclo"],
+      ["4 GHz", "250 ps", "Processadores CMOS em litografia nanométrica"],
+    ]}
+    caption="Tabela 7.1: Relação inversa entre frequência de clock (f) e período disponível por ciclo (T)."
+  />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 3: elementos biestáveis, ring oscillator e sinal de clock.",
+    "Petzold, C. Code: The Hidden Language of Computer Hardware and Software, 2ª ed. (Microsoft Press, 2022), cap. 14–16: realimentação elétrica e osciladores.",
+  ]}
+/>

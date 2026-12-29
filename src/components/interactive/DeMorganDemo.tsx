@@ -114,25 +114,10 @@ export function DeMorganDemo() {
                 </span>
                 <button
                   type="button"
+                  className={`bit-toggle bit-toggle--lg bit-toggle--accent${isOne ? " bit-toggle--one" : ""}`}
                   aria-pressed={isOne}
                   aria-label={`Alternar entrada ${inp.key}, valor atual ${inp.value}`}
                   onClick={inp.toggle}
-                  style={{
-                    appearance: "none",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "1.1rem",
-                    fontWeight: 600,
-                    width: "2.6rem",
-                    height: "2.5rem",
-                    padding: 0,
-                    borderRadius: 0,
-                    cursor: "pointer",
-                    backgroundColor: isOne ? "var(--accent)" : "var(--paper)",
-                    color: isOne ? "var(--paper)" : "var(--ink)",
-                    border: isOne
-                      ? "1.5px solid var(--accent)"
-                      : "1px solid var(--rule-strong)",
-                  }}
                 >
                   {inp.value}
                 </button>

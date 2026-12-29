@@ -5,6 +5,8 @@ import { ChapterPage } from "./pages/ChapterPage";
 import { HomePage } from "./pages/HomePage";
 
 const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
+  "6-1-meio-somador-e-somador-completo": "6-1-half-adder-e-full-adder",
+  "6-2-somador-cascata-e-subtrator": "6-2-ripple-carry-adder-e-subtrator",
   "6-3-carry-lookahead-multiplicador-shifter":
     "6-5-carry-lookahead-multiplicador-shifter",
   "6-4-decodificadores": "6-3-decodificadores",

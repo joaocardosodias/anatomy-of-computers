@@ -1,155 +1,20 @@
 import { renderRichText, renderSvgText } from "../RichText";
-
-const PAPER = "var(--paper)";
-const PAPER_SUBTLE = "var(--paper-subtle)";
-const INK = "var(--ink)";
-const COBALT = "var(--accent)";
-const COBALT_DARK = "var(--accent-deep)";
-const COBALT_WASH = "var(--accent-wash)";
-const MUTED = "var(--ink-muted)";
-const RULE = "var(--rule)";
-const RULE_STRONG = "var(--rule-strong)";
-
-const SERIF = "Newsreader, Georgia, serif";
-const MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace';
-
-interface DiagramProps {
-  caption?: string;
-}
-
-function ArrowHead({
-  x,
-  y,
-  dir = "right",
-  color = INK,
-  size = 4,
-}: {
-  x: number;
-  y: number;
-  dir?: "right" | "left" | "up" | "down";
-  color?: string;
-  size?: number;
-}) {
-  const pts =
-    dir === "right"
-      ? `${x},${y} ${x - size * 1.4},${y - size} ${x - size * 1.4},${y + size}`
-      : dir === "left"
-      ? `${x},${y} ${x + size * 1.4},${y - size} ${x + size * 1.4},${y + size}`
-      : dir === "down"
-      ? `${x},${y} ${x - size},${y - size * 1.4} ${x + size},${y - size * 1.4}`
-      : `${x},${y} ${x - size},${y + size * 1.4} ${x + size},${y + size * 1.4}`;
-  return <polygon points={pts} fill={color} />;
-}
-
-/** Porta AND: largura 28, entradas em (x, cy±5), saída em (x+28, cy). */
-function AndGate({
-  x,
-  cy,
-  highlight = false,
-  label,
-}: {
-  x: number;
-  cy: number;
-  highlight?: boolean;
-  label?: string;
-}) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
-  return (
-    <g>
-      <path
-        d={`M ${x} ${cy - 11} L ${x + 17} ${cy - 11} A 11 11 0 0 1 ${x + 17} ${cy + 11} L ${x} ${cy + 11} Z`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.25"
-      />
-      {label && (
-        <text
-          x={x + 12}
-          y={cy + 2.8}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="7"
-          fontWeight="700"
-          fill={highlight ? COBALT_DARK : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  );
-}
-
-/** Porta OR: largura 28, entradas em (x+4, cy±5), saída em (x+28, cy). */
-function OrGate({
-  x,
-  cy,
-  highlight = false,
-  label,
-}: {
-  x: number;
-  cy: number;
-  highlight?: boolean;
-  label?: string;
-}) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
-  return (
-    <g>
-      <path
-        d={`M ${x} ${cy - 11} Q ${x + 6} ${cy} ${x} ${cy + 11} L ${x + 10} ${cy + 11} Q ${x + 22} ${cy + 10} ${x + 28} ${cy} Q ${x + 22} ${cy - 10} ${x + 10} ${cy - 11} Z`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.25"
-      />
-      {label && (
-        <text
-          x={x + 13}
-          y={cy + 2.8}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize="6.8"
-          fontWeight="700"
-          fill={highlight ? COBALT_DARK : MUTED}
-        >
-          {label}
-        </text>
-      )}
-    </g>
-  );
-}
-
-/** Porta NOT: largura 22, entrada em (x, cy), saída em (x+22, cy). */
-function NotGate({
-  x,
-  cy,
-  highlight = false,
-}: {
-  x: number;
-  cy: number;
-  highlight?: boolean;
-}) {
-  const stroke = highlight ? COBALT_DARK : INK;
-  const fill = highlight ? COBALT_WASH : PAPER;
-  return (
-    <g>
-      <polygon
-        points={`${x},${cy - 8} ${x + 16},${cy} ${x},${cy + 8}`}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-      <circle
-        cx={x + 19}
-        cy={cy}
-        r="3"
-        fill={PAPER}
-        stroke={stroke}
-        strokeWidth="1.2"
-      />
-    </g>
-  );
-}
+import {
+  ArrowHead,
+  COBALT,
+  COBALT_DARK,
+  COBALT_WASH,
+  DiagramProps,
+  INK,
+  MONO,
+  MUTED,
+  PAPER,
+  PAPER_SUBTLE,
+  RULE,
+  RULE_STRONG,
+  SERIF,
+} from "./diagramTheme";
+import { AndGate, Junction, MuxGate, NotGate, OrGate, XorGate } from "./LogicGates";
 
 /** Chave horizontal tipográfica estilo livro clássico (dir="up" aponta para cima; dir="down" aponta para baixo). */
 function CurlyBrace({
@@ -187,7 +52,7 @@ function CurlyBrace({
  * 6.1: Adição binária no papel (regras de 1 coluna + exemplo armado 0110 + 0111 = 1101).
  */
 export function BinaryAdditionPaperDiagram({
-  caption = "Figura 6.1: Adição binária armada coluna por coluna (0110₂ + 0111₂ = 1101₂). A coluna 0 soma apenas dois bits; a partir da coluna 1, o vai-um trazido da direita exige somar três bits.",
+  caption = "Figura 6.1: Soma binária armada (0110₂ + 0111₂ = 1101₂), com carry a partir da coluna 1.",
 }: DiagramProps) {
   const rules = [
     { expr: "0 + 0", bin: "00₂", note: "fica 0, vai 0", hi: false },
@@ -320,126 +185,120 @@ export function BinaryAdditionPaperDiagram({
 }
 
 /**
- * 6.2: Circuito interno do Meio-Somador (XOR + AND) e seu símbolo em bloco Half Adder (estilo Code).
+ * 6.2: Circuito interno do half-adder (XOR + AND).
  */
 export function HalfAdderDiagram({
-  caption = "Figura 6.2: Circuito interno do meio-somador (uma porta XOR para a soma S e uma porta AND para o vai-um C_out) e seu símbolo em bloco HA.",
+  caption = "Figura 6.2: Half-adder com XOR para a soma S e AND para o carry C_out.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 220" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="220" fill={PAPER} />
+      <svg viewBox="0 0 680 212" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="212" fill={PAPER} />
 
-        {/* Esquemático aberto à esquerda */}
-        <text x="48" y="60" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
-          A
-        </text>
-        <text x="48" y="90" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
-          B
-        </text>
+        {/* Esquemático aberto centralizado */}
+        <g transform="translate(115, 0)">
+          <text x="48" y="56" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
+            A
+          </text>
+          <text x="48" y="86" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
+            B
+          </text>
 
-        {/* Fios ortogonais A e B -> XOR (topo) e AND (base) */}
-        <line x1="56" y1="56" x2="184" y2="56" stroke={INK} strokeWidth="1.35" />
-        <path d="M 96 56 L 96 146 L 185 146" fill="none" stroke={INK} strokeWidth="1.35" />
-        <circle cx="96" cy="56" r="2.6" fill={INK} />
+          {/* Fios ortogonais A e B -> XOR (topo) e AND (base) */}
+          <line x1="56" y1="52" x2="184" y2="52" stroke={INK} strokeWidth="1.35" />
+          <path d="M 96 52 L 96 142 L 185 142" fill="none" stroke={INK} strokeWidth="1.35" />
+          <circle cx="96" cy="52" r="2.6" fill={INK} />
 
-        <line x1="56" y1="86" x2="132" y2="86" stroke={INK} strokeWidth="1.35" />
-        <path d="M 132 86 L 132 76 L 184 76" fill="none" stroke={INK} strokeWidth="1.35" />
-        <path d="M 132 86 L 132 166 L 185 166" fill="none" stroke={INK} strokeWidth="1.35" />
-        <circle cx="132" cy="86" r="2.6" fill={INK} />
+          <line x1="56" y1="82" x2="132" y2="82" stroke={INK} strokeWidth="1.35" />
+          <path d="M 132 82 L 132 72 L 184 72" fill="none" stroke={INK} strokeWidth="1.35" />
+          <path d="M 132 82 L 132 162 L 185 162" fill="none" stroke={INK} strokeWidth="1.35" />
+          <circle cx="132" cy="82" r="2.6" fill={INK} />
 
-        {/* Porta XOR grande com destaque COBALT (cy=66, altura 40) */}
-        <g>
-          <path d="M 176 46 Q 187 66 176 86" fill="none" stroke={COBALT_DARK} strokeWidth="1.5" />
-          <path
-            d="M 183 46 Q 194 66 183 86 L 204 86 Q 226 84 238 66 Q 226 48 204 46 Z"
-            fill={COBALT_WASH}
-            stroke={COBALT_DARK}
-            strokeWidth="1.5"
-          />
-          <text x="208" y="69.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
-            XOR
+          {/* Porta XOR grande com destaque COBALT (cy=62, altura 40) */}
+          <XorGate x={176} y={62} w={62} h={40} highlight strokeWidth={1.5} fontSize={9.2} label="XOR" />
+
+          {/* Porta AND grande com preenchimento sutil PAPER_SUBTLE (cy=152, altura 40) */}
+          <AndGate x={185} y={152} w={53} h={40} fill={PAPER_SUBTLE} strokeWidth={1.45} fontSize={9.2} label="AND" />
+
+          {/* Saídas horizontais com setas finas */}
+          <line x1="238" y1="62" x2="306" y2="62" stroke={COBALT_DARK} strokeWidth="1.4" />
+          <ArrowHead x={308} y={62} dir="right" color={COBALT_DARK} size={3.6} />
+          <text x="318" y="66" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={COBALT_DARK}>
+            S = A ⊕ B
+          </text>
+          <text x="318" y="81" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
+            (bit da soma)
+          </text>
+
+          <line x1="238" y1="152" x2="306" y2="152" stroke={INK} strokeWidth="1.35" />
+          <ArrowHead x={308} y={152} dir="right" color={INK} size={3.6} />
+          <text x="318" y="156" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={INK}>
+            {renderSvgText("C_out = A · B")}
+          </text>
+          <text x="318" y="171" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
+            (carry)
           </text>
         </g>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
 
-        {/* Porta AND grande com preenchimento sutil PAPER_SUBTLE (cy=156, altura 40) */}
-        <g>
-          <path
-            d="M 185 136 L 218 136 A 20 20 0 0 1 218 176 L 185 176 Z"
-            fill={PAPER_SUBTLE}
-            stroke={INK}
-            strokeWidth="1.45"
-          />
-          <text x="207" y="159.5" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={MUTED}>
-            AND
-          </text>
-        </g>
+/**
+ * 6.3: Bloco encapsulado Half Adder (HA) de 1 bit.
+ */
+export function HalfAdderBlockDiagram({
+  caption = "Figura 6.3: Bloco HA do half-adder: entradas A e B; saídas S e C_out.",
+}: DiagramProps) {
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 184" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="184" fill={PAPER} />
 
-        {/* Saídas horizontais com setas finas */}
-        <line x1="238" y1="66" x2="306" y2="66" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={308} y={66} dir="right" color={COBALT_DARK} size={3.6} />
-        <text x="318" y="70" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={COBALT_DARK}>
-          S = A ⊕ B
-        </text>
-        <text x="318" y="85" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
-          (bit da soma)
-        </text>
-
-        <line x1="238" y1="156" x2="306" y2="156" stroke={INK} strokeWidth="1.35" />
-        <ArrowHead x={308} y={156} dir="right" color={INK} size={3.6} />
-        <text x="318" y="160" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={INK}>
-          {renderSvgText("C_out = A · B")}
-        </text>
-        <text x="318" y="175" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
-          (vai-um)
-        </text>
-
-        {/* Símbolo de equivalência central */}
-        <text x="442" y="116" textAnchor="middle" fontFamily={MONO} fontSize="17" fill={MUTED}>
-          ≡
-        </text>
-
-        {/* Bloco Half Adder mesclado (geometria Petzold + superfície e pinos do site) */}
-        <text x="502" y="92" textAnchor="end" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={INK}>
+        {/* Entradas A e B */}
+        <text x="242" y="72" textAnchor="end" fontFamily={MONO} fontSize="11" fontWeight="700" fill={INK}>
           A
         </text>
-        <line x1="508" y1="88" x2="532" y2="88" stroke={INK} strokeWidth="1.35" />
-        <text x="502" y="140" textAnchor="end" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={INK}>
+        <line x1="250" y1="68" x2="286" y2="68" stroke={INK} strokeWidth="1.4" />
+        <text x="242" y="120" textAnchor="end" fontFamily={MONO} fontSize="11" fontWeight="700" fill={INK}>
           B
         </text>
-        <line x1="508" y1="136" x2="532" y2="136" stroke={INK} strokeWidth="1.35" />
+        <line x1="250" y1="116" x2="286" y2="116" stroke={INK} strokeWidth="1.4" />
 
-        <rect x="532" y="62" width="96" height="100" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
-        <text x="540" y="92" fontFamily={MONO} fontSize="9.2" fill={MUTED}>
+        {/* Bloco HA central */}
+        <rect x="286" y="38" width="108" height="108" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.5" />
+        <text x="295" y="72" fontFamily={MONO} fontSize="9.4" fill={MUTED}>
           A
         </text>
-        <text x="540" y="140" fontFamily={MONO} fontSize="9.2" fill={MUTED}>
+        <text x="295" y="120" fontFamily={MONO} fontSize="9.4" fill={MUTED}>
           B
         </text>
-        <text x="620" y="92" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
+        <text x="385" y="72" textAnchor="end" fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={COBALT_DARK}>
           S
         </text>
-        <text x="620" y="140" textAnchor="end" fontFamily={MONO} fontSize="9" fill={INK}>
+        <text x="385" y="120" textAnchor="end" fontFamily={MONO} fontSize="9.2" fill={INK}>
           CO
         </text>
-        <text x="580" y="106" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+        <text x="340" y="84" textAnchor="middle" fontFamily={SERIF} fontSize="14.5" fill={INK}>
           Half
         </text>
-        <text x="580" y="122" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+        <text x="340" y="101" textAnchor="middle" fontFamily={SERIF} fontSize="14.5" fill={INK}>
           Adder
         </text>
-        <text x="580" y="139" textAnchor="middle" fontFamily={SERIF} fontSize="10" fontStyle="italic" fill={MUTED}>
+        <text x="340" y="119" textAnchor="middle" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
           1 bit
         </text>
 
-        <line x1="628" y1="88" x2="646" y2="88" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={648} y={88} dir="right" color={COBALT_DARK} size={3.2} />
-        <text x="653" y="92" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={COBALT_DARK}>
+        {/* Saídas S e C_out */}
+        <line x1="394" y1="68" x2="424" y2="68" stroke={COBALT_DARK} strokeWidth="1.45" />
+        <ArrowHead x={426} y={68} dir="right" color={COBALT_DARK} size={3.4} />
+        <text x="434" y="72" fontFamily={MONO} fontSize="11" fontWeight="700" fill={COBALT_DARK}>
           S
         </text>
-        <line x1="628" y1="136" x2="646" y2="136" stroke={INK} strokeWidth="1.35" />
-        <ArrowHead x={648} y={136} dir="right" color={INK} size={3.2} />
-        <text x="653" y="140" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+        <line x1="394" y1="116" x2="424" y2="116" stroke={INK} strokeWidth="1.4" />
+        <ArrowHead x={426} y={116} dir="right" color={INK} size={3.4} />
+        <text x="434" y="120" fontFamily={MONO} fontSize="10" fontWeight="700" fill={INK}>
           {renderSvgText("C_out")}
         </text>
       </svg>
@@ -449,10 +308,10 @@ export function HalfAdderDiagram({
 }
 
 /**
- * 6.3: Somador Completo (2 × Half Adder + OR, zero dobras/cruzamentos) e símbolo em bloco Full Adder (estilo Code).
+ * 6.4: Full-adder (2 × Half Adder + OR, zero dobras/cruzamentos) e símbolo em bloco Full Adder (estilo Code).
  */
 export function FullAdderBlockDiagram({
-  caption = "Figura 6.3: Somador completo montado com dois meios-somadores e uma porta OR: HA 1 soma A + B (S₁ e C₁), HA 2 soma S₁ + C_in (S e C₂) e a porta OR combina os dois vai-uns em C_out. À direita, o bloco compacto FA.",
+  caption = "Figura 6.4: Full-adder com dois half-adders e uma porta OR; à direita, o bloco FA.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
@@ -622,10 +481,320 @@ export function FullAdderBlockDiagram({
 }
 
 /**
- * 6.5: Somador / Subtrator de 4 bits com bloco Complemento de 1 (4 × XOR) e XOR de overflow V = C₃ ⊕ C₄ (estilo Code).
+ * 6.6: Ripple-carry adder de 4 bits formado por 4 blocos FA (estilo Code).
+ */
+export function RippleCarry4BitDiagram({
+  caption = "Figura 6.6: Ripple-carry adder de 4 bits: quatro blocos FA em cascata, com carry de C₀ a C₄.",
+}: DiagramProps) {
+  const boxes = [
+    { x: 68, bit: "3" },
+    { x: 218, bit: "2" },
+    { x: 368, bit: "1" },
+    { x: 518, bit: "0" },
+  ];
+  const carries = [
+    { leftX: 368, rightX: 518, label: "C₁" },
+    { leftX: 218, rightX: 368, label: "C₂" },
+    { leftX: 68, rightX: 218, label: "C₃" },
+  ];
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 288" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="288" fill={PAPER} />
+
+        {/* Curvas em S do vai-um (CO -> CI) entre blocos adjacentes */}
+        {carries.map(({ leftX, rightX, label }) => {
+          const midX = (leftX + 96 + rightX) / 2;
+          const coX = rightX + 22;
+          const ciX = leftX + 78;
+          const d = `M ${coX} 170 L ${coX} 188 Q ${coX} 198 ${coX - 10} 198 L ${midX + 10} 198 Q ${midX} 198 ${midX} 188 L ${midX} 66 Q ${midX} 56 ${midX - 10} 56 L ${ciX + 10} 56 Q ${ciX} 56 ${ciX} 66 L ${ciX} 82`;
+          return (
+            <g key={label}>
+              <path d={d} fill="none" stroke={COBALT_DARK} strokeWidth="1.4" />
+              <ArrowHead x={ciX} y={84} dir="down" color={COBALT_DARK} size={3.2} />
+              <text
+                x={(midX + ciX) / 2}
+                y="49"
+                textAnchor="middle"
+                fontFamily={MONO}
+                fontSize="8.6"
+                fontWeight="700"
+                fill={COBALT_DARK}
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Quatro blocos FA (MSB à esquerda -> LSB à direita) */}
+        {boxes.map(({ x, bit }) => (
+          <g key={bit}>
+            {/* Entradas A_i e B_i no topo */}
+            <text x={x + 22} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+              {renderSvgText(`A_${bit}`)}
+            </text>
+            <line x1={x + 22} y1="32" x2={x + 22} y2="82" stroke={INK} strokeWidth="1.35" />
+            <ArrowHead x={x + 22} y={84} dir="down" color={INK} size={3.2} />
+
+            <text x={x + 48} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+              {renderSvgText(`B_${bit}`)}
+            </text>
+            <line x1={x + 48} y1="32" x2={x + 48} y2="82" stroke={INK} strokeWidth="1.35" />
+            <ArrowHead x={x + 48} y={84} dir="down" color={INK} size={3.2} />
+
+            {/* Corpo do bloco FA */}
+            <rect x={x} y="84" width="96" height="86" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
+            <text x={x + 22} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
+              A
+            </text>
+            <text x={x + 48} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
+              B
+            </text>
+            <text x={x + 78} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+              CI
+            </text>
+            <text x={x + 48} y="132" textAnchor="middle" fontFamily={SERIF} fontSize="16" fill={INK}>
+              FA
+            </text>
+            <text x={x + 22} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+              CO
+            </text>
+            <text x={x + 68} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
+              S
+            </text>
+
+            {/* Saída de soma S_i na base */}
+            <line x1={x + 68} y1="170" x2={x + 68} y2="216" stroke={INK} strokeWidth="1.35" />
+            <ArrowHead x={x + 68} y={218} dir="down" color={INK} size={3.2} />
+            <text x={x + 76} y="207" textAnchor="start" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+              {renderSvgText(`S_${bit}`)}
+            </text>
+          </g>
+        ))}
+
+        {/* Entrada Carry In (C₀) no bloco FA 0 */}
+        <text x="602" y="34" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fill={COBALT_DARK}>
+          Carry In
+        </text>
+        <text x="602" y="47" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          C₀
+        </text>
+        <line x1="596" y1="54" x2="596" y2="82" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <ArrowHead x={596} y={84} dir="down" color={COBALT_DARK} size={3.2} />
+
+        {/* Saída Carry Out (C₄) do bloco FA 3 */}
+        <line x1="90" y1="170" x2="90" y2="248" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <ArrowHead x={90} y={250} dir="down" color={COBALT_DARK} size={3.2} />
+        <text x="90" y="266" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fill={COBALT_DARK}>
+          Carry Out
+        </text>
+        <text x="90" y="279" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          C₄
+        </text>
+
+        {/* Chave inferior: Soma de 4 bits */}
+        <CurlyBrace x1={132} x2={592} y={228} dir="down" height={12} color={INK} />
+        <text x="362" y="262" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+          Soma de 4 bits
+        </text>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * 6.7: Bloco encapsulado Somador de 4 bits (expondo A₃..A₀, B₃..B₀, CI, S₃..S₀ e CO).
+ */
+export function RippleCarry4BitBlockDiagram({
+  caption = "Figura 6.7: Bloco Somador de 4 bits: entradas A₃…A₀, B₃…B₀ e CI (C₀); saídas S₃…S₀ e CO (C₄).",
+}: DiagramProps) {
+  const aXs = [156, 200, 244, 288];
+  const bXs = [392, 436, 480, 524];
+  const sXs = [274, 318, 362, 406];
+  const bitLabels = ["3", "2", "1", "0"];
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 232" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="232" fill={PAPER} />
+
+        {/* Chaves e rótulos superiores: Entrada A e Entrada B */}
+        <text x="222" y="22" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+          Entrada A
+        </text>
+        <CurlyBrace x1={146} x2={298} y={40} dir="up" height={10} color={INK} />
+
+        <text x="458" y="22" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+          Entrada B
+        </text>
+        <CurlyBrace x1={382} x2={534} y={40} dir="up" height={10} color={INK} />
+
+        {/* 4 setas A₃..A₀ e 4 setas B₃..B₀ */}
+        {aXs.map((x, i) => (
+          <g key={`ba-${i}`}>
+            <line x1={x} y1="46" x2={x} y2="82" stroke={INK} strokeWidth="1.3" />
+            <ArrowHead x={x} y={84} dir="down" color={INK} size={3.2} />
+          </g>
+        ))}
+        {bXs.map((x, i) => (
+          <g key={`bb-${i}`}>
+            <line x1={x} y1="46" x2={x} y2="82" stroke={INK} strokeWidth="1.3" />
+            <ArrowHead x={x} y={84} dir="down" color={INK} size={3.2} />
+          </g>
+        ))}
+
+        {/* Bloco encapsulado Somador de 4 bits */}
+        <rect x="118" y="84" width="444" height="62" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.5" />
+        {aXs.map((x, i) => (
+          <text key={`la-${i}`} x={x} y="99" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+            {renderSvgText(`A_${bitLabels[i]}`)}
+          </text>
+        ))}
+        {bXs.map((x, i) => (
+          <text key={`lb-${i}`} x={x} y="99" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+            {renderSvgText(`B_${bitLabels[i]}`)}
+          </text>
+        ))}
+        <text x="340" y="121" textAnchor="middle" fontFamily={SERIF} fontSize="14.5" fill={INK}>
+          Somador de 4 bits
+        </text>
+        <text x="128" y="119" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
+          CO
+        </text>
+        <text x="552" y="119" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
+          CI
+        </text>
+
+        {/* Entrada CI (C₀) à direita */}
+        <line x1="600" y1="115" x2="564" y2="115" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <ArrowHead x={562} y={115} dir="left" color={COBALT_DARK} size={3.4} />
+        <text x="608" y="119" fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={COBALT_DARK}>
+          C₀
+        </text>
+
+        {/* Saída CO (C₄) à esquerda */}
+        <line x1="118" y1="115" x2="82" y2="115" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <ArrowHead x={80} y={115} dir="left" color={COBALT_DARK} size={3.4} />
+        <text x="72" y="119" textAnchor="end" fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={COBALT_DARK}>
+          C₄
+        </text>
+
+        {/* Saídas S₃..S₀ na base */}
+        {sXs.map((x, i) => (
+          <g key={`bs-${i}`}>
+            <text x={x} y="139" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={COBALT_DARK}>
+              {renderSvgText(`S_${bitLabels[i]}`)}
+            </text>
+            <line x1={x} y1="146" x2={x} y2="180" stroke={COBALT_DARK} strokeWidth="1.35" />
+            <ArrowHead x={x} y={182} dir="down" color={COBALT_DARK} size={3.2} />
+          </g>
+        ))}
+        <CurlyBrace x1={264} x2={416} y={191} dir="down" height={10} color={COBALT_DARK} />
+        <text x="340" y="219" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+          Saída da Soma
+        </text>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * 6.8: Bloco Complemento de 1 (4 portas XOR em paralelo ≡ símbolo em bloco).
+ */
+export function OnesComplementBlockDiagram({
+  caption = "Figura 6.8: Complemento de 1: quatro XOR controladas por Sub e seu símbolo em bloco.",
+}: DiagramProps) {
+  const colXs = [132, 198, 264, 330];
+  const rx = [490, 534, 578, 622];
+  const bitLabels = ["3", "2", "1", "0"];
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 226" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="226" fill={PAPER} />
+
+        {/* Barramento de controle Sub à esquerda */}
+        <text x="72" y="70" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
+          Sub
+        </text>
+        <line x1="80" y1="66" x2="322" y2="66" stroke={COBALT_DARK} strokeWidth="1.4" />
+
+        {/* Quatro portas XOR verticais em paralelo */}
+        {colXs.map((cx, i) => (
+          <g key={`xor-${i}`}>
+            <text x={cx + 8} y="22" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+              {renderSvgText(`In_${bitLabels[i]}`)}
+            </text>
+            {i < 3 && (
+              <line x1={cx + 8} y1="58" x2={cx + 8} y2="74" stroke={PAPER} strokeWidth="6" />
+            )}
+            <line x1={cx + 8} y1="28" x2={cx + 8} y2="101" stroke={INK} strokeWidth="1.3" />
+
+            <circle cx={cx - 8} cy="66" r="2.3" fill={COBALT_DARK} />
+            <line x1={cx - 8} y1="66" x2={cx - 8} y2="101" stroke={COBALT_DARK} strokeWidth="1.35" />
+
+            <XorGate x={cx} y={98} w={30} h={42} orientation="down" highlight strokeWidth={1.45} fontSize={7.2} label="XOR" />
+
+            <line x1={cx} y1="140" x2={cx} y2="186" stroke={INK} strokeWidth="1.3" />
+            <ArrowHead x={cx} y={188} dir="down" color={INK} size={3.2} />
+            <text x={cx} y="205" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+              {renderSvgText(`Out_${bitLabels[i]}`)}
+            </text>
+          </g>
+        ))}
+
+        {/* Símbolo de equivalência */}
+        <text x="388" y="120" textAnchor="middle" fontFamily={MONO} fontSize="17" fill={MUTED}>
+          ≡
+        </text>
+
+        {/* Entrada de controle Sub no bloco encapsulado (topo-esquerdo) */}
+        <text x="435" y="94" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
+          Sub
+        </text>
+        <line x1="420" y1="101" x2="454" y2="101" stroke={COBALT_DARK} strokeWidth="1.35" />
+        <ArrowHead x={456} y={101} dir="right" color={COBALT_DARK} size={3.2} />
+
+        {/* Bloco encapsulado Complemento de 1 (simétrico em torno de x=556) */}
+        <rect x="456" y="70" width="200" height="96" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
+        <text x="556" y="124" textAnchor="middle" fontFamily={SERIF} fontSize="13.2" fill={INK}>
+          Complemento de 1
+        </text>
+        <text x="556" y="137" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+          (4 × XOR)
+        </text>
+
+        {/* 4 entradas superiores e 4 saídas inferiores simétricas (34px de margem em ambos os lados) */}
+        {rx.map((x, i) => (
+          <g key={`blk-${i}`}>
+            <line x1={x} y1="28" x2={x} y2="68" stroke={INK} strokeWidth="1.25" />
+            <ArrowHead x={x} y={70} dir="down" color={INK} size={3.2} />
+            <text x={x} y="85" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+              {renderSvgText(`In_${bitLabels[i]}`)}
+            </text>
+
+            <text x={x} y="157" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+              {renderSvgText(`Out_${bitLabels[i]}`)}
+            </text>
+            <line x1={x} y1="166" x2={x} y2="196" stroke={INK} strokeWidth="1.25" />
+            <ArrowHead x={x} y={198} dir="down" color={INK} size={3.2} />
+          </g>
+        ))}
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * 6.9: Somador / Subtrator de 4 bits com bloco Complemento de 1 (4 × XOR) e XOR CO ⊕ Sub (estilo Code).
  */
 export function RippleAdderSubtractorDiagram({
-  caption = "Figura 6.5: Somador e subtrator de 4 bits com bloco Complemento de 1 (4 portas XOR em paralelo). Quando Sub = 0, os bits de B passam inalterados e CI = 0 (A + B). Quando Sub = 1, o bloco inverte B e CI = 1 completa o complemento de 2 (A − B). O overflow com sinal é detectado pela porta XOR vertical (V = C₃ ⊕ C₄).",
+  caption = "Figura 6.9: Somador/subtrator de 4 bits: Sub seleciona A + B (0) ou A − B (1); a XOR final gera o erro sem sinal (CO ⊕ Sub).",
 }: DiagramProps) {
   const aXs = [140, 178, 216, 254];
   const bXs = [410, 448, 486, 524];
@@ -653,45 +822,39 @@ export function RippleAdderSubtractorDiagram({
           <g key={`a-${i}`}>
             <line x1={x} y1="50" x2={x} y2="184" stroke={INK} strokeWidth="1.25" />
             <ArrowHead x={x} y={186} dir="down" color={INK} size={3.4} />
-            <text x={x} y="201" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-              {renderSvgText(`A_${bitLabels[i]}`)}
-            </text>
           </g>
         ))}
 
         {/* 4 setas de Entrada B entrando no bloco Complemento de 1 */}
         {bXs.map((x, i) => (
           <g key={`b-in-${i}`}>
-            <line x1={x} y1="50" x2={x} y2="72" stroke={INK} strokeWidth="1.25" />
-            <ArrowHead x={x} y={74} dir="down" color={INK} size={3.2} />
+            <line x1={x} y1="48" x2={x} y2="64" stroke={INK} strokeWidth="1.25" />
+            <ArrowHead x={x} y={66} dir="down" color={INK} size={3.2} />
           </g>
         ))}
 
-        {/* Pílula oval (Sub) acionando o bloco Complemento de 1 */}
-        <ellipse cx="318" cy="104" rx="22" ry="11.5" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.35" />
-        <text x="318" y="107.5" textAnchor="middle" fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={COBALT_DARK}>
+        {/* Pílula oval (Sub) acionando o bloco Complemento de 1 (topo-esquerdo) */}
+        <ellipse cx="320" cy="95" rx="22" ry="11.5" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.35" />
+        <text x="320" y="98.5" textAnchor="middle" fontFamily={MONO} fontSize="9.4" fontWeight="700" fill={COBALT_DARK}>
           Sub
         </text>
-        <line x1="340" y1="104" x2="360" y2="104" stroke={COBALT_DARK} strokeWidth="1.3" />
-        <ArrowHead x={362} y={104} dir="right" color={COBALT_DARK} size={3.2} />
+        <line x1="342" y1="95" x2="365" y2="95" stroke={COBALT_DARK} strokeWidth="1.3" />
+        <ArrowHead x={367} y={95} dir="right" color={COBALT_DARK} size={3.2} />
 
-        {/* Bloco Complemento de 1 (4 × XOR) */}
-        <rect x="362" y="74" width="196" height="78" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
-        <text x="370" y="107.5" fontFamily={MONO} fontSize="7.9" fontWeight="700" fill={COBALT_DARK}>
-          Inverter
-        </text>
-        <text x="484" y="114" textAnchor="middle" fontFamily={SERIF} fontSize="13" fill={INK}>
+        {/* Bloco Complemento de 1 simétrico em torno de x=467 (margem 43px em ambos os lados) */}
+        <rect x="367" y="66" width="200" height="94" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
+        <text x="467" y="118" textAnchor="middle" fontFamily={SERIF} fontSize="13.2" fill={INK}>
           Complemento de 1
         </text>
-        <text x="484" y="128" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+        <text x="467" y="131" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
           (4 × XOR)
         </text>
         {bXs.map((x, i) => (
           <g key={`c1-labels-${i}`}>
-            <text x={x} y="88" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+            <text x={x} y="81" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
               {renderSvgText(`In_${bitLabels[i]}`)}
             </text>
-            <text x={x} y="146" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+            <text x={x} y="152" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
               {renderSvgText(`Out_${bitLabels[i]}`)}
             </text>
           </g>
@@ -700,24 +863,28 @@ export function RippleAdderSubtractorDiagram({
         {/* 4 setas saindo do Complemento de 1 -> B₃..B₀ */}
         {bXs.map((x, i) => (
           <g key={`b-out-${i}`}>
-            <line x1={x} y1="152" x2={x} y2="184" stroke={INK} strokeWidth="1.25" />
+            <line x1={x} y1="160" x2={x} y2="184" stroke={INK} strokeWidth="1.25" />
             <ArrowHead x={x} y={186} dir="down" color={INK} size={3.4} />
-            <text x={x} y="201" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-              {renderSvgText(`B_${bitLabels[i]}`)}
-            </text>
           </g>
         ))}
 
         {/* Bloco horizontal central: Somador de 4 bits (ancora visual em COBALT_WASH) */}
         <rect x="112" y="186" width="446" height="62" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.5" />
-        <text x="335" y="218" textAnchor="middle" fontFamily={SERIF} fontSize="14.2" fill={INK}>
+        {aXs.map((x, i) => (
+          <text key={`al-${i}`} x={x} y="201" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+            {renderSvgText(`A_${bitLabels[i]}`)}
+          </text>
+        ))}
+        {bXs.map((x, i) => (
+          <text key={`bl-${i}`} x={x} y="201" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+            {renderSvgText(`B_${bitLabels[i]}`)}
+          </text>
+        ))}
+        <text x="335" y="219" textAnchor="middle" fontFamily={SERIF} fontSize="14.2" fill={INK}>
           Somador de 4 bits
         </text>
         <text x="120" y="220" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
           CO
-        </text>
-        <text x="129" y="241" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={MUTED}>
-          C₃
         </text>
         <text x="550" y="220" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
           CI
@@ -746,43 +913,36 @@ export function RippleAdderSubtractorDiagram({
           Saída da Soma
         </text>
 
-        {/* Saída CO -> derivação C (C₄) e curva até porta XOR vertical de overflow */}
-        <path d="M 112 217 L 100 217 Q 90 217 90 227 L 90 294" fill="none" stroke={COBALT_DARK} strokeWidth="1.3" />
-        <circle cx="90" cy="256" r="2.4" fill={COBALT_DARK} />
-        <line x1="90" y1="256" x2="56" y2="256" stroke={COBALT_DARK} strokeWidth="1.3" />
+        {/* Saída CO -> derivação C = C₄ e entrada esquerda da porta XOR vertical */}
+        <path d="M 112 217 L 103 217 Q 93 217 93 227 L 93 280 Q 93 288 101 288 L 117 288 Q 125 288 125 295" fill="none" stroke={COBALT_DARK} strokeWidth="1.3" />
+        <circle cx="93" cy="256" r="2.4" fill={COBALT_DARK} />
+        <line x1="93" y1="256" x2="56" y2="256" stroke={COBALT_DARK} strokeWidth="1.3" />
         <ArrowHead x={54} y={256} dir="left" color={COBALT_DARK} size={3.2} />
         <text x="48" y="253" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
-          {renderSvgText("C (C_4)")}
+          {renderSvgText("C = C_4")}
         </text>
         <text x="48" y="266" textAnchor="end" fontFamily={SERIF} fontSize="9.5" fontStyle="italic" fill={MUTED}>
-          vai-um
+          carry
         </text>
 
-        {/* C₃ desce reto até entrada direita da porta XOR vertical */}
-        <line x1="120" y1="248" x2="120" y2="294" stroke={INK} strokeWidth="1.25" />
-
-        {/* Porta XOR vertical voltada para baixo com destaque COBALT */}
-        <g>
-          <path d="M 85 288 Q 105 299 125 288" fill="none" stroke={COBALT_DARK} strokeWidth="1.5" />
-          <path
-            d="M 85 294 Q 105 305 125 294 L 125 309 Q 123 328 105 338 Q 87 328 85 309 Z"
-            fill={COBALT_WASH}
-            stroke={COBALT_DARK}
-            strokeWidth="1.5"
-          />
-          <text x="105" y="317" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
-            XOR
-          </text>
-        </g>
-
-        {/* Saída V = C₃ ⊕ C₄ */}
-        <line x1="105" y1="338" x2="105" y2="358" stroke={COBALT_DARK} strokeWidth="1.3" />
-        <ArrowHead x={105} y={360} dir="down" color={COBALT_DARK} size={3.2} />
-        <text x="105" y="376" textAnchor="middle" fontFamily={MONO} fontSize="9.6" fontWeight="700" fill={COBALT_DARK}>
-          {renderSvgText("V = C_3 ⊕ C_4")}
+        {/* Pílula (Sub) -> entrada direita da porta XOR vertical */}
+        <ellipse cx="149" cy="268" rx="20" ry="10.5" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.35" />
+        <text x="149" y="271.5" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          Sub
         </text>
-        <text x="105" y="390" textAnchor="middle" fontFamily={SERIF} fontSize="10" fontStyle="italic" fill={MUTED}>
-          Overflow com sinal
+        <line x1="149" y1="278.5" x2="149" y2="295" stroke={COBALT_DARK} strokeWidth="1.3" />
+
+        {/* Porta XOR vertical voltada para baixo (fios param no arco externo em y=295) */}
+        <XorGate x={137} y={292} w={40} h={49} orientation="down" highlight strokeWidth={1.5} fontSize={8.4} label="XOR" />
+
+        {/* Saída CO ⊕ Sub */}
+        <line x1="137" y1="341" x2="137" y2="358" stroke={COBALT_DARK} strokeWidth="1.3" />
+        <ArrowHead x={137} y={360} dir="down" color={COBALT_DARK} size={3.2} />
+        <text x="137" y="376" textAnchor="middle" fontFamily={MONO} fontSize="9.6" fontWeight="700" fill={COBALT_DARK}>
+          CO ⊕ Sub
+        </text>
+        <text x="137" y="390" textAnchor="middle" fontFamily={SERIF} fontSize="9.6" fontStyle="italic" fill={MUTED}>
+          erro sem sinal (overflow / empréstimo)
         </text>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
@@ -794,15 +954,15 @@ export function RippleAdderSubtractorDiagram({
  * 6.5: Somador Carry-Lookahead (CLA) de 4 bits contrastando profundidade crítica com ripple-carry.
  */
 export function CarryLookaheadDiagram({
-  caption = "Figura 6.11: Arquitetura carry-lookahead (CLA) de 4 bits. Geradores P_i e G_i alimentam um bloco paralelo que calcula C_1 a C_4 sem aguardar a propagação sequencial de cada estágio. No comparativo inferior, o ripple-carry de 4 bits soma 3Δ (primeiro FA) + 2Δ + 2Δ + 2Δ = 9Δ, enquanto o CLA gasta 1Δ (P/G) + 2Δ (lógica CLA AND–OR) + 1Δ (XOR final) = 4Δ; o atraso total em árvores hierárquicas cresce O(log n).",
+  caption = "Figura 6.14: Carry-lookahead (CLA) de 4 bits: P_i e G_i calculam C_1 a C_4 em paralelo; abaixo, 9Δ no RCA contra 4Δ no CLA.",
 }: DiagramProps) {
   const ys = [92, 128, 164, 200];
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 356" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="356" fill={PAPER} />
-        <rect x="16" y="16" width="648" height="324" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+      <svg viewBox="0 0 680 370" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="370" fill={PAPER} />
+        <rect x="16" y="16" width="648" height="338" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
         <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
         <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
           CARRY-LOOKAHEAD (CLA) · 4 BITS
@@ -811,6 +971,14 @@ export function CarryLookaheadDiagram({
           Gerar (G) · Propagar (P)
         </text>
 
+        {/* C_0 com haste vertical longa (y=62..90) e derivação clara em y=72 para P_0 ⊕ C_0 */}
+        <text x="328" y="58" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("C_0")}</text>
+        <line x1="328" y1="62" x2="328" y2="89" stroke={COBALT_DARK} strokeWidth="1.3" />
+        <ArrowHead x={328} y={90} dir="down" color={COBALT_DARK} size={3} />
+        <circle cx="328" cy="72" r="2.4" fill={COBALT_DARK} />
+        <path d="M 328 72 L 476 72 L 476 106 L 512 106" fill="none" stroke={COBALT_DARK} strokeWidth="1.25" />
+
+        <g transform="translate(0, 14)">
         {/* Coluna 1: Geradores P_i, G_i */}
         {ys.map((y, i) => (
           <g key={i}>
@@ -835,11 +1003,6 @@ export function CarryLookaheadDiagram({
           </g>
         ))}
 
-        {/* C_0 entrando pelo topo do bloco CLA */}
-        <text x="328" y="64" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("C_0")}</text>
-        <line x1="328" y1="68" x2="328" y2="76" stroke={COBALT_DARK} strokeWidth="1.3" />
-        <ArrowHead x={328} y={76} dir="down" color={COBALT_DARK} size={3} />
-
         {/* Coluna 2: Bloco CLA central */}
         <rect x="218" y="76" width="220" height="142" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.4" />
         <text x="328" y="95" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={COBALT_DARK}>
@@ -860,12 +1023,11 @@ export function CarryLookaheadDiagram({
           { y: 200, c: "C_3", s: "S_3", p: "P_3" },
         ].map((row, i) => (
           <g key={row.s}>
-            {i > 0 ? (
-              <line x1="438" y1={row.y} x2="514" y2={row.y} stroke={COBALT_DARK} strokeWidth="1.25" />
-            ) : (
-              <path d="M 328 71 L 478 71 L 478 92 L 514 92" fill="none" stroke={COBALT_DARK} strokeWidth="1.15" strokeDasharray="3 2" />
+            {i > 0 && (
+              <line x1="438" y1={row.y} x2="512" y2={row.y} stroke={COBALT_DARK} strokeWidth="1.25" />
             )}
-            <text x="488" y={row.y - 4} textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={COBALT_DARK}>
+            <ArrowHead x={514} y={row.y} dir="right" color={COBALT_DARK} size={3} />
+            <text x={i === 0 ? 494 : 488} y={i === 0 ? 87 : row.y - 4} textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={COBALT_DARK}>
               {renderSvgText(row.c)}
             </text>
             <rect x="514" y={row.y - 12} width="80" height="24" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1.15" />
@@ -926,6 +1088,7 @@ export function CarryLookaheadDiagram({
         <text x="414" y="311" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
           total 4Δ · O(log n) em árvore
         </text>
+        </g>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
@@ -933,10 +1096,10 @@ export function CarryLookaheadDiagram({
 }
 
 /**
- * 6.12: Multiplicador matricial 4×4 (produtos parciais PP₀..PP₃ com células pᵢⱼ = Aᵢ · Bⱼ).
+ * 6.14: Array multiplier 4×4 (produtos parciais PP₀..PP₃ com células pᵢⱼ = Aᵢ · Bⱼ).
  */
 export function ArrayMultiplierDiagram({
-  caption = "Figura 6.12: Multiplicador matricial de 4×4 bits. Cada linha PP_j forma um produto parcial com portas AND (p_ij = A_i · B_j), deslocado j posições à esquerda. Três fileiras (n − 1) de somadores HA e FA reduzem as quatro linhas ao produto final P₇…P₀ de 8 bits.",
+  caption = "Figura 6.15: Array multiplier de 4×4 bits: produtos parciais AND deslocados e somados em três fileiras HA/FA, gerando P₇…P₀.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
@@ -1030,113 +1193,130 @@ export function ArrayMultiplierDiagram({
  * 6.13: Barrel Shifter lógico esquerdo de 4 bits com dois estágios de MUX 2:1 (2⁰ e 2¹).
  */
 export function BarrelShifterDiagram({
-  caption = "Figura 6.13: Barrel shifter lógico esquerdo de 4 bits com dois estágios de multiplexadores 2:1 (2⁰ e 2¹). Os bits s₀ e s₁ formam o deslocamento k = 2·s₁ + s₀ (de 0 a 3 posições), conduzindo as entradas d₃…d₀ até as saídas y₃…y₀ em profundidade O(log n).",
+  caption = "Figura 6.16: Barrel shifter lógico esquerdo de 4 bits: dois estágios de MUX 2:1 controlados por s₀ e s₁ (k = 0 a 3).",
 }: DiagramProps) {
-  const laneYs = [86, 132, 178, 224]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
+  const laneYs = [104, 152, 200, 248]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
+  const s0Tracks = [178, 152, 126]; // d2->MUX3, d1->MUX2, d0->MUX1
+  const s1Tracks = [416, 384]; // m1->MUX3, m0->MUX2
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 318" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="318" fill={PAPER} />
+      <svg viewBox="0 0 680 356" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="356" fill={PAPER} />
+        <rect x="16" y="16" width="648" height="324" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
+        <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
+        <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
+          BARREL SHIFTER LÓGICO ESQUERDO · 4 BITS
+        </text>
+        <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText("k = 2·s_1 + s_0 (0 a 3)")}
+        </text>
 
         {/* Títulos dos estágios */}
-        <text x="236" y="30" textAnchor="middle" fontFamily={SERIF} fontSize="12.5" fontStyle="italic" fill={INK}>
-          Estágio 0 (passo 2⁰ = 1)
+        <text x="250" y="68" textAnchor="middle" fontFamily={SERIF} fontSize="12" fontStyle="italic" fill={INK}>
+          Estágio 0 · passo 2⁰ = 1
         </text>
-        <text x="456" y="30" textAnchor="middle" fontFamily={SERIF} fontSize="12.5" fontStyle="italic" fill={COBALT_DARK}>
-          Estágio 1 (passo 2¹ = 2)
+        <text x="492" y="68" textAnchor="middle" fontFamily={SERIF} fontSize="12" fontStyle="italic" fill={COBALT_DARK}>
+          Estágio 1 · passo 2¹ = 2
         </text>
-        <line x1="60" y1="40" x2="620" y2="40" stroke={RULE} strokeWidth="0.9" />
 
-        {/* Fios de deslocamento no estágio 0 (shift 1 para cima = MSB) */}
-        {[1, 2, 3].map((idx) => (
-          <path
-            key={`s0-${idx}`}
-            d={`M 142 ${laneYs[idx]} L 166 ${laneYs[idx]} L 166 ${laneYs[idx - 1] + 7} L 200 ${laneYs[idx - 1] + 7}`}
-            fill="none"
-            stroke={COBALT}
-            strokeWidth="1.2"
-            strokeDasharray="3 2"
-          />
-        ))}
-        {/* Entrada 0 para lane 0 no estágio 0 */}
-        <text x="180" y={laneYs[3] + 19} textAnchor="end" fontFamily={MONO} fontSize="8.8" fill={MUTED}>
-          0
-        </text>
-        <path d={`M 184 ${laneYs[3] + 15} L 184 ${laneYs[3] + 7} L 200 ${laneYs[3] + 7}`} fill="none" stroke={MUTED} strokeWidth="1.15" />
+        {/* Barramentos verticais compartilhados s₀ e s₁ (atrás dos trapézios MUX) */}
+        <line x1="250" y1="104" x2="250" y2="284" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <line x1="492" y1="104" x2="492" y2="284" stroke={COBALT_DARK} strokeWidth="1.4" />
 
-        {/* Fios de deslocamento no estágio 1 (shift 2 para cima) */}
-        {[2, 3].map((idx) => (
-          <path
-            key={`s1-${idx}`}
-            d={`M 346 ${laneYs[idx]} L 376 ${laneYs[idx]} L 376 ${laneYs[idx - 2] + 7} L 420 ${laneYs[idx - 2] + 7}`}
-            fill="none"
-            stroke={COBALT}
-            strokeWidth="1.2"
-            strokeDasharray="3 2"
-          />
-        ))}
-        {[2, 3].map((idx) => (
-          <g key={`z1-${idx}`}>
-            <text x="398" y={laneYs[idx] + 19} textAnchor="end" fontFamily={MONO} fontSize="8.8" fill={MUTED}>
-              0
-            </text>
-            <path d={`M 402 ${laneYs[idx] + 15} L 402 ${laneYs[idx] + 7} L 420 ${laneYs[idx] + 7}`} fill="none" stroke={MUTED} strokeWidth="1.15" />
+        {/* Fios retos horizontais d_i -> pino 0 (estágio 0) e m_i -> pino 0 (estágio 1) */}
+        {laneYs.map((y, idx) => (
+          <g key={`base-wire-${idx}`}>
+            <line x1="68" y1={y - 8} x2="218" y2={y - 8} stroke={INK} strokeWidth="1.3" />
+            <line x1="282" y1={y} x2="310" y2={y} stroke={INK} strokeWidth="1.3" />
+            <path d={`M 310 ${y} L 310 ${y - 8} L 460 ${y - 8}`} fill="none" stroke={INK} strokeWidth="1.3" />
           </g>
         ))}
 
-        {/* 4 faixas de bits com MUX 2:1 */}
+        {/* Derivações de deslocamento Estágio 0 (+1 para cima) com pistas verticais escalonadas */}
+        {[0, 1, 2].map((destIdx) => {
+          const srcIdx = destIdx + 1;
+          const tx = s0Tracks[destIdx];
+          const srcY = laneYs[srcIdx] - 8;
+          const dstY = laneYs[destIdx] + 8;
+          return (
+            <g key={`s0-shift-${destIdx}`}>
+              <path d={`M ${tx} ${srcY} L ${tx} ${dstY} L 218 ${dstY}`} fill="none" stroke={PAPER} strokeWidth="4.2" />
+              <path d={`M ${tx} ${srcY} L ${tx} ${dstY} L 218 ${dstY}`} fill="none" stroke={COBALT} strokeWidth="1.3" />
+              <circle cx={tx} cy={srcY} r="2.3" fill={COBALT_DARK} />
+            </g>
+          );
+        })}
+        {/* Constante 0 no pino 1 de MUX₀ (estágio 0) */}
+        <text x="184" y={laneYs[3] + 11.5} textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={MUTED}>
+          0
+        </text>
+        <line x1="190" y1={laneYs[3] + 8} x2="218" y2={laneYs[3] + 8} stroke={MUTED} strokeWidth="1.25" />
+
+        {/* Derivações de deslocamento Estágio 1 (+2 para cima) com pistas verticais escalonadas */}
+        {[0, 1].map((destIdx) => {
+          const srcIdx = destIdx + 2;
+          const tx = s1Tracks[destIdx];
+          const srcY = laneYs[srcIdx] - 8;
+          const dstY = laneYs[destIdx] + 8;
+          return (
+            <g key={`s1-shift-${destIdx}`}>
+              <path d={`M ${tx} ${srcY} L ${tx} ${dstY} L 460 ${dstY}`} fill="none" stroke={PAPER} strokeWidth="4.2" />
+              <path d={`M ${tx} ${srcY} L ${tx} ${dstY} L 460 ${dstY}`} fill="none" stroke={COBALT} strokeWidth="1.3" />
+              <circle cx={tx} cy={srcY} r="2.3" fill={COBALT_DARK} />
+            </g>
+          );
+        })}
+        {/* Constantes 0 nos pinos 1 de MUX₁ e MUX₀ (estágio 1) */}
+        {[2, 3].map((idx) => (
+          <g key={`s1-zero-${idx}`}>
+            <text x="428" y={laneYs[idx] + 11.5} textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={MUTED}>
+              0
+            </text>
+            <line x1="434" y1={laneYs[idx] + 8} x2="460" y2={laneYs[idx] + 8} stroke={MUTED} strokeWidth="1.25" />
+          </g>
+        ))}
+
+        {/* Entradas d₃..d₀, trapézios MUX 2:1 (estágios 0 e 1) e saídas y₃..y₀ */}
         {laneYs.map((y, idx) => {
           const bit = 3 - idx;
           return (
             <g key={bit}>
               {/* Entrada d_i */}
-              <text x="98" y={y + 3.5} textAnchor="end" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={INK}>
+              <text x="58" y={y - 4.5} textAnchor="end" fontFamily={MONO} fontSize="10.4" fontWeight="700" fill={INK}>
                 {renderSvgText(`d_${bit}`)}
               </text>
-              <line x1="106" y1={y} x2="200" y2={y} stroke={INK} strokeWidth="1.3" />
 
-              {/* MUX 2:1 estágio 0 */}
-              <rect x="200" y={y - 14} width="72" height="28" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.25" />
-              <text x="236" y={y + 3.5} textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
-                MUX 2:1
-              </text>
+              {/* MUX 2:1 estágio 0 (trapézio) */}
+              <MuxGate x={218} y={y - 16} w={64} h={32} taper={5} label="MUX" pins={["0", "1"]} strokeWidth={1.3} />
 
-              {/* Ligação entre estágios */}
-              <line x1="272" y1={y} x2="420" y2={y} stroke={INK} strokeWidth="1.3" />
-
-              {/* MUX 2:1 estágio 1 */}
-              <rect x="420" y={y - 14} width="72" height="28" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.3" />
-              <text x="456" y={y + 3.5} textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
-                MUX 2:1
-              </text>
+              {/* MUX 2:1 estágio 1 (trapézio) */}
+              <MuxGate x={460} y={y - 16} w={64} h={32} taper={5} highlight label="MUX" pins={["0", "1"]} strokeWidth={1.3} />
 
               {/* Saída y_i */}
-              <line x1="492" y1={y} x2="564" y2={y} stroke={COBALT_DARK} strokeWidth="1.4" />
-              <ArrowHead x={566} y={y} dir="right" color={COBALT_DARK} size={3.4} />
-              <text x="576" y={y + 3.5} fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={COBALT_DARK}>
+              <line x1="524" y1={y} x2="604" y2={y} stroke={COBALT_DARK} strokeWidth="1.4" />
+              <ArrowHead x={606} y={y} dir="right" color={COBALT_DARK} size={3.4} />
+              <text x="616" y={y + 3.5} fontFamily={MONO} fontSize="10.4" fontWeight="700" fill={COBALT_DARK}>
                 {renderSvgText(`y_${bit}`)}
               </text>
             </g>
           );
         })}
 
-        {/* Linhas de controle s₀ e s₁ */}
-        <line x1="236" y1="238" x2="236" y2="262" stroke={INK} strokeWidth="1.25" />
-        <ellipse cx="236" cy="274" rx="54" ry="12" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
-        <text x="236" y="277.5" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
+        {/* Pílulas de controle s₀ e s₁ */}
+        <ellipse cx="250" cy="296" rx="54" ry="12" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.25" />
+        <text x="250" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
           {renderSvgText("s_0 (+0 ou +1)")}
         </text>
 
-        <line x1="456" y1="238" x2="456" y2="262" stroke={COBALT_DARK} strokeWidth="1.25" />
-        <ellipse cx="456" cy="274" rx="54" ry="12" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.25" />
-        <text x="456" y="277.5" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
+        <ellipse cx="492" cy="296" rx="54" ry="12" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.25" />
+        <text x="492" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("s_1 (+0 ou +2)")}
         </text>
 
-        {/* Nota inferior */}
-        <text x="340" y="306" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>
-          {renderSvgText("k = 2·s_1 + s_0 ∈ {0, 1, 2, 3}  ·  log₂(n) estágios de MUX 2:1")}
+        {/* Legenda compacta */}
+        <text x="340" y="326" textAnchor="middle" fontFamily={SERIF} fontSize="10.2" fontStyle="italic" fill={MUTED}>
+          s = 0 mantém a posição (pino 0) · s = 1 desloca à esquerda (pino 1)
         </text>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
@@ -1148,7 +1328,7 @@ export function BarrelShifterDiagram({
  * 6.7: Decodificador 2→4 com Enable em portas NOT+AND e expansão hierárquica para 3→8.
  */
 export function DecoderDiagram({
-  caption = "Figura 6.7: Decodificador 2 → 4 com entrada Enable construído com inversores e portas AND (uma única saída ativa por vez, codificação one-hot). À direita, dois decodificadores 2 → 4 combinados com o bit mais significativo A_2 formam um decodificador 3 → 8.",
+  caption = "Figura 6.10: Decodificador 2 → 4 com Enable e saídas one-hot; à direita, dois blocos 2 → 4 formam um 3 → 8.",
 }: DiagramProps) {
   const railX = {
     en: 46,
@@ -1196,14 +1376,16 @@ export function DecoderDiagram({
         <line x1={railX.a0} y1="72" x2={railX.a0} y2="268" stroke={INK} strokeWidth="1.2" />
         <line x1={railX.a0n} y1="90" x2={railX.a0n} y2="268" stroke={MUTED} strokeWidth="1.1" />
 
-        {/* Pequenos inversores de derivação para ¬A_1 e ¬A_0 */}
-        <path d={`M ${railX.a1} 79 L ${railX.a1n} 79 L ${railX.a1n} 82`} fill="none" stroke={INK} strokeWidth="1" />
-        <circle cx={railX.a1} cy="79" r="2" fill={INK} />
-        <circle cx={railX.a1n} cy="86" r="3" fill={PAPER} stroke={MUTED} strokeWidth="1.1" />
+        {/* Inversores padrão (triângulo + bolha) para ¬A_1 e ¬A_0 */}
+        <line x1={railX.a1} y1="79" x2={railX.a1 + 4} y2="79" stroke={INK} strokeWidth="1" />
+        <Junction x={railX.a1} y={79} r={2} />
+        <NotGate x={railX.a1 + 4} y={79} w={20} h={12} bubbleR={2.5} />
+        <path d={`M ${railX.a1 + 24} 79 L ${railX.a1n} 79 L ${railX.a1n} 90`} fill="none" stroke={MUTED} strokeWidth="1.1" />
 
-        <path d={`M ${railX.a0} 79 L ${railX.a0n} 79 L ${railX.a0n} 82`} fill="none" stroke={INK} strokeWidth="1" />
-        <circle cx={railX.a0} cy="79" r="2" fill={INK} />
-        <circle cx={railX.a0n} cy="86" r="3" fill={PAPER} stroke={MUTED} strokeWidth="1.1" />
+        <line x1={railX.a0} y1="79" x2={railX.a0 + 4} y2="79" stroke={INK} strokeWidth="1" />
+        <Junction x={railX.a0} y={79} r={2} />
+        <NotGate x={railX.a0 + 4} y={79} w={20} h={12} bubbleR={2.5} />
+        <path d={`M ${railX.a0 + 24} 79 L ${railX.a0n} 79 L ${railX.a0n} 90`} fill="none" stroke={MUTED} strokeWidth="1.1" />
 
         {/* 4 portas AND com 3 entradas */}
         {terms.map((t, idx) => (
@@ -1217,7 +1399,7 @@ export function DecoderDiagram({
                 </g>
               );
             })}
-            <AndGate x={190} cy={t.y} highlight={idx === 2} label="AND" />
+            <AndGate x={190} y={t.y} highlight={idx === 2} label="AND" />
             <line x1="218" y1={t.y} x2="234" y2={t.y} stroke={idx === 2 ? COBALT_DARK : INK} strokeWidth="1.25" />
             <text
               x="239"
@@ -1261,7 +1443,7 @@ export function DecoderDiagram({
         <circle cx="416" cy="165" r="2.2" fill={COBALT_DARK} />
         {/* Para DEC superior (via NOT) */}
         <path d="M 416 165 L 416 150 L 452 150" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <NotGate x={452} cy={150} highlight />
+        <NotGate x={452} y={150} highlight />
         <line x1="474" y1="150" x2="486" y2="150" stroke={COBALT_DARK} strokeWidth="1.2" />
         {/* Para DEC inferior (direto) */}
         <path d="M 452 165 L 452 258 L 486 258" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
@@ -1318,7 +1500,7 @@ export function DecoderDiagram({
  * 6.9: Multiplexador 2:1 em portas e árvore 4:1 construída com três MUX 2:1.
  */
 export function MuxDiagram({
-  caption = "Figura 6.9: À esquerda, implementação de um multiplexador 2:1 com portas NOT, AND e OR (Y = ¬S·D_0 + S·D_1). À direita, árvore de multiplexadores formando um MUX 4:1 a partir de três unidades 2:1 controladas por S_0 e S_1.",
+  caption = "Figura 6.12: MUX 2:1 com portas NOT, AND e OR; à direita, árvore de três MUX 2:1 formando um MUX 4:1.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
@@ -1348,19 +1530,19 @@ export function MuxDiagram({
 
         {/* S -> NOT -> AND superior e S direto -> AND inferior */}
         <path d="M 52 203 L 82 203 L 82 110 L 96 110" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <NotGate x={96} cy={110} highlight />
+        <NotGate x={96} y={110} highlight />
         <line x1="118" y1="110" x2="150" y2="110" stroke={COBALT_DARK} strokeWidth="1.2" />
 
         <path d="M 82 203 L 132 203 L 132 170 L 150 170" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
         <circle cx="82" cy="203" r="2.2" fill={COBALT_DARK} />
 
         {/* Portas AND e OR */}
-        <AndGate x={150} cy={105} label="AND" />
-        <AndGate x={150} cy={165} label="AND" />
+        <AndGate x={150} y={105} label="AND" />
+        <AndGate x={150} y={165} label="AND" />
 
         <path d="M 178 105 L 204 105 L 204 130 L 222 130" fill="none" stroke={INK} strokeWidth="1.2" />
         <path d="M 178 165 L 204 165 L 204 140 L 222 140" fill="none" stroke={INK} strokeWidth="1.2" />
-        <OrGate x={219} cy={135} highlight label="OR" />
+        <OrGate x={219} y={135} highlight label="OR" />
         <line x1="247" y1="135" x2="294" y2="135" stroke={COBALT_DARK} strokeWidth="1.4" />
         <ArrowHead x={294} y={135} dir="right" color={COBALT_DARK} />
         <text x="301" y="138" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
@@ -1405,38 +1587,19 @@ export function MuxDiagram({
         {/* Linhas de seleção S_0 (por trás do MUX inferior para não cruzar o rótulo) */}
         <line x1="442" y1="128" x2="442" y2="168" stroke={INK} strokeWidth="1.15" />
         <line x1="442" y1="212" x2="442" y2="238" stroke={INK} strokeWidth="1.15" />
-        <circle cx="442" cy="212" r="2.2" fill={INK} />
 
         {/* MUX 2:1 superior (D_0, D_1) */}
-        <polygon points="416,78 468,90 468,122 416,134" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <text x="441" y="103" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={INK}>
-          MUX
-        </text>
-        <text x="441" y="114" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={MUTED}>
-          2:1
-        </text>
+        <MuxGate x={416} y={78} w={52} h={56} taper={12} label="MUX" sublabel="2:1" strokeWidth={1.2} />
 
         {/* MUX 2:1 inferior (D_2, D_3) */}
-        <polygon points="416,162 468,174 468,206 416,218" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <text x="441" y="187" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={INK}>
-          MUX
-        </text>
-        <text x="441" y="198" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={MUTED}>
-          2:1
-        </text>
+        <MuxGate x={416} y={162} w={52} h={56} taper={12} label="MUX" sublabel="2:1" strokeWidth={1.2} />
 
         {/* Ligações intermediárias -> MUX final */}
         <path d="M 468 106 L 494 106 L 494 134 L 518 134" fill="none" stroke={INK} strokeWidth="1.25" />
         <path d="M 468 190 L 494 190 L 494 162 L 518 162" fill="none" stroke={INK} strokeWidth="1.25" />
 
         {/* MUX 2:1 final */}
-        <polygon points="518,120 570,132 570,164 518,176" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.35" />
-        <text x="543" y="145" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="700" fill={COBALT_DARK}>
-          MUX
-        </text>
-        <text x="543" y="156" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={COBALT_DARK}>
-          2:1
-        </text>
+        <MuxGate x={518} y={120} w={52} h={56} taper={12} highlight label="MUX" sublabel="2:1" strokeWidth={1.35} />
 
         {/* Saída Y */}
         <line x1="570" y1="148" x2="616" y2="148" stroke={COBALT_DARK} strokeWidth="1.4" />
@@ -1454,7 +1617,7 @@ export function MuxDiagram({
         <rect x="368" y="268" width="282" height="40" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
         <text x="509" y="285" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("S_1 S_0 seleciona D_0, D_1, D_2 ou D_3")}</text>
         <text x="509" y="299" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
-          Generalização: MUX 2^k:1 exige 2^k − 1 blocos 2:1
+          Generalização: MUX 2ᵏ:1 exige 2ᵏ − 1 blocos 2:1
         </text>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
@@ -1466,7 +1629,7 @@ export function MuxDiagram({
  * 6.11: Arquitetura completa da ALU combinando Adder/Subtractor, Unidade Lógica, Shifter, MUX e flags NZCV.
  */
 export function AluArchitectureDiagram({
-  caption = "Figura 6.14: Arquitetura de uma ALU combinacional de n bits. Os operandos A e B alimentam em paralelo o somador/subtrator (ADD/SUB), a unidade lógica bit a bit (AND/OR/XOR/NOT) e o shifter (SHL/SHR/SAR). Um decodificador de controle traduz ALUOp[3:0] em Sub, seleção lógica, tipo de deslocamento e seleção do MUX de saída, que encaminha o resultado R; o circuito de estado extrai as flags N, Z, C e V.",
+  caption = "Figura 6.17: ALU combinacional de n bits: somador/subtrator, unidade lógica e shifter selecionados por ALUOp[3:0], com flags N, Z, C e V.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
@@ -1524,7 +1687,7 @@ export function AluArchitectureDiagram({
           Shifter (Barrel)
         </text>
         <text x="254" y="281" textAnchor="middle" fontFamily={MONO} fontSize="7.7" fill={MUTED}>
-          SHL · SHR · SAR (estágios 2^k)
+          SHL · SHR · SAR (estágios 2ᵏ)
         </text>
 
         {/* Saídas das 3 unidades para o MUX */}
@@ -1533,13 +1696,7 @@ export function AluArchitectureDiagram({
         <path d="M 352 269 L 386 269 L 386 246 L 414 246" fill="none" stroke={INK} strokeWidth="1.6" />
 
         {/* MUX de Saída */}
-        <polygon points="414,104 472,124 472,254 414,274" fill={PAPER} stroke={COBALT} strokeWidth="1.5" />
-        <text x="443" y="182" textAnchor="middle" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={COBALT_DARK}>
-          MUX
-        </text>
-        <text x="443" y="198" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fill={MUTED}>
-          Saída
-        </text>
+        <MuxGate x={414} y={104} w={58} h={170} taper={20} fill={PAPER} highlight label="MUX" sublabel="Saída" strokeWidth={1.5} />
 
         {/* Controle ALUOp */}
         <text x="443" y="294" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>

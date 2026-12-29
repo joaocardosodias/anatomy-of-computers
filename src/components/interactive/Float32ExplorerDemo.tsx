@@ -190,12 +190,9 @@ export function Float32ExplorerDemo() {
                 padding: 0,
                 borderRadius: 0,
                 cursor: "pointer",
-                backgroundColor: sign === 1 ? "#1b4f9c" : "var(--paper)",
-                color: sign === 1 ? "#ffffff" : "var(--ink)",
-                border:
-                  sign === 1
-                    ? "1.5px solid #1b4f9c"
-                    : "1.5px solid var(--accent)",
+                backgroundColor: sign === 1 ? "var(--accent)" : "var(--paper)",
+                color: sign === 1 ? "var(--paper)" : "var(--ink)",
+                border: "1.5px solid var(--accent)",
               }}
             >
               {sign}
@@ -244,10 +241,10 @@ export function Float32ExplorerDemo() {
                       padding: 0,
                       borderRadius: 0,
                       cursor: "pointer",
-                      backgroundColor: isOne ? "#1b4f9c" : "var(--paper)",
-                      color: isOne ? "#ffffff" : "var(--ink)",
+                      backgroundColor: isOne ? "var(--accent)" : "var(--paper)",
+                      color: isOne ? "var(--paper)" : "var(--ink)",
                       border: isOne
-                        ? "1px solid #1b4f9c"
+                        ? "1px solid var(--accent)"
                         : "1px solid var(--rule-strong)",
                     }}
                   >
@@ -301,10 +298,10 @@ export function Float32ExplorerDemo() {
                       padding: 0,
                       borderRadius: 0,
                       cursor: "pointer",
-                      backgroundColor: isOne ? "#1b4f9c" : "var(--paper)",
-                      color: isOne ? "#ffffff" : "var(--ink)",
+                      backgroundColor: isOne ? "var(--accent)" : "var(--paper)",
+                      color: isOne ? "var(--paper)" : "var(--ink)",
                       border: isOne
-                        ? "1px solid #1b4f9c"
+                        ? "1px solid var(--accent)"
                         : "1px solid var(--rule-strong)",
                     }}
                   >

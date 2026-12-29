@@ -1,0 +1,151 @@
+<header className="masthead">
+  <div className="masthead-eyebrow">Capítulo 7 · Seção 7.2</div>
+  <h1 className="masthead-title masthead-title--chapter">Latches <span className="accent-word">SR e D</span></h1>
+</header>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <DropCapParagraph>
+      O par de inversores cruzados da Seção 7.1 retém um bit enquanto houver
+      energia, mas não oferece nenhum pino para alterá-lo depois de ligado.
+      Substituir cada porta <code>NOT</code> por uma porta <code>NOR</code> de
+      duas entradas resolve essa limitação: um terminal de cada porta continua
+      fechando o laço de realimentação, enquanto o terminal livre passa a aceitar
+      comandos externos. Esse circuito é o <strong>SR latch</strong> (<em>Set–Reset latch</em>).
+    </DropCapParagraph>
+
+    Pela tabela-verdade da porta <code>NOR</code> (<code>Y = ¬(A + B)</code>,
+    Seções 4.2.2 e 4.4.1), qualquer entrada em <code>1</code> força a saída a{" "}
+    <code>0</code>; se uma entrada ficar em <code>0</code>, a porta atua como
+    um inversor para a outra entrada. Na <strong>Figura 7.3</strong>, o
+    sinal <code>R</code> (<em>Reset</em>) entra na porta superior que gera{" "}
+    <code>Q</code>, e o sinal <code>S</code> (<em>Set</em>) entra na porta
+    inferior que gera <code>¬Q</code>. As duas saídas obedecem ao par de
+    equações acopladas <code>Q = ¬(R + ¬Q)</code> e <code>¬Q = ¬(S + Q)</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <SrLatchDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.2.1" title="Operação e estado proibido no SR latch" />
+
+    Quando <code>S = 1</code> e <code>R = 0</code>, a porta inferior recebe{" "}
+    <code>1</code> e garante <code>¬Q = 0</code>; como a porta superior passa a
+    enxergar <code>R = 0</code> e <code>¬Q = 0</code>, sua saída sobe para{" "}
+    <code>Q = 1</code>. Se <code>S</code> voltar a <code>0</code> mantendo{" "}
+    <code>R = 0</code>, ambas as portas <code>NOR</code> voltam a funcionar
+    como inversores em anel e retêm <code>Q = 1</code> e <code>¬Q = 0</code>.
+    Aplicar <code>S = 0</code> e <code>R = 1</code> produz o efeito simétrico:
+    a porta superior derruba <code>Q</code> para <code>0</code>, fazendo a
+    porta inferior subir <code>¬Q</code> para <code>1</code>, estado que
+    também permanece gravado quando <code>R</code> retorna a <code>0</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A quarta combinação, <code>S = 1</code> e <code>R = 1</code>, quebra o
+    funcionamento lógico do latch. Com entrada <code>1</code> nos dois lados,
+    ambas as portas <code>NOR</code> forçam suas saídas para <code>0</code> ao
+    mesmo tempo, violando a complementaridade (<code>Q = ¬Q = 0</code>). Caso{" "}
+    <code>S</code> e <code>R</code> caiam juntos para <code>0</code>, as duas
+    saídas tentam subir para <code>1</code> em disputa e o valor que prevalece
+    depende de variações mínimas de atraso entre os transistores. Por essa razão,
+    <code>S = R = 1</code> é proibido. Uma construção dual com duas portas{" "}
+    <code>NAND</code> cruzadas opera de forma análoga com entradas ativo-baixo:
+    retém o bit em <code>11</code> e torna <code>00</code> o caso proibido.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.2.2" title="Habilitação por clock e o D latch" />
+
+    O <code>SR latch</code> apresenta duas fragilidades para uso em sistemas
+    maiores: reage a <code>S</code> e <code>R</code> em qualquer instante, sem
+    respeitar o clock, e deixa aberta a possibilidade de receber{" "}
+    <code>S = R = 1</code>. Antepor duas portas <code>AND</code> habilitadas por{" "}
+    <code>CLK</code> e derivar as duas entradas internas de um único fio de dado{" "}
+    <code>D</code> com um inversor resolve os dois problemas simultaneamente
+    (<strong>Figura 7.4</strong>).
+
+    Nesse <strong>D latch</strong> (<em>Data latch</em>), os sinais internos
+    são <code>S = D · CLK</code> e <code>R = ¬D · CLK</code>. Como{" "}
+    <code>D</code> e <code>¬D</code> nunca valem <code>1</code> ao mesmo tempo,
+    a combinação proibida <code>S = R = 1</code> deixa de existir fisicamente.
+    Enquanto <code>CLK = 0</code>, ambas as portas <code>AND</code> entregam{" "}
+    <code>0</code> ao núcleo <code>NOR</code>, isolando o bit armazenado de
+    qualquer variação em <code>D</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Quando <code>CLK = 1</code>, o par de portas <code>AND</code> repassa{" "}
+    <code>D</code> e <code>¬D</code> diretamente para o núcleo biestável,
+    fazendo <code>Q</code> copiar <code>D</code> após o atraso das portas
+    (<strong>Tabela 7.2</strong>). Se <code>D</code> alternar várias vezes
+    enquanto <code>CLK</code> permanece em nível alto, <code>Q</code> acompanha
+    cada troca imediatamente. Essa propriedade recebe o nome de{" "}
+    <em>transparency</em> (transparência) e caracteriza os latches como
+    elementos sensíveis ao nível (<em>level-sensitive</em>).
+
+    A transparência cria uma falha sempre que a saída de um latch
+    realimenta sua própria entrada através de lógica combinacional. Se{" "}
+    <code>¬Q</code> for ligado diretamente a <code>D</code> com a intenção de
+    inverter <code>Q</code> uma única vez por pulso de clock, o sinal invertido
+    percorre o fio de retorno enquanto <code>CLK = 1</code> ainda está aberto e
+    torna a atravessar o latch. O bit oscila várias vezes dentro do mesmo
+    semiciclo alto, configurando uma condição de corrida{" "}
+    (<em>race condition</em>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <DLatchDiagram />
+</BroadsheetSpan>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["CLK", "D", "S interno", "R interno", "Q (próximo)", "Estado do D latch"]}
+    rows={[
+      ["0", "X", "0", "0", <code key="q0">Q<sub>0</sub></code>, "Travado (mantém o bit anterior)"],
+      ["1", "0", "0", "1", "0", "Transparente (grava 0)"],
+      ["1", "1", "1", "0", "1", "Transparente (grava 1)"],
+    ]}
+    caption="Tabela 7.2: Tabela funcional do D latch. X indica don't-care: com CLK = 0, D não altera Q."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <RuleBand label="LIMITE DA SENSIBILIDADE AO NÍVEL">
+      Enquanto <code>CLK = 1</code> permanecer aberto por metade do período{" "}
+      <code>T</code>, qualquer circuito que leia <code>Q</code> para calcular o
+      próximo <code>D</code> sofre múltiplas sobrescritas no mesmo ciclo. Para
+      evitar essa corrida, a captura de <code>D</code> precisa ser restrita a um
+      único instante pontual da onda de clock.
+    </RuleBand>
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A <strong>Figura 7.5</strong> permite alternar entre o <code>SR latch</code>{" "}
+    e o <code>D latch</code> para acompanhar diretamente a retenção em{" "}
+    <code>S = R = 0</code>, a violação <code>Q = ¬Q = 0</code> em{" "}
+    <code>S = R = 1</code> e o contraste entre janela transparente (<code>CLK = 1</code>)
+    e retenção travada (<code>CLK = 0</code>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan strong>
+  <SrAndDLatchLab />
+</BroadsheetSpan>
+
+
+<SourcesFooter
+  items={[
+    "Harris, D. M.; Harris, S. L. Digital Design and Computer Architecture, RISC-V Edition (Morgan Kaufmann, 2022), cap. 3: SR latch, D latch e transparência.",
+    "Wakerly, J. F. Digital Design: Principles and Practices, 5ª ed. (Pearson, 2018), cap. 7: latches biestáveis e sensibilidade ao nível.",
+  ]}
+/>
