@@ -158,7 +158,7 @@ export function SrAndDLatchLab() {
         </div>
 
         <svg
-          viewBox="0 0 680 288"
+          viewBox="0 0 680 370"
           className="diagram-svg"
           role="img"
           aria-label={
@@ -168,70 +168,70 @@ export function SrAndDLatchLab() {
           }
           style={{ marginTop: "0.55rem" }}
         >
-          <rect x="0" y="0" width="680" height="288" fill={PAPER} />
+          <rect x="0" y="0" width="680" height="370" fill={PAPER} />
 
           {mode === "sr" ? (
             <g>
-              {/* Entradas R (topo) e S (base) em largura ampliada */}
-              <Wire d="M 104 72 L 264 72" active={r === 1} />
-              <Wire d="M 104 214 L 264 214" active={s === 1} />
-              <SignalDot x={90} y={72} value={r} label="R" align="end" labelOffset={18} />
-              <SignalDot x={90} y={214} value={s} label="S" align="end" labelOffset={18} />
+              {/* Entradas R (topo) e S (base) em escala ampliada */}
+              <Wire d="M 96 90 L 274 90" active={r === 1} width={2.2} />
+              <Wire d="M 96 280 L 274 280" active={s === 1} width={2.2} />
+              <SignalDot x={84} y={90} value={r} label="R" align="end" labelOffset={20} />
+              <SignalDot x={84} y={280} value={s} label="S" align="end" labelOffset={20} />
 
-              {/* Realimentação cruzada ampla (NOR pinos em cy±10) */}
-              <Wire d="M 432 82 L 432 118 L 222 162 L 222 194 L 264 194" active={qOut === 1} />
-              <Wire d="M 432 204 L 432 168 L 222 124 L 222 92 L 264 92" active={qBarOut === 1} halo />
+              {/* Realimentação cruzada ampla (NOR h=64 → pinOffset=14) */}
+              <Wire d="M 460 104 L 460 148 L 222 222 L 222 252 L 274 252" active={qOut === 1} width={2.2} />
+              <Wire d="M 460 266 L 460 222 L 222 148 L 222 118 L 274 118" active={qBarOut === 1} width={2.2} halo />
 
-              <NorGate x={264} y={82} w={64} h={44} bubbleR={4.8} strokeWidth={1.7} fontSize={9.5} active={qOut === 1} label="NOR1" />
-              <NorGate x={264} y={204} w={64} h={44} bubbleR={4.8} strokeWidth={1.7} fontSize={9.5} active={qBarOut === 1} label="NOR2" />
+              <NorGate x={274} y={104} w={92} h={64} bubbleR={6.5} strokeWidth={2.2} fontSize={12.5} active={qOut === 1} label="NOR1" />
+              <NorGate x={274} y={266} w={92} h={64} bubbleR={6.5} strokeWidth={2.2} fontSize={12.5} active={qBarOut === 1} label="NOR2" />
 
-              <Wire d="M 328 82 L 566 82" active={qOut === 1} />
-              <Junction x={432} y={82} active={qOut === 1} r={3.2} />
-              <SignalDot x={578} y={82} value={qOut} label="Q" align="start" labelOffset={18} />
+              <Wire d="M 366 104 L 580 104" active={qOut === 1} width={2.2} />
+              <Junction x={460} y={104} active={qOut === 1} r={4} />
+              <SignalDot x={592} y={104} value={qOut} label="Q" align="start" labelOffset={20} />
 
-              <Wire d="M 328 204 L 566 204" active={qBarOut === 1} />
-              <Junction x={432} y={204} active={qBarOut === 1} r={3.2} />
-              <SignalDot x={578} y={204} value={qBarOut} label="¬Q" align="start" labelOffset={18} />
+              <Wire d="M 366 266 L 580 266" active={qBarOut === 1} width={2.2} />
+              <Junction x={460} y={266} active={qBarOut === 1} r={4} />
+              <SignalDot x={592} y={266} value={qBarOut} label="¬Q" align="start" labelOffset={20} />
             </g>
           ) : (
             <g>
               {/* D -> AND_S e NOT -> AND_R */}
-              <Wire d="M 80 77 L 208 77" active={dIn === 1} />
-              <Junction x={112} y={77} active={dIn === 1} r={3} />
-              <Wire d="M 112 77 L 112 213 L 132 213" active={dIn === 1} />
-              <NotGate x={132} y={213} w={34} h={24} bubbleR={3.8} strokeWidth={1.6} active={dIn === 0} />
-              <Wire d="M 166 213 L 208 213" active={dIn === 0} />
+              <Wire d="M 70 86 L 204 86" active={dIn === 1} width={2.2} />
+              <Junction x={102} y={86} active={dIn === 1} r={4} />
+              <Wire d="M 102 86 L 102 284 L 122 284" active={dIn === 1} width={2.2} />
+              <NotGate x={122} y={284} w={46} h={34} bubbleR={5} strokeWidth={2.1} active={dIn === 0} />
+              <Wire d="M 168 284 L 204 284" active={dIn === 0} width={2.2} />
 
               {/* CLK -> entradas de ambos ANDs */}
-              <Wire d="M 80 145 L 188 145" active={clk === 1} />
-              <Junction x={188} y={145} active={clk === 1} r={3} />
-              <Wire d="M 188 145 L 188 95 L 208 95" active={clk === 1} />
-              <Wire d="M 188 145 L 188 195 L 208 195" active={clk === 1} />
+              <Wire d="M 70 185 L 184 185" active={clk === 1} width={2.2} />
+              <Junction x={184} y={185} active={clk === 1} r={4} />
+              <Wire d="M 184 185 L 184 110 L 204 110" active={clk === 1} width={2.2} />
+              <Wire d="M 184 185 L 184 260 L 204 260" active={clk === 1} width={2.2} />
 
-              <SignalDot x={68} y={77} value={dIn} label="D" align="end" labelOffset={16} />
-              <SignalDot x={68} y={145} value={clk} label="CLK" align="end" labelOffset={16} />
+              <SignalDot x={58} y={86} value={dIn} label="D" align="end" labelOffset={18} />
+              <SignalDot x={58} y={185} value={clk} label="CLK" align="end" labelOffset={18} />
 
-              {/* Portas AND grandes (w=46, h=34) */}
-              <AndGate x={208} y={86} w={46} h={34} strokeWidth={1.6} fontSize={9.2} active={dEffS === 1} label="S" />
-              <AndGate x={208} y={204} w={46} h={34} strokeWidth={1.6} fontSize={9.2} active={dEffR === 1} label="R" />
+              {/* Portas AND grandes (w=68, h=50) */}
+              <AndGate x={204} y={98} w={68} h={50} strokeWidth={2.1} fontSize={12} active={dEffS === 1} label="S" />
+              <AndGate x={204} y={272} w={68} h={50} strokeWidth={2.1} fontSize={12} active={dEffR === 1} label="R" />
 
-              {/* Conexão AND -> NOR e realimentação cruzada ampla (NOR pinos em cy±9) */}
-              <Wire d="M 254 86 L 348 86" active={dEffS === 1} />
-              <Wire d="M 254 204 L 348 204" active={dEffR === 1} />
+              {/* Conexão AND -> NOR e realimentação cruzada ampla (NOR h=56 → pinOffset=12) */}
+              <Wire d="M 272 98 L 362 98" active={dEffS === 1} width={2.2} />
+              <Wire d="M 272 272 L 362 272" active={dEffR === 1} width={2.2} />
 
-              <Wire d="M 484 95 L 484 128 L 312 162 L 312 186 L 348 186" active={qBarOut === 1} />
-              <Wire d="M 484 195 L 484 162 L 312 128 L 312 104 L 348 104" active={qOut === 1} halo />
+              <Wire d="M 526 110 L 526 154 L 316 216 L 316 248 L 362 248" active={qBarOut === 1} width={2.2} />
+              <Wire d="M 526 260 L 526 216 L 316 154 L 316 122 L 362 122" active={qOut === 1} width={2.2} halo />
 
-              <NorGate x={348} y={95} w={56} h={40} bubbleR={4.4} strokeWidth={1.65} fontSize={9} active={qBarOut === 1} label="NOR1" />
-              <NorGate x={348} y={195} w={56} h={40} bubbleR={4.4} strokeWidth={1.65} fontSize={9} active={qOut === 1} label="NOR2" />
+              <NorGate x={362} y={110} w={80} h={56} bubbleR={6} strokeWidth={2.1} fontSize={11.5} active={qBarOut === 1} label="NOR1" />
+              <NorGate x={362} y={260} w={80} h={56} bubbleR={6} strokeWidth={2.1} fontSize={11.5} active={qOut === 1} label="NOR2" />
 
-              <Wire d="M 404 95 L 574 95" active={qBarOut === 1} />
-              <Junction x={484} y={95} active={qBarOut === 1} r={3} />
-              <SignalDot x={586} y={95} value={qBarOut} label="¬Q" align="start" labelOffset={18} />
+              <Wire d="M 442 110 L 598 110" active={qBarOut === 1} width={2.2} />
+              <Junction x={526} y={110} active={qBarOut === 1} r={4} />
+              <SignalDot x={610} y={110} value={qBarOut} label="¬Q" align="start" labelOffset={20} />
 
-              <Wire d="M 404 195 L 574 195" active={qOut === 1} />
-              <Junction x={484} y={195} active={qOut === 1} r={3} />
-              <SignalDot x={586} y={195} value={qOut} label="Q" align="start" labelOffset={18} />
+              <Wire d="M 442 260 L 598 260" active={qOut === 1} width={2.2} />
+              <Junction x={526} y={260} active={qOut === 1} r={4} />
+              <SignalDot x={610} y={260} value={qOut} label="Q" align="start" labelOffset={20} />
             </g>
           )}
         </svg>
@@ -317,22 +317,6 @@ export function EdgeFlipFlopLab() {
       setClk(0);
       setMasterQ(dVal);
     }
-  };
-
-  const applyCounter1111Preset = () => {
-    setMode("counter");
-    setCount(15);
-    setEn(1);
-    setRst(0);
-  };
-
-  const applyDMudaClk1Preset = () => {
-    setMode("ff");
-    if (clk === 0) {
-      setClk(1);
-      setSlaveQ(masterQ);
-    }
-    setDVal((prev) => (prev === 1 ? 0 : 1));
   };
 
   const stepCounter = () => {
@@ -437,34 +421,6 @@ export function EdgeFlipFlopLab() {
               </button>
             </div>
           )}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "0.4rem",
-            alignItems: "center",
-            paddingTop: "0.55rem",
-          }}
-        >
-          <span style={{ fontFamily: MONO, fontSize: "0.7rem", color: MUTED }}>
-            Cenários:
-          </span>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={applyCounter1111Preset}
-          >
-            Contador em 1111
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={applyDMudaClk1Preset}
-          >
-            D muda com CLK=1
-          </button>
         </div>
 
         <svg

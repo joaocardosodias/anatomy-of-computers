@@ -57,9 +57,8 @@
 
     Um detector de Moore que lê um fluxo serial <code>X</code> (1 bit por borda
     de subida de <code>CLK</code>) e ativa <code>Y = 1</code> durante um ciclo
-    sempre que encontra a sequência <code>101</code> sem sobreposição ilustra o
-    método de síntese. Quatro estados bastam para registrar o progresso do
-    prefixo: <code>S<sub>0</sub></code> representa nenhum bit compatível ainda
+    sempre que encontra a sequência <code>101</code> sem sobreposição precisa de
+    quatro estados para registrar o progresso do prefixo: <code>S<sub>0</sub></code> representa nenhum bit compatível ainda
     (<code>Y = 0</code>); <code>S<sub>1</sub></code> indica que o último bit foi{" "}
     <code>1</code> (<code>Y = 0</code>); <code>S<sub>2</sub></code> registra os
     dois últimos bits como <code>10</code> (<code>Y = 0</code>); e{" "}
@@ -108,7 +107,14 @@
 <BroadsheetSpan>
   <AcademicTable
     centered
-    headers={["Estado atual", "Q_1 Q_0", "Entrada X", "Próximo estado", "D_1 D_0", "Saída Y (do estado atual)"]}
+    headers={[
+      "Estado atual",
+      <span key="q">Q<sub>1</sub>Q<sub>0</sub></span>,
+      "Entrada X",
+      "Próximo estado",
+      <span key="d">D<sub>1</sub>D<sub>0</sub></span>,
+      "Saída Y (do estado atual)",
+    ]}
     rows={[
       [<code>S₀</code>, <code>00</code>, "0", <code>S₀</code>, <code>00</code>, "0"],
       [<code>S₀</code>, <code>00</code>, "1", <code>S₁</code>, <code>01</code>, "0"],
@@ -145,25 +151,19 @@
     flip-flops para <code>⌈log₂(M)⌉</code> (3 bits cobrem 8 estados), mas exige
     portas lógicas adicionais para decodificar cada combinação{" "}
     <code>Q<sub>k−1</sub>…Q<sub>0</sub></code> na rede combinacional. Uma
-    alternativa direta é a codificação <em>one-hot</em>, já vista nos
+    alternativa direta é a codificação one-hot, já vista nos
     decodificadores da Seção 6.3, que aloca <code>M</code> flip-flops mantendo
     exatamente um bit igual a <code>1</code> por estado.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Na codificação <em>one-hot</em>, cada linha de estado vem pronta do pino{" "}
+    Na codificação one-hot, cada linha de estado vem pronta do pino{" "}
     <code>Q</code> de seu próprio flip-flop. Essa simplificação reduz o caminho
     crítico <code>t<sub>pd</sub></code> da lógica de próximo estado e de saída,
     permitindo frequências maiores em máquinas pequenas ao custo de mais área
-    em registradores. A <strong>Figura 7.13</strong> mostra a evolução ciclo a
-    ciclo de <code>Q<sub>1</sub>Q<sub>0</sub></code> e da saída <code>Y</code>{" "}
-    no detector <code>101</code>.
+    em registradores.
   </BroadsheetCol>
 </BroadsheetColumns>
-
-<BroadsheetSpan strong>
-  <FsmSequenceLab />
-</BroadsheetSpan>
 
 
 <SourcesFooter

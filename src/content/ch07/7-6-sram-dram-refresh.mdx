@@ -8,7 +8,7 @@
     <DropCapParagraph>
       Um D flip-flop <em>master-slave</em> da Seção 7.3 consome cerca de 20 a 24
       transistores para armazenar um único bit. Essa estrutura atende bem a
-      registradores pequenos, mas não escala em área de silício para gigabytes:
+      registradores de 32 ou 64 bits, mas não escala em área de silício para gigabytes:
       armazenar <code>8 GiB</code> (<code>2<sup>36</sup> ≈ 6,87 × 10<sup>10</sup></code>{" "}
       bits) exigiria cerca de 1,4 a 1,6 trilhão de transistores apenas nas células
       de retenção, fora fios e decodificadores.
@@ -35,13 +35,13 @@
 
     Com <code>WL = 0</code>, os transistores de acesso permanecem cortados e os
     inversores cruzados sustentam o bit enquanto houver <code>V<sub>DD</sub></code>.
-    Na leitura, as duas <em>bitlines</em> são pré-carregadas em nível alto antes
+    Na leitura, as duas bitlines são pré-carregadas em nível alto antes
     de <code>WL</code> subir para <code>1</code>; o lado do par biestável que
-    guarda <code>0</code> puxa levemente sua <em>bitline</em> para baixo,
+    guarda <code>0</code> puxa levemente sua bitline para baixo,
     produzindo uma pequena diferença de tensão amplificada na saída. Os
     transistores internos são dimensionados para não perder o estado durante
     esse leve descarregamento, tornando a leitura não destrutiva. Na escrita,
-    drivers externos muito mais fortes impõem <code>BL = 0</code> e{" "}
+    drivers externos com transistores de maior largura de canal impõem <code>BL = 0</code> e{" "}
     <code>¬BL = 1</code> (ou o inverso) com <code>WL = 1</code>, vencendo o par
     cruzado e gravando o novo bit.
   </BroadsheetCol>
@@ -55,7 +55,7 @@
   <BroadsheetCol>
     <SectionHeading number="7.6.2" title="Célula DRAM 1T1C, leitura destrutiva e refresh" />
 
-    Um capacitor minúsculo retém carga elétrica por um tempo finito: mesmo
+    Um capacitor de poucas dezenas de femtofarads retém carga elétrica por um tempo finito: mesmo
     isolado por um transistor em corte, correntes de fuga esvaziam sua tensão
     em dezenas de milissegundos. Apesar desse vazamento, substituir os seis
     transistores da SRAM por um único transistor nMOS de acesso e um capacitor
@@ -68,12 +68,12 @@
     conforme o nó de fabricação e a geometria do capacitor, mas impõe duas
     limitações físicas diretas.
 
-    A primeira é a leitura destrutiva. Como a <em>bitline</em> percorre milhares
+    A primeira é a leitura destrutiva. Como a bitline percorre milhares
     de células, sua capacitância parasita <code>C<sub>BL</sub></code> é dezenas
     de vezes maior que a capacitância do capacitor da célula{" "}
     <code>C<sub>cell</sub></code>. Ao ativar <code>WL = 1</code>, a carga do
-    capacitor se redistribui pela <em>bitline</em> e altera apenas uma fração de
-    volt em torno de <code>V<sub>DD</sub> / 2</code>. Um amplificador sensível
+    capacitor se redistribui pela bitline e desloca a tensão da linha em
+    dezenas de milivolts em torno de <code>V<sub>DD</sub> / 2</code>. Um amplificador sensível
     na base da coluna, chamado <em>sense amplifier</em>, detecta esse pequeno
     desvio, restaura o nível lógico cheio e regrava imediatamente o capacitor
     antes de desligar <code>WL</code>.
@@ -83,14 +83,14 @@
     A segunda limitação é a reposição periódica da carga perdida por fuga. Para
     evitar que um <code>1</code> decaia até parecer <code>0</code>, cada linha
     da matriz precisa passar por ciclos regulares de <em>refresh</em> (leitura e
-    regravação automática pelo <em>sense amplifier</em>). Nos padrões JEDEC de
+    regravação automática pelo sense amplifier). Nos padrões JEDEC de
     DRAM, a janela típica de retenção na faixa comercial de temperatura é de{" "}
     <code>64 ms</code>, frequentemente reduzida para <code>32 ms</code> acima de{" "}
     <code>85 °C</code>.
 
     Essas leituras de manutenção consomem energia em repouso e competem com o
     tempo disponível para acessos normais, contribuindo para a maior latência da
-    DRAM em relação à SRAM. Em contrapartida, a SRAM dispensa <em>refresh</em> e
+    DRAM em relação à SRAM. Em contrapartida, a SRAM dispensa refresh e
     responde em poucos nanossegundos, mas cobra mais área de silício e custo por
     bit por causa de seus 6 transistores.
   </BroadsheetCol>
@@ -109,7 +109,7 @@
       ["Precisa de refresh?", "Não", "Não", "Sim (tipicamente 64 ms em temp. comercial)"],
       ["Leitura destrutiva?", "Não", "Não", "Sim (exige regravação pelo sense amplifier)"],
       ["Acesso típico", "Sub-nanossegundo (na borda)", "Poucos nanossegundos", "Dezenas de nanossegundos"],
-      ["Densidade e custo/bit", "Muito baixa densidade / maior custo", "Média densidade", "Muito alta densidade / menor custo"],
+      ["Densidade e custo/bit", "Baixa densidade / maior custo", "Média densidade", "Alta densidade / menor custo"],
     ]}
     caption="Tabela 7.5: Comparação estrutural entre elemento sequencial por borda (flip-flop) e as células de memória RAM."
   />

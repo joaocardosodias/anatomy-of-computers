@@ -29,7 +29,7 @@
     duas partes (<strong>Figura 7.15</strong>). Os bits mais significativos
     entram no decodificador de linha, ativando exclusivamente uma única{" "}
     <em>wordline</em> (<em>one-hot</em>). Essa linha abre todas as células
-    correspondentes sobre as <em>bitlines</em> verticais, permitindo que os{" "}
+    correspondentes sobre as bitlines verticais, permitindo que os{" "}
     <em>sense amplifiers</em> capturem a linha inteira em paralelo.
 
     Os bits menos significativos do endereço controlam o <code>MUX</code> de
@@ -41,7 +41,7 @@
     exemplo de <code>1 MiB</code> (<code>2<sup>20</sup></code> bytes), dividir
     os 20 bits em 10 de linha e 10 de coluna produz uma matriz de{" "}
     <code>1.024 × 1.024</code> posições com 8 bits por coluna (8 planos de{" "}
-    <em>bitlines</em> em paralelo, totalizando{" "}
+    bitlines em paralelo, totalizando{" "}
     <code>1.048.576 × 8 bits = 1 MiB</code>), reduzindo a seleção a um
     decodificador <code>10 → 1.024</code> e um seletor de <code>1.024</code>{" "}
     colunas por plano.
@@ -95,7 +95,7 @@
     uma palavra de 4 bytes iniciada em <code>0x100</code> ou <code>0x104</code>{" "}
     respeita a fronteira de palavra do barramento, enquanto um endereço
     desalinhado pode ser atendido em hardware, dividido em dois acessos ou
-    gerar uma exceção, conforme a arquitetura.
+    sinalizar um erro de alinhamento em hardware, conforme a arquitetura.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -115,7 +115,7 @@
 
 <BroadsheetSpan>
   A <strong>Figura 7.16</strong> permite alternar entre{" "}
-  <em>big-endian</em> e <em>little-endian</em> e inspecionar como uma palavra de
+  big-endian e little-endian e inspecionar como uma palavra de
   32 bits é distribuída byte a byte a partir do endereço base.
 </BroadsheetSpan>
 

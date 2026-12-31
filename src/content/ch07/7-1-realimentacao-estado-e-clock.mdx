@@ -62,29 +62,22 @@
     <code>1</code>. Em vez de repousar em um estado fixo, a saída <code>Y</code>{" "}
     alterna entre <code>0</code> e <code>1</code>, formando um{" "}
     <em>ring oscillator</em>.
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     Se cada inversor introduz um atraso <code>t<sub>NOT</sub></code>, a onda
     percorre as três portas uma vez para inverter de <code>0</code> para{" "}
     <code>1</code> e outra vez para retornar de <code>1</code> para{" "}
     <code>0</code>, completando um ciclo em{" "}
-    <code>T = 2 · 3 · t<sub>NOT</sub> = 6 · t<sub>NOT</sub></code>. O anel
-    par guarda um bit nos nós <code>Q</code> e <code>¬Q</code>, que existem
-    fisicamente, mas não dispõe de uma entrada de controle capaz de impor um
-    novo estado sem disputar contra a própria realimentação; o anel ímpar gera
-    uma oscilação periódica, mas sua frequência varia com a temperatura do
-    silício e com flutuações na tensão <code>V<sub>DD</sub></code>.
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    <FramedBox label="POR QUE O CLOCK USA CRISTAL DE QUARTZO">
-      Embora um <em>ring oscillator</em> demonstre como o atraso finito das
-      portas cria uma onda periódica, circuitos reais não dependem dele como
-      clock principal porque <code>t<sub>NOT</sub></code> deriva conforme o
-      chip aquece. Para manter o intervalo entre pulsos estável na casa de
-      partes por milhão, placas e processadores usam um ressonador mecânico de
-      cristal de quartzo (que vibra em frequência fixa sob tensão elétrica)
-      acoplado a multiplicadores eletrônicos de frequência.
-    </FramedBox>
+    <code>T = 2 · 3 · t<sub>NOT</sub> = 6 · t<sub>NOT</sub></code>. Um único
+    inversor realimentado em si mesmo (<code>Y = ¬Y</code>) não sustenta essa
+    oscilação no silício: em um único estágio CMOS, o atraso contínuo de carga
+    e descarga das capacitâncias internas (Seção 5.5.3) faz o nó estacionar
+    perto de <code>V<sub>DD</sub> / 2</code>,
+    onde pMOS e nMOS conduzem juntos. Três inversores é o menor número ímpar
+    capaz de acumular atraso de fase e ganho suficientes para tornar esse
+    ponto instável e manter a onda alternando entre <code>0</code> e{" "}
+    <code>1</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -94,43 +87,71 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.1.2" title="Período, frequência e bordas do clock" />
+    <SectionHeading number="7.1.2" title="Sinal de clock: ritmo, período e bordas" />
 
-    Sinais percorrem caminhos de comprimentos distintos dentro de um circuito
-    integrado. Se cada elemento de memória aceitasse gravações a qualquer
-    momento, valores parciais que ainda atravessam somadores e multiplexadores
-    seriam armazenados por engano. Para coordenar todas as atualizações de
-    estado, um sinal periódico global chamado <em>clock</em> divide o tempo
-    contínuo em passos discretos (<strong>Figura 7.2</strong>).
-
-    O intervalo entre duas repetições idênticas da onda, como duas subidas
-    consecutivas, é o <strong>período</strong> <code>T</code>, medido em
-    segundos (<code>s</code>) e em seus submúltiplos: milissegundos (<code>1 ms = 10<sup>−3</sup> s</code>),
-    microssegundos (<code>1 μs = 10<sup>−6</sup> s</code>), nanossegundos (<code>1 ns = 10<sup>−9</sup> s</code>)
-    e picossegundos (<code>1 ps = 10<sup>−12</sup> s</code>). O inverso do
-    período define a <strong>frequência</strong> <code>f = 1 / T</code>, medida
-    em <strong>hertz</strong> (<code>Hz</code>), que indica o número de ciclos
-    completos por segundo (<code>1 kHz = 10<sup>3</sup> Hz</code>,{" "}
-    <code>1 MHz = 10<sup>6</sup> Hz</code>, <code>1 GHz = 10<sup>9</sup> Hz</code>).
+    O <em>ring oscillator</em> da Seção 7.1.1 já produz a forma de onda de um{" "}
+    <strong>clock</strong>: um sinal elétrico periódico que alterna sem
+    interrupção entre <code>0</code> (<code>GND</code>) e <code>1</code> (
+    <code>V<sub>DD</sub></code>). Esse sinal existe porque circuitos
+    combinacionais não entregam todos os bits de saída ao mesmo tempo. Em um{" "}
+    <em>ripple-carry adder</em> de 4 bits (Seção 6.2) somando{" "}
+    <code>0111₂ + 0001₂</code>, o bit <code>S<sub>0</sub></code> estabiliza em{" "}
+    <code>3Δ</code>, enquanto <code>S<sub>3</sub></code> só atinge o valor
+    correto após <code>9Δ</code>, depois de o <em>carry</em> percorrer as
+    quatro colunas. Nesse intervalo, as saídas exibem brevemente combinações
+    erradas (<code>0110₂</code>, <code>0100₂</code> e <code>0000₂</code>) antes
+    de convergir para <code>1000₂</code>. Sem um instante combinado para
+    amostrar o resultado, os circuitos de memória gravariam esses valores
+    transitórios.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A relação <code>T = 1 / f</code> impõe um teto físico para o tempo
-    disponível em cada ciclo. A <code>1 GHz</code>, o ciclo inteiro dura{" "}
-    <code>1 ns</code>, intervalo durante o qual a própria luz percorre cerca
-    de 30 centímetros no vácuo (e menos de 20 centímetros em trilhas de cobre
-    sobre fibra de vidro). A <code>4 GHz</code>, o orçamento cai para{" "}
-    <code>250 ps</code>.
+    Distribuído por uma rede própria de fios até todos os elementos de memória
+    do sistema, o clock não transporta operandos nem resultados: transporta
+    apenas a marcação de tempo. Enquanto as portas combinacionais propagam, os
+    elementos de memória ignoram as entradas em mudança; no instante definido
+    pela onda do clock, todos capturam simultaneamente os valores já estáveis,
+    convertendo atrasos físicos contínuos em passos discretos e sincronizados.
 
-    Além de <code>T</code> e <code>f</code>, a forma da onda especifica a fração
-    do período passada em nível alto, chamada <em>duty cycle</em> (geralmente
-    50%, com <code>t<sub>alto</sub> = t<sub>baixo</sub> = T / 2</code>), e os
-    dois instantes de transição: a transição de <code>0</code> para{" "}
-    <code>1</code> é a <em>rising edge</em> (borda de subida), e a queda de{" "}
-    <code>1</code> para <code>0</code> é a <em>falling edge</em> (borda de
-    descida). Como os fios possuem capacitância, nenhuma borda física é
-    vertical; ela leva alguns picossegundos para cruzar a faixa entre{" "}
-    <code>V<sub>IL</sub></code> e <code>V<sub>IH</sub></code> da Seção 5.4.4.
+    Embora o <em>ring oscillator</em> gere uma onda quadrada, seu período{" "}
+    <code>6 · t<sub>NOT</sub></code> deriva conforme a temperatura do silício
+    ou a tensão <code>V<sub>DD</sub></code> oscilam. Para manter a cadência
+    estável na faixa de partes por milhão, placas e processadores travam essa
+    base de tempo em um ressonador mecânico de cristal de quartzo, que vibra
+    em frequência fixa sob tensão elétrica e alimenta multiplicadores
+    eletrônicos de frequência (<strong>Figura 7.2</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O intervalo entre duas repetições idênticas da onda, como duas subidas
+    consecutivas, é o <strong>período</strong> <code>T</code>, medido em
+    segundos (<code>s</code>) e em seus submúltiplos: milissegundos (
+    <code>1 ms = 10<sup>−3</sup> s</code>), microssegundos (
+    <code>1 μs = 10<sup>−6</sup> s</code>), nanossegundos (
+    <code>1 ns = 10<sup>−9</sup> s</code>) e picossegundos (
+    <code>1 ps = 10<sup>−12</sup> s</code>). O inverso do período define a{" "}
+    <strong>frequência</strong> <code>f = 1 / T</code>, medida em{" "}
+    <strong>hertz</strong> (<code>Hz</code>), que conta quantos ciclos
+    completos cabem em um segundo (<code>1 kHz = 10<sup>3</sup> Hz</code>,{" "}
+    <code>1 MHz = 10<sup>6</sup> Hz</code>, <code>1 GHz = 10<sup>9</sup> Hz</code>).
+    A <code>1 GHz</code>, o ciclo inteiro dura <code>1 ns</code>, intervalo em
+    que a luz percorre cerca de 30 centímetros no vácuo (e menos de 20
+    centímetros em trilhas de cobre sobre fibra de vidro). A <code>4 GHz</code>,
+    o orçamento cai para <code>250 ps</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Dentro de cada período, a fração de tempo em nível alto é o{" "}
+    <em>duty cycle</em> (em geral 50%, com{" "}
+    <code>t<sub>alto</sub> = t<sub>baixo</sub> = T / 2</code>). As duas
+    transições da onda são a <em>rising edge</em> (borda de subida, de{" "}
+    <code>0</code> para <code>1</code>) e a <em>falling edge</em> (borda de
+    descida, de <code>1</code> para <code>0</code>). Como os fios possuem
+    capacitância, nenhuma borda física é vertical: ela leva alguns
+    picossegundos para cruzar a faixa entre <code>V<sub>IL</sub></code> e{" "}
+    <code>V<sub>IH</sub></code> definida na Seção 5.4.4.
   </BroadsheetCol>
 </BroadsheetColumns>
 

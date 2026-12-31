@@ -31,10 +31,10 @@
     <em>pull-up</em> (ou pré-carga) e inversor de saída, leem a presença ou
     ausência de transistores fixados em cada cruzamento.
 
-    Na topologia NOR, quando existe um transistor conectando a <em>wordline</em>{" "}
-    ativa à <em>bitline</em>, ele puxa a linha para nível baixo e o inversor de
+    Na topologia NOR, quando existe um transistor conectando a wordline{" "}
+    ativa à bitline, ele puxa a linha para nível baixo e o inversor de
     saída entrega <code>1</code>. Onde a conexão foi omitida na máscara, a{" "}
-    <em>bitline</em> permanece em nível alto pelo <em>pull-up</em> e o inversor
+    bitline permanece em nível alto pelo pull-up e o inversor
     entrega <code>0</code>. Por depender da geometria física de silício e metal,
     a informação sobrevive indefinidamente sem energia, mas não admite alteração
     após a fabricação.
@@ -52,7 +52,7 @@
     A necessidade de gravar e corrigir dados depois da fabricação levou a
     gerações sucessivas de memórias não voláteis programáveis. A{" "}
     <code>PROM</code> (<em>Programmable Read-Only Memory</em>) permitia queimar
-    fusíveis microscópicos uma única vez em campo; a <code>EPROM</code>{" "}
+    elos fusíveis metálicos uma única vez em campo; a <code>EPROM</code>{" "}
     (<em>Erasable Programmable Read-Only Memory</em>) substituiu os fusíveis
     por células apagáveis sob exposição prolongada à luz ultravioleta através de
     uma janela de quartzo no encapsulamento.
@@ -64,8 +64,8 @@
     controle comum (Seção 5.3), existe uma segunda placa condutora isolada por
     óxido de silício ultrafino. Durante a gravação, um pulso de tensão elevada
     faz elétrons atravessarem essa barreira por efeito túnel e ficarem presos na{" "}
-    <em>floating gate</em> por anos (na prática, a NOR Flash costuma programar
-    por injeção de elétrons quentes, e memórias 3D NAND modernas empregam
+    floating gate por anos (na prática, a NOR Flash costuma programar
+    por injeção de elétrons quentes, e memórias 3D NAND atuais empregam
     células <em>charge-trap</em> isolantes em vez de porta condutora).
   </BroadsheetCol>
 
@@ -79,8 +79,8 @@
 
     A família <strong>Flash</strong> adaptou essa célula para maiores
     capacidades em duas topologias distintas. Na <em>NOR Flash</em>, cada célula
-    se conecta em paralelo às <em>bitlines</em>, garantindo acesso aleatório
-    rápido por byte ou palavra, adequado para ler código de inicialização
+    se conecta em paralelo às bitlines, garantindo acesso aleatório
+    direto por byte ou palavra, adequado para ler código de inicialização
     diretamente por endereço. Na <em>NAND Flash</em>, dezenas de células ficam
     ligadas em série, elevando a densidade para gigabytes e terabytes em{" "}
     <code>SSD</code>s (<em>Solid-State Drives</em>) ao custo de exigir leituras
@@ -107,8 +107,8 @@
 
   <BroadsheetCol>
     As instruções de partida residem nessa memória não volátil, nunca na DRAM
-    ainda sem conteúdo válido. Esse firmware inicial estabiliza os sinais de
-    clock, configura o controlador de DRAM e seus ciclos de <em>refresh</em>{" "}
+    ainda sem conteúdo válido. Esse código inicial permanente (<em>firmware</em>)
+    estabiliza os sinais de clock, configura o controlador de DRAM e seus ciclos de refresh{" "}
     (Seção 7.6) e só então transfere o programa principal do armazenamento
     massivo para a RAM pronta para operação.
   </BroadsheetCol>
@@ -118,7 +118,7 @@
   <AcademicTable
     headers={["Tecnologia", "Volátil?", "Regravável?", "Granularidade de escrita/apagamento", "Uso típico no sistema"]}
     rows={[
-      ["SRAM (6T)", "Sim", "Sim (imediato)", "Palavra", "Bancos de registradores densos e caches internos"],
+      ["SRAM (6T)", "Sim", "Sim (imediato)", "Palavra", "Bancos de registradores densos e memórias internas de baixa latência"],
       ["DRAM (1T1C)", "Sim (exige refresh)", "Sim (imediato)", "Palavra / linha", "Memória principal de trabalho (gigabytes)"],
       ["Mask ROM", "Não", "Não", "Gravada na fabricação", "Tabelas fixas e código imutável de hardware"],
       ["EEPROM", "Não", "Sim (elétrica)", "Byte a byte", "Parâmetros de calibração e configuração"],

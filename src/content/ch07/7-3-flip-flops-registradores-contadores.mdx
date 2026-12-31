@@ -6,42 +6,52 @@
 <BroadsheetColumns>
   <BroadsheetCol>
     <DropCapParagraph>
-      Para que um circuito leia sua própria saída e grave um novo valor apenas
-      uma vez por ciclo, a entrada precisa fechar antes que o resultado
-      recém-gravado consiga retornar pelo laço de realimentação. O{" "}
-      <strong>D flip-flop</strong> obtém esse isolamento capturando{" "}
-      <code>D</code> apenas na borda de subida do clock (<code>0 → 1</code>), em
-      vez de permanecer aberto durante todo o semiciclo alto.
+      Um <strong>flip-flop</strong> é um elemento de memória de 1 bit{" "}
+      <em>edge-triggered</em> (sensível à borda do clock): em vez de permanecer
+      transparente durante todo o nível alto <code>CLK = 1</code> como o{" "}
+      <em>latch</em> da Seção 7.2, ele atualiza sua saída <code>Q</code> apenas
+      no instante de uma transição específica do clock (neste capítulo, a borda
+      de subida <code>0 → 1</code>) e ignora qualquer variação na entrada no
+      restante do ciclo.
     </DropCapParagraph>
-
-    A topologia <em>master-slave</em> encadeia dois <code>D latches</code> da
-    Seção 7.2 alimentados por fases opostas do clock (<strong>Figura 7.6</strong>).
-    O primeiro estágio (<em>master</em>) recebe <code>¬CLK</code>, enquanto o
-    segundo estágio (<em>slave</em>) recebe <code>CLK</code> diretamente. Como
-    um estágio só abre quando o outro está fechado, nunca existe caminho
-    transparente contínuo entre <code>D</code> e <code>Q</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
+    Essa restrição é necessária sempre que a saída de um elemento de estado
+    retorna à própria entrada por uma rede combinacional, como ao inverter{" "}
+    <code>Q</code> ou somar <code>1</code> ao valor armazenado. Em um latch
+    sensível a nível, o novo valor de <code>Q</code> percorre a lógica e volta a{" "}
+    <code>D</code> várias vezes enquanto <code>CLK = 1</code>, sobrescrevendo o
+    bit repetidamente dentro do mesmo semiciclo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
     <SectionHeading number="7.3.1" title="Operação master-slave na borda de subida" />
 
-    Enquanto <code>CLK = 0</code>, o sinal invertido <code>¬CLK = 1</code>{" "}
-    mantém o latch <em>master</em> transparente, permitindo que o nó interno{" "}
-    <code>Q<sub>m</sub></code> acompanhe livremente qualquer variação em{" "}
-    <code>D</code>. Ao mesmo tempo, o latch <em>slave</em> enxerga{" "}
-    <code>CLK = 0</code> e permanece travado, preservando o valor antigo em{" "}
-    <code>Q</code> sem repassar nenhuma oscilação para a saída.
+    O <strong>D flip-flop</strong> resolve essa corrida encadeando dois
+    estágios controlados por fases opostas do clock, arquitetura chamada de{" "}
+    <em>master-slave</em> (<strong>Figura 7.6a</strong>). O primeiro estágio
+    (<em>master</em>) é um D latch completo (um inversor, duas portas{" "}
+    <code>AND</code> e duas <code>NOR</code>) habilitado pelo sinal invertido{" "}
+    <code>¬CLK</code>. O segundo estágio (<em>slave</em>) recebe{" "}
+    <code>CLK</code> diretamente e dispensa um novo inversor: as duas saídas
+    complementares do master, <code>Q<sub>m</sub></code> e{" "}
+    <code>¬Q<sub>m</sub></code>, alimentam diretamente as portas <code>S</code>{" "}
+    e <code>R</code> de um SR latch habilitado.
+  </BroadsheetCol>
 
-    No instante em que <code>CLK</code> sobe de <code>0</code> para{" "}
-    <code>1</code>, os dois papéis se invertem. A queda simultânea de{" "}
-    <code>¬CLK</code> para <code>0</code> tranca o <em>master</em> com o valor
-    exato que <code>D</code> apresentava naquela borda, e a subida de{" "}
-    <code>CLK</code> abre o <em>slave</em>, transferindo o nó já congelado{" "}
-    <code>Q<sub>m</sub></code> para <code>Q</code>. Durante todo o restante do
-    semiciclo alto (<code>CLK = 1</code>), o <em>master</em> permanece fechado:
-    mesmo que a nova saída <code>Q</code> percorra uma rede combinacional e
-    altere <code>D</code> rapidamente, o novo valor fica retido na entrada até
-    que <code>CLK</code> volte a <code>0</code> e prepare o ciclo seguinte.
+  <BroadsheetCol>
+    Enquanto <code>CLK = 0</code>, o sinal <code>¬CLK = 1</code> mantém o master
+    transparente, fazendo <code>Q<sub>m</sub></code> e{" "}
+    <code>¬Q<sub>m</sub></code> acompanharem qualquer variação em{" "}
+    <code>D</code>, enquanto o slave (<code>CLK = 0</code>) permanece travado e
+    segura o valor antigo em <code>Q</code>. No instante em que <code>CLK</code>{" "}
+    sobe de <code>0</code> para <code>1</code>, <code>¬CLK</code> cai para{" "}
+    <code>0</code> e congela <code>Q<sub>m</sub></code> com o valor exato de{" "}
+    <code>D</code> naquela borda, ao mesmo tempo em que <code>CLK = 1</code>{" "}
+    abre o slave e transfere <code>Q<sub>m</sub></code> para <code>Q</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -49,46 +59,74 @@
   <MasterSlaveFlipFlopDiagram />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Durante todo o restante do semiciclo alto (<code>CLK = 1</code>), o master
+    permanece fechado: mesmo que a nova saída <code>Q</code> atravesse uma rede
+    combinacional e altere <code>D</code> rapidamente, essa mudança fica retida
+    na entrada do master até <code>CLK</code> voltar a <code>0</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No domínio do tempo, esse isolamento em duas fases produz a forma de onda da{" "}
+    <strong>Figura 7.6b</strong>: a saída <code>Q<sub>FF</sub></code> só muda
+    nos instantes marcados pelas bordas de subida de <code>CLK</code>, ignorando
+    todas as transições intermediárias de <code>D</code> enquanto o clock
+    permanece em <code>0</code> ou em <code>1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
-  No símbolo compacto à direita da <strong>Figura 7.6</strong>, o triângulo na
-  entrada <code>CLK</code> identifica o disparo por borda de subida. Em
-  circuitos CMOS integrados, cada um dos dois latches costuma substituir as
-  portas <code>AND–NOR</code> por <em>transmission gates</em> (Seção 5.5.2) e
-  inversores, reduzindo o custo típico de um D flip-flop para 20 a 24
-  transistores por bit.
+  <FlipFlopWaveformDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.3.2" title="Enable, Reset e registradores de n bits" />
-
-    Um D flip-flop puro sobrescreve <code>Q</code> em toda borda de subida.
-    Quando o hardware precisa preservar um dado por vários ciclos e aceitar
-    escrita apenas sob comando, adiciona-se um sinal de habilitação{" "}
-    <code>EN</code> (<em>Enable</em>). Interromper o fio de clock com uma porta{" "}
-    <code>AND</code> (<code>EN · CLK</code>) atrasaria a borda em relação ao
-    restante do circuito e criaria pulsos espúrios caso <code>EN</code> mudasse
-    com <code>CLK = 1</code>. A solução padrão mantém o clock contínuo e coloca
-    um <code>MUX 2:1</code> (Seção 6.4) na entrada <code>D</code>{" "}
-    (<strong>Figura 7.7a</strong>): com <code>EN = 0</code>, o MUX
-    realimenta a própria saída <code>Q</code> para regravá-la na borda seguinte;
-    com <code>EN = 1</code>, seleciona o dado externo.
+    Na <strong>Figura 7.6b</strong>, a primeira borda de subida captura{" "}
+    <code>D = 1</code> e sustenta <code>Q<sub>FF</sub> = 1</code> mesmo depois
+    de <code>D</code> cair para <code>0</code> ainda dentro do semiciclo alto; a
+    segunda borda lê <code>D = 0</code> e zera <code>Q<sub>FF</sub></code>,
+    enquanto a terceira encontra <code>D = 1</code> novamente. Diferente do D
+    latch da Seção 7.2, a entrada nunca atravessa direto para a saída durante o
+    pulso de clock.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Ao ligar a alimentação elétrica, um flip-flop sem inicialização pode acordar
-    em <code>0</code> ou em <code>1</code>. O sinal <code>RST</code> (<em>Reset</em>)
-    impõe um estado conhecido: na versão síncrona, uma porta <code>AND</code>{" "}
-    com <code>¬RST</code> antes da entrada <code>D</code> força <code>Q = 0</code>{" "}
-    na próxima borda de subida; na versão assíncrona, <code>RST</code> atua
-    diretamente no núcleo biestável e zera <code>Q</code> sem aguardar o clock.
+    Em CMOS fabricado, substituir as portas <code>AND–NOR</code> dos dois
+    estágios por <em>transmission gates</em> (Seção 5.5.2) e inversores reduz o
+    custo de um D flip-flop para 20 a 24 transistores por bit. Em circuitos com
+    múltiplos bits, esse conjunto é abreviado pelo bloco <code>DFF</code>, cujo
+    triângulo na entrada <code>CLK</code> indica disparo por borda de subida.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
-    Agrupar <code>n</code> D flip-flops em paralelo ligados à mesma linha de{" "}
-    <code>CLK</code> (e compartilhando <code>EN</code> e <code>RST</code>) forma
-    um <strong>registrador</strong> de <code>n</code> bits. A cada borda de
-    subida habilitada, todas as <code>n</code> colunas capturam juntas o
-    barramento <code>D[n−1:0]</code> e disponibilizam a palavra estável em{" "}
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.3.2" title="Registradores de n bits, Enable e Reset" />
+
+    Um D flip-flop armazena 1 bit, mas operações aritméticas e de controle
+    manipulam palavras de 4, 8, 32 ou 64 bits de uma só vez. Um{" "}
+    <strong>registrador</strong> de <code>n</code> bits agrupa <code>n</code>{" "}
+    blocos <code>DFF</code> em paralelo ligados à mesma linha global de{" "}
+    <code>CLK</code>: a cada borda de subida, todas as colunas capturam juntas o
+    barramento <code>D[n−1:0]</code> e expõem a nova palavra em{" "}
     <code>Q[n−1:0]</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para preservar a palavra por vários ciclos e gravar apenas sob comando,
+    evita-se interromper o clock com uma porta <code>AND</code>{" "}
+    (<code>EN · CLK</code>), que atrasaria a borda e criaria pulsos espúrios; em
+    vez disso, coloca-se um <code>MUX 2:1</code> (Seção 6.4) antes de cada{" "}
+    <code>D</code> (<strong>Figura 7.7a</strong>), realimentando{" "}
+    <code>Q<sub>i</sub></code> com <code>EN = 0</code> e selecionando{" "}
+    <code>D<sub>i</sub></code> com <code>EN = 1</code>. Como os flip-flops da
+    Seção 7.3.1 podem acordar em <code>0</code> ou <code>1</code> ao ligar a
+    alimentação, cada <code>DFF</code> recebe ainda um pino de{" "}
+    <strong>reset assíncrono</strong> (<code>R</code>, ligado ao barramento{" "}
+    <code>RST</code> como terceira entrada na porta <code>NOR</code> de{" "}
+    <code>Q</code>), forçando <code>Q = 0</code> imediatamente quando{" "}
+    <code>RST = 1</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -98,28 +136,42 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.3.3" title="Contadores binários síncronos" />
-
-    Conectar a saída <code>Q[n−1:0]</code> de um registrador a um bloco
-    combinacional que soma <code>1</code> e devolver esse resultado para{" "}
-    <code>D[n−1:0]</code> constrói um <strong>contador binário síncrono</strong>{" "}
-    (<strong>Figura 7.7b</strong>). Como o segundo operando é a constante{" "}
-    <code>1</code> na coluna menos significativa, o incrementador exige apenas{" "}
-    <code>n</code> <em>half-adders</em> em cadeia (Seção 6.1). Enquanto{" "}
-    <code>Q</code> permanece estável ao longo do ciclo, a soma <code>Q + 1</code>{" "}
-    se propaga até <code>D</code>; na borda de subida seguinte, todos os bits
-    avançam simultaneamente módulo <code>2<sup>n</sup></code> (em 4 bits,{" "}
-    <code>1111₂</code> retorna a <code>0000₂</code>).
+    Em sistemas que precisam evitar apagamentos acidentais por ruído fora da
+    borda, adota-se a variante de <strong>reset síncrono</strong>: em vez da
+    entrada extra no núcleo <code>NOR</code>, uma porta <code>AND</code> com{" "}
+    <code>¬RST</code> antes de cada <code>D</code> zera as saídas apenas na
+    próxima borda de subida de <code>CLK</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Em um projeto alternativo conhecido como <em>ripple counter</em> (contador
-    assíncrono), a saída <code>¬Q</code> de cada flip-flop dispara diretamente o
-    clock do estágio vizinho. Embora dispense os <em>half-adders</em>, o atraso
-    de clock se acumula bit a bit e gera valores intermediários incorretos
-    durante cada transição, dificultando a leitura por outros circuitos
-    síncronos. Por manter todos os flip-flops alinhados à mesma borda global, o
-    contador síncrono evita esses estados transitórios.
+    Com escrita seletiva (<code>EN</code>) e inicialização controlada{" "}
+    (<code>RST</code>), o registrador torna-se o bloco de armazenamento
+    reutilizado em toda a arquitetura digital para reter operandos, endereços e
+    estados entre um ciclo de clock e o seguinte.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.3.3" title="Contadores binários síncronos" />
+
+    Ligar a saída <code>Q[n−1:0]</code> de um registrador a um circuito
+    combinacional que soma <code>1</code> e devolver o resultado para{" "}
+    <code>D[n−1:0]</code> transforma o registrador em um{" "}
+    <strong>contador binário síncrono</strong> (<strong>Figura 7.7b</strong>).
+    Como a parcela somada é a constante <code>1</code> na coluna menos
+    significativa, não são necessários full-adders: uma cadeia de <code>n</code>{" "}
+    <em>half-adders</em> (Seção 6.1) resolve o incremento completo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na <strong>Figura 7.7b</strong>, a constante <code>1</code> entra no pino{" "}
+    <code>B</code> de <code>HA<sub>0</sub></code>, cada estágio recebe seu
+    próprio bit <code>Q<sub>i</sub></code> na entrada <code>A</code>, propaga o
+    carry-out <code>C<sub>o</sub></code> para a entrada <code>B</code> do
+    vizinho à esquerda e entrega a soma <code>S</code> diretamente à entrada{" "}
+    <code>D</code> de <code>DFF<sub>i</sub></code>. Todos os quatro flip-flops
+    compartilham a mesma linha global de <code>CLK</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -127,15 +179,57 @@
   <SyncCounter4BitDiagram />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Enquanto o clock permanece parado, os flip-flops mantêm o número atual e os
+    half-adders calculam o valor seguinte. Quando o contador guarda{" "}
+    <code>0011₂</code> (3), <code>HA<sub>0</sub></code> soma <code>1 + 1</code>{" "}
+    (<code>S = 0, C<sub>o</sub> = 1</code>), <code>HA<sub>1</sub></code> soma{" "}
+    <code>1 + 1</code> (<code>S = 0, C<sub>o</sub> = 1</code>) e{" "}
+    <code>HA<sub>2</sub></code> soma <code>0 + 1</code> (<code>S = 1</code>),
+    deixando <code>0100₂</code> pronto nas entradas <code>D</code>. Na borda de
+    subida seguinte, todos os bits trocam juntos para <code>0100₂</code>; após{" "}
+    <code>1111₂</code> (15), a contagem retorna a <code>0000₂</code> (módulo{" "}
+    <code>2<sup>4</sup></code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Uma alternativa que dispensa os half-adders é o <em>ripple counter</em>{" "}
+    (contador assíncrono, <strong>Figura 7.7c</strong>). Nele, cada{" "}
+    <code>DFF<sub>i</sub></code> liga sua saída invertida{" "}
+    <code>¬Q<sub>i</sub></code> de volta à própria entrada <code>D</code>,
+    invertendo o bit a cada borda recebida. O <code>CLK</code> externo entra
+    apenas em <code>DFF<sub>0</sub></code> (LSB, à direita), e o sinal{" "}
+    <code>¬Q<sub>i</sub></code> de cada estágio serve de clock para o vizinho à
+    esquerda: sempre que <code>Q<sub>i</sub></code> cai de <code>1</code> para{" "}
+    <code>0</code>, <code>¬Q<sub>i</sub></code> sobe de <code>0</code> para{" "}
+    <code>1</code> e faz <code>DFF<sub>i+1</sub></code> inverter.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
-  A <strong>Figura 7.8</strong> compara a captura em duas fases do{" "}
-  <code>D Flip-Flop</code> e o avanço passo a passo de um contador síncrono de
-  4 bits.
+  <AsyncRippleCounterDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
-  <EdgeFlipFlopLab />
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Apesar de economizar a lógica combinacional dos half-adders, o ripple
+    counter paga o preço no domínio do tempo: como <code>DFF<sub>0</sub></code>{" "}
+    precisa comutar antes de gerar a borda de clock para{" "}
+    <code>DFF<sub>1</sub></code>, e assim sucessivamente até{" "}
+    <code>DFF<sub>3</sub></code>, o atraso se acumula bit a bit ao longo da
+    cadeia.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na transição de <code>0111₂</code> (7) para <code>1000₂</code> (8), por
+    exemplo, as saídas atravessam brevemente os estados intermediários{" "}
+    <code>0110₂</code>, <code>0100₂</code> e <code>0000₂</code> antes de
+    estabilizar em <code>1000₂</code>. Qualquer circuito que leia o barramento
+    nesse intervalo captura um valor falso; por alinhar todos os bits à mesma
+    borda global, o contador síncrono elimina esses estados transitórios.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 
 <SourcesFooter

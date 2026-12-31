@@ -9,11 +9,13 @@
       O par de inversores cruzados da Seção 7.1 retém um bit enquanto houver
       energia, mas não oferece nenhum pino para alterá-lo depois de ligado.
       Substituir cada porta <code>NOT</code> por uma porta <code>NOR</code> de
-      duas entradas resolve essa limitação: um terminal de cada porta continua
+      duas entradas abre esse controle: um terminal de cada porta continua
       fechando o laço de realimentação, enquanto o terminal livre passa a aceitar
       comandos externos. Esse circuito é o <strong>SR latch</strong> (<em>Set–Reset latch</em>).
     </DropCapParagraph>
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     Pela tabela-verdade da porta <code>NOR</code> (<code>Y = ¬(A + B)</code>,
     Seções 4.2.2 e 4.4.1), qualquer entrada em <code>1</code> força a saída a{" "}
     <code>0</code>; se uma entrada ficar em <code>0</code>, a porta atua como
@@ -68,7 +70,7 @@
     respeitar o clock, e deixa aberta a possibilidade de receber{" "}
     <code>S = R = 1</code>. Antepor duas portas <code>AND</code> habilitadas por{" "}
     <code>CLK</code> e derivar as duas entradas internas de um único fio de dado{" "}
-    <code>D</code> com um inversor resolve os dois problemas simultaneamente
+    <code>D</code> com um inversor elimina as duas fragilidades ao mesmo tempo
     (<strong>Figura 7.4</strong>).
 
     Nesse <strong>D latch</strong> (<em>Data latch</em>), os sinais internos
@@ -118,28 +120,14 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetColumns>
-  <BroadsheetCol>
-    <RuleBand label="LIMITE DA SENSIBILIDADE AO NÍVEL">
-      Enquanto <code>CLK = 1</code> permanecer aberto por metade do período{" "}
-      <code>T</code>, qualquer circuito que leia <code>Q</code> para calcular o
-      próximo <code>D</code> sofre múltiplas sobrescritas no mesmo ciclo. Para
-      evitar essa corrida, a captura de <code>D</code> precisa ser restrita a um
-      único instante pontual da onda de clock.
-    </RuleBand>
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    A <strong>Figura 7.5</strong> permite alternar entre o <code>SR latch</code>{" "}
-    e o <code>D latch</code> para acompanhar diretamente a retenção em{" "}
-    <code>S = R = 0</code>, a violação <code>Q = ¬Q = 0</code> em{" "}
-    <code>S = R = 1</code> e o contraste entre janela transparente (<code>CLK = 1</code>)
-    e retenção travada (<code>CLK = 0</code>).
-  </BroadsheetCol>
-</BroadsheetColumns>
-
-<BroadsheetSpan strong>
-  <SrAndDLatchLab />
+<BroadsheetSpan>
+  <RuleBand label="LIMITE DA SENSIBILIDADE AO NÍVEL">
+    Enquanto <code>CLK = 1</code> permanecer aberto por metade do período{" "}
+    <code>T</code>, qualquer circuito que leia <code>Q</code> para calcular o
+    próximo <code>D</code> sofre múltiplas sobrescritas no mesmo ciclo. Para
+    evitar essa corrida, a captura de <code>D</code> precisa ser restrita a um
+    único instante pontual da onda de clock.
+  </RuleBand>
 </BroadsheetSpan>
 
 
