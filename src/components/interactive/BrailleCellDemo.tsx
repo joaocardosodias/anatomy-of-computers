@@ -4,10 +4,13 @@ import {
   SequentialPathFlow,
   type FlowSegment,
 } from "../EditorialPrimitives";
+import {
+  DiagramFigure,
+  PAPER,
+} from "../diagrams/diagramTheme";
 
 type BrailleDots = [boolean, boolean, boolean, boolean, boolean, boolean];
 
-// Pontos Braille (1–6): coluna esquerda 1,2,3; coluna direita 4,5,6.
 const BRAILLE_LETTERS: Record<string, string> = {
   "100000": "A",
   "110000": "B",
@@ -53,12 +56,12 @@ const BRAILLE_NUMBERS: Record<string, string> = {
 const NUMBER_ESCAPE_KEY = "001111"; // pontos 3,4,5,6 (⠼)
 
 const DOT_POSITIONS: { idx: number; num: number; cx: number; cy: number }[] = [
-  { idx: 0, num: 1, cx: 92, cy: 106 },
-  { idx: 1, num: 2, cx: 92, cy: 162 },
-  { idx: 2, num: 3, cx: 92, cy: 218 },
-  { idx: 3, num: 4, cx: 160, cy: 106 },
-  { idx: 4, num: 5, cx: 160, cy: 162 },
-  { idx: 5, num: 6, cx: 160, cy: 218 },
+  { idx: 0, num: 1, cx: 92, cy: 146 },
+  { idx: 1, num: 2, cx: 92, cy: 202 },
+  { idx: 2, num: 3, cx: 92, cy: 258 },
+  { idx: 3, num: 4, cx: 160, cy: 146 },
+  { idx: 4, num: 5, cx: 160, cy: 202 },
+  { idx: 5, num: 6, cx: 160, cy: 258 },
 ];
 
 export function BrailleCellDemo() {
@@ -94,435 +97,347 @@ export function BrailleCellDemo() {
     });
   };
 
-  const clearCell = () => {
-    setDots([false, false, false, false, false, false]);
-    setNumberMode(false);
-  };
-
   const flowSegments: FlowSegment[] = [
-    { path: "M 220 162 L 270 162", dur: 0.9, color: "var(--accent)" },
-    { path: "M 470 162 L 520 162", dur: 0.9, color: "var(--accent)" },
+    { path: "M 220 202 L 270 202", dur: 0.9, color: "var(--accent)" },
+    { path: "M 470 202 L 520 202", dur: 0.9, color: "var(--accent)" },
   ];
 
   const outputSubtitle = isNumberPrefix
     ? "prefixo de escape: ativa números"
     : numberMode
       ? decoded
-        ? `lido como dígito (modo números)`
+        ? "lido como dígito (modo números)"
         : "padrão sem dígito neste modo"
       : decoded
-        ? `lido como letra (modo letras)`
+        ? "lido como letra (modo letras)"
         : patternNum === 0
           ? "espaço (todos lisos)"
           : "símbolo / pontuação / livre";
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 1.2 · CÉLULA DE 6 BITS
-          </div>
-          <h3 className="interactive-lab-title">
-            Grade Braille (3×2 pontos) e código de escape
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Clique nos 6 pontos ou alterne o modo de interpretação.
-        </span>
-      </div>
+    <DiagramFigure
+      viewBox="0 48 760 292"
+      caption="Figura 1.6: Grade Braille (3 × 2 pontos) e indicador de modo numérico (⠼)."
+    >
+      <RedHatchDefs prefix={idPrefix} />
+      <rect x="0" y="48" width="760" height="292" fill={PAPER} />
 
-      <div className="interactive-lab-canvas">
-        <svg
-          viewBox="0 0 760 306"
-          role="img"
-          aria-label="Célula Braille de 6 pontos conectada a um seletor de modo letras ou números e à saída decodificada"
-        >
-          <RedHatchDefs prefix={idPrefix} />
+      {/* Rótulos das três colunas */}
+      <text
+        x="126"
+        y="74"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="9.2"
+        letterSpacing="0.12em"
+        fill="var(--ink-muted)"
+      >
+        CÉLULA TÁTIL (6 PONTOS)
+      </text>
+      <text
+        x="370"
+        y="74"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="9.2"
+        letterSpacing="0.12em"
+        fill={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink-muted)"}
+      >
+        CONTEXTO / ESCAPE
+      </text>
+      <text
+        x="624"
+        y="74"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="9.2"
+        letterSpacing="0.12em"
+        fill="var(--ink-muted)"
+      >
+        INTERPRETAÇÃO
+      </text>
 
-          {/* Rótulos das três colunas */}
-          <text
-            x="126"
-            y="34"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            letterSpacing="0.12em"
-            fill="var(--ink-muted)"
-          >
-            CÉLULA TÁTIL (6 PONTOS)
-          </text>
-          <text
-            x="370"
-            y="34"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            letterSpacing="0.12em"
-            fill={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink-muted)"}
-          >
-            CONTEXTO / ESCAPE
-          </text>
-          <text
-            x="624"
-            y="34"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            letterSpacing="0.12em"
-            fill="var(--ink-muted)"
-          >
-            INTERPRETAÇÃO
-          </text>
+      {/* Fios horizontais entre os 3 blocos */}
+      <line
+        x1="220"
+        y1="202"
+        x2="270"
+        y2="202"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+      />
+      <line
+        x1="470"
+        y1="202"
+        x2="520"
+        y2="202"
+        stroke="var(--accent)"
+        strokeWidth="1.6"
+      />
 
-          {/* Fios horizontais entre os 3 blocos */}
-          <line
-            x1="220"
-            y1="162"
-            x2="270"
-            y2="162"
-            stroke="var(--accent)"
-            strokeWidth="1.6"
-          />
-          <line
-            x1="470"
-            y1="162"
-            x2="520"
-            y2="162"
-            stroke="var(--accent)"
-            strokeWidth="1.6"
-          />
+      {/* Seta sequencial mascarada percorrendo os 2 fios */}
+      <SequentialPathFlow
+        key={`br-${bitKey}-${numberMode ? "N" : "L"}`}
+        segments={flowSegments}
+      />
 
-          {/* Seta sequencial mascarada percorrendo os 2 fios */}
-          <SequentialPathFlow
-            key={`br-${bitKey}-${numberMode ? "N" : "L"}`}
-            segments={flowSegments}
-          />
+      {/* Bloco esquerdo: célula Braille 3×2 */}
+      <rect
+        x="32"
+        y="94"
+        width="188"
+        height="216"
+        fill="var(--paper)"
+        stroke="var(--ink)"
+        strokeWidth="1.25"
+      />
+      <text
+        x="126"
+        y="116"
+        textAnchor="middle"
+        fontFamily="Newsreader, Georgia, serif"
+        fontSize="11.5"
+        fontStyle="italic"
+        fill="var(--ink-muted)"
+      >
+        liso = 0 · relevo = 1
+      </text>
 
-          {/* Bloco esquerdo: célula Braille 3×2 */}
-          <rect
-            x="32"
-            y="54"
-            width="188"
-            height="216"
-            fill="var(--paper)"
-            stroke="var(--ink)"
-            strokeWidth="1.25"
-          />
-          <text
-            x="126"
-            y="76"
-            textAnchor="middle"
-            fontFamily="Newsreader, Georgia, serif"
-            fontSize="11.5"
-            fontStyle="italic"
-            fill="var(--ink-muted)"
-          >
-            liso = 0 · relevo = 1
-          </text>
-
-          {DOT_POSITIONS.map((pos) => {
-            const raised = dots[pos.idx];
-            return (
-              <g
-                key={pos.num}
-                onClick={() => toggleDot(pos.idx)}
-                style={{ cursor: "pointer" }}
-                role="button"
-                tabIndex={0}
-                aria-pressed={raised}
-                aria-label={`Alternar ponto ${pos.num} (${raised ? "relevo" : "liso"})`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleDot(pos.idx);
-                  }
-                }}
-              >
-                <circle
-                  cx={pos.cx}
-                  cy={pos.cy}
-                  r="19"
-                  fill={raised ? "var(--accent)" : "var(--paper)"}
-                  stroke={raised ? "var(--accent)" : "var(--ink)"}
-                  strokeWidth={raised ? "1.6" : "1.2"}
-                />
-                {raised && (
-                  <circle
-                    cx={pos.cx}
-                    cy={pos.cy}
-                    r="23"
-                    fill="none"
-                    stroke="var(--accent)"
-                    strokeWidth="0.9"
-                    strokeDasharray="2 2"
-                  />
-                )}
-                <text
-                  x={pos.cx}
-                  y={pos.cy + 4.5}
-                  textAnchor="middle"
-                  fontFamily="IBM Plex Mono, monospace"
-                  fontSize="12"
-                  fontWeight="500"
-                  fill={raised ? "var(--paper)" : "var(--ink)"}
-                >
-                  {pos.num}
-                </text>
-              </g>
-            );
-          })}
-
-          <text
-            x="126"
-            y="256"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            fill="var(--ink-muted)"
-          >
-            {activeDotNums.length > 0
-              ? `pontos: ${activeDotNums.join(", ")}`
-              : "nenhum ponto ativo"}
-          </text>
-
-          {/* Bloco central: seletor de contexto / escape + faixa de 6 bits */}
-          <rect
-            x="270"
-            y="72"
-            width="200"
-            height="180"
-            fill={
-              numberMode || isNumberPrefix
-                ? `url(#${idPrefix}-red-hatch)`
-                : "var(--paper)"
-            }
-            stroke={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink)"}
-            strokeWidth={numberMode || isNumberPrefix ? "1.4" : "1.2"}
-          />
-          <rect x="276" y="78" width="188" height="168" fill="var(--paper)" />
-
-          {/* Chave clicável de modo */}
+      {DOT_POSITIONS.map((pos) => {
+        const raised = dots[pos.idx];
+        return (
           <g
-            onClick={() => setNumberMode((m) => !m)}
+            key={pos.num}
+            onClick={() => toggleDot(pos.idx)}
             style={{ cursor: "pointer" }}
             role="button"
             tabIndex={0}
-            aria-pressed={numberMode}
-            aria-label="Alternar modo letras e números"
+            aria-pressed={raised}
+            aria-label={`Alternar ponto ${pos.num} (${raised ? "relevo" : "liso"})`}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setNumberMode((m) => !m);
+                toggleDot(pos.idx);
               }
             }}
           >
-            <rect
-              x="288"
-              y="92"
-              width="164"
-              height="38"
-              fill={numberMode ? "var(--accent)" : "var(--paper)"}
-              stroke={numberMode ? "var(--accent)" : "var(--ink)"}
-              strokeWidth="1.2"
+            <circle
+              cx={pos.cx}
+              cy={pos.cy}
+              r="19"
+              fill={raised ? "var(--accent)" : "var(--paper)"}
+              stroke={raised ? "var(--accent)" : "var(--ink)"}
+              strokeWidth={raised ? "1.6" : "1.2"}
             />
+            {raised && (
+              <circle
+                cx={pos.cx}
+                cy={pos.cy}
+                r="23"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="0.9"
+                strokeDasharray="2 2"
+              />
+            )}
             <text
-              x="370"
-              y="108"
+              x={pos.cx}
+              y={pos.cy + 4.5}
               textAnchor="middle"
               fontFamily="IBM Plex Mono, monospace"
-              fontSize="8.8"
-              letterSpacing="0.08em"
-              fill={numberMode ? "var(--accent-wash)" : "var(--ink-muted)"}
-            >
-              MODO ATUAL (CLIQUE)
-            </text>
-            <text
-              x="370"
-              y="123"
-              textAnchor="middle"
-              fontFamily="IBM Plex Mono, monospace"
-              fontSize="10.5"
+              fontSize="12"
               fontWeight="500"
-              fill={numberMode ? "var(--paper)" : "var(--ink)"}
+              fill={raised ? "var(--paper)" : "var(--ink)"}
             >
-              {numberMode ? "NÚMEROS (prefixo ⠼)" : "LETRAS (padrão)"}
+              {pos.num}
             </text>
           </g>
+        );
+      })}
 
-          <text
-            x="370"
-            y="156"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.4"
-            letterSpacing="0.08em"
-            fill="var(--ink-muted)"
-          >
-            PADRÃO DE 6 BITS (p1 → p6)
-          </text>
+      <text
+        x="126"
+        y="296"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="9"
+        fill="var(--ink-muted)"
+      >
+        {activeDotNums.length > 0
+          ? `pontos: ${activeDotNums.join(", ")}`
+          : "nenhum ponto ativo"}
+      </text>
 
-          {/* 6 células de bits */}
-          {dots.map((raised, idx) => {
-            const bx = 295 + idx * 25.5;
-            return (
-              <g key={idx}>
-                <rect
-                  x={bx}
-                  y="166"
-                  width="22"
-                  height="26"
-                  fill={raised ? "var(--accent)" : "var(--paper)"}
-                  stroke={raised ? "var(--accent)" : "var(--ink)"}
-                  strokeWidth="1"
-                />
-                <text
-                  x={bx + 11}
-                  y="183.5"
-                  textAnchor="middle"
-                  fontFamily="IBM Plex Mono, monospace"
-                  fontSize="12"
-                  fontWeight="500"
-                  fill={raised ? "var(--paper)" : "var(--ink)"}
-                >
-                  {raised ? "1" : "0"}
-                </text>
-                <text
-                  x={bx + 11}
-                  y="204"
-                  textAnchor="middle"
-                  fontFamily="IBM Plex Mono, monospace"
-                  fontSize="8"
-                  fill="var(--ink-muted)"
-                >
-                  p{idx + 1}
-                </text>
-              </g>
-            );
-          })}
+      {/* Bloco central: seletor de contexto / escape + faixa de 6 bits */}
+      <rect
+        x="270"
+        y="112"
+        width="200"
+        height="180"
+        fill={
+          numberMode || isNumberPrefix
+            ? `url(#${idPrefix}-red-hatch)`
+            : "var(--paper)"
+        }
+        stroke={numberMode || isNumberPrefix ? "var(--accent)" : "var(--ink)"}
+        strokeWidth={numberMode || isNumberPrefix ? "1.4" : "1.2"}
+      />
+      <rect x="276" y="118" width="188" height="168" fill="var(--paper)" />
 
-          <text
-            x="370"
-            y="230"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9.5"
-            fill="var(--accent-deep)"
-          >
-            padrão #{patternNum} de 64 (2⁶)
-          </text>
+      {/* Chave clicável de modo diretamente no SVG */}
+      <g
+        onClick={() => setNumberMode((m) => !m)}
+        style={{ cursor: "pointer" }}
+        role="button"
+        tabIndex={0}
+        aria-pressed={numberMode}
+        aria-label="Alternar modo letras e números"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setNumberMode((m) => !m);
+          }
+        }}
+      >
+        <rect
+          x="288"
+          y="132"
+          width="164"
+          height="38"
+          fill={numberMode ? "var(--accent)" : "var(--paper)"}
+          stroke={numberMode ? "var(--accent)" : "var(--ink)"}
+          strokeWidth="1.2"
+        />
+        <text
+          x="370"
+          y="148"
+          textAnchor="middle"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.8"
+          letterSpacing="0.08em"
+          fill={numberMode ? "var(--accent-wash)" : "var(--ink-muted)"}
+        >
+          MODO ATUAL
+        </text>
+        <text
+          x="370"
+          y="163"
+          textAnchor="middle"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10.5"
+          fontWeight="500"
+          fill={numberMode ? "var(--paper)" : "var(--ink)"}
+        >
+          {numberMode ? "NÚMEROS (prefixo ⠼)" : "LETRAS (padrão)"}
+        </text>
+      </g>
 
-          {/* Bloco direito: saída decodificada */}
-          <rect
-            x="520"
-            y="72"
-            width="208"
-            height="180"
-            fill={decoded ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
-            stroke={decoded ? "var(--accent)" : "var(--ink-muted)"}
-            strokeWidth={decoded ? "1.5" : "1.15"}
-          />
-          <rect x="528" y="80" width="192" height="164" fill="var(--paper)" />
-          <text
-            x="624"
-            y="108"
-            textAnchor="middle"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.8"
-            letterSpacing="0.1em"
-            fill="var(--ink-muted)"
-          >
-            SÍMBOLO LIDO
-          </text>
-          <text
-            x="624"
-            y="184"
-            textAnchor="middle"
-            fontFamily="Newsreader, Georgia, serif"
-            fontSize={decoded ? "68" : "46"}
-            fontWeight="500"
-            fill={decoded ? "var(--accent-deep)" : "var(--ink-muted)"}
-          >
-            {decoded ?? "—"}
-          </text>
-          <text
-            x="624"
-            y="224"
-            textAnchor="middle"
-            fontFamily="Newsreader, Georgia, serif"
-            fontStyle="italic"
-            fontSize="11.5"
-            fill="var(--ink-muted)"
-          >
-            {outputSubtitle}
-          </text>
-        </svg>
+      <text
+        x="370"
+        y="196"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="8.4"
+        letterSpacing="0.08em"
+        fill="var(--ink-muted)"
+      >
+        PADRÃO DE 6 BITS (p1 → p6)
+      </text>
 
-        <div className="interactive-controls">
-          <button
-            type="button"
-            className={
-              numberMode
-                ? "editorial-btn editorial-btn--active"
-                : "editorial-btn"
-            }
-            onClick={() => setNumberMode((m) => !m)}
-          >
-            {numberMode
-              ? "Modo: Números (⠼) — voltar p/ Letras"
-              : "Modo: Letras — ativar Números (⠼)"}
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={clearCell}
-          >
-            Limpar
-          </button>
-        </div>
+      {/* 6 células de bits */}
+      {dots.map((raised, idx) => {
+        const bx = 295 + idx * 25.5;
+        return (
+          <g key={idx}>
+            <rect
+              x={bx}
+              y="206"
+              width="22"
+              height="26"
+              fill={raised ? "var(--accent)" : "var(--paper)"}
+              stroke={raised ? "var(--accent)" : "var(--ink)"}
+              strokeWidth="1"
+            />
+            <text
+              x={bx + 11}
+              y="223.5"
+              textAnchor="middle"
+              fontFamily="IBM Plex Mono, monospace"
+              fontSize="12"
+              fontWeight="500"
+              fill={raised ? "var(--paper)" : "var(--ink)"}
+            >
+              {raised ? "1" : "0"}
+            </text>
+            <text
+              x={bx + 11}
+              y="244"
+              textAnchor="middle"
+              fontFamily="IBM Plex Mono, monospace"
+              fontSize="8"
+              fill="var(--ink-muted)"
+            >
+              p{idx + 1}
+            </text>
+          </g>
+        );
+      })}
 
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">
-            {`PADRÃO ${patternNum} de 64`}
-          </span>
-          Os seis pontos formam a sequência <code>{bitKey}</code> (
-          <strong>padrão #{patternNum}</strong> entre os{" "}
-          <code>
-            2<sup>6</sup> = 64
-          </code>{" "}
-          possíveis).{" "}
-          {isNumberPrefix ? (
-            <>
-              O sinal <code>⠼</code> (pontos 3, 4, 5 e 6) funciona como um{" "}
-              <strong>código de escape</strong>: ele não imprime um dígito, mas
-              avisa ao leitor que as células seguintes devem ser lidas como
-              números.
-            </>
-          ) : numberMode ? (
-            <>
-              Com o modo <strong>números</strong> ativo (
-              <code>A–I = 1–9, J = 0</code>), o mesmo relevo ganha outro
-              significado sem mudar um único ponto no papel (
-              {decoded ? (
-                <>
-                  aqui vira <strong>{decoded}</strong>
-                </>
-              ) : (
-                "aqui não há dígito associado"
-              )}
-              ). Alterne para <em>Letras</em> para ver a outra leitura.
-            </>
-          ) : (
-            <>
-              No modo <strong>letras</strong>, este relevo é lido como{" "}
-              <strong>{decoded ?? "nenhuma letra"}</strong>. Clique no botão de
-              modo para ver como o prefixo de escape <code>⠼</code> reaproveita
-              os mesmos padrões de <code>A–J</code> para escrever{" "}
-              <code>1–9</code> e <code>0</code>.
-            </>
-          )}
-        </div>
-      </div>
-    </div>
+      <text
+        x="370"
+        y="270"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="9.5"
+        fill="var(--accent-deep)"
+      >
+        padrão #{patternNum} de 64 (2⁶)
+      </text>
+
+      {/* Bloco direito: saída decodificada */}
+      <rect
+        x="520"
+        y="112"
+        width="208"
+        height="180"
+        fill={decoded ? `url(#${idPrefix}-red-hatch)` : "var(--paper)"}
+        stroke={decoded ? "var(--accent)" : "var(--ink-muted)"}
+        strokeWidth={decoded ? "1.5" : "1.15"}
+      />
+      <rect x="528" y="120" width="192" height="164" fill="var(--paper)" />
+      <text
+        x="624"
+        y="148"
+        textAnchor="middle"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="8.8"
+        letterSpacing="0.1em"
+        fill="var(--ink-muted)"
+      >
+        SÍMBOLO LIDO
+      </text>
+      <text
+        x="624"
+        y="224"
+        textAnchor="middle"
+        fontFamily="Newsreader, Georgia, serif"
+        fontSize={decoded ? "68" : "46"}
+        fontWeight="500"
+        fill={decoded ? "var(--accent-deep)" : "var(--ink-muted)"}
+      >
+        {decoded ?? "—"}
+      </text>
+      <text
+        x="624"
+        y="264"
+        textAnchor="middle"
+        fontFamily="Newsreader, Georgia, serif"
+        fontStyle="italic"
+        fontSize="11.5"
+        fill="var(--ink-muted)"
+      >
+        {outputSubtitle}
+      </text>
+    </DiagramFigure>
   );
 }

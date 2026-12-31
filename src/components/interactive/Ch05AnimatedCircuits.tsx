@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DiagramFigure } from "../diagrams/diagramTheme";
 
 const PAPER = "var(--paper)";
 const PAPER_SUBTLE = "var(--paper-subtle)";
@@ -592,65 +593,10 @@ export function BatteryBulbCircuitDiagram() {
   };
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.1 · CIRCUITO INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Bateria, interruptor e lâmpada
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Clique no interruptor do desenho ou no botão para abrir e fechar o circuito.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.72rem",
-              letterSpacing: "0.04em",
-              color: switchClosed ? ACCENT : MUTED,
-            }}
-          >
-            {switchClosed
-              ? "Estado: circuito fechado (corrente circulando)"
-              : "Estado: circuito aberto (sem corrente)"}
-          </span>
-
-          <button
-            type="button"
-            className={
-              switchClosed
-                ? "editorial-btn editorial-btn--active"
-                : "editorial-btn"
-            }
-            aria-pressed={switchClosed}
-            onClick={handleToggleSwitch}
-          >
-            {switchClosed ? "Abrir chave" : "Fechar chave"}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 256"
-          className="diagram-svg"
-          role="img"
-          aria-label="Circuito elétrico interativo com bateria, interruptor e lâmpada"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 256"
+      caption="Figura 5.1: Bateria, interruptor e lâmpada em um laço fechado de corrente."
+    >
           <rect x="0" y="0" width="680" height="256" fill={PAPER} />
 
           {/* Wire from battery + up to switch left */}
@@ -736,9 +682,7 @@ export function BatteryBulbCircuitDiagram() {
               ? "Corrente circula no laço completo"
               : "Caminho interrompido: zero corrente"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -754,64 +698,10 @@ export function RelayCutawayActionDiagram() {
   };
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.6 · CORTE INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Relé eletromecânico em ação
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Acione a bobina para ver a armadura fechar o circuito local independente.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.72rem",
-              color: energized ? ACCENT : MUTED,
-            }}
-          >
-            {energized
-              ? "Estado: bobina energizada (contato NO fechado)"
-              : "Estado: repouso (contato NO aberto)"}
-          </span>
-
-          <button
-            type="button"
-            className={
-              energized ? "editorial-btn editorial-btn--active" : "editorial-btn"
-            }
-            aria-pressed={energized}
-            onClick={toggleEnergized}
-          >
-            {energized
-              ? "Desligar entrada (In = 0)"
-              : "Energizar entrada (In = 1)"}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 324"
-          className="diagram-svg"
-          role="img"
-          aria-label="Corte interativo de um relé eletromecânico no estilo editorial do site"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 324"
+      caption="Figura 5.6: Corte de um relé eletromecânico acionando o contato NO."
+    >
           <rect x="0" y="0" width="680" height="324" fill={PAPER} />
 
           {/* Clean Editorial Relay Enclosure */}
@@ -852,9 +742,9 @@ export function RelayCutawayActionDiagram() {
           <AnimatedWire d="M 212 28 L 212 74" active={true} flowing={energized} />
           <circle cx="212" cy="44" r="2.6" fill={ACCENT} />
 
-          {/* In wire entering from left into electromagnet top winding */}
+          {/* In wire entering from left into electromagnet top winding (clickable pin) */}
           <text
-            x="96"
+            x="66"
             y="153"
             textAnchor="end"
             fontFamily={MONO}
@@ -865,6 +755,25 @@ export function RelayCutawayActionDiagram() {
             In
           </text>
           <AnimatedWire d="M 104 148 L 212 148" active={energized} />
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={`Alternar entrada In (atual ${energized ? 1 : 0})`}
+            onClick={toggleEnergized}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleEnergized();
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <circle cx="92" cy="148" r="14" fill="none" stroke={energized ? ACCENT : RULE_STRONG} strokeDasharray="2.5 2" strokeWidth="1" opacity="0.75" />
+            <circle cx="92" cy="148" r="10.5" fill={energized ? ACCENT : PAPER} stroke={energized ? ACCENT : INK} strokeWidth="1.6" />
+            <text x="92" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={energized ? PAPER : INK} style={{ pointerEvents: "none" }}>
+              {energized ? "1" : "0"}
+            </text>
+          </g>
           <circle cx="154" cy="148" r="2.6" fill={energized ? ACCENT : RULE_STRONG} />
 
           {/* Return wire from electromagnet bottom winding down to Ground */}
@@ -1035,9 +944,7 @@ export function RelayCutawayActionDiagram() {
               ? "In = 1: bobina magnetizada atrai a armadura e fecha o contato NO"
               : "In = 0: bobina desligada, armadura permanece em repouso no contato superior"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1068,57 +975,13 @@ export function JouleHeatingDiagram() {
   const waveXs = mult === 1 ? [136, 220] : mult === 2 ? [92, 178, 264] : [68, 122, 178, 234, 290];
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.2 · ANIMAÇÃO INTERATIVA
-          </div>
-          <h3 className="interactive-lab-title">
-            Efeito Joule: colisões e calor (P = I² · R)
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Aumente a corrente para ver a velocidade das colisões e o crescimento quadrático do calor.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "flex-start",
-          }}
-        >
-          {([1, 2, 3] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              className={
-                mult === m ? "editorial-btn editorial-btn--active" : "editorial-btn"
-              }
-              aria-pressed={mult === m}
-              onClick={() => setMult(m)}
-            >
-              {m}× corrente ({m === 1 ? "I" : `${m}I`})
-            </button>
-          ))}
-        </div>
-
-        <svg
-          viewBox="0 0 680 238"
-          className="diagram-svg"
-          role="img"
-          aria-label="Animação interativa do efeito Joule mostrando elétrons colidindo com átomos e potência térmica crescendo com I ao quadrado"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 238"
+      caption="Figura 5.2: Efeito Joule: colisões no interior do resistor e crescimento quadrático da potência térmica (P = I² · R)."
+    >
           <rect x="0" y="0" width="680" height="238" fill={PAPER} />
 
-          {/* Left panel: animated electron collisions */}
-          <rect x="14" y="14" width="324" height="210" fill={PAPER} stroke={RULE} strokeWidth="1" />
+          {/* Left panel: animated electron collisions (borderless) */}
           <text
             x="176"
             y="34"
@@ -1249,8 +1112,8 @@ export function JouleHeatingDiagram() {
               : "3× corrente: colisões intensas, 9× mais calor."}
           </text>
 
-          {/* Right panel: quadratic power bar chart */}
-          <rect x="352" y="14" width="314" height="210" fill={PAPER} stroke={RULE} strokeWidth="1" />
+          {/* Right panel: quadratic power bar chart (borderless, subtle divider) */}
+          <line x1="346" y1="20" x2="346" y2="218" stroke={RULE} strokeWidth="1" />
           <text
             x="509"
             y="34"
@@ -1332,9 +1195,7 @@ export function JouleHeatingDiagram() {
           >
             Selecionado: {mult}× I gera {power}× P em calor (R fixo)
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1347,65 +1208,13 @@ export function ShortCircuitDiagram() {
   const toggleShort = () => setShortClosed((v) => !v);
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.3 · SIMULAÇÃO INTERATIVA
-          </div>
-          <h3 className="interactive-lab-title">
-            Circuito com carga versus curto-circuito
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Feche a chave da direita para comparar a corrente normal com o surto térmico.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.72rem",
-              color: shortClosed ? ACCENT : MUTED,
-            }}
-          >
-            {shortClosed
-              ? "Alerta: curto-circuito fechado (66 A · ≈ 218 W)"
-              : "Estado seguro: caminho de curto aberto"}
-          </span>
-          <button
-            type="button"
-            className={
-              shortClosed ? "editorial-btn editorial-btn--active" : "editorial-btn"
-            }
-            aria-pressed={shortClosed}
-            onClick={toggleShort}
-          >
-            {shortClosed ? "Abrir curto-circuito" : "Fechar curto-circuito"}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 245"
-          className="diagram-svg"
-          role="img"
-          aria-label="Simulação animada comparando circuito normal com resistor de 330 ohms e curto-circuito de 0,05 ohms"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 245"
+      caption="Figura 5.3: Comparação entre circuito normal com carga de 330 Ω e curto-circuito de 0,05 Ω."
+    >
           <rect x="0" y="0" width="680" height="245" fill={PAPER} />
 
-          {/* LEFT PANEL: Normal circuit */}
-          <rect x="14" y="14" width="318" height="216" fill={PAPER} stroke={RULE} strokeWidth="1" />
+          {/* LEFT PANEL: Normal circuit (borderless) */}
           <text
             x="173"
             y="34"
@@ -1447,16 +1256,8 @@ export function ShortCircuitDiagram() {
             P = 0,033 W · operação segura e fria
           </text>
 
-          {/* RIGHT PANEL: Short circuit (interactive) */}
-          <rect
-            x="348"
-            y="14"
-            width="318"
-            height="216"
-            fill={PAPER}
-            stroke={shortClosed ? ACCENT : RULE}
-            strokeWidth={shortClosed ? "1.6" : "1"}
-          />
+          {/* RIGHT PANEL: Short circuit (borderless, subtle divider) */}
+          <line x1="340" y1="20" x2="340" y2="224" stroke={RULE} strokeWidth="1" />
           <text
             x="507"
             y="34"
@@ -1583,11 +1384,9 @@ export function ShortCircuitDiagram() {
           >
             {shortClosed
               ? "P ≈ 218 W · fusível rompe / trilha queima"
-              : "Clique na chave acima para simular o curto"}
+              : "Chave aberta · caminho interrompido"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1600,61 +1399,10 @@ export function SeriesSwitchDiagram() {
   const lit = a && b;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.4 · CHAVES EM SÉRIE
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois interruptores em série
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Clique nas chaves A e B para testar as 4 combinações.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button
-              type="button"
-              className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={a}
-              onClick={() => setA((v) => !v)}
-            >
-              Chave A = {a ? "1 (fechada)" : "0 (aberta)"}
-            </button>
-            <button
-              type="button"
-              className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={b}
-              onClick={() => setB((v) => !v)}
-            >
-              Chave B = {b ? "1 (fechada)" : "0 (aberta)"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 232"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois interruptores em série com bateria e lâmpada"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 232"
+      caption="Figura 5.4: Dois interruptores em série (A · B): a lâmpada acende apenas com A = 1 e B = 1."
+    >
           <rect x="0" y="0" width="680" height="232" fill={PAPER} />
 
           <AnimatedWire d="M 120 96 L 120 66 Q 120 54 132 54 L 210 54" active={lit} />
@@ -1672,9 +1420,7 @@ export function SeriesSwitchDiagram() {
               ? "A = 1 e B = 1: o único caminho está completo e a lâmpada acende."
               : "Basta uma chave aberta para interromper o caminho."}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1687,61 +1433,10 @@ export function ParallelSwitchDiagram() {
   const lit = a || b;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.5 · CHAVES EM PARALELO
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois interruptores em paralelo
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Clique nas chaves A e B para testar as 4 combinações.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button
-              type="button"
-              className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={a}
-              onClick={() => setA((v) => !v)}
-            >
-              Chave A = {a ? "1 (fechada)" : "0 (aberta)"}
-            </button>
-            <button
-              type="button"
-              className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={b}
-              onClick={() => setB((v) => !v)}
-            >
-              Chave B = {b ? "1 (fechada)" : "0 (aberta)"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 242"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois interruptores em paralelo com bateria e lâmpada"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 242"
+      caption="Figura 5.5: Dois interruptores em paralelo (A + B): basta A = 1 ou B = 1 para acender a lâmpada."
+    >
           <rect x="0" y="0" width="680" height="242" fill={PAPER} />
 
           <AnimatedWire d="M 120 100 L 120 66 Q 120 54 132 54 L 222 54" active={lit} />
@@ -1764,9 +1459,7 @@ export function ParallelSwitchDiagram() {
               ? "Pelo menos um ramo fechado: a corrente encontra caminho e acende a lâmpada."
               : "A = 0 e B = 0: ambos os caminhos estão abertos e a lâmpada permanece apagada."}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1981,51 +1674,10 @@ export function RelayNotDiagram() {
   const outLit = !a;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.7 · INVERSOR (NOT) COM RELÉ
-          </div>
-          <h3 className="interactive-lab-title">
-            Inversor NOT usando o contato normalmente fechado (NC)
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Em repouso (A = 0), o contato NC conduz e acende a lâmpada; ao energizar (A = 1), ele abre.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <button
-            type="button"
-            className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={a}
-            onClick={() => setA((v) => !v)}
-          >
-            Chave A = {a ? "1 (bobina ligada)" : "0 (repouso)"}
-          </button>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: outLit ? ACCENT : MUTED }}>
-            Saída L = ¬A → {outLit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 282"
-          className="diagram-svg"
-          role="img"
-          aria-label="Inversor NOT construído com um relé usando o contato normalmente fechado NC"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 282"
+      caption="Figura 5.7: Inversor NOT construído com relé usando o contato normalmente fechado (NC)."
+    >
           <rect x="0" y="0" width="680" height="282" fill={PAPER} />
 
           <text x="224" y="24" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="600" fill={ACCENT}>
@@ -2057,9 +1709,7 @@ export function RelayNotDiagram() {
               ? "A = 0: bobina desligada, contato NC fechado → L = 1 (lâmpada acesa)"
               : "A = 1: bobina puxa a armadura, abre o contato NC → L = 0 (lâmpada apagada)"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2072,51 +1722,10 @@ export function RelaySeriesAndDiagram() {
   const lit = a && b;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.8 · PORTA AND COM RELÉS
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois relés em série (NO + NO)
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          A saída NO do primeiro relé desce diretamente para o contato comum do segundo.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button type="button" className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={a} onClick={() => setA((v) => !v)}>
-              Chave A = {a ? "1" : "0"}
-            </button>
-            <button type="button" className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={b} onClick={() => setB((v) => !v)}>
-              Chave B = {b ? "1" : "0"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 412"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés em série implementando a porta AND"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 412"
+      caption="Figura 5.8: Porta AND construída com dois relés em série (contatos NO em cascata)."
+    >
           <rect x="0" y="0" width="680" height="412" fill={PAPER} />
 
           {/* VDD entering Relay 1 pivot (194, 62) */}
@@ -2152,9 +1761,7 @@ export function RelaySeriesAndDiagram() {
           <text x="565" y="362" textAnchor="middle" fontFamily={MONO} fontSize="9.3" fill={lit ? ACCENT : MUTED}>
             {lit ? "A = 1 e B = 1" : "Lâmpada apagada"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2167,51 +1774,10 @@ export function RelayParallelOrDiagram() {
   const lit = a || b;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.9 · PORTA OR COM RELÉS
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois relés em paralelo (NO + NO)
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Cada relé tem sua própria fonte VDD; basta A ou B fechar para acender a lâmpada.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button type="button" className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={a} onClick={() => setA((v) => !v)}>
-              Chave A = {a ? "1" : "0"}
-            </button>
-            <button type="button" className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={b} onClick={() => setB((v) => !v)}>
-              Chave B = {b ? "1" : "0"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 412"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés em paralelo implementando a porta OR"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 412"
+      caption="Figura 5.9: Porta OR construída com dois relés em paralelo (contatos NO em paralelo)."
+    >
           <rect x="0" y="0" width="680" height="412" fill={PAPER} />
 
           {/* Separate VDD for Relay 1 */}
@@ -2242,9 +1808,7 @@ export function RelayParallelOrDiagram() {
           <text x="565" y="362" textAnchor="middle" fontFamily={MONO} fontSize="9.3" fill={lit ? ACCENT : MUTED}>
             {lit ? "A ou B fechada" : "Lâmpada apagada"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2257,51 +1821,10 @@ export function RelayNandDiagram() {
   const lit = !(a && b);
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.10 · PORTA NAND COM RELÉS
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois relés com contatos NC em paralelo
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          A lâmpada só apaga quando ambos os relés abrem seus contatos NC (A = 1 e B = 1).
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button type="button" className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={a} onClick={() => setA((v) => !v)}>
-              Chave A = {a ? "1" : "0"}
-            </button>
-            <button type="button" className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={b} onClick={() => setB((v) => !v)}>
-              Chave B = {b ? "1" : "0"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 412"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés com contatos normalmente fechados em paralelo implementando a porta NAND"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 412"
+      caption="Figura 5.10: Porta NAND construída com dois relés em contatos normalmente fechados (NC) em paralelo."
+    >
           <rect x="0" y="0" width="680" height="412" fill={PAPER} />
 
           <text x="194" y="20" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="600" fill={ACCENT}>
@@ -2329,9 +1852,7 @@ export function RelayNandDiagram() {
           <text x="565" y="358" textAnchor="middle" fontFamily={MONO} fontSize="9.3" fill={lit ? ACCENT : MUTED}>
             {lit ? "¬(A · B) = 1" : "A = 1 e B = 1 → 0"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2344,51 +1865,10 @@ export function RelayNorDiagram() {
   const lit = !(a || b);
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.11 · PORTA NOR COM RELÉS
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois relés com contatos NC em série
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          A lâmpada só acende quando ambos os relés estão em repouso (A = 0 e B = 0).
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button type="button" className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={a} onClick={() => setA((v) => !v)}>
-              Chave A = {a ? "1" : "0"}
-            </button>
-            <button type="button" className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={b} onClick={() => setB((v) => !v)}>
-              Chave B = {b ? "1" : "0"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 412"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés com contatos normalmente fechados em série implementando a porta NOR"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 412"
+      caption="Figura 5.11: Porta NOR construída com dois relés em contatos normalmente fechados (NC) em série."
+    >
           <rect x="0" y="0" width="680" height="412" fill={PAPER} />
 
           <text x="194" y="20" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="600" fill={ACCENT}>
@@ -2417,9 +1897,7 @@ export function RelayNorDiagram() {
           <text x="565" y="358" textAnchor="middle" fontFamily={MONO} fontSize="9.3" fill={lit ? ACCENT : MUTED}>
             {lit ? "A = 0 e B = 0 → 1" : "¬(A + B) = 0"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2434,51 +1912,10 @@ export function RelayXorDiagram() {
   const r1NoLive = a;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.12 · PORTA XOR COM RELÉS
-          </div>
-          <h3 className="interactive-lab-title">
-            Dois relés com contatos cruzados (interruptor paralelo)
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          A lâmpada acende apenas quando as chaves A e B estão em estados diferentes (A ≠ B).
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            <button type="button" className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={a} onClick={() => setA((v) => !v)}>
-              Chave A = {a ? "1" : "0"}
-            </button>
-            <button type="button" className={b ? "editorial-btn editorial-btn--active" : "editorial-btn"} aria-pressed={b} onClick={() => setB((v) => !v)}>
-              Chave B = {b ? "1" : "0"}
-            </button>
-          </div>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: lit ? ACCENT : MUTED }}>
-            Lâmpada: {lit ? "ACESA (1)" : "APAGADA (0)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 412"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés com contatos cruzados NC e NO implementando a porta XOR"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 412"
+      caption="Figura 5.12: Porta XOR construída com dois relés de contatos cruzados (acende apenas quando A ≠ B)."
+    >
           <rect x="0" y="0" width="680" height="412" fill={PAPER} />
 
           {/* VDD entering Relay 1 pivot (150, 62) */}
@@ -2535,9 +1972,7 @@ export function RelayXorDiagram() {
           <text x="616" y="358" textAnchor="middle" fontFamily={MONO} fontSize="9.3" fill={lit ? ACCENT : MUTED}>
             {lit ? "A ≠ B → 1" : "A = B → 0"}
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -2548,51 +1983,10 @@ export function RelayCascadeDiagram() {
   const [a, setA] = useState(false);
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.13 · RELÉS EM CASCATA
-          </div>
-          <h3 className="interactive-lab-title">
-            A saída de um relé acionando a bobina do próximo
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          A chave A comanda apenas o primeiro relé; ele próprio liga o segundo.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "space-between",
-          }}
-        >
-          <button
-            type="button"
-            className={a ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={a}
-            onClick={() => setA((v) => !v)}
-          >
-            Chave de entrada = {a ? "1 (fechada)" : "0 (aberta)"}
-          </button>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.74rem", color: a ? ACCENT : MUTED }}>
-            {a ? "Relé 1 fecha → energiza Relé 2 → lâmpada acesa" : "Ambos em repouso (apagada)"}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 264"
-          className="diagram-svg"
-          role="img"
-          aria-label="Dois relés em cascata onde a saída do primeiro energiza a bobina do segundo"
-          style={{ marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 680 264"
+      caption="Figura 5.13: Dois relés em cascata: a saída do primeiro energiza a bobina do segundo."
+    >
           <rect x="0" y="0" width="680" height="264" fill={PAPER} />
 
           {/* Switch feeding Relay 1 coil (coilTop = 140 + 10 = 150) */}
@@ -2710,9 +2104,7 @@ export function RelayCascadeDiagram() {
           <text x="418" y="252" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fill={MUTED}>
             Relé 2
           </text>
-        </svg>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 

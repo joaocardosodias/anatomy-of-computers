@@ -284,9 +284,10 @@ export const BOOK_CHAPTERS: ChapterGroup[] = [
       { slug: "7-3-flip-flops-registradores-contadores", number: "7.3", title: "Flip-flops, registradores e contadores", chapterNumber: "07", status: "published" },
       { slug: "7-4-propagacao-setup-hold-metaestabilidade", number: "7.4", title: "Propagação, setup, hold e metaestabilidade", chapterNumber: "07", status: "published" },
       { slug: "7-5-maquinas-de-estados-finitos", number: "7.5", title: "Máquinas de estados finitos", chapterNumber: "07", status: "published" },
-      { slug: "7-6-sram-dram-refresh", number: "7.6", title: "SRAM, DRAM e refresh", chapterNumber: "07", status: "published" },
-      { slug: "7-7-organizacao-da-ram-e-endianness", number: "7.7", title: "Organização da RAM e endianness", chapterNumber: "07", status: "published" },
-      { slug: "7-8-rom-memoria-nao-volatil-boot", number: "7.8", title: "ROM, memória não volátil e boot", chapterNumber: "07", status: "published" },
+      { slug: "7-6-memoria-ram", number: "7.6", title: "Memória RAM", chapterNumber: "07", status: "planned" },
+      { slug: "7-6-sram-dram-refresh", number: "7.7", title: "SRAM, DRAM e refresh", chapterNumber: "07", status: "published" },
+      { slug: "7-7-organizacao-da-ram-e-endianness", number: "7.8", title: "Organização da RAM e endianness", chapterNumber: "07", status: "published" },
+      { slug: "7-8-rom-memoria-nao-volatil-boot", number: "7.9", title: "ROM, memória não volátil e boot", chapterNumber: "07", status: "published" },
     ],
   },
   {

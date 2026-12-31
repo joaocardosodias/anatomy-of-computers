@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { renderRichText } from "../RichText";
 import {
   COBALT,
   COBALT_DARK,
   COBALT_WASH,
+  DiagramFigure,
   DiagramProps,
   INK,
   MONO,
@@ -87,6 +89,867 @@ function NandGate({
       highlight={highlight}
       label={label}
     />
+  );
+}
+
+function GatePin({
+  x,
+  y,
+  label,
+  active,
+  ariaLabel,
+  onClick,
+}: {
+  x: number;
+  y: number;
+  label: 0 | 1;
+  active: boolean;
+  ariaLabel: string;
+  onClick: () => void;
+}) {
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      style={{ cursor: "pointer", outline: "none" }}
+    >
+      <circle
+        cx={x}
+        cy={y}
+        r={14}
+        fill="none"
+        stroke={active ? COBALT : RULE_STRONG}
+        strokeDasharray="2.5 2"
+        strokeWidth={1}
+        opacity={0.75}
+      />
+      <circle
+        cx={x}
+        cy={y}
+        r={10.5}
+        fill={active ? COBALT : PAPER}
+        stroke={active ? COBALT_DARK : INK}
+        strokeWidth={1.6}
+      />
+      <text
+        x={x}
+        y={y + 3.8}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="10.5"
+        fontWeight="700"
+        fill={active ? PAPER : INK}
+        style={{ pointerEvents: "none" }}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function GateOutputPin({
+  x,
+  y,
+  value,
+}: {
+  x: number;
+  y: number;
+  value: 0 | 1;
+}) {
+  const active = value === 1;
+  return (
+    <g>
+      <circle
+        cx={x}
+        cy={y}
+        r={10.5}
+        fill={active ? COBALT : PAPER}
+        stroke={active ? COBALT_DARK : RULE_STRONG}
+        strokeWidth={1.6}
+      />
+      <text
+        x={x}
+        y={y + 3.8}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="10.5"
+        fontWeight="700"
+        fill={active ? PAPER : INK}
+      >
+        {value}
+      </text>
+    </g>
+  );
+}
+
+/**
+ * 4.1 — Porta lógica NOT isolada com pino clicável.
+ */
+export function NotGateDiagram({
+  caption = "Figura 4.2: Porta lógica NOT (inversor): símbolo triangular com bolha de inversão na saída.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(0);
+  const out: 0 | 1 = a === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 54 680 120" caption={caption}>
+      <rect x="0" y="54" width="680" height="120" fill={PAPER} />
+
+      <text x="164" y="114" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="110" x2="298" y2="110" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={110}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <NotGate x={298} y={110} w={82} h={58} bubbleR={7.2} strokeWidth={2} active={out === 1} />
+
+      <line x1="380" y1="110" x2="478" y2="110" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.4 : 1.8} />
+      <GateOutputPin x={490} y={110} value={out} />
+      <text x="514" y="114" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        ¬A
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.1 — Porta lógica AND isolada com pinos clicáveis.
+ */
+export function AndGateDiagram({
+  caption = "Figura 4.3: Porta lógica AND: dorso reto e frente arredondada, com saída 1 somente quando A = 1 e B = 1.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(1);
+  const out: 0 | 1 = a === 1 && b === 1 ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 56 680 132" caption={caption}>
+      <rect x="0" y="56" width="680" height="132" fill={PAPER} />
+
+      <text x="164" y="102" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="98" x2="300" y2="98" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={98}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <text x="164" y="142" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="202" y1="138" x2="300" y2="138" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={138}
+        label={b}
+        active={b === 1}
+        ariaLabel={`Alternar entrada B (atual ${b})`}
+        onClick={() => setB((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <AndGate x={300} y={118} w={76} h={66} strokeWidth={2} active={out === 1} />
+
+      <line x1="376" y1="118" x2="478" y2="118" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.4 : 1.8} />
+      <GateOutputPin x={490} y={118} value={out} />
+      <text x="514" y="122" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A · B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.1 — Porta lógica OR isolada com pinos clicáveis.
+ */
+export function OrGateDiagram({
+  caption = "Figura 4.4: Porta lógica OR: dorso côncavo e frente em ponta, com saída 1 quando pelo menos uma entrada vale 1.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const out: 0 | 1 = a === 1 || b === 1 ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 56 680 132" caption={caption}>
+      <rect x="0" y="56" width="680" height="132" fill={PAPER} />
+
+      <text x="164" y="102" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="98" x2="310" y2="98" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={98}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <text x="164" y="142" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="202" y1="138" x2="310" y2="138" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={138}
+        label={b}
+        active={b === 1}
+        ariaLabel={`Alternar entrada B (atual ${b})`}
+        onClick={() => setB((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <OrGate x={296} y={118} w={84} h={66} strokeWidth={2} active={out === 1} />
+
+      <line x1="380" y1="118" x2="478" y2="118" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.4 : 1.8} />
+      <GateOutputPin x={490} y={118} value={out} />
+      <text x="514" y="122" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A + B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.1 — Porta lógica XOR isolada com pinos clicáveis.
+ */
+export function XorGateDiagram({
+  caption = "Figura 4.5: Porta lógica XOR: dorso duplo, com saída 1 apenas quando A e B têm valores opostos.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const out: 0 | 1 = a !== b ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 56 680 132" caption={caption}>
+      <rect x="0" y="56" width="680" height="132" fill={PAPER} />
+
+      <text x="164" y="102" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="98" x2="300" y2="98" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={98}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <text x="164" y="142" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="202" y1="138" x2="300" y2="138" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.4 : 1.8} />
+      <GatePin
+        x={190}
+        y={138}
+        label={b}
+        active={b === 1}
+        ariaLabel={`Alternar entrada B (atual ${b})`}
+        onClick={() => setB((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <XorGate x={290} y={118} w={92} h={66} strokeWidth={2} active={out === 1} />
+
+      <line x1="382" y1="118" x2="478" y2="118" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.4 : 1.8} />
+      <GateOutputPin x={490} y={118} value={out} />
+      <text x="514" y="122" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A ⊕ B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.2 — 1ª Lei de De Morgan isolada: NAND equivale a OR com entradas invertidas.
+ */
+export function DeMorganFirstLawDiagram({
+  caption = "Figura 4.6: Primeira lei de De Morgan: ¬(A · B) equivale a ¬A + ¬B.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const out: 0 | 1 = !(a === 1 && b === 1) ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 58 680 150" caption={caption}>
+      <rect x="0" y="58" width="680" height="150" fill={PAPER} />
+
+      {/* Lado esquerdo: NAND */}
+      <text x="64" y="106" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="100" y1="102" x2="148" y2="102" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <GatePin
+        x={88}
+        y={102}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <text x="64" y="146" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="100" y1="142" x2="148" y2="142" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <GatePin
+        x={88}
+        y={142}
+        label={b}
+        active={b === 1}
+        ariaLabel={`Alternar entrada B (atual ${b})`}
+        onClick={() => setB((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <SharedNandGate x={148} y={122} w={74} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} />
+      <line x1="222" y1="122" x2="262" y2="122" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={274} y={122} value={out} />
+      <text x="182" y="182" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={MUTED}>
+        NAND: ¬(A · B)
+      </text>
+
+      {/* Igualdade central */}
+      <text x="340" y="130" textAnchor="middle" fontFamily={MONO} fontSize="22" fontWeight="700" fill={COBALT_DARK}>
+        =
+      </text>
+
+      {/* Lado direito: OR com entradas invertidas */}
+      <text x="394" y="106" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="404" y1="102" x2="444" y2="102" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="451" cy="102" r="6" fill={PAPER} stroke={wire(a === 0)} strokeWidth="1.8" />
+
+      <text x="394" y="146" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="404" y1="142" x2="444" y2="142" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <circle cx="451" cy="142" r="6" fill={PAPER} stroke={wire(b === 0)} strokeWidth="1.8" />
+
+      <OrGate x={448} y={122} w={76} h={58} strokeWidth={1.9} active={out === 1} />
+      <line x1="524" y1="122" x2="574" y2="122" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={586} y={122} value={out} />
+      <text x="488" y="182" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={COBALT_DARK}>
+        OR c/ entradas inv.: ¬A + ¬B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.2 — 2ª Lei de De Morgan isolada: NOR equivale a AND com entradas invertidas.
+ */
+export function DeMorganSecondLawDiagram({
+  caption = "Figura 4.7: Segunda lei de De Morgan: ¬(A + B) equivale a ¬A · ¬B.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(0);
+  const [b, setB] = useState<0 | 1>(0);
+  const out: 0 | 1 = !(a === 1 || b === 1) ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 58 680 150" caption={caption}>
+      <rect x="0" y="58" width="680" height="150" fill={PAPER} />
+
+      {/* Lado esquerdo: NOR */}
+      <text x="64" y="106" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="100" y1="102" x2="156" y2="102" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <GatePin
+        x={88}
+        y={102}
+        label={a}
+        active={a === 1}
+        ariaLabel={`Alternar entrada A (atual ${a})`}
+        onClick={() => setA((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <text x="64" y="146" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="100" y1="142" x2="156" y2="142" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <GatePin
+        x={88}
+        y={142}
+        label={b}
+        active={b === 1}
+        ariaLabel={`Alternar entrada B (atual ${b})`}
+        onClick={() => setB((v) => (v === 1 ? 0 : 1))}
+      />
+
+      <SharedNorGate x={144} y={122} w={80} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} />
+      <line x1="224" y1="122" x2="262" y2="122" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={274} y={122} value={out} />
+      <text x="182" y="182" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={MUTED}>
+        NOR: ¬(A + B)
+      </text>
+
+      {/* Igualdade central */}
+      <text x="340" y="130" textAnchor="middle" fontFamily={MONO} fontSize="22" fontWeight="700" fill={COBALT_DARK}>
+        =
+      </text>
+
+      {/* Lado direito: AND com entradas invertidas */}
+      <text x="394" y="106" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="404" y1="102" x2="444" y2="102" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="451" cy="102" r="6" fill={PAPER} stroke={wire(a === 0)} strokeWidth="1.8" />
+
+      <text x="394" y="146" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="404" y1="142" x2="444" y2="142" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <circle cx="451" cy="142" r="6" fill={PAPER} stroke={wire(b === 0)} strokeWidth="1.8" />
+
+      <AndGate x={458} y={122} w={68} h={58} strokeWidth={1.9} active={out === 1} />
+      <line x1="526" y1="122" x2="574" y2="122" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={586} y={122} value={out} />
+      <text x="488" y="182" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={COBALT_DARK}>
+        AND c/ entradas inv.: ¬A · ¬B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — NOT com 1 porta NAND (clicável).
+ */
+export function NandNotDiagram({
+  caption = "Figura 4.8: NOT construído com 1 porta NAND ligando as duas entradas ao mesmo sinal A.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(0);
+  const out: 0 | 1 = a === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 128" caption={caption}>
+      <rect x="0" y="0" width="680" height="128" fill={PAPER} />
+      <text x="164" y="68" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="64" x2="256" y2="64" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <path d="M 256 46 L 298 46 M 256 82 L 298 82 M 256 46 L 256 82" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="256" cy="64" r="3.4" fill={wire(a === 1)} />
+      <GatePin x={190} y={64} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+
+      <SharedNandGate x={298} y={64} w={74} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N1" />
+
+      <line x1="372" y1="64" x2="478" y2="64" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={490} y={64} value={out} />
+      <text x="514" y="68" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        ¬A
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — AND com 2 portas NAND (clicável).
+ */
+export function NandAndDiagram({
+  caption = "Figura 4.9: AND construído com 2 portas NAND: a segunda inverte a saída da primeira.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(1);
+  const mid: 0 | 1 = a === 1 && b === 1 ? 0 : 1;
+  const out: 0 | 1 = mid === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 136" caption={caption}>
+      <rect x="0" y="0" width="680" height="136" fill={PAPER} />
+      <text x="104" y="54" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="142" y1="50" x2="210" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <GatePin x={130} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+
+      <text x="104" y="92" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="142" y1="88" x2="210" y2="88" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <GatePin x={130} y={88} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((v) => (v === 1 ? 0 : 1))} />
+
+      <SharedNandGate x={210} y={69} w={74} h={58} bubbleR={6.5} strokeWidth={1.9} active={mid === 1} label="N1" />
+
+      <line x1="284" y1="69" x2="366" y2="69" stroke={wire(mid === 1)} strokeWidth={mid === 1 ? 2.2 : 1.7} />
+      <text x="325" y="56" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(mid === 1)}>
+        ¬(A·B)
+      </text>
+      <path d="M 366 51 L 404 51 M 366 87 L 404 87 M 366 51 L 366 87" fill="none" stroke={wire(mid === 1)} strokeWidth={mid === 1 ? 2.2 : 1.7} />
+      <circle cx="366" cy="69" r="3.4" fill={wire(mid === 1)} />
+
+      <SharedNandGate x={404} y={69} w={74} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N2" />
+
+      <line x1="478" y1="69" x2="538" y2="69" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={550} y={69} value={out} />
+      <text x="572" y="73" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A · B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — OR com 3 portas NAND (clicável).
+ */
+export function NandOrDiagram({
+  caption = "Figura 4.10: OR construído com 3 portas NAND: N1 e N2 invertem A e B antes de N3.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const na: 0 | 1 = a === 1 ? 0 : 1;
+  const nb: 0 | 1 = b === 1 ? 0 : 1;
+  const out: 0 | 1 = a === 1 || b === 1 ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 184" caption={caption}>
+      <rect x="0" y="0" width="680" height="184" fill={PAPER} />
+      {/* A -> N1 */}
+      <text x="92" y="54" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="130" y1="50" x2="176" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <path d="M 176 35 L 210 35 M 176 65 L 210 65 M 176 35 L 176 65" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="176" cy="50" r="3.2" fill={wire(a === 1)} />
+      <GatePin x={118} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+      <SharedNandGate x={210} y={50} w={68} h={50} bubbleR={6} strokeWidth={1.9} active={na === 1} label="N1" />
+
+      {/* B -> N2 */}
+      <text x="92" y="138" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="130" y1="134" x2="176" y2="134" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <path d="M 176 119 L 210 119 M 176 149 L 210 149 M 176 119 L 176 149" fill="none" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <circle cx="176" cy="134" r="3.2" fill={wire(b === 1)} />
+      <GatePin x={118} y={134} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((v) => (v === 1 ? 0 : 1))} />
+      <SharedNandGate x={210} y={134} w={68} h={50} bubbleR={6} strokeWidth={1.9} active={nb === 1} label="N2" />
+
+      {/* N1, N2 -> N3 */}
+      <path d="M 278 50 L 344 50 L 344 76 L 392 76" fill="none" stroke={wire(na === 1)} strokeWidth={na === 1 ? 2.2 : 1.7} />
+      <text x="312" y="40" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(na === 1)}>
+        ¬A
+      </text>
+      <path d="M 278 134 L 344 134 L 344 108 L 392 108" fill="none" stroke={wire(nb === 1)} strokeWidth={nb === 1 ? 2.2 : 1.7} />
+      <text x="312" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(nb === 1)}>
+        ¬B
+      </text>
+
+      <SharedNandGate x={392} y={92} w={74} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N3" />
+
+      <line x1="466" y1="92" x2="538" y2="92" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={550} y={92} value={out} />
+      <text x="572" y="96" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A + B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — XOR com 4 portas NAND (clicável).
+ */
+export function NandXorDiagram({
+  caption = "Figura 4.11: XOR construído com 4 portas NAND reaproveitando o nó intermediário T = A NAND B.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const t: 0 | 1 = a === 1 && b === 1 ? 0 : 1;
+  const u: 0 | 1 = a === 1 && t === 1 ? 0 : 1;
+  const v: 0 | 1 = b === 1 && t === 1 ? 0 : 1;
+  const out: 0 | 1 = u === 1 && v === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 214" caption={caption}>
+      <rect x="0" y="0" width="680" height="214" fill={PAPER} />
+      {/* A */}
+      <text x="58" y="54" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="94" y1="50" x2="326" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.1 : 1.65} />
+      <path d="M 134 50 L 134 94 L 182 94" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.1 : 1.65} />
+      <circle cx="134" cy="50" r="3.2" fill={wire(a === 1)} />
+      <GatePin x={82} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((x) => (x === 1 ? 0 : 1))} />
+
+      {/* B */}
+      <text x="58" y="168" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="94" y1="164" x2="326" y2="164" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.1 : 1.65} />
+      <path d="M 134 164 L 134 120 L 182 120" fill="none" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.1 : 1.65} />
+      <circle cx="134" cy="164" r="3.2" fill={wire(b === 1)} />
+      <GatePin x={82} y={164} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((x) => (x === 1 ? 0 : 1))} />
+
+      {/* N1 -> T */}
+      <SharedNandGate x={182} y={107} w={66} h={50} bubbleR={6} strokeWidth={1.85} active={t === 1} label="N1" />
+      <line x1="248" y1="107" x2="286" y2="107" stroke={wire(t === 1)} strokeWidth={t === 1 ? 2.1 : 1.65} />
+      <text x="267" y="96" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(t === 1)}>
+        T
+      </text>
+      <path d="M 286 76 L 326 76 M 286 138 L 326 138 M 286 76 L 286 138" fill="none" stroke={wire(t === 1)} strokeWidth={t === 1 ? 2.1 : 1.65} />
+      <circle cx="286" cy="107" r="3.2" fill={wire(t === 1)} />
+
+      {/* N2 -> U, N3 -> V */}
+      <SharedNandGate x={326} y={63} w={66} h={50} bubbleR={6} strokeWidth={1.85} active={u === 1} label="N2" />
+      <SharedNandGate x={326} y={151} w={66} h={50} bubbleR={6} strokeWidth={1.85} active={v === 1} label="N3" />
+
+      <path d="M 392 63 L 434 63 L 434 94 L 474 94" fill="none" stroke={wire(u === 1)} strokeWidth={u === 1 ? 2.1 : 1.65} />
+      <text x="415" y="53" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(u === 1)}>
+        U
+      </text>
+      <path d="M 392 151 L 434 151 L 434 120 L 474 120" fill="none" stroke={wire(v === 1)} strokeWidth={v === 1 ? 2.1 : 1.65} />
+      <text x="415" y="168" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(v === 1)}>
+        V
+      </text>
+
+      {/* N4 -> A⊕B */}
+      <SharedNandGate x={474} y={107} w={68} h={52} bubbleR={6} strokeWidth={1.9} active={out === 1} label="N4" />
+      <line x1="542" y1="107" x2="576" y2="107" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={588} y={107} value={out} />
+      <text x="610" y="111" textAnchor="start" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(out === 1)}>
+        A ⊕ B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — NOT com 1 porta NOR (clicável).
+ */
+export function NorNotDiagram({
+  caption = "Figura 4.12: NOT construído com 1 porta NOR ligando as duas entradas ao mesmo sinal A.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(0);
+  const out: 0 | 1 = a === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 128" caption={caption}>
+      <rect x="0" y="0" width="680" height="128" fill={PAPER} />
+      <text x="164" y="68" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="202" y1="64" x2="256" y2="64" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <path d="M 256 46 L 306 46 M 256 82 L 306 82 M 256 46 L 256 82" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="256" cy="64" r="3.4" fill={wire(a === 1)} />
+      <GatePin x={190} y={64} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+
+      <SharedNorGate x={294} y={64} w={80} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N1" />
+
+      <line x1="374" y1="64" x2="478" y2="64" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={490} y={64} value={out} />
+      <text x="514" y="68" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        ¬A
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — OR com 2 portas NOR (clicável).
+ */
+export function NorOrDiagram({
+  caption = "Figura 4.13: OR construído com 2 portas NOR: a segunda inverte a saída da primeira.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const mid: 0 | 1 = a === 1 || b === 1 ? 0 : 1;
+  const out: 0 | 1 = mid === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 136" caption={caption}>
+      <rect x="0" y="0" width="680" height="136" fill={PAPER} />
+      <text x="104" y="54" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="142" y1="50" x2="218" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <GatePin x={130} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+
+      <text x="104" y="92" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="142" y1="88" x2="218" y2="88" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <GatePin x={130} y={88} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((v) => (v === 1 ? 0 : 1))} />
+
+      <SharedNorGate x={206} y={69} w={80} h={58} bubbleR={6.5} strokeWidth={1.9} active={mid === 1} label="N1" />
+
+      <line x1="286" y1="69" x2="366" y2="69" stroke={wire(mid === 1)} strokeWidth={mid === 1 ? 2.2 : 1.7} />
+      <text x="326" y="56" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(mid === 1)}>
+        ¬(A+B)
+      </text>
+      <path d="M 366 51 L 412 51 M 366 87 L 412 87 M 366 51 L 366 87" fill="none" stroke={wire(mid === 1)} strokeWidth={mid === 1 ? 2.2 : 1.7} />
+      <circle cx="366" cy="69" r="3.4" fill={wire(mid === 1)} />
+
+      <SharedNorGate x={400} y={69} w={80} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N2" />
+
+      <line x1="480" y1="69" x2="538" y2="69" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={550} y={69} value={out} />
+      <text x="572" y="73" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A + B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — AND com 3 portas NOR (clicável).
+ */
+export function NorAndDiagram({
+  caption = "Figura 4.14: AND construído com 3 portas NOR: N1 e N2 invertem A e B antes de N3.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(1);
+  const na: 0 | 1 = a === 1 ? 0 : 1;
+  const nb: 0 | 1 = b === 1 ? 0 : 1;
+  const out: 0 | 1 = a === 1 && b === 1 ? 1 : 0;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 184" caption={caption}>
+      <rect x="0" y="0" width="680" height="184" fill={PAPER} />
+      <text x="92" y="54" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="130" y1="50" x2="176" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <path d="M 176 35 L 218 35 M 176 65 L 218 65 M 176 35 L 176 65" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.2 : 1.7} />
+      <circle cx="176" cy="50" r="3.2" fill={wire(a === 1)} />
+      <GatePin x={118} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((v) => (v === 1 ? 0 : 1))} />
+      <SharedNorGate x={206} y={50} w={74} h={50} bubbleR={6} strokeWidth={1.9} active={na === 1} label="N1" />
+
+      <text x="92" y="138" textAnchor="end" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="130" y1="134" x2="176" y2="134" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <path d="M 176 119 L 218 119 M 176 149 L 218 149 M 176 119 L 176 149" fill="none" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.2 : 1.7} />
+      <circle cx="176" cy="134" r="3.2" fill={wire(b === 1)} />
+      <GatePin x={118} y={134} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((v) => (v === 1 ? 0 : 1))} />
+      <SharedNorGate x={206} y={134} w={74} h={50} bubbleR={6} strokeWidth={1.9} active={nb === 1} label="N2" />
+
+      <path d="M 280 50 L 344 50 L 344 76 L 400 76" fill="none" stroke={wire(na === 1)} strokeWidth={na === 1 ? 2.2 : 1.7} />
+      <text x="312" y="40" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(na === 1)}>
+        ¬A
+      </text>
+      <path d="M 280 134 L 344 134 L 344 108 L 400 108" fill="none" stroke={wire(nb === 1)} strokeWidth={nb === 1 ? 2.2 : 1.7} />
+      <text x="312" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={wire(nb === 1)}>
+        ¬B
+      </text>
+
+      <SharedNorGate x={388} y={92} w={80} h={58} bubbleR={6.5} strokeWidth={1.9} active={out === 1} label="N3" />
+
+      <line x1="468" y1="92" x2="538" y2="92" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={550} y={92} value={out} />
+      <text x="572" y="96" textAnchor="start" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(out === 1)}>
+        A · B
+      </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 4.4 — XOR com 5 portas NOR (4 NOR geram XNOR + 1 inversor NOR).
+ */
+export function NorXorDiagram({
+  caption = "Figura 4.15: XOR construído com 5 portas NOR: N1–N4 geram XNOR (W) e N5 inverte o resultado.",
+}: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const t: 0 | 1 = a === 1 || b === 1 ? 0 : 1;
+  const u: 0 | 1 = a === 1 || t === 1 ? 0 : 1;
+  const v: 0 | 1 = b === 1 || t === 1 ? 0 : 1;
+  const w: 0 | 1 = u === 1 || v === 1 ? 0 : 1;
+  const out: 0 | 1 = w === 1 ? 0 : 1;
+  const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
+
+  return (
+    <DiagramFigure viewBox="0 0 680 214" caption={caption}>
+      <rect x="0" y="0" width="680" height="214" fill={PAPER} />
+      {/* A */}
+      <text x="42" y="54" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(a === 1)}>
+        A
+      </text>
+      <line x1="76" y1="50" x2="278" y2="50" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.1 : 1.6} />
+      <path d="M 106 50 L 106 94 L 154 94" fill="none" stroke={wire(a === 1)} strokeWidth={a === 1 ? 2.1 : 1.6} />
+      <circle cx="106" cy="50" r="3" fill={wire(a === 1)} />
+      <GatePin x={64} y={50} label={a} active={a === 1} ariaLabel={`Alternar entrada A (atual ${a})`} onClick={() => setA((x) => (x === 1 ? 0 : 1))} />
+
+      {/* B */}
+      <text x="42" y="168" textAnchor="end" fontFamily={MONO} fontSize="12.5" fontWeight="700" fill={wire(b === 1)}>
+        B
+      </text>
+      <line x1="76" y1="164" x2="278" y2="164" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.1 : 1.6} />
+      <path d="M 106 164 L 106 120 L 154 120" fill="none" stroke={wire(b === 1)} strokeWidth={b === 1 ? 2.1 : 1.6} />
+      <circle cx="106" cy="164" r="3" fill={wire(b === 1)} />
+      <GatePin x={64} y={164} label={b} active={b === 1} ariaLabel={`Alternar entrada B (atual ${b})`} onClick={() => setB((x) => (x === 1 ? 0 : 1))} />
+
+      {/* N1 -> T' */}
+      <SharedNorGate x={144} y={107} w={66} h={46} bubbleR={5.5} strokeWidth={1.8} active={t === 1} label="N1" />
+      <line x1="210" y1="107" x2="240" y2="107" stroke={wire(t === 1)} strokeWidth={t === 1 ? 2.1 : 1.6} />
+      <text x="225" y="96" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={wire(t === 1)}>
+        T&apos;
+      </text>
+      <path d="M 240 74 L 278 74 M 240 140 L 278 140 M 240 74 L 240 140" fill="none" stroke={wire(t === 1)} strokeWidth={t === 1 ? 2.1 : 1.6} />
+      <circle cx="240" cy="107" r="3" fill={wire(t === 1)} />
+
+      {/* N2 -> U', N3 -> V' */}
+      <SharedNorGate x={268} y={62} w={66} h={46} bubbleR={5.5} strokeWidth={1.8} active={u === 1} label="N2" />
+      <SharedNorGate x={268} y={152} w={66} h={46} bubbleR={5.5} strokeWidth={1.8} active={v === 1} label="N3" />
+
+      <path d="M 334 62 L 364 62 L 364 95 L 398 95" fill="none" stroke={wire(u === 1)} strokeWidth={u === 1 ? 2.1 : 1.6} />
+      <text x="350" y="52" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={wire(u === 1)}>
+        U&apos;
+      </text>
+      <path d="M 334 152 L 364 152 L 364 119 L 398 119" fill="none" stroke={wire(v === 1)} strokeWidth={v === 1 ? 2.1 : 1.6} />
+      <text x="350" y="168" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={wire(v === 1)}>
+        V&apos;
+      </text>
+
+      {/* N4 -> W */}
+      <SharedNorGate x={388} y={107} w={66} h={46} bubbleR={5.5} strokeWidth={1.8} active={w === 1} label="N4" />
+      <line x1="454" y1="107" x2="484" y2="107" stroke={wire(w === 1)} strokeWidth={w === 1 ? 2.1 : 1.6} />
+      <text x="469" y="96" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={wire(w === 1)}>
+        W
+      </text>
+      <path d="M 484 95 L 516 95 M 484 119 L 516 119 M 484 95 L 484 119" fill="none" stroke={wire(w === 1)} strokeWidth={w === 1 ? 2.1 : 1.6} />
+      <circle cx="484" cy="107" r="3" fill={wire(w === 1)} />
+
+      {/* N5 -> A⊕B */}
+      <SharedNorGate x={506} y={107} w={66} h={46} bubbleR={5.5} strokeWidth={1.8} active={out === 1} label="N5" />
+      <line x1="572" y1="107" x2="598" y2="107" stroke={wire(out === 1)} strokeWidth={out === 1 ? 2.3 : 1.7} />
+      <GateOutputPin x={610} y={107} value={out} />
+      <text x="630" y="111" textAnchor="start" fontFamily={MONO} fontSize="12" fontWeight="700" fill={wire(out === 1)}>
+        A ⊕ B
+      </text>
+    </DiagramFigure>
   );
 }
 

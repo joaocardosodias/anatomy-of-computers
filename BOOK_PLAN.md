@@ -33,16 +33,17 @@ Este documento define o planejamento estrutural, pedagógico, técnico e visual 
 ## 2. Estado Publicado do Capítulo 07
 
 ### Capítulo 07 · Clock, Estado e Memória
-*Parte II · Lógica Digital & Memória Física — 8 seções publicadas (sincronizado com `src/content/chapters.ts` e `src/content/ch07/`)*
+*Parte II · Lógica Digital & Memória Física — 9 seções (8 publicadas + `7.6` planejada, sincronizado com `src/content/chapters.ts`)*
 
 - **`7.1` · Realimentação e sinal de clock** (`7-1-realimentacao-estado-e-clock`): anel biestável de dois inversores, oscilador em anel ímpar e forma de onda periódica do `clock` (`T`, *duty cycle*, bordas). *(Figuras: `BistableLoopDiagram`, `RingOscillatorDiagram`, `ClockWaveformDiagram`).*
 - **`7.2` · Latches SR e D** (`7-2-latches-sr-e-d`): `SR latch` com portas `NOR` em realimentação cruzada, estado proibido `S = R = 1`, `D latch` controlado por `CLK` e janela de transparência. *(Figuras: `SrLatchDiagram`, `DLatchDiagram`; laboratório `SrAndDLatchLab`).*
 - **`7.3` · Flip-flops, registradores e contadores** (`7-3-flip-flops-registradores-contadores`): `D flip-flop` *master-slave* disparado por borda de subida, estrutura interna do registrador de 4 bits (`4 × DFF` em paralelo com `MUX 2:1` de `EN` e `CLK` compartilhado) e contador binário síncrono. *(Figuras: `MasterSlaveFlipFlopDiagram`, `Register4BitDiagram`, `SyncCounter4BitDiagram`; laboratório `EdgeFlipFlopLab`).*
 - **`7.4` · Propagação, setup, hold e metaestabilidade** (`7-4-propagacao-setup-hold-metaestabilidade`): restrições de *setup* e *hold*, orçamento de ciclo em 64 bits (`RCA` vs. `CLA`), metaestabilidade e sincronizador de dois flip-flops (`T_res = T_c − t_setup − t_pcq`). *(Figuras: `SetupTimingDiagram`, `FrequencyComparisonDiagram`, `HoldTimingDiagram`, `MetastabilitySynchronizerDiagram`).*
 - **`7.5` · Máquinas de estados finitos** (`7-5-maquinas-de-estados-finitos`): arquiteturas Moore e Mealy e projeto completo de um detector Moore da sequência `101` (grafo, tabela de transição, equações e circuito). *(Figuras: `FsmArchitectureDiagram`, `FsmStateGraphDiagram`, `FsmCircuitDiagram`; laboratório `FsmSequenceLab`).*
-- **`7.6` · SRAM, DRAM e refresh** (`7-6-sram-dram-refresh`): custo de escala de *flip-flops* em `8 GiB`, célula `SRAM 6T`, célula `DRAM 1T1C` com leitura destrutiva e `refresh` periódico. *(Figuras: `SramCellDiagram`, `DramCellDiagram`).*
-- **`7.7` · Organização da RAM e endianness** (`7-7-organizacao-da-ram-e-endianness`): matriz 2D `1024 × 1024` com `8 bits/coluna` (`1 MiB`), alinhamento de acesso e ordem de bytes (*little-endian* vs. *big-endian*). *(Figura `RamMatrixOrganizationDiagram`; laboratório `EndiannessMemoryLab`).*
-- **`7.8` · ROM, memória não volátil e boot** (`7-8-rom-memoria-nao-volatil-boot`): `Mask ROM` `NOR` com *pull-up* e inversores de saída, `PROM`/`EPROM`/`EEPROM`/`Flash` (*floating-gate* e `SSD`), e *reset vector* inicial. *(Figuras: `MaskRomDiagram`, `FloatingGateDiagram`).*
+- **`7.6` · Memória RAM** (`7-6-memoria-ram`, *planejada*): definição de acesso aleatório vs. sequencial, interface (`Addr`, `D_in`, `D_out`, `WE`), construção de uma RAM pequena (`4 × 1` / `4 × m`) com decodificador, portas `AND`, `D latches` e `MUX`, e limite de escala em transistores.
+- **`7.7` · SRAM, DRAM e refresh** (`7-6-sram-dram-refresh`): custo de escala de *flip-flops* em `8 GiB`, célula `SRAM 6T`, célula `DRAM 1T1C` com leitura destrutiva e `refresh` periódico. *(Figuras: `SramCellDiagram`, `DramCellDiagram`).*
+- **`7.8` · Organização da RAM e endianness** (`7-7-organizacao-da-ram-e-endianness`): matriz 2D `1024 × 1024` com `8 bits/coluna` (`1 MiB`), alinhamento de acesso e ordem de bytes (*little-endian* vs. *big-endian*). *(Figura `RamMatrixOrganizationDiagram`; laboratório `EndiannessMemoryLab`).*
+- **`7.9` · ROM, memória não volátil e boot** (`7-8-rom-memoria-nao-volatil-boot`): `Mask ROM` `NOR` com *pull-up* e inversores de saída, `PROM`/`EPROM`/`EEPROM`/`Flash` (*floating-gate* e `SSD`), e *reset vector* inicial. *(Figuras: `MaskRomDiagram`, `FloatingGateDiagram`).*
 
 ---
 

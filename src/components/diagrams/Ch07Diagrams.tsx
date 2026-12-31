@@ -135,42 +135,34 @@ function OutputPin({
   );
 }
 
-/** Cabeçalho editorial aberto (sem bordas laterais) padronizado para diagramas do Capítulo 7. */
+/** Renderiza apenas alertas dinâmicos (ex.: estado proibido), sem título estático no topo. */
 function OpenHeader({
   x = 28,
   y = 30,
   width = 624,
-  title,
   subtitle,
   subtitleColor = MUTED,
 }: {
   x?: number;
   y?: number;
   width?: number;
-  title: string;
+  title?: string;
   subtitle?: string;
   subtitleColor?: string;
 }) {
+  if (!subtitle) return null;
   return (
-    <g>
-      <text x={x} y={y} fontFamily={SERIF} fontSize="14" fontStyle="italic" fill={INK}>
-        {renderSvgText(title)}
-      </text>
-      {subtitle && (
-        <text
-          x={x + width}
-          y={y}
-          textAnchor="end"
-          fontFamily={MONO}
-          fontSize="10.2"
-          fontWeight="600"
-          fill={subtitleColor}
-        >
-          {renderSvgText(subtitle)}
-        </text>
-      )}
-      <line x1={x} y1={y + 12} x2={x + width} y2={y + 12} stroke={RULE} strokeWidth="1" />
-    </g>
+    <text
+      x={x + width}
+      y={y}
+      textAnchor="end"
+      fontFamily={MONO}
+      fontSize="10.2"
+      fontWeight="600"
+      fill={subtitleColor}
+    >
+      {renderSvgText(subtitle)}
+    </text>
   );
 }
 

@@ -63,37 +63,81 @@
     provar a universalidade do <code>NAND</code>, basta montar com ele as três
     operações fundamentais. Ligando as duas entradas de uma porta ao mesmo sinal{" "}
     <code>A</code>, obtém-se <strong>NOT com 1 NAND</strong>:{" "}
-    <code>A NAND A = ¬(A · A) = ¬A</code>, pela idempotência. Um{" "}
-    <strong>AND exige 2 NANDs</strong>: aplica-se <code>NAND</code> às entradas
-    e inverte-se a saída com um segundo bloco ligado como inversor,{" "}
-    <code>(A NAND B) NAND (A NAND B) = ¬(¬(A · B)) = A · B</code>. Para o{" "}
-    <strong>OR, usam-se 3 NANDs</strong>: negam-se as entradas separadamente
-    (dois blocos) e alimenta-se um terceiro <code>NAND</code>, dando{" "}
-    <code>(A NAND A) NAND (B NAND B) = ¬(¬A · ¬B) = A + B</code>.
+    <code>A NAND A = ¬(A · A) = ¬A</code>, pela idempotência (<strong>Figura 4.8</strong>).
   </BroadsheetCol>
 
+  <BroadsheetCol>
+    Com <code>A = 0</code>, o produto vale <code>0</code> e a bolha na saída
+    devolve <code>1</code>; com <code>A = 1</code>, devolve <code>0</code>. Esse
+    inversor de um único bloco será o tijolo reutilizado nas construções
+    seguintes.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NandNotDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Um <strong>AND exige 2 NANDs</strong>: o primeiro bloco calcula{" "}
+    <code>¬(A · B)</code> e o segundo bloco, ligado como inversor de entradas
+    unidas, desfaz a negação (<strong>Figura 4.9</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Algebricamente,{" "}
+    <code>(A NAND B) NAND (A NAND B) = ¬(¬(A · B)) = A · B</code> pela dupla
+    negação. A saída só vai a <code>1</code> quando <code>A = 1</code> e{" "}
+    <code>B = 1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NandAndDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para o <strong>OR, usam-se 3 NANDs</strong>: os blocos <code>N1</code> e{" "}
+    <code>N2</code> negam as entradas <code>A</code> e <code>B</code>{" "}
+    separadamente, e o bloco <code>N3</code> aplica <code>NAND</code> ao par{" "}
+    <code>(¬A, ¬B)</code> (<strong>Figura 4.10</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Pela 1ª lei de De Morgan,{" "}
+    <code>(A NAND A) NAND (B NAND B) = ¬(¬A · ¬B) = A + B</code>: basta uma das
+    entradas valer <code>1</code> para que a saída final resulte em{" "}
+    <code>1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NandOrDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     Na construção do <code>XOR</code>, traduzir a fórmula{" "}
     <code>A·¬B + ¬A·B</code> operação por operação com as receitas acima
     custaria <code>2 + 2·2 + 3 = 9</code> blocos: dois <code>NOT</code>, dois{" "}
     <code>AND</code> e um <code>OR</code>. Reaproveitando o termo intermediário{" "}
-    <code>T = A NAND B</code>, bastam <strong>4 blocos NAND</strong>. O
-    primeiro bloco (<strong>N1</strong>) calcula{" "}
-    <code>T = A NAND B = ¬(A · B)</code>, que vale <code>0</code> somente quando{" "}
-    <code>A = B = 1</code>. Em seguida, <strong>N2</strong> combina{" "}
-    <code>A</code> e <code>T</code> para produzir{" "}
-    <code>U = A NAND T = ¬(A · ¬B) = ¬A + B</code>, enquanto <strong>N3</strong>{" "}
-    faz o par simétrico <code>V = B NAND T = ¬(¬A · B) = A + ¬B</code>. Por fim,{" "}
-    <strong>N4</strong> entrega{" "}
-    <code>S = U NAND V = A·¬B + ¬A·B = A ⊕ B</code>. Passar de 9 para 4 blocos
-    ilustra um princípio direto de projeto: reaproveitar um resultado
-    intermediário em vários pontos reduz o número de portas em relação a
-    recalculá-lo.
+    <code>T = A NAND B</code>, bastam <strong>4 blocos NAND</strong> (<strong>Figura 4.11</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O primeiro bloco (<strong>N1</strong>) calcula{" "}
+    <code>T = A NAND B = ¬(A · B)</code>, que vale <code>0</code> somente
+    quando <code>A = B = 1</code>. Em seguida, <strong>N2</strong> produz{" "}
+    <code>U = A NAND T = ¬A + B</code>, <strong>N3</strong> produz{" "}
+    <code>V = B NAND T = A + ¬B</code> e <strong>N4</strong> entrega{" "}
+    <code>U NAND V = A·¬B + ¬A·B = A ⊕ B</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <NandUniversalityDiagram />
+<BroadsheetSpan>
+  <NandXorDiagram />
 </BroadsheetSpan>
 
 <BroadsheetSpan>
@@ -159,27 +203,74 @@
 
     Pelo princípio da dualidade booleana, cada construção com <code>NAND</code>{" "}
     tem um espelho exato com <code>NOR</code>, invertendo os papéis de{" "}
-    <code>AND</code> e <code>OR</code>. Assim, um <strong>NOT</strong> exige{" "}
-    <strong>1 NOR</strong> (<code>A NOR A = ¬(A + A) = ¬A</code>), um{" "}
-    <strong>OR</strong> exige <strong>2 NORs</strong> (
-    <code>(A NOR B) NOR (A NOR B) = A + B</code>) e um <strong>AND</strong>{" "}
-    exige <strong>3 NORs</strong> (
-    <code>(A NOR A) NOR (B NOR B) = ¬(¬A + ¬B) = A · B</code>). Para o{" "}
-    <strong>XOR</strong>, a rede simétrica de 4 blocos gera primeiro o{" "}
-    <strong>XNOR</strong> (<em>Exclusive-NOR</em>, ou equivalência lógica{" "}
-    <code>¬(A ⊕ B)</code>, que vale <code>1</code> quando <code>A = B</code>):
-    definindo <code>T' = A NOR B = ¬A·¬B</code>,{" "}
-    <code>U' = A NOR T' = ¬A·B</code> e <code>V' = B NOR T' = A·¬B</code>, o
-    quarto bloco entrega{" "}
-    <code>W = U' NOR V' = ¬(¬A·B + A·¬B) = ¬(A ⊕ B)</code>; um quinto bloco{" "}
-    <code>NOR</code> ligado como inversor final (<code>W NOR W</code>) devolve{" "}
-    <code>A ⊕ B</code>. O diagrama abaixo mostra as quatro construções no mesmo
-    formato da rede <code>NAND</code>.
+    <code>AND</code> e <code>OR</code>. Unindo as duas entradas de uma porta{" "}
+    <code>NOR</code> ao mesmo sinal <code>A</code>, obtém-se{" "}
+    <strong>NOT com 1 NOR</strong>: <code>A NOR A = ¬(A + A) = ¬A</code> (<strong>Figura 4.12</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Assim como no <code>NAND</code>, a idempotência reduz a porta de duas
+    entradas a um inversor de um único bloco.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <NorUniversalityDiagram />
+<BroadsheetSpan>
+  <NorNotDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Um <strong>OR exige 2 NORs</strong>: o primeiro bloco calcula{" "}
+    <code>¬(A + B)</code> e o segundo, ligado como inversor, devolve{" "}
+    <code>A + B</code> pela dupla negação (<strong>Figura 4.13</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A dualidade inverte exatamente os custos frente ao <code>NAND</code>: agora
+    é o <code>OR</code> quem custa apenas dois blocos.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NorOrDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para o <strong>AND, usam-se 3 NORs</strong>: os blocos <code>N1</code> e{" "}
+    <code>N2</code> invertem <code>A</code> e <code>B</code>, e o bloco{" "}
+    <code>N3</code> calcula <code>¬(¬A + ¬B) = A · B</code> pela 2ª lei de De
+    Morgan (<strong>Figura 4.14</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A saída de <code>N3</code> vai a <code>1</code> apenas quando ambas as
+    entradas invertidas <code>¬A</code> e <code>¬B</code> valem <code>0</code>,
+    isto é, quando <code>A = 1</code> e <code>B = 1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NorAndDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para o <strong>XOR</strong>, a rede simétrica de 4 blocos gera primeiro o{" "}
+    <strong>XNOR</strong> (<em>Exclusive-NOR</em>, ou equivalência lógica{" "}
+    <code>¬(A ⊕ B)</code>): definindo <code>T' = A NOR B = ¬A·¬B</code>,{" "}
+    <code>U' = A NOR T' = ¬A·B</code> e <code>V' = B NOR T' = A·¬B</code>, o
+    quarto bloco entrega <code>W = U' NOR V' = ¬(A ⊕ B)</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Um quinto bloco <code>NOR</code> ligado como inversor final (
+    <code>W NOR W</code>) devolve <code>A ⊕ B</code> (<strong>Figura 4.15</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <NorXorDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>

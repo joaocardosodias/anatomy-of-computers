@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { DiagramFigure } from "../diagrams/diagramTheme";
 import { AnimatedWire, PetzoldGround } from "./Ch05AnimatedCircuits";
 
 /* ==========================================================================
@@ -270,83 +271,23 @@ export function StrongWeakComparisonDiagram() {
   const barH = 24;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.19 · NÍVEIS FORTES E FRACOS
-          </div>
-          <h3 className="interactive-lab-title">
-            nMOS vs. pMOS: por que cada um conduz melhor um nível
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Alterne o sinal a passar e compare nMOS e pMOS lado a lado com a
-          tensão entregue em Y.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.5rem",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.66rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--ink-muted)",
-              fontWeight: 600,
-            }}
-          >
-            Nível a passar:
-          </span>
-          <button
-            type="button"
-            className={
-              !isPassingOne ? "editorial-btn editorial-btn--active" : "editorial-btn"
-            }
-            aria-pressed={!isPassingOne}
-            onClick={() => setTarget(0)}
-          >
-            Passar 0 (GND)
-          </button>
-          <button
-            type="button"
-            className={
-              isPassingOne ? "editorial-btn editorial-btn--active" : "editorial-btn"
-            }
-            aria-pressed={isPassingOne}
-            onClick={() => setTarget(1)}
-          >
-            Passar 1 (VDD)
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 340"
-          role="img"
-          aria-label={
-            isPassingOne
-              ? "Passar 1 (VDD): nMOS trava em 2,6 V (1 fraco, perde Vth = 0,7 V) enquanto pMOS chega pleno em 3,3 V (1 forte)."
-              : "Passar 0 (GND): nMOS chega pleno em 0,0 V (0 forte) enquanto pMOS trava em 0,7 V (0 fraco, sobra |Vth| = 0,7 V)."
+    <DiagramFigure
+      viewBox="0 0 680 340"
+      caption="Figura 5.19: Níveis fortes e fracos em nMOS e pMOS ao passar 0 (GND) ou 1 (VDD)."
+    >
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Alternar nível a passar (atual ${isPassingOne ? "1 (VDD)" : "0 (GND)"})`}
+        onClick={() => setTarget((v) => (v === 1 ? 0 : 1))}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setTarget((v) => (v === 1 ? 0 : 1));
           }
-          style={{
-            width: "100%",
-            height: "auto",
-            display: "block",
-            marginTop: "0.65rem",
-          }}
-        >
+        }}
+        style={{ cursor: "pointer", outline: "none" }}
+      >
           <defs>
             <pattern
               id={`${uid}-hatch`}
@@ -819,21 +760,8 @@ export function StrongWeakComparisonDiagram() {
               </g>
             );
           })}
-        </svg>
-
-        <div
-          className="lab-readout"
-          aria-live="polite"
-        >
-          <span className="lab-readout-tag">
-            {isPassingOne ? "PASSAR 1 (VDD)" : "PASSAR 0 (GND)"}
-          </span>
-          {isPassingOne
-            ? "Ao tentar passar 1 (VDD = 3,3 V), o nMOS perde o limiar Vth = 0,7 V e trava em 2,6 V (1 fraco). Já o pMOS mantém Source–Gate em 3,3 V até o fim e entrega 3,3 V pleno (1 forte)."
-            : "Ao tentar passar 0 (GND = 0,0 V), o nMOS mantém Gate–Source em 3,3 V e descarrega a saída até 0,0 V pleno (0 forte). Já o pMOS corta quando Source–Gate cai para |Vth| = 0,7 V, deixando sobrar 0,7 V (0 fraco)."}
-        </div>
-      </div>
-    </div>
+      </g>
+    </DiagramFigure>
   );
 }
 
@@ -849,79 +777,23 @@ export function PullUpVsCmosDemo() {
   const pullUpWasting = isHigh;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 5.20 · PULL-UP RESISTIVO VS. PAR CMOS
-          </div>
-          <h3 className="interactive-lab-title">
-            Por que o par CMOS elimina o consumo parado
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Alterne a entrada A compartilhada e compare a corrente e o calor em
-          repouso nos dois inversores.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.5rem",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.66rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--ink-muted)",
-              fontWeight: 600,
-            }}
-          >
-            Entrada compartilhada:
-          </span>
-          <button
-            type="button"
-            className={!isHigh ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={!isHigh}
-            onClick={() => setInputA(0)}
-          >
-            Entrada A = 0
-          </button>
-          <button
-            type="button"
-            className={isHigh ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={isHigh}
-            onClick={() => setInputA(1)}
-          >
-            Entrada A = 1
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 308"
-          role="img"
-          aria-label={
-            isHigh
-              ? "Entrada A igual a 1. No pull-up resistivo o nMOS fecha e há corrente desperdiçada contínua com calor no resistor. No CMOS o pMOS abre, o nMOS fecha e a corrente parada é zero."
-              : "Entrada A igual a 0. No pull-up resistivo o nMOS abre, Y vale 1 (3,3 V) e I vale 0. No CMOS o pMOS fecha entregando Y = 1 forte e o nMOS abre bloqueando o GND, com I igual a 0."
+    <DiagramFigure
+      viewBox="0 0 680 308"
+      caption="Figura 5.20: Inversor com pull-up resistivo (corrente contínua em A = 1) vs. par complementar CMOS (corrente estática nula)."
+    >
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Alternar entrada compartilhada A (atual ${inputA})`}
+        onClick={() => setInputA((v) => (v === 1 ? 0 : 1))}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setInputA((v) => (v === 1 ? 0 : 1));
           }
-          style={{
-            width: "100%",
-            height: "auto",
-            display: "block",
-            marginTop: "0.65rem",
-          }}
-        >
+        }}
+        style={{ cursor: "pointer", outline: "none" }}
+      >
           <rect x="0" y="0" width="680" height="308" fill={PAPER} />
 
           {/* ============== PAINEL ESQUERDO: PULL-UP RESISTIVO ============== */}
@@ -1374,20 +1246,7 @@ export function PullUpVsCmosDemo() {
           >
             I = 0 · zero calor parado
           </text>
-        </svg>
-
-        <div
-          className={isHigh ? "lab-readout lab-readout--alert" : "lab-readout"}
-          aria-live="polite"
-        >
-          <span className="lab-readout-tag">
-            {isHigh ? "A = 1" : "A = 0"}
-          </span>
-          {isHigh
-            ? "Com A = 1, o inversor com pull-up mantém um caminho direto VDD → R → nMOS → GND e desperdiça I ≈ VDD/R em calor o tempo todo. No par CMOS, em estado estável o pMOS está aberto e o nMOS está fechado: Y cai para 0,0 V forte com I = 0 e zero calor parado."
-            : "Com A = 0, os dois inversores entregam Y = 1 (3,3 V) sem corrente contínua em repouso. A vantagem do par CMOS aparece assim que a saída vira 0, e também na força do nível lógico, porque o pMOS entrega VDD direto sem depender do resistor."}
-        </div>
-      </div>
-    </div>
+      </g>
+    </DiagramFigure>
   );
 }

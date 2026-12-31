@@ -50,7 +50,7 @@
     Em <em>An Investigation of the Laws of Thought</em> (1854), Boole mostrou
     que premissas lógicas podem ser escritas como símbolos e combinadas por
     equações. Sua equação característica, <code>x² = x</code>, reescreve-se como{" "}
-    <code>x(1 − x) = 0</code> (destacada na <strong>Prancha 4.1</strong>), e
+    <code>x(1 − x) = 0</code> (destacada na <strong>Figura 4.1</strong>), e
     suas únicas soluções são <code>x = 0</code> e <code>x = 1</code>. Restava
     um problema: na aritmética comum, <code>1 + 1 = 2</code> escapa desse
     universo. Boole contornou a dificuldade definindo a soma <code>x + y</code>{" "}
@@ -78,62 +78,215 @@
 <BroadsheetSpan>
   <EditorialPlate
     src="plate-4-1-boole.webp"
-    figure="Prancha 4.1"
+    title="Formalização booleana de George Boole (1854)"
+    figure="Figura 4.1"
     caption="Formalização booleana (1854): tratado, tinteiro com pena e folha com grade binária de zeros e uns."
   />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="4.1.2" title="Operadores booleanos e precedência" />
+    <SectionHeading number="4.1.2" title="Operadores booleanos e portas lógicas" />
 
     Assim como a aritmética comum organiza os números por meio de soma,
     subtração e multiplicação, a álgebra booleana apoia-se em um conjunto
-    enxuto de operadores fundamentais. O único operador <strong>unário</strong>{" "}
-    (que atua sobre uma única variável) é a negação, ou <strong>NOT</strong>,
-    que neste livro escrevemos <code>¬A</code> (outros textos usam{" "}
-    <code>A'</code> ou uma barra sobre a letra, <code>Ā</code>). O operador inverte o estado
-    lógico da variável, transformando <code>0</code> em <code>1</code> e{" "}
-    <code>1</code> em <code>0</code>: trata-se da mesma inversão bit
-    a bit grafada como <code>~x</code> no complemento de 1 e no complemento de 2
-    das <strong>Seções 3.1 e 3.2</strong>.
-
-    Entre os operadores <strong>binários</strong> (aqui, "binário" significa
-    "de duas entradas", e não "de base 2"),
-    os dois pilares são a conjunção <strong>AND</strong> e a disjunção{" "}
-    <strong>OR</strong>. O operador <strong>AND</strong>, escrito como produto
-    lógico <code>A · B</code> (ou <code>AB</code>, ou ainda{" "}
-    <code>A ∧ B</code> na notação lógica), comporta-se como uma exigência
-    simultânea: o resultado é <code>1</code> somente quando <code>A = 1</code> e{" "}
-    <code>B = 1</code> ao mesmo tempo. Se qualquer uma das variáveis valer{" "}
-    <code>0</code>, o produto inteiro anula-se em <code>0</code>.
-
-    Já o operador <strong>OR</strong>, escrito como soma lógica{" "}
-    <code>A + B</code> (ou <code>A ∨ B</code>), representa uma alternativa
-    inclusiva: basta que pelo menos uma das entradas seja <code>1</code> para
-    que a expressão inteira resulte em <code>1</code>. Atenção a uma armadilha
-    frequente: na linguagem cotidiana, "ou" às vezes significa exclusão ("café ou
-    chá, não ambos"). Na álgebra booleana, <code>1 + 1 = 1</code>; quando ambos
-    os termos são verdadeiros, a disjunção inclusiva permanece verdadeira.
+    enxuto de operadores fundamentais. Cada operador também admite um desenho
+    padronizado chamado <strong>porta lógica</strong>: um bloco que recebe bits
+    nas entradas, à esquerda, e entrega o resultado na saída, à direita. Neste
+    capítulo, uma porta representa apenas a operação abstrata, sem compromisso
+    com a forma física de construí-la.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Para exprimir a escolha estrita ("um ou outro, mas não ambos"), usa-se um
-    quarto operador. Ele não é fundamental, pois pode ser escrito com os três
-    anteriores, mas aparece com tanta frequência que ganhou nome e símbolo
-    próprios: o <strong>XOR</strong> (<em>exclusive OR</em>, ou disjunção exclusiva),
-    simbolizado por <code>A ⊕ B</code>. Ele devolve <code>1</code> apenas quando
-    as duas variáveis possuem valores distintos (<code>0</code> e <code>1</code>,
-    ou <code>1</code> e <code>0</code>), e devolve <code>0</code> sempre que
-    são iguais. Em termos dos três
-    operadores fundamentais, <code>{"A\u00A0⊕\u00A0B\u00A0=\u00A0A\u00A0·\u00A0¬B\u00A0+\u00A0¬A\u00A0·\u00A0B"}</code>. Esse operador
-    já apareceu nos bastidores de capítulos anteriores: ele é a operação
-    elementar do cálculo de paridade (<strong>Seção 2.6</strong>, que verifica
-    se o total de bits <code>1</code> é ímpar) e do critério de detecção de{" "}
-    <em>overflow</em> <code>V</code> na soma com sinal (<strong>Seção
-    3.2.3</strong>, que verificava se o vai-um que entra e o que sai da coluna
-    do sinal eram iguais ou diferentes).
+    O único operador <strong>unário</strong> (que atua sobre uma única variável)
+    é a negação, ou <strong>NOT</strong>, que neste livro escrevemos{" "}
+    <code>¬A</code> (outros textos usam <code>A'</code> ou <code>Ā</code>).
+    Como porta lógica, o <code>NOT</code> é desenhado como um triângulo com um
+    pequeno círculo na saída chamado <strong>bolha</strong>, que indica
+    inversão (<strong>Figura 4.2</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
 
+<BroadsheetSpan>
+  <NotGateDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O operador <code>NOT</code> inverte o estado lógico da variável,
+    transformando <code>0</code> em <code>1</code> e <code>1</code> em{" "}
+    <code>0</code>. Trata-se da mesma inversão bit a bit grafada como{" "}
+    <code>~x</code> no complemento de 1 e no complemento de 2 das{" "}
+    <strong>Seções 3.1 e 3.2</strong>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A bolha de inversão pode aparecer na saída ou nas entradas de qualquer porta
+    lógica, invertendo o bit que atravessa aquele terminal. Como há apenas uma
+    variável de entrada, a tabela-verdade do <code>NOT</code> resume-se a duas
+    linhas (<strong>Tabela 4.1a</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "¬A"]}
+    rows={[
+      ["0", <strong key="not0" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0"],
+    ]}
+    caption="Tabela 4.1a: Tabela-verdade do operador NOT (negação)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Entre os operadores <strong>binários</strong> (aqui, "binário" significa "de
+    duas entradas", e não "de base 2"), o primeiro pilar é a conjunção{" "}
+    <strong>AND</strong>, escrita como produto lógico <code>A · B</code> (ou{" "}
+    <code>AB</code>, ou ainda <code>A ∧ B</code>). O símbolo da porta{" "}
+    <code>AND</code> tem o dorso reto e a frente arredondada (<strong>Figura 4.3</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O operador <code>AND</code> comporta-se como uma exigência simultânea: a
+    saída vale <code>1</code> somente quando <code>A = 1</code> e{" "}
+    <code>B = 1</code> ao mesmo tempo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AndGateDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Se qualquer uma das variáveis valer <code>0</code>, o produto lógico inteiro
+    anula-se em <code>0</code>. Na regra do alarme apresentada no início da
+    seção, o termo <code>P · S</code> exige simultaneamente que a porta esteja
+    aberta e que o sistema esteja armado.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com duas variáveis existem quatro combinações de entrada; apenas a última
+    linha <code>(1, 1)</code> produz saída <code>1</code> (<strong>Tabela 4.1b</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "B", "A · B"]}
+    rows={[
+      ["0", "0", "0"],
+      ["0", "1", "0"],
+      ["1", "0", "0"],
+      ["1", "1", <strong key="and11" style={{ color: "var(--accent)" }}>1</strong>],
+    ]}
+    caption="Tabela 4.1b: Tabela-verdade do operador AND (conjunção)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O segundo pilar binário é a disjunção <strong>OR</strong>, escrita como soma
+    lógica <code>A + B</code> (ou <code>A ∨ B</code>). Como porta lógica, o{" "}
+    <code>OR</code> possui dorso côncavo e frente em ponta (<strong>Figura 4.4</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O operador <code>OR</code> representa uma alternativa inclusiva: basta que
+    pelo menos uma das entradas seja <code>1</code> para que a saída resulte em{" "}
+    <code>1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <OrGateDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Na linguagem cotidiana, "ou" às vezes sugere exclusão ("café ou chá, não
+    ambos"). Na álgebra booleana, porém, <code>1 + 1 = 1</code>: quando ambas
+    as entradas são verdadeiras, a disjunção inclusiva permanece verdadeira.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A saída de <code>A + B</code> só cai para <code>0</code> quando ambas as
+    entradas são simultaneamente <code>0</code>, conforme registra a{" "}
+    <strong>Tabela 4.1c</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "B", "A + B"]}
+    rows={[
+      ["0", "0", "0"],
+      ["0", "1", <strong key="or01" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0", <strong key="or10" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "1", <strong key="or11" style={{ color: "var(--accent)" }}>1</strong>],
+    ]}
+    caption="Tabela 4.1c: Tabela-verdade do operador OR (disjunção inclusiva)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para exprimir a escolha estrita ("um ou outro, mas não ambos"), usa-se o{" "}
+    <strong>XOR</strong> (<em>exclusive OR</em>, ou disjunção exclusiva),
+    simbolizado por <code>A ⊕ B</code>. Sua porta lógica repete o contorno do{" "}
+    <code>OR</code> com uma segunda curva paralela atrás do dorso (<strong>Figura 4.5</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O <code>XOR</code> não é estritamente fundamental, pois pode ser escrito com
+    os três operadores anteriores como{" "}
+    <code>{"A\u00A0⊕\u00A0B\u00A0=\u00A0A\u00A0·\u00A0¬B\u00A0+\u00A0¬A\u00A0·\u00A0B"}</code>,
+    mas ocorre com frequência suficiente para possuir nome e símbolo próprios.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <XorGateDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A saída vale <code>1</code> apenas quando as duas entradas têm valores
+    opostos (<code>0</code> e <code>1</code>, ou <code>1</code> e <code>0</code>)
+    e vale <code>0</code> quando são iguais. A única linha em que{" "}
+    <code>XOR</code> difere de <code>OR</code> é <code>(1, 1)</code>, na qual{" "}
+    <code>1 + 1 = 1</code> enquanto <code>1 ⊕ 1 = 0</code> (<strong>Tabela 4.1d</strong>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Esse operador já apareceu nos bastidores de capítulos anteriores: ele é a
+    operação elementar do cálculo de paridade (<strong>Seção 2.6</strong>, que
+    verifica se o total de bits <code>1</code> é ímpar) e do critério de
+    detecção de <em>overflow</em> <code>V</code> na soma com sinal (<strong>Seção 3.2.3</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "B", "A ⊕ B"]}
+    rows={[
+      ["0", "0", "0"],
+      ["0", "1", <strong key="xor01" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0", <strong key="xor10" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "1", "0"],
+    ]}
+    caption="Tabela 4.1d: Tabela-verdade do operador XOR (disjunção exclusiva)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
     Quando vários operadores aparecem na mesma expressão sem parênteses, uma{" "}
     <strong>ordem de precedência</strong> garante leitura única. Da maior para
     a menor prioridade:
@@ -145,7 +298,9 @@
       <li><strong>XOR</strong> (<code>⊕</code>), convenção adotada, por exemplo, pela linguagem C;</li>
       <li><strong>OR</strong> (<code>+</code>), avaliado por último, como a soma.</li>
     </ol>
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     Assim, <code>¬A · B + C</code> lê-se <code>((¬A) · B) + C</code>, e nunca{" "}
     <code>¬(A · (B + C))</code>. Como nem todos os textos concordam sobre a
     posição do XOR, neste livro usamos sempre parênteses ao misturar{" "}
@@ -156,61 +311,9 @@
     toca". Pela precedência, a fórmula lê-se <code>(P · S) + B</code>: o botão
     dispara o alarme sozinho, e a porta só o dispara com o sistema armado. Para
     expressar a regra distinta <code>P · (S + B)</code>, os parênteses são
-    obrigatórios: com a porta fechada, o botão de pânico deixaria de
-    funcionar.
+    obrigatórios: com a porta fechada, o botão de pânico deixaria de funcionar.
   </BroadsheetCol>
 </BroadsheetColumns>
-
-<BroadsheetSpan>
-  <AcademicTable
-    headers={["Operador", "Notação usual", "Leitura lógica", "Comportamento (saída = 1 quando…)"]}
-    rows={[
-      [
-        <strong>NOT</strong>,
-        <code key="not-s">{"¬A, A', Ā"}</code>,
-        "Não A (negação)",
-        "A entrada A vale 0 (inverte o valor lógico).",
-      ],
-      [
-        <strong>AND</strong>,
-        <code key="and-s">{"A · B, AB, A ∧ B"}</code>,
-        "A e B (conjunção)",
-        "Ambas as entradas A e B valem 1 simultaneamente.",
-      ],
-      [
-        <strong>OR</strong>,
-        <code key="or-s">{"A + B, A ∨ B"}</code>,
-        "A ou B (disjunção inclusiva)",
-        "Pelo menos uma das entradas (A ou B, ou ambas) vale 1.",
-      ],
-      [
-        <strong>XOR</strong>,
-        <code key="xor-s">{"A ⊕ B"}</code>,
-        "A ou exclusivo B",
-        "As entradas A e B têm valores opostos (uma é 1 e a outra é 0).",
-      ],
-    ]}
-    caption="Tabela 4.1: Os três operadores fundamentais (NOT, AND e OR) e o operador derivado XOR, com suas notações e o critério que faz cada um valer 1."
-  />
-</BroadsheetSpan>
-
-<BroadsheetSpan>
-  O diagrama a seguir mostra cada operador também como uma{" "}
-  <strong>porta lógica</strong>: um bloco que recebe bits nas entradas, à
-  esquerda, e entrega na saída, à direita, o resultado do operador. Os
-  desenhos são padronizados. O <code>AND</code> tem o dorso reto e a frente
-  arredondada; o <code>OR</code> tem o dorso côncavo e a frente em ponta; o{" "}
-  <code>XOR</code> repete o <code>OR</code> com uma segunda curva atrás; o{" "}
-  <code>NOT</code> é um triângulo. O pequeno círculo na saída do{" "}
-  <code>NOT</code>, chamado <strong>bolha</strong>, indica inversão; ele pode
-  aparecer na saída ou nas entradas de qualquer porta, invertendo o bit que
-  passa por ali. Neste capítulo, uma porta é apenas o
-  desenho de uma operação, sem compromisso com a forma de construí-la.
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
-  <BooleanOperatorsDiagram />
-</BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>

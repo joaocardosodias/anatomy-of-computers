@@ -56,8 +56,7 @@ export function ChapterPage({ chapter }: { chapter: SubchapterMeta }) {
     .reverse()
     .find((c) => c.status === "published");
 
-  const isLoading =
-    chapter.status === "published" && !currentModule && loaded === null;
+  const isLoading = chapter.status === "published" && !currentModule;
 
   return (
     <article>

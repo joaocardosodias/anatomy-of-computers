@@ -95,6 +95,11 @@ export function ChapterSidebar({
     initial[activeChapterNum ?? "01"] = true;
     return initial;
   });
+  const pendingScrollToActiveRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    pendingScrollToActiveRef.current = true;
+  }, [currentPath, open]);
 
   useEffect(() => {
     if (activeChapterNum) {
@@ -109,11 +114,13 @@ export function ChapterSidebar({
   }, [activeChapterNum]);
 
   useEffect(() => {
+    if (!pendingScrollToActiveRef.current) return;
     if (isMobile && !open) return;
     const aside = asideRef.current;
     if (!aside) return;
     const active = aside.querySelector<HTMLElement>(".sidebar-subitem--active");
     if (!active) return;
+    pendingScrollToActiveRef.current = false;
     const asideRect = aside.getBoundingClientRect();
     const activeRect = active.getBoundingClientRect();
     const visible =

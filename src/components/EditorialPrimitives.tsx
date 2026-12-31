@@ -875,6 +875,7 @@ export function EditorialPlate({
   height = 756,
 }: {
   src: string;
+  title?: string;
   figure?: string;
   caption: string;
   alt?: string;
@@ -883,6 +884,7 @@ export function EditorialPlate({
   height?: number;
 }) {
   const imageUrl = `${import.meta.env.BASE_URL}images/${src}`;
+  const normalizedFigure = figure?.replace(/^Prancha\b/i, "Figura");
   return (
     <figure className="editorial-plate">
       <div className="editorial-plate-frame">
@@ -986,7 +988,9 @@ export function EditorialPlate({
         </div>
       </div>
       <figcaption className="editorial-plate-caption">
-        {figure && <span className="editorial-plate-fig">{figure}</span>}
+        {normalizedFigure && (
+          <span className="editorial-plate-fig">{normalizedFigure}</span>
+        )}
         <span className="editorial-plate-text">{renderRichText(caption)}</span>
       </figcaption>
     </figure>

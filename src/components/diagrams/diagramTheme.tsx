@@ -67,6 +67,40 @@ export function ArrowHead({
 }
 
 /**
+ * Cabeçalho editorial: renderiza apenas alertas dinâmicos (sem título estático no topo;
+ * a identificação da figura fica somente na legenda "Figura X.Y" abaixo do diagrama).
+ */
+export function OpenHeader({
+  x = 28,
+  y = 30,
+  width = 624,
+  alert,
+  alertColor = COBALT_DARK,
+}: {
+  x?: number;
+  y?: number;
+  width?: number;
+  title?: string;
+  alert?: string;
+  alertColor?: string;
+}) {
+  if (!alert) return null;
+  return (
+    <text
+      x={x + width}
+      y={y}
+      textAnchor="end"
+      fontFamily={MONO}
+      fontSize="10.2"
+      fontWeight="600"
+      fill={alertColor}
+    >
+      {renderSvgText(alert)}
+    </text>
+  );
+}
+
+/**
  * Painel editorial padronizado com cabeçalho tipográfico e linha divisória.
  */
 export function DiagramFrame({

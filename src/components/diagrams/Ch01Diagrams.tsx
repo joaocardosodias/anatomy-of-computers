@@ -477,7 +477,7 @@ function MorseGlyph({
  * 1.3 — Todas as 8 partições válidas de · — · · sem pausas entre letras.
  */
 export function MorsePartitionsDiagram({
-  caption = "As 8 leituras possíveis de · — · · sem as pausas entre letras.",
+  caption = "Figura 1.3: As 8 leituras possíveis de · — · · sem as pausas entre letras.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("morse-part");
 
@@ -496,6 +496,7 @@ export function MorsePartitionsDiagram({
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="560" height="342" fill={PAPER} />
 
+        <g>
         {/* Faixa superior: fluxo contínuo sem pausas */}
         <rect
           x="18"
@@ -654,6 +655,7 @@ export function MorsePartitionsDiagram({
             </g>
           );
         })}
+        </g>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
@@ -664,7 +666,7 @@ export function MorsePartitionsDiagram({
  * 1.5 — Comparação de margem de ruído em um barramento de 0 a 5 V.
  */
 export function NoiseMarginDiagram({
-  caption = "Ruído de +0,6 V em 0–5 V: a lógica binária ignora a variação; a decimal de dez níveis confunde 3 e 4.",
+  caption = "Figura 1.7: Ruído de +0,6 V em 0–5 V: a lógica binária ignora a variação; a decimal de dez níveis confunde 3 e 4.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("noise");
 
@@ -690,6 +692,7 @@ export function NoiseMarginDiagram({
         <RedHatchDefs prefix={idPrefix} />
         <rect x="0" y="0" width="600" height="344" fill={PAPER} />
 
+        <g>
         {/* Títulos das duas colunas */}
         <text
           x={binX + binW / 2}
@@ -1068,6 +1071,7 @@ export function NoiseMarginDiagram({
         >
           borda próxima → dígito trocado
         </text>
+        </g>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>

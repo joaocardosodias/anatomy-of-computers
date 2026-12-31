@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { renderRichText, renderSvgText } from "../RichText";
+import { renderSvgText } from "../RichText";
+import { DiagramFigure } from "../diagrams/diagramTheme";
 import { AnimatedWire, PetzoldBulb, PetzoldGround } from "./Ch05AnimatedCircuits";
 
 /* ==========================================================================
@@ -259,24 +260,10 @@ export function SiliconPureDiagram() {
   const bonds = buildLatticeBonds(rowY);
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">FIGURA 5.14 · SILÍCIO PURO</div>
-          <h3 className="interactive-lab-title">Cristal com todas as ligações covalentes completas</h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Cada átomo de silício compartilha quatro elétrons com seus vizinhos.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <svg
-          viewBox="0 0 640 286"
-          role="img"
-          aria-label="Grade cristalina 3 por 3 de silício puro. Todas as ligações covalentes entre os átomos de Si possuem pares completos de elétrons presos, sem portadores livres."
-          style={{ width: "100%", height: "auto", display: "block" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 640 286"
+      caption="Figura 5.14: Grade cristalina de silício puro com todas as ligações covalentes completas."
+    >
           <rect x="0" y="0" width="640" height="286" fill={PAPER} />
 
           {/* Ligações covalentes completas */}
@@ -307,14 +294,7 @@ export function SiliconPureDiagram() {
               elétron preso na ligação
             </text>
           </g>
-        </svg>
-
-        <div className="lab-readout">
-          <span className="lab-readout-tag">SILÍCIO PURO</span>
-          Todos os elétrons estão ocupados fechando pares covalentes entre os átomos vizinhos. Sem elétrons livres, o cristal puro conduz muito mal.
-        </div>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -344,45 +324,23 @@ export function SiliconTypeNDiagram() {
   const nElectronWanderPath = "M 392 114 L 392 206 L 248 206 L 248 114 Z";
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">FIGURA 5.15 · SILÍCIO TIPO N</div>
-          <h3 className="interactive-lab-title">Dopagem com fósforo (P): um elétron extra livre</h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Ligue ou desligue a tensão externa para observar o 5º elétron do fósforo.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "flex-end",
-          }}
-        >
-          <button
-            type="button"
-            className={biasOn ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={biasOn}
-            onClick={() => setBiasOn((v) => !v)}
-          >
-            Tensão (+ → −): {biasOn ? "LIGADA" : "DESLIGADA"}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 640 318"
-          role="img"
-          aria-label={`Cristal 3 por 3 dopado com fósforo (tipo N). Tensão ${biasOn ? "ligada: o quinto elétron livre desliza rumo ao polo positivo" : "desligada: o quinto elétron livre vaga ao redor do átomo de fósforo"}.`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 640 318"
+      caption="Figura 5.15: Silício tipo N dopado com fósforo (P): o 5º elétron livre move-se sob tensão externa."
+    >
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Alternar tensão externa no silício tipo N (atual ${biasOn ? "ligada" : "desligada"})`}
+        onClick={() => setBiasOn((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setBiasOn((v) => !v);
+          }
+        }}
+        style={{ cursor: "pointer", outline: "none" }}
+      >
           <rect x="0" y="0" width="640" height="318" fill={PAPER} />
 
           <BiasElectrodes y={42} height={236} labelY={292} fieldY={22} biasOn={biasOn} />
@@ -430,16 +388,8 @@ export function SiliconTypeNDiagram() {
               5º elétron livre (−) do fósforo
             </text>
           </g>
-        </svg>
-
-        <div className={biasOn ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">TIPO N</span>
-          {biasOn
-            ? "Com a tensão ligada, o 5º elétron do fósforo (azul) não tem lugar nas ligações covalentes e desliza suavemente pelos corredores do cristal rumo ao polo positivo (+)."
-            : "O fósforo tem cinco elétrons de valência: quatro fecham ligações com o silício e o quinto fica solto, vagando suavemente ao redor do átomo central."}
-        </div>
-      </div>
-    </div>
+      </g>
+    </DiagramFigure>
   );
 }
 
@@ -489,45 +439,23 @@ export function SiliconTypePDiagram() {
   const streamDur = 4.2;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">FIGURA 5.16 · SILÍCIO TIPO P</div>
-          <h3 className="interactive-lab-title">Dopagem com boro (B): fluxo contínuo de saltos entre lacunas</h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Cada elétron (−) cai em uma vaga e já salta para a próxima, sem parar, do polo − até o polo +.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            justifyContent: "flex-end",
-          }}
-        >
-          <button
-            type="button"
-            className={biasOn ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={biasOn}
-            onClick={() => setBiasOn((v) => !v)}
-          >
-            Tensão (+ → −): {biasOn ? "LIGADA" : "DESLIGADA"}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 640 342"
-          role="img"
-          aria-label={`Cristal 3 por 3 dopado com boro (tipo P). Tensão ${biasOn ? "ligada: elétrons saltam continuamente de vaga em vaga para a esquerda, do polo negativo até o polo positivo, garantindo condução entre o polo positivo e o polo negativo" : "desligada: a lacuna permanece vazia ao lado do átomo de boro"}.`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.5rem" }}
-        >
+    <DiagramFigure
+      viewBox="0 0 640 342"
+      caption="Figura 5.16: Silício tipo P dopado com boro (B): elétrons saltam entre lacunas sob tensão externa."
+    >
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Alternar tensão externa no silício tipo P (atual ${biasOn ? "ligada" : "desligada"})`}
+        onClick={() => setBiasOn((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setBiasOn((v) => !v);
+          }
+        }}
+        style={{ cursor: "pointer", outline: "none" }}
+      >
           <rect x="0" y="0" width="640" height="342" fill={PAPER} />
 
           <BiasElectrodes y={48} height={240} labelY={304} fieldY={18} biasOn={biasOn} />
@@ -636,16 +564,8 @@ export function SiliconTypePDiagram() {
               lacuna vazia (+)
             </text>
           </g>
-        </svg>
-
-        <div className={biasOn ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">TIPO P</span>
-          {biasOn
-            ? "Com a tensão ligada, elétrons (−) saltam continuamente de vaga em vaga ao longo da fileira, conduzindo a corrente entre o polo + e o polo − sem pausas."
-            : "O boro tem apenas três elétrons de valência, deixando uma ligação incompleta (lacuna) vazia ao lado do átomo central."}
-        </div>
-      </div>
-    </div>
+      </g>
+    </DiagramFigure>
   );
 }
 
@@ -747,72 +667,27 @@ function MosCutawayBase({
     [452, 286, 330],
   ];
 
-  const eyebrow = isN ? "FIGURA 5.17 · TRANSISTOR nMOS EM AÇÃO" : "FIGURA 5.18 · TRANSISTOR pMOS EM AÇÃO";
-  const title = isN
-    ? "Gate em nível alto forma o canal de elétrons"
-    : "Gate em nível baixo forma o canal de lacunas";
+  const caption = isN
+    ? "Figura 5.17: Transistor nMOS: gate em nível alto forma o canal de elétrons entre source e drain."
+    : "Figura 5.18: Transistor pMOS: gate em nível baixo forma o canal de lacunas entre source e drain.";
 
-  const stepButtons: { id: 1 | 2 | 3; label: string }[] = [
-    { id: 1, label: isN ? "1 · Gate = 0 (Aberta)" : "1 · Gate = 1 (Aberta)" },
-    { id: 2, label: "2 · Atrai e repele" },
-    { id: 3, label: "3 · Conduz (Lâmpada)" },
-  ];
-
-  const readoutText = isN
-    ? step === 1
-      ? "Com Gate = 0 (0 V), não há campo no óxido. Nas fronteiras onde as ilhas Tipo N encostam no substrato Tipo P, forma-se uma barreira isolante (junção N–P) que bloqueia a passagem entre source e drain. O substrato tem apenas lacunas (+)."
-      : step === 2
-        ? "Com Gate = 1 (3,3 V), a placa fica positiva (+). Seu campo elétrico vertical atravessa o óxido (SiO₂), puxa elétrons (−) a partir do source (em 0 V) para formar o canal sob o óxido e empurra as lacunas (+) do substrato para baixo."
-        : "O campo vertical do gate mantém os elétrons presos sob o óxido (I_gate = 0), formando o canal. Já na horizontal, a tensão mais positiva no drain puxa esses elétrons de source → drain e acende a lâmpada."
-    : step === 1
-      ? "Com Gate = 1 (3,3 V), o gate está no mesmo nível do source (VDD). Nas fronteiras onde as ilhas Tipo P encostam no substrato Tipo N, a barreira isolante (junção P–N) bloqueia a passagem. O substrato tem apenas elétrons (−)."
-      : step === 2
-        ? "Com Gate = 0 (0 V), a placa fica negativa (−) em relação ao source (VDD). Seu campo vertical atravessa o óxido (SiO₂), puxa lacunas (+) a partir do source para formar o canal sob o óxido e empurra elétrons (−) do substrato para baixo."
-        : "O campo vertical do gate mantém as lacunas presas sob o óxido (I_gate = 0). Na horizontal, a diferença entre source (VDD) e drain faz as lacunas fluírem de source → drain e acende a lâmpada.";
+  const nextStep = () => onStep(step === 3 ? 1 : ((step + 1) as 1 | 2 | 3));
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">{eyebrow}</div>
-          <h3 className="interactive-lab-title">{title}</h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Avance as 3 etapas para ver atração, repulsão e condução.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.5rem",
-          }}
-        >
-          {stepButtons.map((btn) => (
-            <button
-              key={btn.id}
-              type="button"
-              className={step === btn.id ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={step === btn.id}
-              onClick={() => onStep(btn.id)}
-            >
-              {btn.label}
-            </button>
-          ))}
-        </div>
-
-        <svg
-          viewBox="0 0 680 384"
-          role="img"
-          aria-label={`Corte transversal de um transistor ${isN ? "nMOS" : "pMOS"} com ${gateLabel}, etapa ${step}. ${readoutText.replace(/_/g, " ")}`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.45rem" }}
-        >
+    <DiagramFigure viewBox="0 0 680 384" caption={caption}>
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label={`Avançar etapa do transistor ${isN ? "nMOS" : "pMOS"} (etapa atual ${step} de 3)`}
+        onClick={nextStep}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            nextStep();
+          }
+        }}
+        style={{ cursor: "pointer", outline: "none" }}
+      >
           <defs>
             <clipPath id={`${uid}-chclip`}>
               <rect x={chX1} y={subTop} width={chX2 - chX1} height="24" />
@@ -1190,16 +1065,8 @@ function MosCutawayBase({
                     : "etapa 3: chave fechada · lacunas fluem de source → drain · I_gate = 0"
             )}
           </text>
-        </svg>
-
-        <div className={gateActive ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">
-            {step === 1 ? "ETAPA 1 · ABERTA" : step === 2 ? "ETAPA 2 · ATRAI E REPELE" : "ETAPA 3 · CONDUZINDO"}
-          </span>
-          {renderRichText(readoutText)}
-        </div>
-      </div>
-    </div>
+      </g>
+    </DiagramFigure>
   );
 }
 
