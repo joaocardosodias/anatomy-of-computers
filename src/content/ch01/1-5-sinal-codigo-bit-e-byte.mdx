@@ -85,9 +85,26 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <NoiseMarginDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Um ruído de <code>+0,6 V</code> desloca o nível baixo sem cruzar o limiar
+    de <code>1</code>: a faixa de segurança de 1,2 V da lógica binária absorve a
+    perturbação sem trocar o bit (Figura 1.7).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em uma lógica decimal de dez níveis, o mesmo intervalo de <code>5 V</code>{" "}
+    fica dividido em fatias de <code>0,5 V</code>; o deslocamento de{" "}
+    <code>+0,6 V</code> atravessa a fronteira entre <code>3</code> e{" "}
+    <code>4</code> e o receptor lê o valor errado. A distinção que sustenta essa
+    diferença vale para qualquer meio: sinal físico, código acordado,
+    representação e abstração lógica são camadas separadas.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -119,11 +136,11 @@
 
     Shannon percebeu que informar algo significa reduzir incerteza. Um jogo de
     adivinhação ilustra essa medida. Suponha que uma pessoa pense em um número
-    inteiro entre 1 e 64 e você só possa fazer perguntas cuja resposta seja sim
-    ou não. Se você perguntar diretamente "é o 17?", na maioria das vezes
-    eliminará apenas uma possibilidade. Contudo, se você dividir o intervalo ao
-    meio a cada tentativa ("é maior que 32?"), cada resposta corta o espaço
-    restante exatamente pela metade.
+    inteiro entre 1 e 64 e só sejam permitidas perguntas de resposta sim ou não.
+    Perguntar diretamente se o número é 17 elimina, na maioria das vezes, apenas
+    uma possibilidade. Dividir o intervalo ao meio a cada tentativa, com
+    perguntas como "é maior que 32?", faz cada resposta cortar o espaço restante
+    exatamente pela metade.
 
     Na primeira pergunta, restam 32 números possíveis. Na segunda, 16. Na
     terceira, 8. Na quarta, 4. Na quinta, 2. Na sexta pergunta, resta um único
@@ -203,17 +220,26 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O salto de capacidade é multiplicativo, não aditivo: acrescentar um bit
+    dobra o número de padrões. Em 4 bits cabem <code>16</code> combinações; em
+    8, <code>256</code>; em 16, <code>65.536</code>; e em 32, mais de quatro
+    bilhões.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A largura em bits funciona como o número de escolhas binárias disponíveis:
+    quanto mais posições, mais padrões distintos podem ser usados para
+    caracteres, cores, endereços ou amostras.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <RuleBand label="REGRA">
     Cada bit independente acrescentado dobra exatamente o número total de
     combinações representáveis: com n bits, existem 2ⁿ padrões distintos.
   </RuleBand>
-
-  Essa tabela mostra por que pequenos acréscimos na largura de um grupo
-  produzem crescimento exponencial de capacidade. Dobrar de 8 para 16 bits não dobra o
-  número de combinações de 256 para 512: eleva o total ao quadrado, passando
-  para 65.536. Dobrar novamente para 32 bits ultrapassa quatro bilhões de
-  padrões únicos.
 </BroadsheetSpan>
 
 <SourcesFooter

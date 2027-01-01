@@ -29,24 +29,33 @@
     <code>2</code> (<code>10₂</code>): fica <code>0</code> e vai{" "}
     <code>1</code>. Se além dos dois bits da coluna também chegar um carry da
     direita, o total é <code>1 + 1 + 1 = 3</code> (<code>11₂</code>): fica{" "}
-    <code>1</code> e vai <code>1</code>. A <strong>Figura 6.1</strong> reúne
-    todas as regras de coluna e o exemplo armado{" "}
-    <code>0110₂ + 0111₂ = 1101₂</code> (<code>6 + 7 = 13</code>).
+    <code>1</code> e vai <code>1</code>. As cinco regras de coluna cabem em
+    <code>0 + 0</code>, <code>0 + 1</code>, <code>1 + 0</code>,{" "}
+    <code>1 + 1</code> e <code>1 + 1 + 1</code>, e o exemplo armado{" "}
+    <code>0110₂ + 0111₂ = 1101₂</code> (<code>6 + 7 = 13</code>) aplica essas
+    regras da direita para a esquerda (Figura 6.1).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <BinaryAdditionPaperDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Os dois agrupamentos na base da <strong>Figura 6.1</strong> separam dois
-  casos. A coluna <code>0</code> (mais à direita) soma apenas{" "}
-  <strong>dois bits</strong> (<code>A₀</code> e <code>B₀</code>), porque não há
-  coluna à direita dela. Já todas as colunas da posição <code>1</code> em diante
-  precisam somar <strong>três bits</strong>: <code>A</code>, <code>B</code> e o
-  carry <code>C<sub>in</sub></code> vindo da coluna anterior.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os dois agrupamentos na base do exemplo armado separam os dois casos da adição. A coluna <code>0</code> (mais à direita)
+    soma apenas <strong>dois bits</strong> (<code>A₀</code> e{" "}
+    <code>B₀</code>), porque não há coluna à direita dela.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Todas as colunas da posição <code>1</code> em diante precisam somar{" "}
+    <strong>três bits</strong>: <code>A</code>, <code>B</code> e o carry{" "}
+    <code>C<sub>in</sub></code> vindo da coluna anterior. No exemplo armado, o
+    vai-um gerado na coluna <code>1</code> aparece como o primeiro{" "}
+    <code>1</code> do resultado <code>1101₂</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -63,9 +72,7 @@
     que guarda o bit que permanece na coluna, e{" "}
     <strong><code>C<sub>out</sub></code></strong> (carry de saída), que envia o
     bit excedente para a coluna à esquerda. O circuito que realiza essa adição
-    sem carry de entrada é o <strong><em>half-adder</em></strong>. A{" "}
-    <strong>Tabela 6.1</strong> lista as quatro combinações possíveis de{" "}
-    <code>A</code> e <code>B</code> com as duas saídas esperadas.
+    sem carry de entrada é o <strong><em>half-adder</em></strong>. Com duas entradas, são quatro combinações possíveis; apenas <code>1 + 1</code> gera carry (<code>C<sub>out</sub> = 1</code>) e deixa a soma em <code>0</code> (Tabela 6.1).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -83,34 +90,47 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  As colunas <code>C<sub>out</sub></code> e <code>S</code> da{" "}
-  <strong>Tabela 6.1</strong> correspondem diretamente a duas portas definidas
-  na Seção 4.1. A saída <code>S</code> vale <code>1</code> apenas quando{" "}
-  <code>A</code> e <code>B</code> são diferentes, comportamento da porta{" "}
-  <strong><code>XOR</code></strong> (<code>S = A ⊕ B</code>). Já{" "}
-  <code>C<sub>out</sub></code> vale <code>1</code> apenas quando ambos os bits
-  são <code>1</code>, comportamento da porta <strong><code>AND</code></strong>{" "}
-  (<code>C<sub>out</sub> = A · B</code>). Essas duas portas ligadas em paralelo
-  formam o half-adder (<strong>Figura 6.2</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    As colunas <code>C<sub>out</sub></code> e <code>S</code> da{" "}
+    <strong>Tabela 6.1</strong> correspondem diretamente a duas portas definidas
+    na Seção 4.1. A saída <code>S</code> vale <code>1</code> apenas quando{" "}
+    <code>A</code> e <code>B</code> são diferentes, comportamento da porta{" "}
+    <strong><code>XOR</code></strong> (<code>S = A ⊕ B</code>).
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    Já <code>C<sub>out</sub></code> vale <code>1</code> apenas quando ambos os
+    bits são <code>1</code>, comportamento da porta{" "}
+    <strong><code>AND</code></strong> (<code>C<sub>out</sub> = A · B</code>).
+    Essas duas portas ligadas em paralelo formam o half-adder{" "}
+    (<strong>Figura 6.2</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <HalfAdderDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
+    As entradas <code>A</code> e <code>B</code>{" "}
+    chegam às duas portas em paralelo: a porta <code>XOR</code> gera a soma{" "}
+    <code>S</code> e a porta <code>AND</code> gera <code>C<sub>out</sub></code>.
+    Com <code>A = B = 1</code>, a soma volta a <code>0</code> e o carry sobe
+    para <code>1</code>, formando <code>10₂</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
     Quando o funcionamento interno de um circuito já foi estabelecido, o esquema
     o encapsula em um único bloco rotulado que expõe apenas entradas e saídas.
     Sem essa abstração em blocos, circuitos com dezenas ou centenas de portas
-    lógicas ficariam ilegíveis desenhados porta a porta. A{" "}
-    <strong>Figura 6.3</strong> substitui as duas portas do half-adder pelo
-    bloco compacto <code>HA</code>.
+    lógicas ficariam ilegíveis desenhados porta a porta. O bloco compacto{" "}
+    <code>HA</code> substitui as duas portas do half-adder (Figura 6.3).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <HalfAdderBlockDiagram />
 </BroadsheetSpan>
 
@@ -130,7 +150,7 @@
 
   <BroadsheetCol>
     A montagem utiliza dois half-adders e uma porta <code>OR</code>, conforme a{" "}
-    <strong>Figura 6.4</strong>. O primeiro bloco,{" "}
+    <strong>Figura 6.5</strong>. O primeiro bloco,{" "}
     <strong><code>HA 1</code></strong>, soma <code>A + B</code> e produz a soma
     parcial <code>S₁ = A ⊕ B</code> junto ao primeiro carry{" "}
     <code>C₁ = A · B</code>. O segundo bloco, <strong><code>HA 2</code></strong>,
@@ -141,37 +161,97 @@
     <code>C<sub>out</sub> = C₁ + C₂</code>, ativando a saída se qualquer uma das
     duas adições parciais transbordar (as duas nunca valem <code>1</code> ao
     mesmo tempo, pois <code>A = B = 1</code> força <code>S₁ = 0</code> e,
-    portanto, <code>C₂ = 0</code>). À direita na figura, esse conjunto recebe o
-    símbolo compacto <strong><code>FA</code></strong>.
+    portanto, <code>C₂ = 0</code>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <FullAdderBlockDiagram />
-</BroadsheetSpan>
-
 <BroadsheetSpan>
-  Na <strong>Figura 6.5</strong>, os blocos <code>HA 1</code> e{" "}
-  <code>HA 2</code> aparecem abertos com suas cinco portas lógicas. Alterne os
-  botões <code>A</code>, <code>B</code> e <code>C<sub>in</sub></code> para
-  acompanhar como <code>S₁</code>, <code>C₁</code> e <code>C₂</code> propagam o
-  nível lógico até <code>S</code> e <code>C<sub>out</sub></code>.
-</BroadsheetSpan>
-
-<BroadsheetSpan strong>
   <FullAdderCircuitLab />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os blocos <code>HA 1</code> e <code>HA 2</code> aparecem abertos com as
+    cinco portas lógicas (Figura 6.5); as entradas <code>A</code>,{" "}
+    <code>B</code> e <code>C<sub>in</sub></code> propagam por <code>S₁</code>,{" "}
+    <code>C₁</code> e <code>C₂</code> até <code>S</code> e{" "}
+    <code>C<sub>out</sub></code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O circuito aberto da Figura 6.5 deixa visíveis os dois half-adders e a porta{" "}
+    <code>OR</code> que produzem os carries parciais: cada half-adder usa{" "}
+    <code>XOR</code> e <code>AND</code>, e a porta <code>OR</code> reúne os
+    carries <code>C₁</code> e <code>C₂</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    As ligações ativas acompanham cada combinação de entrada: <code>S₁</code> e{" "}
+    <code>C₁</code> saem do primeiro half-adder, <code>HA 2</code> combina{" "}
+    <code>S₁</code> com <code>C<sub>in</sub></code> e a porta <code>OR</code>{" "}
+    fecha a saída <code>C<sub>out</sub></code> quando pelo menos um dos carries
+    parciais vale <code>1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para as oito combinações de <code>(A, B, C<sub>in</sub>)</code>, as saídas são <code>S = A ⊕ B ⊕ C<sub>in</sub></code> e <code>C<sub>out</sub> = A·B + (A ⊕ B)·C<sub>in</sub></code>. Em forma canônica, <code>C<sub>out</sub> = A·B + A·C<sub>in</sub> + B·C<sub>in</sub></code>: a saída de carry vale <code>1</code> quando pelo menos dois dos três bits de entrada valem <code>1</code> (Tabela 6.2). Em forma
+    algébrica, as saídas são <code>S = A ⊕ B ⊕ C<sub>in</sub></code> e{" "}
+    <code>C<sub>out</sub> = A·B + (A ⊕ B)·C<sub>in</sub></code>. Na tabela,{" "}
+    <code>C<sub>out</sub> = 1</code> quando <strong>pelo menos dois</strong> dos
+    três bits de entrada valem <code>1</code> (a soma chega a <code>2</code> ou{" "}
+    <code>3</code>), o que pelas identidades da Seção 4.2 também se escreve como{" "}
+    <code>C<sub>out</sub> = A·B + A·C<sub>in</sub> + B·C<sub>in</sub></code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A mesma montagem de dois half-adders e uma porta <code>OR</code> aparece
+    no nível de blocos na <strong>Figura 6.4a</strong>. Cada half-adder vira um
+    bloco <code>HA</code>, e a porta <code>OR</code> reúne os carries parciais{" "}
+    <code>C₁</code> e <code>C₂</code> na saída <code>C<sub>out</sub></code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O bloco <code>HA 1</code> soma <code>A</code> e <code>B</code>, enquanto{" "}
+    <code>HA 2</code> soma o resultado parcial <code>S₁</code> com{" "}
+    <code>C<sub>in</sub></code>; a saída final <code>S</code> sai do segundo
+    half-adder.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
-  A <strong>Tabela 6.2</strong> resume o comportamento do full-adder para
-  todas as oito combinações de <code>(A, B, C<sub>in</sub>)</code>. Em forma algébrica,
-  as saídas são <code>S = A ⊕ B ⊕ C<sub>in</sub></code> e{" "}
-  <code>C<sub>out</sub> = A·B + (A ⊕ B)·C<sub>in</sub></code>. Na tabela,{" "}
-  <code>C<sub>out</sub> = 1</code> quando <strong>pelo menos dois</strong> dos
-  três bits de entrada valem <code>1</code> (a soma chega a <code>2</code> ou{" "}
-  <code>3</code>), o que pelas identidades da Seção 4.2 também se escreve como{" "}
-  <code>C<sub>out</sub> = A·B + A·C<sub>in</sub> + B·C<sub>in</sub></code>.
+  <FullAdderDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com o circuito aberto estabelecido, o full-adder também é encapsulado em um
+    único bloco rotulado que expõe apenas suas entradas e saídas. O símbolo
+    compacto <strong><code>FA</code></strong> reúne os dois half-adders e a
+    porta <code>OR</code> em uma única caixa (Figura 6.4b).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O bloco expõe apenas <code>CI</code>, <code>A</code>, <code>B</code>,{" "}
+    <code>S</code> e <code>C_out</code>; internamente, permanecem os dois
+    half-adders e a porta <code>OR</code> que combinam os carries parciais.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <FullAdderBlockDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A tabela-verdade do full-adder reúne as oito combinações de{" "}
+    <code>(A, B, C<sub>in</sub>)</code> e registra o total decimal produzido
+    pela soma dos três bits.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable

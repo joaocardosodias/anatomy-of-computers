@@ -94,6 +94,40 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
+    Em portas, cada saída é o mintermo correspondente multiplicado por{" "}
+    <code>EN</code>: dois inversores geram <code>¬A₁</code> e <code>¬A₀</code>, e
+    quatro portas <code>AND</code> de três entradas combinam esses trilhos com{" "}
+    <code>EN</code> para produzir as saídas <code>Y₀</code> a <code>Y₃</code>{" "}
+    (Figura 6.10a).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Os pontos nos cruzamentos dos trilhos verticais indicam derivações reais
+    para cada porta <code>AND</code>; os cruzamentos sem ponto não têm conexão
+    elétrica.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <Decoder2To4Diagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Cada uma das quatro portas <code>AND</code> recebe <code>EN</code> e um par complementar de <code>A₁</code> e <code>A₀</code>. Com <code>EN = 1</code>, apenas a porta cujo par de trilhos está ativo entrega <code>1</code>; com <code>EN = 0</code>, todas as saídas caem para <code>0</code>. Com <code>EN = 1</code>, apenas a porta
+    cujo par de trilhos está ativo entrega <code>1</code>; com{" "}
+    <code>EN = 0</code>, todas as saídas caem para <code>0</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Os quatro mintermos de duas variáveis são mutuamente exclusivos, de modo
+    que no máximo uma linha <code>Y</code> permanece ativa para cada combinação
+    de entrada.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
     <SectionHeading number="6.3.2" title="Expansão hierárquica (3 → 8) e síntese de funções" />
 
     A utilidade prática do pino <code>Enable</code> aparece na construção de
@@ -112,15 +146,28 @@
     (responsável por <code>Y₄ … Y₇</code>). Quando <code>A<sub>2</sub> = 0</code>, apenas
     o bloco inferior responde; quando <code>A<sub>2</sub> = 1</code>, apenas o bloco
     superior é habilitado. Custo total: dois decodificadores <code>2 → 4</code>{" "}
-    e um inversor. A <strong>Figura 6.10</strong> reúne o circuito interno{" "}
-    <code>2 → 4</code> com <code>Enable</code> (Tabela 6.4) e essa expansão para{" "}
-    <code>3 → 8</code>.
+    e um inversor. A expansão resultante usa dois decodificadores <code>2 → 4</code> mais um inversor, com <code>A₂</code> selecionando qual bloco recebe <code>Enable = 1</code> (Figura 6.10b).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <DecoderDiagram />
+<BroadsheetSpan>
+  <DecoderExpansionDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <code>A₁</code> e <code>A₀</code> chegam em paralelo aos dois blocos <code>2 → 4</code>. O inversor na linha de <code>A₂</code> habilita o bloco inferior quando <code>A₂ = 0</code> (saídas <code>Y₀ … Y₃</code>), enquanto <code>A₂ = 1</code> habilita o bloco superior (saídas <code>Y₄ … Y₇</code>). O inversor na linha de{" "}
+    <code>A₂</code> habilita o bloco inferior quando <code>A₂ = 0</code>{" "}
+    (saídas <code>Y₀ … Y₃</code>), enquanto <code>A₂ = 1</code> habilita o bloco
+    superior (saídas <code>Y₄ … Y₇</code>).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Como apenas um dos dois blocos recebe <code>Enable = 1</code> por vez, a
+    expansão mantém a propriedade <em>one-hot</em> entre as oito saídas e usa
+    somente dois decodificadores <code>2 → 4</code> mais um inversor.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -150,18 +197,23 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <DecoderInteractiveLab />
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>Enable = 1</code>, cada combinação de <code>A1</code> e{" "}
+    <code>A0</code> leva exatamente uma saída a <code>1</code>: <code>Y0</code>{" "}
+    para <code>00₂</code>, <code>Y1</code> para <code>01₂</code>, <code>Y2</code>{" "}
+    para <code>10₂</code> e <code>Y3</code> para <code>11₂</code>. A saída
+    anterior cai para <code>0</code> na mesma transição.
+  </BroadsheetCol>
 
-<BroadsheetSpan>
-  Na <strong>Figura 6.11</strong>, alterne <code>Enable</code>,{" "}
-  <code>A<sub>1</sub></code> e <code>A<sub>0</sub></code> para verificar duas
-  propriedades: com <code>Enable = 0</code>, nenhum ramo interno conduz até as
-  saídas; com <code>Enable = 1</code>, mudar um único bit de entrada transfere o
-  nível lógico <code>1</code> de uma linha de saída para outra após o atraso de
-  propagação das portas, preservando a propriedade one-hot.
-</BroadsheetSpan>
+  <BroadsheetCol>
+    Com <code>Enable = 0</code>, os três trilhos de cada porta <code>AND</code>{" "}
+    deixam de conduzir até a saída e todas as linhas <code>Y0 … Y3</code>{" "}
+    permanecem em <code>0</code>, independentemente de <code>A1</code> e{" "}
+    <code>A0</code>. Isso preserva a propriedade <em>one-hot</em> nas duas
+    condições de habilitação.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

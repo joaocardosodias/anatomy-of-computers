@@ -11,6 +11,7 @@ import {
   INK_SECONDARY,
   MONO,
   MUTED,
+  OpenHeader,
   PAPER,
   PAPER_SUBTLE,
   RULE,
@@ -135,37 +136,6 @@ function OutputPin({
   );
 }
 
-/** Renderiza apenas alertas dinâmicos (ex.: estado proibido), sem título estático no topo. */
-function OpenHeader({
-  x = 28,
-  y = 30,
-  width = 624,
-  subtitle,
-  subtitleColor = MUTED,
-}: {
-  x?: number;
-  y?: number;
-  width?: number;
-  title?: string;
-  subtitle?: string;
-  subtitleColor?: string;
-}) {
-  if (!subtitle) return null;
-  return (
-    <text
-      x={x + width}
-      y={y}
-      textAnchor="end"
-      fontFamily={MONO}
-      fontSize="10.2"
-      fontWeight="600"
-      fill={subtitleColor}
-    >
-      {renderSvgText(subtitle)}
-    </text>
-  );
-}
-
 /**
  * 7.1a — Realimentação em laço par (elemento biestável estável).
  */
@@ -185,7 +155,6 @@ export function BistableLoopDiagram({
         Q = 1
       </text>
       <line x1="160" y1="109" x2="298" y2="109" stroke={SIG_Q} strokeWidth="2.1" />
-      <ArrowHead x={298} y={109} dir="right" color={SIG_Q} size={4.6} />
       <NotGate x={304} y={109} w={60} h={42} bubbleR={5.2} strokeWidth={1.9} highlight />
 
       <path
@@ -194,7 +163,6 @@ export function BistableLoopDiagram({
         stroke={SIG_NQ}
         strokeWidth="2"
       />
-      <ArrowHead x={370} y={202} dir="left" color={SIG_NQ} size={4.6} />
 
       {/* Inversor inferior apontando para a esquerda (¬Q=0 -> NOT2 -> Q=1) */}
       <g transform="rotate(180 334 202)">
@@ -234,8 +202,8 @@ export function RingOscillatorDiagram({
   caption = "Figura 7.1b: Três inversores em anel não possuem ponto de equilíbrio e oscilam continuamente.",
 }: DiagramProps) {
   return (
-    <DiagramFigure viewBox="0 0 680 350" caption={caption}>
-      <rect x="0" y="0" width="680" height="350" fill={PAPER} />
+    <DiagramFigure viewBox="0 0 680 200" caption={caption}>
+      <rect x="0" y="0" width="680" height="200" fill={PAPER} />
       <OpenHeader
         y={32}
         title="Laço ímpar: anel oscilador (3 inversores)"
@@ -266,25 +234,39 @@ export function RingOscillatorDiagram({
         realimentação ímpar (cada volta inverte o nível lógico)
       </text>
 
-      {/* Forma de onda periódica ampla */}
-      <rect x="48" y="194" width="584" height="122" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1" />
-      <text x="68" y="218" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={INK}>
+    </DiagramFigure>
+  );
+}
+
+
+/**
+ * 7.1c — Forma de onda periódica da saída do anel oscilador.
+ */
+export function RingOscillatorWaveformDiagram({
+  caption = "Figura 7.1c: Forma de onda da saída do ring oscillator: cada passagem pelo anel inverte o nível; o período completo é T = 6 · t_NOT.",
+}: DiagramProps) {
+  return (
+    <DiagramFigure viewBox="0 0 680 170" caption={caption}>
+      <rect x="0" y="0" width="680" height="170" fill={PAPER} />
+
+      <rect x="48" y="18" width="584" height="122" fill={PAPER_SUBTLE} />
+      <text x="68" y="42" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={INK}>
         {renderSvgText("Y(t) · período T = 6 · t_NOT")}
       </text>
 
       <path
-        d="M 68 282 L 122 282 L 122 232 L 204 232 L 204 282 L 286 282 L 286 232 L 368 232 L 368 282 L 450 282 L 450 232 L 532 232 L 532 282 L 608 282"
+        d="M 68 106 L 122 106 L 122 56 L 204 56 L 204 106 L 286 106 L 286 56 L 368 56 L 368 106 L 450 106 L 450 56 L 532 56 L 532 106 L 608 106"
         fill="none"
         stroke={SIG_Q}
         strokeWidth="2.3"
       />
-      <line x1="122" y1="232" x2="122" y2="306" stroke={RULE_STRONG} strokeDasharray="3 2.5" strokeWidth="1.1" />
-      <line x1="286" y1="232" x2="286" y2="306" stroke={RULE_STRONG} strokeDasharray="3 2.5" strokeWidth="1.1" />
-      <line x1="126" y1="300" x2="282" y2="300" stroke={SIG_Q} strokeWidth="1.6" />
-      <ArrowHead x={124} y={300} dir="left" color={SIG_Q} size={3.6} />
-      <ArrowHead x={284} y={300} dir="right" color={SIG_Q} size={3.6} />
-      <rect x="160" y="290" width="88" height="19" fill={PAPER_SUBTLE} />
-      <text x="204" y="303" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={SIG_Q}>
+      <line x1="122" y1="56" x2="122" y2="130" stroke={RULE_STRONG} strokeDasharray="3 2.5" strokeWidth="1.1" />
+      <line x1="286" y1="56" x2="286" y2="130" stroke={RULE_STRONG} strokeDasharray="3 2.5" strokeWidth="1.1" />
+      <line x1="126" y1="124" x2="282" y2="124" stroke={SIG_Q} strokeWidth="1.6" />
+      <ArrowHead x={124} y={124} dir="left" color={SIG_Q} size={3.6} />
+      <ArrowHead x={284} y={124} dir="right" color={SIG_Q} size={3.6} />
+      <rect x="160" y="114" width="88" height="19" fill={PAPER_SUBTLE} />
+      <text x="204" y="127" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={SIG_Q}>
         {renderSvgText("T = 6 · t_NOT")}
       </text>
     </DiagramFigure>
@@ -394,8 +376,8 @@ export function SrLatchDiagram({
       <OpenHeader
         y={32}
         title="SR latch: portas NOR em realimentação cruzada"
-        subtitle={forbidden ? "proibido: Q = ¬Q = 0" : undefined}
-        subtitleColor={COBALT_DARK}
+        alert={forbidden ? "proibido: Q = ¬Q = 0" : undefined}
+        alertColor={COBALT_DARK}
       />
 
       {/* Entradas R (topo) e S (base) */}
@@ -463,7 +445,7 @@ export function SrLatchDiagram({
  * 7.4 — D Latch habilitado por CLK e janela de transparência.
  */
 export function DLatchDiagram({
-  caption = "Figura 7.4: Circuito do D latch controlado por nível de CLK e sua janela de transparência.",
+  caption = "Figura 7.4a: Circuito do D latch controlado por nível de CLK.",
 }: DiagramProps) {
   const [dVal, setDVal] = useState<0 | 1>(1);
   const [clk, setClk] = useState<0 | 1>(1);
@@ -487,8 +469,8 @@ export function DLatchDiagram({
   const wire = (on: boolean) => (on ? COBALT : RULE_STRONG);
 
   return (
-    <DiagramFigure viewBox="0 0 680 496" caption={caption}>
-      <rect x="0" y="0" width="680" height="496" fill={PAPER} />
+    <DiagramFigure viewBox="0 0 680 246" caption={caption}>
+      <rect x="0" y="0" width="680" height="246" fill={PAPER} />
 
       {/* Painel superior: circuito D latch em largura total */}
       <OpenHeader
@@ -569,6 +551,19 @@ export function DLatchDiagram({
       <text x="604" y="192" fontFamily={MONO} fontSize="13" fontWeight="700" fill={wire(q === 1)}>
         Q
       </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 7.4b — Forma de onda do D latch: janela transparente (CLK = 1) e retenção (CLK = 0).
+ */
+export function DLatchWaveformDiagram({
+  caption = "Figura 7.4b: Forma de onda do D latch: enquanto CLK = 1, Q acompanha D; enquanto CLK = 0, Q mantém o último valor.",
+}: DiagramProps) {
+  return (
+    <DiagramFigure viewBox="0 262 680 206" caption={caption}>
+      <rect x="0" y="0" width="680" height="496" fill={PAPER} />
 
       {/* Painel inferior: forma de onda em largura total com espaçamento generoso */}
       <OpenHeader
@@ -605,7 +600,7 @@ export function DLatchDiagram({
  * 7.6 — D Flip-Flop Master-Slave aberto em portas lógicas, visão em blocos com símbolo D-FF e forma de onda.
  */
 export function MasterSlaveFlipFlopDiagram({
-  caption = "Figura 7.6a: Circuito interno do D flip-flop master-slave em portas lógicas (master com ¬CLK e slave com CLK).",
+  caption = "Figura 7.5a: Circuito interno do D flip-flop master-slave em portas lógicas (master com ¬CLK e slave com CLK).",
 }: DiagramProps) {
   const [dVal, setDVal] = useState<0 | 1>(1);
   const [clk, setClk] = useState<0 | 1>(0);
@@ -819,7 +814,7 @@ export function MasterSlaveFlipFlopDiagram({
  * 7.6b — Forma de onda da amostragem na borda de subida do D flip-flop.
  */
 export function FlipFlopWaveformDiagram({
-  caption = "Figura 7.6b: Forma de onda do D flip-flop: a saída Q só muda nos instantes de borda de subida do clock (CLK ↑).",
+  caption = "Figura 7.5b: Forma de onda do D flip-flop: a saída Q só muda nos instantes de borda de subida do clock (CLK ↑).",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 740 202" caption={caption}>
@@ -859,7 +854,7 @@ export function FlipFlopWaveformDiagram({
  * 7.7a — Estrutura interna de um registrador paralelo de 4 bits (4 D flip-flops + MUX 2:1 de Enable).
  */
 export function Register4BitDiagram({
-  caption = "Figura 7.7a: Estrutura interna de um registrador de 4 bits com quatro D flip-flops em paralelo, MUX 2:1 de Enable (EN), Reset (RST) e clock compartilhado.",
+  caption = "Figura 7.6a: Estrutura interna de um registrador de 4 bits com quatro D flip-flops em paralelo, MUX 2:1 de Enable (EN), Reset (RST) e clock compartilhado.",
 }: DiagramProps) {
   const [dBits, setDBits] = useState<[0 | 1, 0 | 1, 0 | 1, 0 | 1]>([0, 1, 0, 1]);
   const [en, setEn] = useState<0 | 1>(1);
@@ -1095,7 +1090,7 @@ export function Register4BitDiagram({
  * 7.7b — Contador binário síncrono de 4 bits com quatro half-adders em cadeia.
  */
 export function SyncCounter4BitDiagram({
-  caption = "Figura 7.7b: Contador binário síncrono de 4 bits com quatro half-adders em cadeia e clock global.",
+  caption = "Figura 7.6b: Contador binário síncrono de 4 bits com quatro half-adders em cadeia e clock global.",
 }: DiagramProps) {
   const [count, setCount] = useState(0);
   const [clk, setClk] = useState<0 | 1>(0);
@@ -1285,7 +1280,7 @@ export function SyncCounter4BitDiagram({
  * 7.7c — Contador binário assíncrono (ripple counter) de 4 bits sem half-adders.
  */
 export function AsyncRippleCounterDiagram({
-  caption = "Figura 7.7c: Contador binário assíncrono (ripple counter) de 4 bits com clock propagado em cascata via ¬Q.",
+  caption = "Figura 7.6c: Contador binário assíncrono (ripple counter) de 4 bits com clock propagado em cascata via ¬Q.",
 }: DiagramProps) {
   const [count, setCount] = useState(0);
   const [clk, setClk] = useState<0 | 1>(0);
@@ -1411,7 +1406,7 @@ export function AsyncRippleCounterDiagram({
  * 7.9a — Restrição de setup (caminho crítico entre dois registradores).
  */
 export function SetupTimingDiagram({
-  caption = "Figura 7.9a: Restrição de setup entre R₁ e R₂ ao longo de um período de clock T_c.",
+  caption = "Figura 7.7a: Restrição de setup entre R₁ e R₂ ao longo de um período de clock T_c.",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 680 420" caption={caption}>
@@ -1518,10 +1513,10 @@ export function SetupTimingDiagram({
 }
 
 /**
- * 7.9b — Restrição de hold com clock skew entre R₁ e R₂.
+ * 7.9c — Restrição de hold com clock skew entre R₁ e R₂.
  */
 export function HoldTimingDiagram({
-  caption = "Figura 7.9b: Restrição de hold considerando atraso de propagação mínimo e clock skew entre R₁ e R₂.",
+  caption = "Figura 7.7c: Restrição de hold considerando atraso de propagação mínimo e clock skew entre R₁ e R₂.",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 680 380" caption={caption}>
@@ -1609,7 +1604,7 @@ export function HoldTimingDiagram({
  * 7.4 — Comparação visual de período mínimo e frequência máxima: RCA 64-bit vs. CLA 64-bit.
  */
 export function FrequencyComparisonDiagram({
-  caption = "Comparação de atraso crítico e frequência máxima entre somadores de 64 bits (baseado na Tabela 6.6).",
+  caption = "Figura 7.7b: Comparação de atraso crítico e frequência máxima entre somadores de 64 bits (RCA × CLA, baseada na Tabela 6.7).",
 }: DiagramProps) {
   const maxPs = 2025;
   const barX = 186;
@@ -1665,7 +1660,7 @@ export function FrequencyComparisonDiagram({
       {/* Legenda e referência */}
       <rect x="38" y="232" width="16" height="14" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.2" />
       <text x="62" y="243" fontFamily={MONO} fontSize="10" fill={INK}>
-        {renderSvgText("t_pd combinacional (Tabela 6.6)")}
+        {renderSvgText("t_pd combinacional (Tabela 6.7)")}
       </text>
       <rect x="300" y="232" width="16" height="14" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.2" />
       <text x="324" y="243" fontFamily={MONO} fontSize="10" fill={SIG_Q}>
@@ -1679,13 +1674,13 @@ export function FrequencyComparisonDiagram({
 }
 
 /**
- * 7.10 — Metaestabilidade (equilíbrio instável) e sincronizador de dois flip-flops (empilhados em largura total).
+ * 7.10a — Estado metaestável: tensão intermediária em VDD/2 com resolução exponencial.
  */
-export function MetastabilitySynchronizerDiagram({
-  caption = "Figura 7.10: Estado metaestável em VDD/2 e sincronizador de dois flip-flops em série.",
+export function MetastableStateDiagram({
+  caption = "Figura 7.8a: Nó metaestável em VDD/2: a tensão permanece indefinida por um intervalo de resolução T_res antes de se resolver em 0 ou 1.",
 }: DiagramProps) {
   return (
-    <DiagramFigure viewBox="0 0 680 470" caption={caption}>
+    <DiagramFigure viewBox="0 0 680 236" caption={caption}>
       <rect x="0" y="0" width="680" height="470" fill={PAPER} />
 
       {/* Painel superior: Comportamento metaestável */}
@@ -1724,6 +1719,19 @@ export function MetastabilitySynchronizerDiagram({
       <text x="340" y="210" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fontStyle="italic" fill={INK}>
         {renderSvgText("Quanto maior a janela de espera T_res, menor exponencialmente a chance de permanecer em VDD/2")}
       </text>
+    </DiagramFigure>
+  );
+}
+
+/**
+ * 7.10b — Sincronizador de dois flip-flops em série para entradas assíncronas.
+ */
+export function Synchronizer2FFDiagram({
+  caption = "Figura 7.8b: Sincronizador de dois flip-flops: FF1 amostra o sinal assíncrono e FF2 lê a saída estabilizada na borda seguinte.",
+}: DiagramProps) {
+  return (
+    <DiagramFigure viewBox="0 252 680 198" caption={caption}>
+      <rect x="0" y="0" width="680" height="470" fill={PAPER} />
 
       {/* Painel inferior: Sincronizador de dois estágios */}
       <OpenHeader
@@ -1775,16 +1783,15 @@ export function MetastabilitySynchronizerDiagram({
 }
 
 /**
- * 7.11 — Arquiteturas Moore vs. Mealy de Máquinas de Estados Finitos (empilhadas em largura total).
+ * 7.11a — Arquitetura da máquina de estados finitos de Moore.
  */
-export function FsmArchitectureDiagram({
-  caption = "Figura 7.11: Comparação entre as arquiteturas Moore e Mealy de máquinas de estados finitos.",
+export function MooreFsmDiagram({
+  caption = "Figura 7.9a: Máquina de Moore: a saída Y depende apenas do estado S armazenado no registrador.",
 }: DiagramProps) {
   return (
-    <DiagramFigure viewBox="0 0 680 476" caption={caption}>
+    <DiagramFigure viewBox="0 8 680 236" caption={caption}>
       <rect x="0" y="0" width="680" height="476" fill={PAPER} />
 
-      {/* Painel superior: Moore */}
       <OpenHeader
         y={32}
         title="Máquina de Moore"
@@ -1831,8 +1838,20 @@ export function FsmArchitectureDiagram({
       <text x="340" y="224" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fontStyle="italic" fill={MUTED}>
         A saída depende apenas do estado S (atualiza após a borda de clock)
       </text>
+    </DiagramFigure>
+  );
+}
 
-      {/* Painel inferior: Mealy */}
+/**
+ * 7.11b — Arquitetura da máquina de estados finitos de Mealy.
+ */
+export function MealyFsmDiagram({
+  caption = "Figura 7.9b: Máquina de Mealy: a entrada X também alimenta a lógica de saída, que pode alterar Y antes da próxima borda de clock.",
+}: DiagramProps) {
+  return (
+    <DiagramFigure viewBox="0 252 680 220" caption={caption}>
+      <rect x="0" y="0" width="680" height="476" fill={PAPER} />
+
       <OpenHeader
         y={270}
         title="Máquina de Mealy"
@@ -1889,7 +1908,7 @@ export function FsmArchitectureDiagram({
  * 7.12a — Grafo de estados do detector Moore "101" sem sobreposição.
  */
 export function FsmStateGraphDiagram({
-  caption = "Figura 7.12a: Grafo de estados do detector Moore da sequência 101 sem sobreposição.",
+  caption = "Figura 7.10a: Grafo de estados do detector Moore da sequência 101 sem sobreposição.",
 }: DiagramProps) {
   const [state, setState] = useState<0 | 1 | 2 | 3>(0);
   const [xVal, setXVal] = useState<0 | 1>(1);
@@ -2083,7 +2102,7 @@ export function FsmStateGraphDiagram({
  * 7.12b — Circuito sintetizado do detector Moore "101" com 2 D flip-flops e CLK explícito.
  */
 export function FsmCircuitDiagram({
-  caption = "Figura 7.12b: Síntese do detector Moore 101 com lógica combinacional e dois D flip-flops síncronos.",
+  caption = "Figura 7.10b: Síntese do detector Moore 101 com lógica combinacional e dois D flip-flops síncronos.",
 }: DiagramProps) {
   const [state, setState] = useState<0 | 1 | 2 | 3>(0);
   const [xVal, setXVal] = useState<0 | 1>(1);
@@ -2207,7 +2226,7 @@ export function FsmCircuitDiagram({
  * 7.14a — Célula SRAM estática de 6 transistores (6T).
  */
 export function SramCellDiagram({
-  caption = "Figura 7.14a: Célula SRAM 6T formada por dois inversores CMOS e dois transistores de acesso.",
+  caption = "Figura 7.11a: Célula SRAM 6T formada por dois inversores CMOS e dois transistores de acesso.",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 680 350" caption={caption}>
@@ -2277,74 +2296,87 @@ export function SramCellDiagram({
 }
 
 /**
- * 7.14b — Célula DRAM dinâmica 1T1C com curva de decaimento e refresh.
+ * 7.14b — Célula DRAM dinâmica 1T1C.
  */
 export function DramCellDiagram({
-  caption = "Figura 7.14b: Célula DRAM 1T1C com decaimento de carga no capacitor e ciclos periódicos de refresh.",
+  caption = "Figura 7.11b: Célula DRAM 1T1C: transistor de acesso M1 controlado por WL conecta a bitline BL ao capacitor de armazenamento.",
 }: DiagramProps) {
   return (
-    <DiagramFigure viewBox="0 0 680 350" caption={caption}>
+    <DiagramFigure viewBox="0 60 680 248" caption={caption}>
       <rect x="0" y="0" width="680" height="350" fill={PAPER} />
-      <OpenHeader
-        y={32}
-        title="Célula DRAM: 1 transistor e 1 capacitor (1T1C)"
-      />
+      <OpenHeader y={32} title="Célula DRAM: 1 transistor e 1 capacitor (1T1C)" />
 
-      {/* Bitline BL */}
-      <line x1="92" y1="76" x2="92" y2="278" stroke={SIG_Q} strokeWidth="2.2" />
-      <text x="92" y="298" textAnchor="middle" fontFamily={MONO} fontSize="12" fontWeight="700" fill={SIG_Q}>
-        BL
-      </text>
+      <g transform="translate(170, 0)">
+        {/* Bitline BL */}
+        <line x1="92" y1="76" x2="92" y2="278" stroke={SIG_Q} strokeWidth="2.2" />
+        <text x="92" y="298" textAnchor="middle" fontFamily={MONO} fontSize="12" fontWeight="700" fill={SIG_Q}>
+          BL
+        </text>
 
-      {/* Wordline WL */}
-      <line x1="56" y1="112" x2="262" y2="112" stroke={SIG_CLK_EDGE} strokeWidth="2.2" />
-      <text x="48" y="117" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={SIG_Q}>
-        WL
-      </text>
+        {/* Wordline WL */}
+        <line x1="56" y1="112" x2="262" y2="112" stroke={SIG_CLK_EDGE} strokeWidth="2.2" />
+        <text x="48" y="117" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={SIG_Q}>
+          WL
+        </text>
 
-      {/* Transistor de acesso M1 */}
-      <line x1="92" y1="176" x2="216" y2="176" stroke={SIG_Q} strokeWidth="2" />
-      <rect x="130" y="159" width="48" height="34" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.7" />
-      <text x="154" y="180" textAnchor="middle" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={SIG_Q}>
-        M₁
-      </text>
-      <line x1="154" y1="112" x2="154" y2="159" stroke={SIG_CLK_EDGE} strokeWidth="1.7" />
-      <Junction x={154} y={112} active r={3.5} />
+        {/* Transistor de acesso M1 */}
+        <line x1="92" y1="176" x2="216" y2="176" stroke={SIG_Q} strokeWidth="2" />
+        <rect x="130" y="159" width="48" height="34" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.7" />
+        <text x="154" y="180" textAnchor="middle" fontFamily={MONO} fontSize="10.8" fontWeight="700" fill={SIG_Q}>
+          M₁
+        </text>
+        <line x1="154" y1="112" x2="154" y2="159" stroke={SIG_CLK_EDGE} strokeWidth="1.7" />
+        <Junction x={154} y={112} active r={3.5} />
 
-      {/* Capacitor ligado ao nó de armazenamento e GND */}
-      <line x1="216" y1="176" x2="216" y2="212" stroke={SIG_Q} strokeWidth="2" />
-      <line x1="186" y1="212" x2="246" y2="212" stroke={SIG_Q} strokeWidth="3" />
-      <line x1="186" y1="224" x2="246" y2="224" stroke={INK} strokeWidth="3" />
-      <line x1="216" y1="224" x2="216" y2="258" stroke={INK} strokeWidth="1.9" />
-      <line x1="196" y1="258" x2="236" y2="258" stroke={INK} strokeWidth="2" />
-      <text x="216" y="276" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={MUTED}>
-        GND
-      </text>
-      <text x="256" y="220" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={SIG_Q}>
-        C (bit)
-      </text>
+        {/* Capacitor ligado ao nó de armazenamento e GND */}
+        <line x1="216" y1="176" x2="216" y2="212" stroke={SIG_Q} strokeWidth="2" />
+        <line x1="186" y1="212" x2="246" y2="212" stroke={SIG_Q} strokeWidth="3" />
+        <line x1="186" y1="224" x2="246" y2="224" stroke={INK} strokeWidth="3" />
+        <line x1="216" y1="224" x2="216" y2="258" stroke={INK} strokeWidth="1.9" />
+        <line x1="196" y1="258" x2="236" y2="258" stroke={INK} strokeWidth="2" />
+        <text x="216" y="276" textAnchor="middle" fontFamily={MONO} fontSize="10" fontWeight="700" fill={MUTED}>
+          GND
+        </text>
+        <text x="256" y="220" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={SIG_Q}>
+          C (bit)
+        </text>
+      </g>
+    </DiagramFigure>
+  );
+}
 
-      {/* Curva de decaimento / refresh à direita */}
-      <rect x="314" y="76" width="330" height="218" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.1" />
-      <text x="334" y="106" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={INK}>
-        Decaimento da carga (~64 ms):
-      </text>
-      <line x1="334" y1="234" x2="626" y2="234" stroke={RULE_STRONG} strokeDasharray="4 3" strokeWidth="1.1" />
-      <text x="624" y="252" textAnchor="end" fontFamily={MONO} fontSize="9.8" fill={MUTED}>
-        limiar mínimo de leitura
-      </text>
-      <path
-        d="M 334 146 Q 382 154 426 226 L 426 146 Q 474 154 518 226 L 518 146 Q 566 154 610 226"
-        fill="none"
-        stroke={SIG_Q}
-        strokeWidth="2.3"
-      />
-      <text x="426" y="136" textAnchor="middle" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={SIG_Q}>
-        refresh
-      </text>
-      <text x="518" y="136" textAnchor="middle" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={SIG_Q}>
-        refresh
-      </text>
+/**
+ * 7.14c — Decaimento da carga do capacitor da DRAM e ciclos periódicos de refresh.
+ */
+export function DramRefreshDiagram({
+  caption = "Figura 7.11c: Carga do capacitor DRAM ao longo do tempo: a tensão decai por fuga e é restaurada a cada ciclo de refresh antes de cruzar o limiar de leitura (~64 ms).",
+}: DiagramProps) {
+  return (
+    <DiagramFigure viewBox="0 60 680 250" caption={caption}>
+      <rect x="0" y="0" width="680" height="350" fill={PAPER} />
+
+      <g transform="translate(-150, 0)">
+        <rect x="314" y="76" width="330" height="218" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.1" />
+        <text x="334" y="106" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={INK}>
+          Decaimento da carga (~64 ms):
+        </text>
+        <line x1="334" y1="234" x2="626" y2="234" stroke={RULE_STRONG} strokeDasharray="4 3" strokeWidth="1.1" />
+        <text x="624" y="252" textAnchor="end" fontFamily={MONO} fontSize="9.8" fill={MUTED}>
+          limiar mínimo de leitura
+        </text>
+        <path
+          d="M 334 146 Q 382 154 426 226 L 426 146 Q 474 154 518 226 L 518 146 Q 566 154 610 226"
+          fill="none"
+          stroke={SIG_Q}
+          strokeWidth="2.3"
+        />
+        <text x="426" y="136" textAnchor="middle" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={SIG_Q}>
+          refresh
+        </text>
+        <text x="518" y="136" textAnchor="middle" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={SIG_Q}>
+          refresh
+        </text>
+      </g>
     </DiagramFigure>
   );
 }
@@ -2353,7 +2385,7 @@ export function DramCellDiagram({
  * 7.15 — Organização matricial 2D de RAM com CS/WE como entradas, Dados[7:0] bidirecional e 8 planos.
  */
 export function RamMatrixOrganizationDiagram({
-  caption = "Figura 7.15: Organização matricial 2D de uma RAM de 1 MiB com oito planos paralelos de bits por coluna.",
+  caption = "Figura 7.12: Organização matricial 2D de uma RAM de 1 MiB com oito planos paralelos de bits por coluna.",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 680 410" caption={caption}>
@@ -2461,7 +2493,7 @@ export function RamMatrixOrganizationDiagram({
  * 7.17a — Matriz Mask ROM NOR 4×4 com resistores pull-up e inversores de saída explícitos.
  */
 export function MaskRomDiagram({
-  caption = "Figura 7.17a: Matriz Mask ROM NOR 4×4 com resistores pull-up nas bitlines e inversores de saída.",
+  caption = "Figura 7.14a: Matriz Mask ROM NOR 4×4 com resistores pull-up nas bitlines e inversores de saída.",
 }: DiagramProps) {
   const romData = [
     [1, 0, 1, 0], // 00 -> 1010 (0xA)
@@ -2580,7 +2612,7 @@ export function MaskRomDiagram({
  * 7.17b — Corte transversal de uma célula Flash/EEPROM de porta flutuante.
  */
 export function FloatingGateDiagram({
-  caption = "Figura 7.17b: Corte transversal de um transistor MOSFET de porta flutuante para memória não volátil.",
+  caption = "Figura 7.14b: Corte transversal de um transistor MOSFET de porta flutuante para memória não volátil.",
 }: DiagramProps) {
   return (
     <DiagramFigure viewBox="0 0 680 370" caption={caption}>

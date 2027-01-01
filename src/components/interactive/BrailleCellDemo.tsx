@@ -209,7 +209,7 @@ export function BrailleCellDemo() {
           <g
             key={pos.num}
             onClick={() => toggleDot(pos.idx)}
-            style={{ cursor: "pointer" }}
+            style={{ cursor: "pointer", outline: "none" }}
             role="button"
             tabIndex={0}
             aria-pressed={raised}
@@ -287,7 +287,7 @@ export function BrailleCellDemo() {
       {/* Chave clicável de modo diretamente no SVG */}
       <g
         onClick={() => setNumberMode((m) => !m)}
-        style={{ cursor: "pointer" }}
+        style={{ cursor: "pointer", outline: "none" }}
         role="button"
         tabIndex={0}
         aria-pressed={numberMode}

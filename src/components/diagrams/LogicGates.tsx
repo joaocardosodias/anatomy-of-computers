@@ -1,3 +1,4 @@
+import { renderSvgText } from "../RichText";
 import {
   COBALT,
   COBALT_DARK,
@@ -166,7 +167,7 @@ export function SignalDot({
           fontWeight="700"
           fill={INK}
         >
-          {label}
+          {renderSvgText(label)}
         </text>
       )}
     </g>

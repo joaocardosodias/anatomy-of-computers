@@ -16,26 +16,21 @@ import {
 } from "../../components/EditorialPrimitives";
 import {
   AndGateDiagram,
-  BooleanOperatorsDiagram,
-  DeMorganDualityDiagram,
   DeMorganFirstLawDiagram,
   DeMorganSecondLawDiagram,
   MintermsSopDiagram,
   NandAndDiagram,
   NandNotDiagram,
   NandOrDiagram,
-  NandUniversalityDiagram,
   NandXorDiagram,
   NorAndDiagram,
   NorNotDiagram,
   NorOrDiagram,
-  NorUniversalityDiagram,
   NorXorDiagram,
   NotGateDiagram,
   OrGateDiagram,
   XorGateDiagram,
 } from "../../components/diagrams/Ch04Diagrams";
-import { SopSynthesizerDemo } from "../../components/interactive/SopSynthesizerDemo";
 
 import Sec4_1 from "../ch04/4-1-algebra-booleana-e-tabelas-verdade.mdx";
 import Sec4_2 from "../ch04/4-2-identidades-e-leis-de-de-morgan.mdx";
@@ -57,25 +52,20 @@ export const components: Record<string, ComponentType<any>> = {
   ProofPlate,
   WorkedCalculation,
   AndGateDiagram,
-  BooleanOperatorsDiagram,
-  DeMorganDualityDiagram,
   DeMorganFirstLawDiagram,
   DeMorganSecondLawDiagram,
   MintermsSopDiagram,
   NandAndDiagram,
   NandNotDiagram,
   NandOrDiagram,
-  NandUniversalityDiagram,
   NandXorDiagram,
   NorAndDiagram,
   NorNotDiagram,
   NorOrDiagram,
-  NorUniversalityDiagram,
   NorXorDiagram,
   NotGateDiagram,
   OrGateDiagram,
   XorGateDiagram,
-  SopSynthesizerDemo,
 };
 
 export const sections: Record<string, ComponentType<any>> = {

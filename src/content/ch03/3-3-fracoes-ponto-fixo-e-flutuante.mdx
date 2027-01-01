@@ -114,9 +114,9 @@
 
     A descoberta de que <code>0,1</code> não possui representação finita em
     binário costuma surpreender programadores iniciantes, pois a escrita decimal
-    desse valor parece elementar. Contudo, o fenômeno não é uma deficiência do
-    computador nem do sistema binário; trata-se de um teorema clássico da
-    aritmética elementar válido para qualquer base <code>b</code>. Uma fração
+    desse valor parece elementar. A expansão infinita decorre de um teorema
+    clássico da aritmética elementar válido para qualquer base <code>b</code>, e
+    não de uma deficiência do computador ou do sistema binário. Uma fração
     irredutível <code>p/q</code> tem expansão posicional finita na base{" "}
     <code>b</code> se, e somente se, todos os fatores primos do denominador{" "}
     <code>q</code> dividirem a base <code>b</code>.
@@ -126,9 +126,9 @@
     <code>5</code> termina: <code>1/2 = 0,5</code>, <code>1/4 = 0,25</code>,{" "}
     <code>1/5 = 0,2</code> e <code>1/8 = 0,125</code>. Já <code>1/3</code> falha
     porque o primo <code>3</code> não divide <code>10</code>; o resultado é a
-    dízima infinita <code>0,3333…₁₀</code>. Se você somar{" "}
+    dízima infinita <code>0,3333…₁₀</code>. Somar{" "}
     <code>0,3333 + 0,3333 + 0,3333</code> em uma calculadora de quatro casas
-    decimais, obterá <code>0,9999</code>, e não <code>1,0000</code>.
+    decimais produz <code>0,9999</code>, e não <code>1,0000</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -191,10 +191,9 @@
     O preço da simplicidade é um <strong>conflito rígido entre alcance e
     precisão</strong>. Dentro de 32 bits, cada bit cedido à parte fracionária{" "}
     <code>n</code> dobra a resolução, mas corta pela metade o maior valor
-    inteiro representável em <code>m</code>. Se você escolher{" "}
-    <code>Q16.16</code> para medir distâncias em metros com resolução de cerca de{" "}
-    <code>15 µm</code>, não conseguirá representar nada além de{" "}
-    <code>32.767</code> metros. Para a astronomia, a física ou a computação
+    inteiro representável em <code>m</code>. Ao escolher <code>Q16.16</code>{" "}
+    para medir distâncias em metros com resolução de cerca de <code>15 µm</code>,
+    não é possível representar nada além de <code>32.767</code> metros. Para a astronomia, a física ou a computação
     científica, onde um mesmo cálculo pode envolver tanto a massa de um elétron
     quanto a distância entre galáxias, o ponto fixo exige escalas impraticáveis.
   </BroadsheetCol>
@@ -237,10 +236,24 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em ponto fixo, aumentar a parte fracionária compra resolução e cobra
+    alcance: cada bit a mais à direita reduz o passo pela metade, mas encurta o
+    maior valor representável.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Antes da representação binária, a régua de cálculo logarítmica fazia um
+    compromisso semelhante por outro meio: comprimia a escala para multiplicar
+    grandezas de ordens muito diferentes (Figura 3.6).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <EditorialPlate
     src="plate-3-3-slide-rule.webp"
-    figure="Figura 3.1"
+    figure="Figura 3.6"
     caption="Régua de cálculo logarítmica: escala comprimida para multiplicar grandezas de ordens distintas."
   />
 </BroadsheetSpan>
@@ -252,7 +265,7 @@
     A solução para quebrar a camisa de força do ponto fixo já era familiar aos
     cientistas e engenheiros desde o século XVII, na forma da{" "}
     <strong>notação científica</strong> e das réguas de cálculo mostradas na
-    Figura 3.1. Em vez de escrever o raio médio da Terra como{" "}
+    Figura 3.6. Em vez de escrever o raio médio da Terra como{" "}
     <code>6.371.000</code> metros e a carga elementar como{" "}
     <code>0,0000000000000000001602</code> coulombs, separamos cada número em um{" "}
     <em>significando</em> (ou <em>mantissa</em>, isto é, o número com seus
@@ -300,14 +313,15 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <FloatingPointSpacingDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    O diagrama acima ilustra a grande troca do ponto flutuante: em vez de uma
-    precisão absoluta fixa, ele oferece uma <strong>precisão relativa quase
+    O passo constante do ponto fixo contrasta com o passo que dobra a cada
+    potência de 2 no ponto flutuante (Figura 3.7): em vez de uma precisão
+    absoluta fixa, o formato oferece uma <strong>precisão relativa quase
     constante</strong> em dezenas de ordens de grandeza. Perto de zero, os
     números representáveis se aglomeram com grande densidade, permitindo
     expressar grandezas atômicas sem perder algarismos significativos. À medida

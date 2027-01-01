@@ -542,7 +542,7 @@ export function DeMorganSecondLawDiagram({
  * 4.4 — NOT com 1 porta NAND (clicável).
  */
 export function NandNotDiagram({
-  caption = "Figura 4.8: NOT construído com 1 porta NAND ligando as duas entradas ao mesmo sinal A.",
+  caption = "Figura 4.9: NOT construído com 1 porta NAND ligando as duas entradas ao mesmo sinal A.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(0);
   const out: 0 | 1 = a === 1 ? 0 : 1;
@@ -574,7 +574,7 @@ export function NandNotDiagram({
  * 4.4 — AND com 2 portas NAND (clicável).
  */
 export function NandAndDiagram({
-  caption = "Figura 4.9: AND construído com 2 portas NAND: a segunda inverte a saída da primeira.",
+  caption = "Figura 4.10: AND construído com 2 portas NAND: a segunda inverte a saída da primeira.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(1);
@@ -621,7 +621,7 @@ export function NandAndDiagram({
  * 4.4 — OR com 3 portas NAND (clicável).
  */
 export function NandOrDiagram({
-  caption = "Figura 4.10: OR construído com 3 portas NAND: N1 e N2 invertem A e B antes de N3.",
+  caption = "Figura 4.11: OR construído com 3 portas NAND: N1 e N2 invertem A e B antes de N3.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(0);
@@ -678,7 +678,7 @@ export function NandOrDiagram({
  * 4.4 — XOR com 4 portas NAND (clicável).
  */
 export function NandXorDiagram({
-  caption = "Figura 4.11: XOR construído com 4 portas NAND reaproveitando o nó intermediário T = A NAND B.",
+  caption = "Figura 4.12: XOR construído com 4 portas NAND reaproveitando o nó intermediário T = A NAND B.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(0);
@@ -746,7 +746,7 @@ export function NandXorDiagram({
  * 4.4 — NOT com 1 porta NOR (clicável).
  */
 export function NorNotDiagram({
-  caption = "Figura 4.12: NOT construído com 1 porta NOR ligando as duas entradas ao mesmo sinal A.",
+  caption = "Figura 4.13: NOT construído com 1 porta NOR ligando as duas entradas ao mesmo sinal A.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(0);
   const out: 0 | 1 = a === 1 ? 0 : 1;
@@ -778,7 +778,7 @@ export function NorNotDiagram({
  * 4.4 — OR com 2 portas NOR (clicável).
  */
 export function NorOrDiagram({
-  caption = "Figura 4.13: OR construído com 2 portas NOR: a segunda inverte a saída da primeira.",
+  caption = "Figura 4.14: OR construído com 2 portas NOR: a segunda inverte a saída da primeira.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(0);
@@ -825,7 +825,7 @@ export function NorOrDiagram({
  * 4.4 — AND com 3 portas NOR (clicável).
  */
 export function NorAndDiagram({
-  caption = "Figura 4.14: AND construído com 3 portas NOR: N1 e N2 invertem A e B antes de N3.",
+  caption = "Figura 4.15: AND construído com 3 portas NOR: N1 e N2 invertem A e B antes de N3.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(1);
@@ -879,7 +879,7 @@ export function NorAndDiagram({
  * 4.4 — XOR com 5 portas NOR (4 NOR geram XNOR + 1 inversor NOR).
  */
 export function NorXorDiagram({
-  caption = "Figura 4.15: XOR construído com 5 portas NOR: N1–N4 geram XNOR (W) e N5 inverte o resultado.",
+  caption = "Figura 4.16: XOR construído com 5 portas NOR: N1–N4 geram XNOR (W) e N5 inverte o resultado.",
 }: DiagramProps) {
   const [a, setA] = useState<0 | 1>(1);
   const [b, setB] = useState<0 | 1>(0);
@@ -1548,7 +1548,7 @@ export function DeMorganDualityDiagram({
  * 4.3: Anatomia da Soma de Produtos (SOP) para a função maioria Maj(A, B, C).
  */
 export function MintermsSopDiagram({
-  caption = "Soma de produtos (SOP) de Maj(A, B, C): as quatro linhas com saída 1 geram mintermos somados por OR.",
+  caption = "Figura 4.8: Soma de produtos (SOP) de Maj(A, B, C): as quatro linhas com saída 1 geram mintermos somados por OR.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("minterms-sop");
 

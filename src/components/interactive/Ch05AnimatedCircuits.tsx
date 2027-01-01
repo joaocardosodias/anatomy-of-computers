@@ -8,6 +8,7 @@ const MUTED = "var(--ink-muted)";
 const RULE = "var(--rule)";
 const RULE_STRONG = "var(--rule-strong)";
 const ACCENT = "var(--accent)";
+const ACCENT_DARK = "var(--accent-deep)";
 const ACCENT_WASH = "var(--accent-wash)";
 const SERIF = "var(--font-serif)";
 const MONO = "var(--font-mono)";
@@ -357,7 +358,7 @@ function PetzoldSwitch({
         stroke={strokeColor}
         strokeWidth="2.15"
         strokeLinecap="round"
-        className="circuit-switch-arm"
+        className="circuit-switch-arm circuit-switch-blink"
         style={{
           transformOrigin: `${x1}px ${y}px`,
           transform: closed ? "rotate(0deg)" : "rotate(-28deg)",
@@ -742,38 +743,31 @@ export function RelayCutawayActionDiagram() {
           <AnimatedWire d="M 212 28 L 212 74" active={true} flowing={energized} />
           <circle cx="212" cy="44" r="2.6" fill={ACCENT} />
 
-          {/* In wire entering from left into electromagnet top winding (clickable pin) */}
+          {/* VDD supply feeding the switch to the electromagnet */}
           <text
-            x="66"
-            y="153"
-            textAnchor="end"
+            x="34"
+            y="124"
+            textAnchor="middle"
             fontFamily={MONO}
-            fontSize="12"
+            fontSize="11"
             fontWeight="600"
             fill={energized ? ACCENT : INK}
           >
-            In
+            VDD
           </text>
-          <AnimatedWire d="M 104 148 L 212 148" active={energized} />
-          <g
-            role="button"
-            tabIndex={0}
-            aria-label={`Alternar entrada In (atual ${energized ? 1 : 0})`}
-            onClick={toggleEnergized}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                toggleEnergized();
-              }
-            }}
-            style={{ cursor: "pointer", outline: "none" }}
-          >
-            <circle cx="92" cy="148" r="14" fill="none" stroke={energized ? ACCENT : RULE_STRONG} strokeDasharray="2.5 2" strokeWidth="1" opacity="0.75" />
-            <circle cx="92" cy="148" r="10.5" fill={energized ? ACCENT : PAPER} stroke={energized ? ACCENT : INK} strokeWidth="1.6" />
-            <text x="92" y="152" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="700" fill={energized ? PAPER : INK} style={{ pointerEvents: "none" }}>
-              {energized ? "1" : "0"}
-            </text>
-          </g>
+          <AnimatedWire
+            d="M 34 130 L 34 140 Q 34 148 42 148 L 56 148"
+            active={energized}
+          />
+          <PetzoldSwitch
+            x1={56}
+            y={148}
+            length={40}
+            closed={energized}
+            active={energized}
+            onToggle={toggleEnergized}
+          />
+          <AnimatedWire d="M 96 148 L 212 148" active={energized} />
           <circle cx="154" cy="148" r="2.6" fill={energized ? ACCENT : RULE_STRONG} />
 
           {/* Return wire from electromagnet bottom winding down to Ground */}
@@ -897,17 +891,6 @@ export function RelayCutawayActionDiagram() {
             active={energized}
           />
           <circle cx="426" cy="180" r="2.6" fill={energized ? ACCENT : RULE_STRONG} />
-          <text
-            x="442"
-            y="170"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="11"
-            fontWeight="600"
-            fill={energized ? ACCENT : INK}
-          >
-            Out
-          </text>
 
           {/* External local bulb powered by Out */}
           <AnimatedWire
@@ -929,7 +912,7 @@ export function RelayCutawayActionDiagram() {
             fontSize="9.5"
             fill={energized ? ACCENT : MUTED}
           >
-            {energized ? "Lâmpada acesa (VDD → Out)" : "Saída isolada (aberta)"}
+            {energized ? "Lâmpada acesa (contato NO fechado)" : "Lâmpada apagada (contato NO aberto)"}
           </text>
 
           <text
@@ -941,8 +924,8 @@ export function RelayCutawayActionDiagram() {
             fill={energized ? ACCENT : MUTED}
           >
             {energized
-              ? "In = 1: bobina magnetizada atrai a armadura e fecha o contato NO"
-              : "In = 0: bobina desligada, armadura permanece em repouso no contato superior"}
+              ? "Chave fechada: bobina magnetizada atrai a armadura e fecha o contato NO"
+              : "Chave aberta: bobina desligada, armadura permanece em repouso no contato superior"}
           </text>
     </DiagramFigure>
   );
@@ -950,15 +933,14 @@ export function RelayCutawayActionDiagram() {
 
 
 /* ==========================================================================
-   JouleHeatingDiagram (Section 5.1.2 - animated collisions & quadratic power)
+   JouleCollisionDiagram (Section 5.1.2 - animated electron collisions)
    ========================================================================== */
-export function JouleHeatingDiagram() {
+export function JouleCollisionDiagram() {
   const [mult, setMult] = useState<1 | 2 | 3>(1);
 
   const durSec = mult === 1 ? 4.2 : mult === 2 ? 2.1 : 1.4;
   const dur = `${durSec}s`;
   const heatDur = mult === 1 ? "1.6s" : mult === 2 ? "0.95s" : "0.55s";
-  const power = mult * mult;
 
   const atoms = [
     [66, 86], [126, 86], [186, 86], [246, 86],
@@ -976,225 +958,266 @@ export function JouleHeatingDiagram() {
 
   return (
     <DiagramFigure
-      viewBox="0 0 680 238"
-      caption="Figura 5.2: Efeito Joule: colisões no interior do resistor e crescimento quadrático da potência térmica (P = I² · R)."
+      viewBox="0 0 680 300"
+      caption="Figura 5.2a: Colisões dos elétrons com a rede de átomos do resistor para correntes de 1×, 2× e 3× I."
     >
-          <rect x="0" y="0" width="680" height="238" fill={PAPER} />
+      <rect x="0" y="0" width="680" height="300" fill={PAPER} />
 
-          {/* Left panel: animated electron collisions (borderless) */}
-          <text
-            x="176"
-            y="34"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="9.5"
-            fontWeight="600"
-            fill={INK}
+      <g transform="translate(164, 14)">
+        {/* Conductor body */}
+        <rect
+          x="36"
+          y="64"
+          width="280"
+          height="128"
+          fill={mult === 3 ? ACCENT_WASH : PAPER_SUBTLE}
+          stroke={RULE_STRONG}
+          strokeWidth="1.5"
+          style={{ transition: "fill 0.25s ease" }}
+        />
+
+        {/* Rising heat waves */}
+        {waveXs.map((wx, idx) => (
+          <g
+            key={`${mult}-${idx}`}
+            className="circuit-heat-wave"
+            style={{
+              animationDuration: heatDur,
+              animationDelay: `${(idx * 0.22).toFixed(2)}s`,
+            }}
           >
-            COLISÕES NO INTERIOR DO RESISTOR
-          </text>
+            <line
+              x1={wx}
+              y1="62"
+              x2={wx}
+              y2="46"
+              stroke={ACCENT}
+              strokeWidth={mult === 3 ? "2" : "1.4"}
+            />
+            <polyline
+              points={`${wx - 3.5},51 ${wx},45 ${wx + 3.5},51`}
+              fill="none"
+              stroke={ACCENT}
+              strokeWidth={mult === 3 ? "1.8" : "1.3"}
+            />
+          </g>
+        ))}
 
-          {/* Conductor body */}
-          <rect
-            x="36"
-            y="64"
-            width="280"
-            height="128"
-            fill={mult === 3 ? ACCENT_WASH : PAPER_SUBTLE}
-            stroke={RULE_STRONG}
-            strokeWidth="1.5"
-            style={{ transition: "fill 0.25s ease" }}
+        {/* Fixed lattice atoms */}
+        {atoms.map(([ax, ay], i) => (
+          <circle
+            key={i}
+            cx={ax}
+            cy={ay}
+            r="9.5"
+            fill={PAPER}
+            stroke={mult === 3 && (i === 5 || i === 6 || i === 1) ? ACCENT : RULE_STRONG}
+            strokeWidth="1.3"
           />
+        ))}
 
-          {/* Rising heat waves */}
-          {waveXs.map((wx, idx) => (
-            <g
-              key={`${mult}-${idx}`}
-              className="circuit-heat-wave"
-              style={{
-                animationDuration: heatDur,
-                animationDelay: `${(idx * 0.22).toFixed(2)}s`,
-              }}
+        {/* Collision highlight rings pulsing on central atoms */}
+        {[[126, 86], [156, 128], [216, 128]].map(([cx, cy], idx) => (
+          <circle
+            key={`ring-${mult}-${idx}`}
+            cx={cx}
+            cy={cy}
+            r="13.5"
+            fill="none"
+            stroke={ACCENT}
+            strokeWidth={mult === 3 ? "1.8" : "1.2"}
+            strokeDasharray="3 2"
+            className="circuit-mag-pulse"
+            style={{ animationDuration: heatDur }}
+          />
+        ))}
+
+        {/* Subtle collision trajectory guides */}
+        {paths.map((d, i) => (
+          <path
+            key={`guide-${i}`}
+            d={d}
+            fill="none"
+            stroke={ACCENT}
+            strokeWidth="0.9"
+            strokeDasharray="3 4"
+            opacity="0.32"
+          />
+        ))}
+
+        {/* Animated drifting electrons (speed scales with current) */}
+        {paths.map((d, i) => (
+          <g key={`e-${mult}-${i}`}>
+            <circle r="4.5" fill={ACCENT}>
+              <animateMotion
+                dur={dur}
+                repeatCount="indefinite"
+                begin={`-${(i * 0.45).toFixed(2)}s`}
+                path={d}
+              />
+            </circle>
+            <circle r="4.5" fill={ACCENT} opacity="0.88">
+              <animateMotion
+                dur={dur}
+                repeatCount="indefinite"
+                begin={`-${(i * 0.45 + durSec / 2).toFixed(2)}s`}
+                path={d}
+              />
+            </circle>
+          </g>
+        ))}
+
+        <text
+          x="176"
+          y="210"
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize="8.8"
+          fill={mult > 1 ? ACCENT : MUTED}
+        >
+          {mult === 1
+            ? "Poucas colisões por segundo: aquecimento leve."
+            : mult === 2
+            ? "2× corrente: colisões dobram e calor quadruplica (4×)."
+            : "3× corrente: colisões intensas, 9× mais calor."}
+        </text>
+      </g>
+
+      {/* Níveis de corrente clicáveis no próprio desenho */}
+      {([1, 2, 3] as const).map((m, idx) => {
+        const x = 250 + idx * 90;
+        const active = mult === m;
+        return (
+          <g
+            key={m}
+            className="circuit-clickable"
+            role="button"
+            tabIndex={0}
+            aria-label={`Selecionar corrente ${m}× I`}
+            onClick={() => setMult(m)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setMult(m);
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <rect
+              x={x - 34}
+              y="254"
+              width="68"
+              height="26"
+              fill={active ? ACCENT : PAPER}
+              stroke={active ? ACCENT : RULE_STRONG}
+              strokeWidth={active ? 1.4 : 1}
+              style={{ transition: "fill 0.2s ease, stroke 0.2s ease" }}
+            />
+            <text
+              x={x}
+              y="271"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="9.5"
+              fontWeight="700"
+              fill={active ? PAPER : INK}
             >
-              <line
-                x1={wx}
-                y1="62"
-                x2={wx}
-                y2="46"
-                stroke={ACCENT}
-                strokeWidth={mult === 3 ? "2" : "1.4"}
-              />
-              <polyline
-                points={`${wx - 3.5},51 ${wx},45 ${wx + 3.5},51`}
-                fill="none"
-                stroke={ACCENT}
-                strokeWidth={mult === 3 ? "1.8" : "1.3"}
-              />
-            </g>
-          ))}
+              {m}× I
+            </text>
+          </g>
+        );
+      })}
+    </DiagramFigure>
+  );
+}
 
-          {/* Fixed lattice atoms */}
-          {atoms.map(([ax, ay], i) => (
-            <circle
-              key={i}
-              cx={ax}
-              cy={ay}
-              r="9.5"
-              fill={PAPER}
-              stroke={mult === 3 && (i === 5 || i === 6 || i === 1) ? ACCENT : RULE_STRONG}
-              strokeWidth="1.3"
-            />
-          ))}
+/* ==========================================================================
+   JoulePowerDiagram (Section 5.1.2 - clickable quadratic power bars)
+   ========================================================================== */
+export function JoulePowerDiagram() {
+  const [mult, setMult] = useState<1 | 2 | 3>(1);
+  const power = mult * mult;
 
-          {/* Collision highlight rings pulsing on central atoms */}
-          {[[126, 86], [156, 128], [216, 128]].map(([cx, cy], idx) => (
-            <circle
-              key={`ring-${mult}-${idx}`}
-              cx={cx}
-              cy={cy}
-              r="13.5"
-              fill="none"
-              stroke={ACCENT}
-              strokeWidth={mult === 3 ? "1.8" : "1.2"}
-              strokeDasharray="3 2"
-              className="circuit-mag-pulse"
-              style={{ animationDuration: heatDur }}
-            />
-          ))}
+  const bars = [
+    { m: 1 as const, h: 20, label: "1× P", sub: "1× I" },
+    { m: 2 as const, h: 80, label: "4× P", sub: "2× I" },
+    { m: 3 as const, h: 160, label: "9× P", sub: "3× I" },
+  ];
 
-          {/* Subtle collision trajectory guides */}
-          {paths.map((d, i) => (
-            <path
-              key={`guide-${i}`}
-              d={d}
-              fill="none"
-              stroke={ACCENT}
-              strokeWidth="0.9"
-              strokeDasharray="3 4"
-              opacity="0.32"
-            />
-          ))}
+  return (
+    <DiagramFigure
+      viewBox="0 0 680 250"
+      caption="Figura 5.2b: Potência térmica dissipada no resistor (P = I² · R): 1×, 4× e 9× para correntes de 1×, 2× e 3× I."
+    >
+      <rect x="0" y="0" width="680" height="250" fill={PAPER} />
 
-          {/* Animated drifting electrons (constant density: 2 per path, speed scales with current) */}
-          {paths.map((d, i) => (
-            <g key={`e-${mult}-${i}`}>
-              <circle r="4.5" fill={ACCENT}>
-                <animateMotion
-                  dur={dur}
-                  repeatCount="indefinite"
-                  begin={`-${(i * 0.45).toFixed(2)}s`}
-                  path={d}
-                />
-              </circle>
-              <circle r="4.5" fill={ACCENT} opacity="0.88">
-                <animateMotion
-                  dur={dur}
-                  repeatCount="indefinite"
-                  begin={`-${(i * 0.45 + durSec / 2).toFixed(2)}s`}
-                  path={d}
-                />
-              </circle>
-            </g>
-          ))}
+      <line x1="184" y1="190" x2="496" y2="190" stroke={RULE_STRONG} strokeWidth="1.2" />
 
-          <text
-            x="176"
-            y="210"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="8.8"
-            fill={mult > 1 ? ACCENT : MUTED}
+      {bars.map((bar, idx) => {
+        const x = 200 + idx * 100;
+        const active = mult === bar.m;
+        return (
+          <g
+            key={bar.m}
+            className="circuit-clickable"
+            role="button"
+            tabIndex={0}
+            aria-label={`Selecionar corrente ${bar.m}× I (potência ${bar.label})`}
+            onClick={() => setMult(bar.m)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setMult(bar.m);
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
           >
-            {mult === 1
-              ? "Poucas colisões por segundo: aquecimento leve."
-              : mult === 2
-              ? "2× corrente: colisões dobram e calor quadruplica (4×)."
-              : "3× corrente: colisões intensas, 9× mais calor."}
-          </text>
+            <rect
+              x={x}
+              y={190 - bar.h}
+              width="60"
+              height={bar.h}
+              fill={active ? ACCENT : bar.m === 2 ? ACCENT_WASH : PAPER_SUBTLE}
+              stroke={active ? ACCENT : INK}
+              strokeWidth={active ? "1.8" : "1.1"}
+              style={{ transition: "fill 0.2s ease" }}
+            />
+            <text
+              x={x + 30}
+              y={183 - bar.h}
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="9.5"
+              fontWeight="600"
+              fill={active ? ACCENT_DARK : MUTED}
+            >
+              {bar.label}
+            </text>
+            <text
+              x={x + 30}
+              y="208"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="8.8"
+              fontWeight={active ? "700" : "400"}
+              fill={active ? ACCENT_DARK : MUTED}
+            >
+              {bar.sub}
+            </text>
+          </g>
+        );
+      })}
 
-          {/* Right panel: quadratic power bar chart (borderless, subtle divider) */}
-          <line x1="346" y1="20" x2="346" y2="218" stroke={RULE} strokeWidth="1" />
-          <text
-            x="509"
-            y="34"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="9.5"
-            fontWeight="600"
-            fill={INK}
-          >
-            POTÊNCIA TÉRMICA (P = I² · R)
-          </text>
-
-          <line x1="380" y1="184" x2="638" y2="184" stroke={RULE_STRONG} strokeWidth="1.2" />
-
-          {[
-            { m: 1, h: 14, label: "1× P", sub: "1× I" },
-            { m: 2, h: 56, label: "4× P", sub: "2× I" },
-            { m: 3, h: 126, label: "9× P", sub: "3× I" },
-          ].map((bar, idx) => {
-            const x = 406 + idx * 82;
-            const active = mult === bar.m;
-            return (
-              <g
-                key={bar.m}
-                className="circuit-clickable"
-                role="button"
-                tabIndex={0}
-                onClick={() => setMult(bar.m as 1 | 2 | 3)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setMult(bar.m as 1 | 2 | 3);
-                  }
-                }}
-              >
-                <rect
-                  x={x}
-                  y={184 - bar.h}
-                  width="50"
-                  height={bar.h}
-                  fill={active ? ACCENT : bar.m === 2 ? ACCENT_WASH : PAPER_SUBTLE}
-                  stroke={active ? ACCENT : INK}
-                  strokeWidth={active ? "1.8" : "1.1"}
-                  style={{ transition: "fill 0.2s ease" }}
-                />
-                <text
-                  x={x + 25}
-                  y={177 - bar.h}
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="9.5"
-                  fontWeight="600"
-                  fill={active ? ACCENT : MUTED}
-                >
-                  {bar.label}
-                </text>
-                <text
-                  x={x + 25}
-                  y="198"
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="8.8"
-                  fontWeight={active ? "700" : "400"}
-                  fill={active ? ACCENT : MUTED}
-                >
-                  {bar.sub}
-                </text>
-              </g>
-            );
-          })}
-
-          <text
-            x="509"
-            y="214"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="8.4"
-            fill={MUTED}
-          >
-            Selecionado: {mult}× I gera {power}× P em calor (R fixo)
-          </text>
+      <text
+        x="340"
+        y="234"
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="8.6"
+        fill={MUTED}
+      >
+        {`Selecionado: ${mult}× I gera ${power}× P em calor (R fixo)`}
+      </text>
     </DiagramFigure>
   );
 }
@@ -1675,10 +1698,10 @@ export function RelayNotDiagram() {
 
   return (
     <DiagramFigure
-      viewBox="0 0 680 282"
+      viewBox="36 4 590 272"
       caption="Figura 5.7: Inversor NOT construído com relé usando o contato normalmente fechado (NC)."
     >
-          <rect x="0" y="0" width="680" height="282" fill={PAPER} />
+          <rect x="36" y="4" width="590" height="272" fill={PAPER} />
 
           <text x="224" y="24" textAnchor="middle" fontFamily={MONO} fontSize="10.5" fontWeight="600" fill={ACCENT}>
             VDD

@@ -54,9 +54,9 @@
 
     Combinando identidade, distributividade e nulidade, deduz-se a lei da{" "}
     <strong>absorção</strong>:{" "}
-    <code>A + A · B = A · 1 + A · B = A · (1 + B) = A · 1 = A</code>. Se{" "}
-    <code>A</code> já é verdadeiro, acrescentar "<code>A</code> e mais alguma
-    coisa" não muda nada.
+    <code>A + A · B = A · 1 + A · B = A · (1 + B) = A · 1 = A</code>. Quando{" "}
+    <code>A</code> já é verdadeiro, o valor de <code>B</code> não altera o
+    resultado de <code>A · B</code>.
 
     As leis vêm aos pares. Esse padrão tem nome:{" "}
     <strong>princípio da dualidade</strong>. Dada qualquer identidade booleana
@@ -65,8 +65,7 @@
     <code>0</code> por <code>1</code> e cada <code>1</code> por{" "}
     <code>0</code>, sem mexer nas variáveis nem nas negações. Aplicado à
     absorção, ele produz diretamente a forma dual{" "}
-    <code>A · (A + B) = A</code>. A <strong>Tabela 4.3</strong> reúne todas
-    essas leis com seus pares.
+    <code>A · (A + B) = A</code>. Cada identidade tem uma companheira dual, obtida trocando operadores e constantes; as duas aparecem lado a lado na Tabela 4.3.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -131,10 +130,7 @@
   <BroadsheetCol>
     <SectionHeading number="4.2.2" title="As duas leis de De Morgan" />
 
-    A <strong>Tabela 4.3</strong> mostra como combinar variáveis e desfazer
-    redundâncias, mas não especifica o que ocorre quando a negação recai sobre
-    uma expressão inteira entre parênteses, como <code>¬(A · B)</code> ou{" "}
-    <code>¬(A + B)</code>. Um erro frequente é distribuir o sinal de negação
+    As identidades da Tabela 4.3 combinam variáveis e eliminam redundâncias, mas não dizem o que ocorre quando a negação recai sobre uma expressão inteira entre parênteses, como <code>¬(A · B)</code> ou <code>¬(A + B)</code>. Um erro frequente é distribuir o sinal de negação
     mantendo o operador interno, escrevendo <code>¬A · ¬B</code> no lugar de{" "}
     <code>¬(A · B)</code>. Um único caso expõe a falha: com <code>A = 1</code> e{" "}
     <code>B = 0</code>, <code>¬(1 · 0) = ¬0 = 1</code>, mas{" "}
@@ -168,9 +164,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Tabela 4.4a</strong> confere os dois lados linha a linha nas
-    quatro combinações de <code>(A, B)</code>: as colunas{" "}
-    <code>¬(A · B)</code> e <code>¬A + ¬B</code> coincidem em todas as linhas.
+    Nas quatro combinações de <code>(A, B)</code>, as colunas <code>¬(A · B)</code> e <code>¬A + ¬B</code> coincidem linha a linha (Tabela 4.4a).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -221,9 +215,7 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Tabela 4.4b</strong> mostra que <code>¬(A + B)</code> e{" "}
-    <code>¬A · ¬B</code> coincidem nas quatro combinações possíveis, valendo{" "}
-    <code>1</code> somente em <code>(0, 0)</code>.
+    Nas quatro linhas, <code>¬(A + B)</code> e <code>¬A · ¬B</code> coincidem, valendo <code>1</code> somente em <code>(0, 0)</code> (Tabela 4.4b).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -240,6 +232,19 @@
     caption="Tabela 4.4b: Verificação exaustiva da 2ª lei de De Morgan: ¬(A + B) = ¬A · ¬B."
   />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em cada linha, negar uma conjunção produz o mesmo bit que somar as
+    negações; negar uma disjunção produz o mesmo bit que multiplicar as
+    negações. O padrão se repete porque os dois lados são duais.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    As identidades valem para qualquer número de variáveis e serão usadas na
+    simplificação algébrica e na síntese de portas com NAND e NOR.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <RuleBand label="LEIS DE DE MORGAN">

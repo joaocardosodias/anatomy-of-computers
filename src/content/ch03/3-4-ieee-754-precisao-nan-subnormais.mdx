@@ -90,7 +90,21 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os dois formatos binários do padrão dividem os bits em sinal, expoente com
+    viés e fração; o número de bits de cada campo fixa o alcance e a precisão
+    de cada formato.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No exemplo <code>−13,625</code>, o sinal ocupa um bit, o expoente oito e a
+    fração 23; o bit implícito <code>1</code> à esquerda da mantissa não é
+    armazenado (Figura 3.8).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <Ieee754AnatomyDiagram />
 </BroadsheetSpan>
 
@@ -170,9 +184,26 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
-  <Float32ExplorerDemo />
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Alterar qualquer um dos 32 bits de um <code>binary32</code> muda o valor de
+    forma previsível: o bit <code>S</code> troca o sinal, os oito bits de{" "}
+    <code>E</code> deslocam a potência de dois e os 23 bits de <code>F</code>{" "}
+    ajustam a mantissa. No exemplo <code>−13,625</code>, <code>S = 1</code>,{" "}
+    <code>E = 130</code> (<code>10000010₂</code>) e a fração correspondente a{" "}
+    <code>0,101101₂</code>; o expoente real é <code>130 − 127 = 3</code> e a
+    mantissa normalizada é <code>1,101101₂ × 2³</code>, o que dá{" "}
+    <code>−13,625</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Quando <code>E = 0</code> e <code>F = 0</code>, o valor é zero com sinal;{" "}
+    <code>E = 255</code> separa infinito (<code>F = 0</code>) de{" "}
+    <code>NaN</code> (<code>F ≠ 0</code>); com <code>E = 0</code> e{" "}
+    <code>F ≠ 0</code>, o valor é subnormal e não usa o bit implícito{" "}
+    <code>1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>

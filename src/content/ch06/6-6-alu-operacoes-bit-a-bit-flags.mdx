@@ -79,22 +79,33 @@
     shifter responsável por <code>SHL</code>, <code>SHR</code> e{" "}
     <code>SAR</code>, cada um por 1 bit nesta ALU didática.
   </BroadsheetCol>
+
+  <BroadsheetCol>
+    As entradas <code>A</code> e <code>B</code> alimentam as três unidades em paralelo, o controle <code>ALUOp</code> é decodificado em <code>Sub</code>, operação lógica e tipo de deslocamento, e o <code>MUX</code> de saída escolhe qual unidade entrega o resultado <code>R</code> (Figura 6.17).
+  </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <AluArchitectureDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    A <strong>Figura 6.17</strong> mostra esse arranjo completo em um diagrama
-    de blocos. O decodificador de controle a partir de <code>ALUOp</code>{" "}
-    distribui os sinais para todas as unidades (bit <code>Sub</code>, operação
-    lógica, tipo de deslocamento) e para as entradas de seleção do{" "}
-    <code>MUX</code> de saída, que encaminha o resultado escolhido à saída{" "}
-    <code>R</code>.
+    Os barramentos <code>A[n−1:0]</code> e <code>B[n−1:0]</code> descem pelos três blocos funcionais ao mesmo tempo. O
+    bloco somador/subtrator recebe a derivação <code>Sub</code> decodificada de{" "}
+    <code>ALUOp</code>, a unidade lógica recebe as operações bit a bit e o
+    shifter recebe o tipo de deslocamento.
   </BroadsheetCol>
 
+  <BroadsheetCol>
+    O <code>MUX</code> de saída recebe os três resultados e encaminha um deles
+    para <code>R[n−1:0]</code>; as derivações de <code>R</code>, do carry{" "}
+    <code>Cₙ</code> e do overflow <code>V</code> alimentam o bloco de flags{" "}
+    <code>N</code>, <code>Z</code>, <code>C</code> e <code>V</code> à direita.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="6.6.3" title="Circuitos combinacionais das flags N, Z, C e V" />
 
@@ -141,7 +152,7 @@
       [<code>0111</code>, <code>SHR(A, 1)</code>, "Shifter", <code>A₀</code>, "0", <code>Rₙ₋₁; NOR(R)</code>],
       [<code>1000</code>, <code>SAR(A, 1)</code>, "Shifter", <code>A₀</code>, "0", <code>Rₙ₋₁; NOR(R)</code>],
     ]}
-    caption="Tabela 6.8: Codificação ilustrativa de ALUOp[3:0], unidade funcional selecionada e fórmulas das flags combinacionais. Em N e Z, N = Rₙ₋₁ e Z = NOR(R) = ¬(R₀ + … + Rₙ₋₁). Em SUB, Cₙ = 1 indica ausência de empréstimo (A ≥ B sem sinal); em ADD, Cₙ = 1 indica overflow sem sinal. Operações lógicas forçam C = 0 e V = 0; nos deslocamentos, C é o bit descartado e V = 0."
+    caption="Tabela 6.9: Codificação ilustrativa de ALUOp[3:0], unidade funcional selecionada e fórmulas das flags combinacionais. Em N e Z, N = Rₙ₋₁ e Z = NOR(R) = ¬(R₀ + … + Rₙ₋₁). Em SUB, Cₙ = 1 indica ausência de empréstimo (A ≥ B sem sinal); em ADD, Cₙ = 1 indica overflow sem sinal. Operações lógicas forçam C = 0 e V = 0; nos deslocamentos, C é o bit descartado e V = 0."
   />
 </BroadsheetSpan>
 
@@ -168,24 +179,45 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A codificação de controle da <strong>Tabela 6.8</strong> resume todas as
-    operações reunidas nessa ALU combinacional. O hardware de comparação não
+    As nove operações da ALU estão codificadas em <code>ALUOp[3:0]</code>,
+    cada uma com sua unidade ativa e suas fórmulas de flag (Tabela 6.9). O
+    hardware de comparação não
     exige um comparador separado do subtrator: reutilizando a subtração
     da própria ALU e uma única porta <code>XOR</code> entre <code>N</code> e{" "}
     <code>V</code>, obtém-se <code>A &lt; B</code> com sinal (e, usando{" "}
     <code>Z</code>, também <code>A = B</code> via <code>Z = 1</code> e{" "}
     <code>A ≤ B</code> via <code>Z + (N ⊕ V) = 1</code>).
 
-    Na <strong>Figura 6.18</strong>, selecione <code>SUB</code>, configure{" "}
-    <code>A = 1011 (−5)</code> e <code>B = 0100 (+4)</code> para acompanhar as
-    flags <code>N</code>, <code>Z</code>, <code>C</code> e <code>V</code> e o
-    caminho interno selecionado.
+    Os bits de <code>A</code> e <code>B</code> e as células <code>ALUOp</code>{" "}
+    no topo da Figura 6.17 definem a operação e as entradas. Para{" "}
+    <code>SUB</code> com <code>A = 1011₂ (−5)</code> e <code>B = 0100₂ (+4)</code>,
+    o resultado armazenado é <code>R = 0111₂ (+7)</code>, com{" "}
+    <code>N = 0</code>, <code>Z = 0</code>, <code>C = 0</code> e{" "}
+    <code>V = 1</code>; o caminho interno correspondente fica ativo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Nesse exemplo, a subtração de números com sinal gera overflow{" "}
+    <code>V = 1</code>, mas o bit de sinal isolado <code>N = 0</code> sugeriria
+    um resultado positivo. A porta <code>XOR</code> entre <code>N</code> e{" "}
+    <code>V</code> corrige a leitura e confirma <code>A &lt; B</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <AluInteractiveLab />
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O caminho iluminado parte das entradas <code>A</code> e <code>B</code>, atravessa o bloco somador/subtrator e segue
+    pelo <code>MUX</code> até <code>R</code>. As flags à direita mostram os
+    valores calculados para a operação selecionada.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Ao trocar para <code>AND</code>, <code>OR</code> ou <code>XOR</code>, o
+    caminho ativo muda para a unidade lógica e as flags <code>C</code> e{" "}
+    <code>V</code> caem para <code>0</code>; nos deslocamentos, o caminho ativo
+    passa pelo shifter e <code>C</code> recebe o bit descartado na extremidade.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

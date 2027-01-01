@@ -63,7 +63,7 @@
     provar a universalidade do <code>NAND</code>, basta montar com ele as três
     operações fundamentais. Ligando as duas entradas de uma porta ao mesmo sinal{" "}
     <code>A</code>, obtém-se <strong>NOT com 1 NAND</strong>:{" "}
-    <code>A NAND A = ¬(A · A) = ¬A</code>, pela idempotência (<strong>Figura 4.8</strong>).
+    <code>A NAND A = ¬(A · A) = ¬A</code>, pela idempotência (<strong>Figura 4.9</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -82,7 +82,7 @@
   <BroadsheetCol>
     Um <strong>AND exige 2 NANDs</strong>: o primeiro bloco calcula{" "}
     <code>¬(A · B)</code> e o segundo bloco, ligado como inversor de entradas
-    unidas, desfaz a negação (<strong>Figura 4.9</strong>).
+    unidas, desfaz a negação (<strong>Figura 4.10</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -102,7 +102,7 @@
     Para o <strong>OR, usam-se 3 NANDs</strong>: os blocos <code>N1</code> e{" "}
     <code>N2</code> negam as entradas <code>A</code> e <code>B</code>{" "}
     separadamente, e o bloco <code>N3</code> aplica <code>NAND</code> ao par{" "}
-    <code>(¬A, ¬B)</code> (<strong>Figura 4.10</strong>).
+    <code>(¬A, ¬B)</code> (<strong>Figura 4.11</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -123,7 +123,7 @@
     <code>A·¬B + ¬A·B</code> operação por operação com as receitas acima
     custaria <code>2 + 2·2 + 3 = 9</code> blocos: dois <code>NOT</code>, dois{" "}
     <code>AND</code> e um <code>OR</code>. Reaproveitando o termo intermediário{" "}
-    <code>T = A NAND B</code>, bastam <strong>4 blocos NAND</strong> (<strong>Figura 4.11</strong>).
+    <code>T = A NAND B</code>, bastam <strong>4 blocos NAND</strong> (<strong>Figura 4.12</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -139,6 +139,19 @@
 <BroadsheetSpan>
   <NandXorDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O nó <code>T = A NAND B</code> alimenta em paralelo as portas{" "}
+    <code>N2</code> e <code>N3</code>; <code>N4</code> reúne os dois ramos e
+    devolve <code>A ⊕ B</code> com quatro blocos (Figura 4.12).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    As identidades de De Morgan verificam que as construções de <code>OR</code>{" "}
+    e <code>XOR</code> usam apenas <code>NAND</code>, sem portas de outro tipo.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <ProofPlate
@@ -205,7 +218,7 @@
     tem um espelho exato com <code>NOR</code>, invertendo os papéis de{" "}
     <code>AND</code> e <code>OR</code>. Unindo as duas entradas de uma porta{" "}
     <code>NOR</code> ao mesmo sinal <code>A</code>, obtém-se{" "}
-    <strong>NOT com 1 NOR</strong>: <code>A NOR A = ¬(A + A) = ¬A</code> (<strong>Figura 4.12</strong>).
+    <strong>NOT com 1 NOR</strong>: <code>A NOR A = ¬(A + A) = ¬A</code> (<strong>Figura 4.13</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -222,7 +235,7 @@
   <BroadsheetCol>
     Um <strong>OR exige 2 NORs</strong>: o primeiro bloco calcula{" "}
     <code>¬(A + B)</code> e o segundo, ligado como inversor, devolve{" "}
-    <code>A + B</code> pela dupla negação (<strong>Figura 4.13</strong>).
+    <code>A + B</code> pela dupla negação (<strong>Figura 4.14</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -240,7 +253,7 @@
     Para o <strong>AND, usam-se 3 NORs</strong>: os blocos <code>N1</code> e{" "}
     <code>N2</code> invertem <code>A</code> e <code>B</code>, e o bloco{" "}
     <code>N3</code> calcula <code>¬(¬A + ¬B) = A · B</code> pela 2ª lei de De
-    Morgan (<strong>Figura 4.14</strong>).
+    Morgan (<strong>Figura 4.15</strong>).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -265,7 +278,7 @@
 
   <BroadsheetCol>
     Um quinto bloco <code>NOR</code> ligado como inversor final (
-    <code>W NOR W</code>) devolve <code>A ⊕ B</code> (<strong>Figura 4.15</strong>).
+    <code>W NOR W</code>) devolve <code>A ⊕ B</code> (<strong>Figura 4.16</strong>).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -275,7 +288,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Na <strong>Tabela 4.5</strong>, a escolha entre <code>NAND</code> e{" "}
+    A escolha entre <code>NAND</code> e{" "}
     <code>NOR</code> inverte a contagem relativa de blocos para{" "}
     <code>AND</code> e <code>OR</code>, mantendo ambas as famílias capazes de
     construir qualquer função lógica. Essa tabela mede o custo apenas como

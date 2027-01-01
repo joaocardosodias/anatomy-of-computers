@@ -35,8 +35,8 @@
     traduzir tudo para a base 10. Afinal, estamos acostumados com os dez
     algarismos desde a infância, e <code>65.535</code> é muito mais legível do
     que dezesseis uns consecutivos. No entanto, a base 10 fracassa como atalho
-    para inspecionar bits individuais, e o motivo não é cultural, mas
-    aritmético.
+    para inspecionar bits individuais porque <code>10</code> não é potência de
+    dois.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -83,11 +83,10 @@
   <BroadsheetCol>
     <SectionHeading number="2.4.2" title="Octal e hexadecimal: a prova algébrica" />
 
-    A independência entre os grupos de bits não é uma coincidência de tabela,
-    nem uma regra de memorização: decorre da distributividade da multiplicação
-    sobre a soma. Podemos provar o resultado para qualquer base
-    que seja potência de 2, começando pela base 8 (octal) e passando em seguida
-    para a base 16 (hexadecimal).
+    A independência entre os grupos de bits decorre da distributividade da
+    multiplicação sobre a soma. A prova vale para qualquer base que seja
+    potência de 2, começando pela base 8 (octal) e passando em seguida para a
+    base 16 (hexadecimal).
 
     Suponha um número de 9 bits escrito em três trios:{" "}
     <code>(b₈b₇b₆)(b₅b₄b₃)(b₂b₁b₀)</code>. Na soma posicional, agrupamos as
@@ -271,18 +270,39 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Com a tabela acima, a comparação que abriu a seção fica imediata:{" "}
-  <code>0b10100101</code> divide-se em <code>1010</code> e <code>0101</code>,
-  logo <code>0xA5</code>; já <code>0b10101001</code> divide-se em{" "}
-  <code>1010</code> e <code>1001</code>, logo <code>0xA9</code>. O primeiro
-  nibble é idêntico nos dois bytes; a diferença salta aos olhos no segundo
-  caractere.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Separar um byte em dois nibbles torna a conversão imediata: cada nibble de
+    4 bits corresponde a um dígito hexadecimal. Em <code>0b10100101</code>, os
+    grupos <code>1010</code> e <code>0101</code> viram <code>0xA5</code>; em{" "}
+    <code>0b10101001</code>, viram <code>0xA9</code>.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    No byte da Figura 2.5, as oito células <code>b7 … b0</code> alteram as
+    leituras em hexadecimal, decimal e octal ao mesmo tempo; os controles{" "}
+    <code>−1</code> e <code>+1</code> ajustam o valor de uma vez.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <PositionalBaseDemo />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com o byte inicial <code>01001001₂</code>, o nibble superior{" "}
+    <code>0100</code> vale <code>4</code> e o inferior <code>1001</code> vale{" "}
+    <code>9</code>, formando <code>0x49</code>; os mesmos bits em octal formam{" "}
+    <code>0o111</code> e em decimal valem <code>73</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Cada bit ligado soma seu peso posicional (<code>64 + 8 + 1 = 73</code>).
+    Alterar uma célula muda apenas o nibble correspondente e recalcula as três
+    leituras à direita.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -308,11 +328,12 @@
     texto usamos espaços (como <code>0x001B 4F9C</code> ou{" "}
     <code>0b0100 1001</code>). Esses separadores não alteram o valor numérico;
     apenas ajudam o olho a localizar imediatamente as fronteiras de byte e de
-    nibble.
+    nibble. A Figura 2.6 aplica essa leitura ao valor <code>#1B4F9C</code>,
+    separando os canais R, G e B em pares de dígitos hexadecimais.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <HexColorAnatomyDiagram />
 </BroadsheetSpan>
 
@@ -331,8 +352,8 @@
     <strong>prefixos literais</strong> antes do primeiro dígito, e eles já
     apareceram ao longo desta seção: <code>0b</code> para binário,{" "}
     <code>0o</code> para octal e <code>0x</code> para hexadecimal; sem prefixo,
-    subentende-se a base 10. A <strong>Tabela 2.5</strong> reúne as quatro leituras dos
-    mesmos três algarismos.
+    subentende-se a base 10. Os quatro prefixos mudam a base assumida sem
+    alterar os algarismos escritos.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -349,12 +370,19 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Na Figura 2.2,{" "}
-  <code>01001001₂</code> equivale a <code>0x49</code> (e
-  a <code>0o111</code> e <code>73₁₀</code>): o nibble superior vale{" "}
-  <code>4</code> e o inferior vale <code>9</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Trocar o prefixo muda apenas a regra de leitura:{" "}
+    <code>0b100</code> usa dois símbolos, <code>0o100</code> agrupa de três em
+    três, <code>0x100</code> agrupa de quatro em quatro e o <code>100</code> sem
+    prefixo fica em base 10.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Nos textos de código, esse prefixo evita ambiguidade em literais e permite
+    que a ferramenta converta valores entre bases sem depender do contexto.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

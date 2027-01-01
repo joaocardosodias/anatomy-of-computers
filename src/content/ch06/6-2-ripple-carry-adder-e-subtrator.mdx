@@ -53,7 +53,7 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <RippleCarry4BitDiagram />
 </BroadsheetSpan>
 
@@ -94,7 +94,7 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <RippleCarry4BitBlockDiagram />
 </BroadsheetSpan>
 
@@ -119,15 +119,15 @@
     primeiro somador, produzindo <code>A + B</code>. Quando <code>Sub = 1</code>,
     a identidade <code>B<sub>i</sub> ⊕ 1 = ¬B<sub>i</sub></code> inverte todos
     os bits de <code>B</code> em paralelo enquanto o mesmo fio força{" "}
-    <code>C<sub>0</sub> = 1</code>, somando <code>A + (¬B) + 1</code>. A{" "}
-    <strong>Figura 6.8</strong> mostra essas quatro portas <code>XOR</code> em
-    paralelo e o bloco <em>Complemento de 1</em> que encapsula esse inversor
-    condicional.
+    <code>C<sub>0</sub> = 1</code>, somando <code>A + (¬B) + 1</code>. Com{" "}
+    <code>Sub = 1</code>, quatro portas <code>XOR</code> em paralelo invertem{" "}
+    <code>B</code> bit a bit e formam o circuito <em>Complemento de 1</em>{" "}
+    (Figura 6.8a).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <OnesComplementBlockDiagram />
+<BroadsheetSpan>
+  <OnesComplementDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
@@ -142,22 +142,43 @@
     (<code>C<sub>3</sub> = 1</code>) e <code>S<sub>3</sub> = 0</code>{" "}
     (<code>C<sub>4</sub> = 1</code>), resultando em <code>0100₂</code>{" "}
     (<code>4</code>).
+  </BroadsheetCol>
 
+  <BroadsheetCol>
     O custo em hardware para unificar soma e subtração é uma porta{" "}
     <code>XOR</code> por bit e um único fio de controle, compartilhando toda a
-    cadeia de full-adders. A <strong>Figura 6.9</strong> combina os dois
-    blocos encapsulados: o <em>Somador de 4 bits</em> da{" "}
-    <strong>Figura 6.7</strong> e o <em>Complemento de 1</em> da{" "}
-    <strong>Figura 6.8</strong>. O sinal <code>Sub</code> aciona o inversor
-    condicional e entra simultaneamente no pino <code>CI</code> (abreviação de{" "}
-    <em>carry in</em>, isto é, <code>C<sub>0</sub></code>), e alimenta a porta{" "}
-    <code>XOR</code> ligada a <code>CO</code> (<em>carry out</em>,{" "}
-    <code>C<sub>4</sub></code>), que gera o sinal de erro sem sinal: overflow
-    na soma ou empréstimo na subtração.
+    cadeia de full-adders. As quatro portas da Figura 6.8a são encapsuladas no
+    bloco <em>Complemento de 1</em> da Figura 6.8b, que expõe as quatro entradas{" "}
+    <code>In₃…In₀</code>, o controle <code>Sub</code> e as quatro saídas{" "}
+    <code>Out₃…Out₀</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
+  <OnesComplementBlockDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O somador/subtrator combina os dois blocos encapsulados: o{" "}
+    <em>Somador de 4 bits</em> da <strong>Figura 6.7</strong> e o{" "}
+    <em>Complemento de 1</em> da <strong>Figura 6.8b</strong>. O sinal{" "}
+    <code>Sub</code> aciona o inversor condicional e entra simultaneamente no
+    pino <code>CI</code> (abreviação de <em>carry in</em>, isto é,{" "}
+    <code>C<sub>0</sub></code>), e alimenta a porta <code>XOR</code> ligada a{" "}
+    <code>CO</code> (<em>carry out</em>, <code>C<sub>4</sub></code>), que gera o
+    sinal de erro sem sinal: overflow na soma ou empréstimo na subtração.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Quando <code>Sub = 1</code>, o bloco entrega <code>¬B</code> ao somador e{" "}
+    <code>CI = 1</code> completa <code>A + (¬B) + 1</code>; quando{" "}
+    <code>Sub = 0</code>, a saída permanece <code>B</code> e <code>CI = 0</code>{" "}
+    mantém a soma <code>A + B</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RippleAdderSubtractorDiagram />
 </BroadsheetSpan>
 
@@ -231,8 +252,7 @@
     <code>S<sub>3</sub> = 1</code> (resultado <code>1000₂ = −8</code>) e{" "}
     <code>C<sub>4</sub> = 0</code>. A porta <code>XOR</code> ativa{" "}
     <code>V = 1 ⊕ 0 = 1</code> porque <code>+8</code> ultrapassa o limite superior{" "}
-    <code>+7</code>. A <strong>Tabela 6.3</strong> reúne seis operações de 4 bits
-    que separam o comportamento de <code>C</code> e de <code>V</code>.
+    <code>+7</code>. Seis operações de 4 bits cobrem todas as combinações de <code>C</code> e <code>V</code> e mostram que <code>C = 1</code> sozinho não indica erro em complemento de 2 (Tabela 6.3).
   </BroadsheetCol>
 </BroadsheetColumns>
 

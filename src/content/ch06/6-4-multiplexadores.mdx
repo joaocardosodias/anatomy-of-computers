@@ -37,7 +37,24 @@
     <code>OR</code> de 2 entradas na saída. Como <code>¬S</code> e{" "}
     <code>S</code> são mutuamente exclusivos, uma das portas <code>AND</code>{" "}
     sempre entrega <code>0</code>, deixando a outra repassar seu dado intacto
-    pela porta <code>OR</code>.
+    pela porta <code>OR</code>. O circuito usa um inversor, duas portas <code>AND</code> e uma porta <code>OR</code>, com entradas <code>D₀</code>, <code>D₁</code>, <code>S</code> e saída <code>Y</code> (Figura 6.12a).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <Mux2To1Diagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>S = 0</code>, o inversor habilita a porta <code>AND</code> superior, que encaminha <code>D₀</code> à porta <code>OR</code>; a porta <code>AND</code> inferior recebe <code>0</code> e bloqueia <code>D₁</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com <code>S = 1</code>, os papéis se invertem: a porta <code>AND</code>{" "}
+    inferior conduz <code>D₁</code> e a superior bloqueia <code>D₀</code>. Em
+    qualquer dos dois casos, apenas um produto lógico chega à saída{" "}
+    <code>Y</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -84,34 +101,51 @@
     um MUX 2:1 escolhe entre <code>D<sub>0</sub></code> e{" "}
     <code>D<sub>1</sub></code>, enquanto um segundo MUX 2:1 escolhe entre{" "}
     <code>D<sub>2</sub></code> e <code>D<sub>3</sub></code>; ambos são
-    controlados pelo bit menos significativo <code>S<sub>0</sub></code>. No
-    segundo nível, um terceiro MUX 2:1 recebe as saídas dos dois blocos
-    anteriores e usa o bit mais significativo <code>S<sub>1</sub></code> para
-    selecionar a saída final <code>Y</code>.
+    controlados pelo bit menos significativo <code>S<sub>0</sub></code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Figura 6.12</strong> apresenta lado a lado o esquemático em
-    portas do MUX <code>2:1</code> e a árvore hierárquica de três blocos que
-    forma o MUX <code>4:1</code>. Essa construção em árvore generaliza-se para
-    qualquer potência de 2: um MUX <code>2ⁿ:1</code> pode ser montado com{" "}
-    <code>2ⁿ − 1</code> blocos <code>2:1</code> distribuídos em{" "}
-    <code>n</code> níveis de profundidade.
-
-    O MUX também pode operar como{" "}
-    <strong><em>lookup table</em></strong> (<strong>LUT</strong>, uma tabela de
-    consulta armazenada nas entradas de dados): com as entradas de dados fixadas
-    em constantes <code>0</code> e <code>1</code>, um MUX{" "}
-    <code>2ⁿ:1</code> implementa qualquer função booleana de <code>n</code>{" "}
-    variáveis. A diferença em relação à universalidade de NAND e NOR (Seção
-    4.4) é que aqui a tabela-verdade fica armazenada nas entradas de dados, em
-    vez de ser decomposta em uma única porta básica.
+    No segundo nível, um terceiro MUX 2:1 recebe as saídas dos dois blocos
+    anteriores e usa o bit mais significativo <code>S<sub>1</sub></code> para
+    selecionar a saída final <code>Y</code>. A árvore resultante tem dois níveis: dois MUX 2:1 controlados por <code>S₀</code> escolhem <code>D₀/D₁</code> e <code>D₂/D₃</code>, e um terceiro MUX controlado por <code>S₁</code> escolhe a saída final (Figura 6.12b).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <MuxDiagram />
+<BroadsheetSpan>
+  <Mux4To1TreeDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os dois MUX do primeiro nível compartilham <code>S₀</code>: quando <code>S₀ = 0</code>, entregam <code>D₀</code> e <code>D₂</code>; quando <code>S₀ = 1</code>, entregam <code>D₁</code> e <code>D₃</code>. O MUX final escolhe entre esses dois resultados conforme <code>S₁</code>, produzindo <code>Y = Dₖ</code> com <code>k = 2·S₁ + S₀</code>. O MUX final escolhe entre esses dois
+    resultados conforme <code>S₁</code>, produzindo <code>Y = Dₖ</code> com{" "}
+    <code>k = 2·S₁ + S₀</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O MUX também pode operar como <strong><em>lookup table</em></strong>{" "}
+    (<strong>LUT</strong>, uma tabela de consulta armazenada nas entradas de
+    dados): com as entradas de dados fixadas em constantes <code>0</code> e{" "}
+    <code>1</code>, um MUX <code>2ⁿ:1</code> implementa qualquer função
+    booleana de <code>n</code> variáveis. A diferença em relação à
+    universalidade de NAND e NOR (Seção 4.4) é que aqui a tabela-verdade fica
+    armazenada nas entradas de dados, em vez de ser decomposta em uma única
+    porta básica.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Quatro combinações de seleção ligam <code>D₀ … D₃</code> à saída <code>Y</code>, e a última coluna mostra como as mesmas entradas podem virar constantes de uma LUT para <code>F(A, B) = A ⊕ B</code> (Tabela 6.5).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Nesse exemplo, <code>S₁ = A</code>, <code>S₀ = B</code> e os constantes{" "}
+    <code>D₀ = 0</code>, <code>D₁ = 1</code>, <code>D₂ = 1</code> e{" "}
+    <code>D₃ = 0</code> reproduzem a saída da disjunção exclusiva para cada par
+    de entradas.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -140,32 +174,33 @@
   <BroadsheetCol>
     No exemplo <code>F(A, B) = A ⊕ B</code>, basta ligar{" "}
     <code>D<sub>0</sub> = 0</code>, <code>D<sub>1</sub> = 1</code>, <code>D<sub>2</sub> = 1</code> e{" "}
-    <code>D<sub>3</sub> = 0</code>. Quando os bits <code>A</code> e{" "}
-    <code>B</code> mudam, o MUX lê diretamente a linha correspondente da tabela.
-    A mesma técnica funciona até com um MUX menor: para uma função de{" "}
-    <code>3</code> variáveis <code>F(A, B, C)</code> em um MUX <code>4:1</code>,
-    <code>A</code> e <code>B</code> vão para a seleção e cada{" "}
-    <code>D<sub>k</sub></code> recebe uma função simples da terceira variável (<code>0</code>,{" "}
-    <code>1</code>, <code>C</code> ou <code>¬C</code>). Por exemplo,{" "}
-    <code>F(A, B, C) = A ⊕ B ⊕ C</code> pode ser feito com{" "}
-    <code>S<sub>1</sub> = A</code>, <code>S<sub>0</sub> = B</code> e <code>D<sub>0</sub> = C</code>,{" "}
-    <code>D<sub>1</sub> = ¬C</code>, <code>D<sub>2</sub> = ¬C</code> e <code>D<sub>3</sub> = C</code>: para
-    cada par <code>(A, B)</code>, a saída é <code>C</code> ou <code>¬C</code>,
-    conforme a tabela-verdade pedir.
+    <code>D<sub>3</sub> = 0</code>. A mesma técnica funciona até com um MUX
+    menor: para uma função de <code>3</code> variáveis{" "}
+    <code>F(A, B, C)</code> em um MUX <code>4:1</code>, <code>A</code> e{" "}
+    <code>B</code> vão para a seleção e cada <code>D<sub>k</sub></code> recebe
+    uma função simples da terceira variável (<code>0</code>, <code>1</code>,{" "}
+    <code>C</code> ou <code>¬C</code>), por exemplo{" "}
+    <code>D₀ = C</code>, <code>D₁ = ¬C</code>, <code>D₂ = ¬C</code> e{" "}
+    <code>D₃ = C</code> para <code>F(A, B, C) = A ⊕ B ⊕ C</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <MuxInteractiveLab />
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os seletores <code>S1</code> e <code>S0</code> escolhem o canal, enquanto{" "}
+    <code>D0 … D3</code> definem os dados de cada entrada. Com{" "}
+    <code>S1 S0 = 10₂</code>, apenas <code>D2</code> é conduzido até{" "}
+    <code>Y</code>; os valores de <code>D0</code>, <code>D1</code> e{" "}
+    <code>D3</code> podem mudar sem afetar a saída.
+  </BroadsheetCol>
 
-<BroadsheetSpan>
-  Na <strong>Figura 6.13</strong>, ajuste os seletores{" "}
-  <code>S<sub>1</sub>, S<sub>0</sub></code> e os bits de dados{" "}
-  <code>D<sub>0</sub> … D<sub>3</sub></code>. Alterar qualquer entrada não
-  selecionada não afeta a saída <code>Y</code>: apenas o caminho iluminado entre
-  a entrada escolhida e <code>Y</code> determina o resultado.
-</BroadsheetSpan>
+  <BroadsheetCol>
+    O resultado na saída é sempre o bit da entrada selecionada:{" "}
+    <code>Y = Dₖ</code>. Isso mostra fisicamente a diferença entre um
+    multiplexador e um decodificador: em vez de ativar uma linha de saída entre
+    várias, o MUX encaminha uma entre várias entradas para uma única saída.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

@@ -27,7 +27,7 @@
     <SectionHeading number="7.5.1" title="Arquiteturas Moore e Mealy" />
 
     As duas topologias clássicas diferem nas entradas que alimentam a rede de
-    saída (<strong>Figura 7.11</strong>). Em uma máquina de <strong>Moore</strong>,
+    saída (<strong>Figuras 7.9a e 7.9b</strong>). Em uma máquina de <strong>Moore</strong>,
     a saída <code>Y = g(S)</code> depende apenas do estado armazenado no
     registrador. Como os flip-flops só atualizam <code>S</code> na borda de
     subida do clock, uma variação brusca em <code>X</code> durante o semiciclo
@@ -48,12 +48,68 @@
 </BroadsheetColumns>
 
 <BroadsheetSpan>
-  <FsmArchitectureDiagram />
+  <MooreFsmDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.5.2" title="Projeto completo: detector de sequência 101" />
+    A máquina de Moore liga <code>X</code> apenas à lógica de próximo estado: a
+    lógica de saída recebe somente o estado armazenado em <code>REG S</code>,
+    como indica a seta de realimentação de <code>S</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A saída <code>Y = g(S)</code> é uma função apenas do estado armazenado; por
+    isso <code>Y</code> não muda fora das bordas de clock, mesmo que{" "}
+    <code>X</code> oscile durante o ciclo.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <MealyFsmDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Na máquina de Mealy, além da realimentação de <code>S</code>, o caminho
+    tracejado leva <code>X</code> diretamente à lógica de saída. Por isso{" "}
+    <code>Y</code> pode responder dentro do mesmo ciclo em que <code>X</code>{" "}
+    muda, antes da próxima borda de clock.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O caminho direto mostra que a lógica de saída lê <code>S</code> e{" "}
+    <code>X</code> ao mesmo tempo, sem esperar pelo registrador; a resposta é
+    mais rápida, mas ruídos em <code>X</code> podem aparecer imediatamente em{" "}
+    <code>Y</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.5.2" title="Codificação binária vs. one-hot" />
+
+    Representar <code>M</code> estados em binário compacto minimiza o número de
+    flip-flops para <code>⌈log₂(M)⌉</code> (3 bits cobrem 8 estados), mas exige
+    portas lógicas adicionais para decodificar cada combinação{" "}
+    <code>Q<sub>k−1</sub>…Q<sub>0</sub></code> na rede combinacional. Uma
+    alternativa direta é a codificação one-hot, já vista nos
+    decodificadores da Seção 6.3, que aloca <code>M</code> flip-flops mantendo
+    exatamente um bit igual a <code>1</code> por estado.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na codificação one-hot, cada linha de estado vem pronta do pino{" "}
+    <code>Q</code> de seu próprio flip-flop. Essa simplificação reduz o caminho
+    crítico <code>t<sub>pd</sub></code> da lógica de próximo estado e de saída,
+    permitindo frequências maiores em máquinas pequenas ao custo de mais área
+    em registradores.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.5.3" title="Projeto completo: detector de sequência 101" />
 
     Um detector de Moore que lê um fluxo serial <code>X</code> (1 bit por borda
     de subida de <code>CLK</code>) e ativa <code>Y = 1</code> durante um ciclo
@@ -63,7 +119,7 @@
     <code>1</code> (<code>Y = 0</code>); <code>S<sub>2</sub></code> registra os
     dois últimos bits como <code>10</code> (<code>Y = 0</code>); e{" "}
     <code>S<sub>3</sub></code> sinaliza a detecção completa de <code>101</code>{" "}
-    (<code>Y = 1</code>).
+    (<code>Y = 1</code>). Essas transições formam o grafo da Figura 7.10a.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -85,22 +141,9 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    A conversão das arestas da <strong>Figura 7.12a</strong> para a{" "}
-    <strong>Tabela 7.4</strong> permite derivar as equações de próximo estado
-    pelos mintermos da Seção 4.3. Nas quatro linhas em que{" "}
-    <code>D<sub>0</sub> = 1</code> (entradas <code>001</code>, <code>011</code>,{" "}
-    <code>101</code> e <code>111</code>), o bit <code>X</code> vale{" "}
-    <code>1</code>; em todas as linhas com <code>X = 0</code>,{" "}
-    <code>D<sub>0</sub> = 0</code>. Logo, <code>D<sub>0</sub> = X</code>.
-  </BroadsheetCol>
-
-  <BroadsheetCol>
-    Para <code>D<sub>1</sub></code>, apenas os mintermos <code>010</code> (de{" "}
-    <code>S<sub>1</sub></code> para <code>S<sub>2</sub></code>) e{" "}
-    <code>101</code> (de <code>S<sub>2</sub></code> para{" "}
-    <code>S<sub>3</sub></code>) entregam <code>1</code>. Já a saída{" "}
-    <code>Y</code> vale <code>1</code> unicamente quando os dois flip-flops
-    codificam <code>S<sub>3</sub> = 11</code>.
+    Cada aresta do grafo vira uma linha da Tabela 7.4: estado atual{" "}
+    <code>Q₁Q₀</code>, entrada <code>X</code>, próximo estado{" "}
+    <code>D₁D₀</code> e saída <code>Y</code> produzida pelo estado atual.
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -129,6 +172,26 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A tabela de transição codificada (Tabela 7.4) reúne as oito combinações de
+    estado atual <code>Q₁Q₀</code> e entrada <code>X</code>. Nas quatro linhas
+    em que <code>D₀ = 1</code> (entradas <code>001</code>, <code>011</code>,{" "}
+    <code>101</code> e <code>111</code>), o bit <code>X</code> vale{" "}
+    <code>1</code>; em todas as linhas com <code>X = 0</code>,{" "}
+    <code>D₀ = 0</code>. Logo, <code>D₀ = X</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para <code>D₁</code>, apenas os mintermos <code>010</code> (de{" "}
+    <code>S₁</code> para <code>S₂</code>) e <code>101</code> (de{" "}
+    <code>S₂</code> para <code>S₃</code>) entregam <code>1</code>. Já a saída{" "}
+    <code>Y</code> vale <code>1</code> unicamente quando os dois flip-flops
+    codificam <code>S₃ = 11</code>; a síntese dos termos com{" "}
+    <code>D₁ = 1</code> produz a equação de próximo estado.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <RuleBand label="EQUAÇÕES DO DETECTOR MOORE 101">
     <code>D<sub>1</sub> = ¬Q<sub>1</sub> · Q<sub>0</sub> · ¬X + Q<sub>1</sub> · ¬Q<sub>0</sub> · X</code>
@@ -139,32 +202,42 @@
   </RuleBand>
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O detector se sintetiza com lógica combinacional e dois D flip-flops
+    síncronos. No circuito da Figura 7.10b, <code>X</code> alimenta as entradas{" "}
+    <code>D₁D₀</code>, <code>CLK</code> define as bordas de subida e{" "}
+    <code>RST</code> reinicia o estado.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O estado atual <code>Q₁Q₀</code> realimenta a rede de próximo estado, e a
+    porta <code>AND</code> final gera <code>Y = Q₁ · Q₀</code>, ativo somente em{" "}
+    <code>S₃ = 11</code>. O pino <code>RST</code> força <code>Q₁Q₀ = 00</code>{" "}
+    sem esperar a borda, reiniciando a detecção.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <FsmCircuitDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.5.3" title="Codificação binária vs. one-hot" />
-
-    Representar <code>M</code> estados em binário compacto minimiza o número de
-    flip-flops para <code>⌈log₂(M)⌉</code> (3 bits cobrem 8 estados), mas exige
-    portas lógicas adicionais para decodificar cada combinação{" "}
-    <code>Q<sub>k−1</sub>…Q<sub>0</sub></code> na rede combinacional. Uma
-    alternativa direta é a codificação one-hot, já vista nos
-    decodificadores da Seção 6.3, que aloca <code>M</code> flip-flops mantendo
-    exatamente um bit igual a <code>1</code> por estado.
+    Com <code>RST = 0</code> e a máquina em <code>S₀ = 00</code>, aplicar <code>X = 1</code> prepara{" "}
+    <code>D₁D₀ = 01</code>; a borda de subida seguinte leva o estado para{" "}
+    <code>S₁ = 01</code>. A sequência <code>101</code> percorre{" "}
+    <code>S₀ → S₁ → S₂ → S₃</code> e ativa <code>Y = 1</code> em{" "}
+    <code>S₃</code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Na codificação one-hot, cada linha de estado vem pronta do pino{" "}
-    <code>Q</code> de seu próprio flip-flop. Essa simplificação reduz o caminho
-    crítico <code>t<sub>pd</sub></code> da lógica de próximo estado e de saída,
-    permitindo frequências maiores em máquinas pequenas ao custo de mais área
-    em registradores.
+    Quando a máquina está em <code>S₃ = 11</code>, a borda seguinte descarta o
+    histórico e retorna a <code>S₀</code> se <code>X = 0</code>, ou a{" "}
+    <code>S₁</code> se <code>X = 1</code>, aproveitando o novo bit como possível
+    início da próxima sequência.
   </BroadsheetCol>
 </BroadsheetColumns>
-
 
 <SourcesFooter
   items={[

@@ -20,21 +20,22 @@ import {
   BarrelShifterDiagram,
   BinaryAdditionPaperDiagram,
   CarryLookaheadDiagram,
-  DecoderDiagram,
+  Decoder2To4Diagram,
+  DecoderExpansionDiagram,
   FullAdderBlockDiagram,
+  FullAdderDiagram,
   HalfAdderBlockDiagram,
   HalfAdderDiagram,
-  MuxDiagram,
+  Mux2To1Diagram,
+  Mux4To1TreeDiagram,
   OnesComplementBlockDiagram,
+  OnesComplementDiagram,
   RippleAdderSubtractorDiagram,
   RippleCarry4BitBlockDiagram,
   RippleCarry4BitDiagram,
 } from "../../components/diagrams/Ch06Diagrams";
 import {
-  AluInteractiveLab,
-  DecoderInteractiveLab,
   FullAdderCircuitLab,
-  MuxInteractiveLab,
 } from "../../components/interactive/Ch06CombinationalLabs";
 
 import Sec6_1 from "../ch06/6-1-half-adder-e-full-adder.mdx";
@@ -63,19 +64,20 @@ export const components: Record<string, ComponentType<any>> = {
   BarrelShifterDiagram,
   BinaryAdditionPaperDiagram,
   CarryLookaheadDiagram,
-  DecoderDiagram,
+  Decoder2To4Diagram,
+  DecoderExpansionDiagram,
   FullAdderBlockDiagram,
+  FullAdderDiagram,
   HalfAdderBlockDiagram,
   HalfAdderDiagram,
-  MuxDiagram,
+  Mux2To1Diagram,
+  Mux4To1TreeDiagram,
   OnesComplementBlockDiagram,
+  OnesComplementDiagram,
   RippleAdderSubtractorDiagram,
   RippleCarry4BitBlockDiagram,
   RippleCarry4BitDiagram,
-  AluInteractiveLab,
-  DecoderInteractiveLab,
   FullAdderCircuitLab,
-  MuxInteractiveLab,
 };
 
 export const sections: Record<string, ComponentType<any>> = {

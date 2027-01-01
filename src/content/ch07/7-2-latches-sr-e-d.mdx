@@ -19,11 +19,12 @@
     Pela tabela-verdade da porta <code>NOR</code> (<code>Y = ¬(A + B)</code>,
     Seções 4.2.2 e 4.4.1), qualquer entrada em <code>1</code> força a saída a{" "}
     <code>0</code>; se uma entrada ficar em <code>0</code>, a porta atua como
-    um inversor para a outra entrada. Na <strong>Figura 7.3</strong>, o
+    um inversor para a outra entrada. O
     sinal <code>R</code> (<em>Reset</em>) entra na porta superior que gera{" "}
     <code>Q</code>, e o sinal <code>S</code> (<em>Set</em>) entra na porta
     inferior que gera <code>¬Q</code>. As duas saídas obedecem ao par de
-    equações acopladas <code>Q = ¬(R + ¬Q)</code> e <code>¬Q = ¬(S + Q)</code>.
+    equações acopladas <code>Q = ¬(R + ¬Q)</code> e <code>¬Q = ¬(S + Q)</code>{" "}
+    (Figura 7.3).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -71,7 +72,7 @@
     <code>S = R = 1</code>. Antepor duas portas <code>AND</code> habilitadas por{" "}
     <code>CLK</code> e derivar as duas entradas internas de um único fio de dado{" "}
     <code>D</code> com um inversor elimina as duas fragilidades ao mesmo tempo
-    (<strong>Figura 7.4</strong>).
+    (<strong>Figura 7.4a</strong>).
 
     Nesse <strong>D latch</strong> (<em>Data latch</em>), os sinais internos
     são <code>S = D · CLK</code> e <code>R = ¬D · CLK</code>. Como{" "}
@@ -107,6 +108,44 @@
   <DLatchDiagram />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>CLK = 1</code> as duas portas{" "}
+    <code>AND</code> ficam abertas: <code>D = 1</code> ativa o caminho{" "}
+    <code>S</code> do núcleo <code>NOR</code> e leva <code>Q</code> a{" "}
+    <code>1</code>, enquanto <code>D = 0</code> ativa <code>R</code> e leva{" "}
+    <code>Q</code> a <code>0</code>. Com <code>CLK = 0</code>, as duas entradas
+    internas caem para <code>0</code> e o par <code>NOR</code> mantém o bit
+    anterior.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No domínio do tempo, a janela de transparência ocupa o intervalo em que{" "}
+    <code>CLK = 1</code>; fora dela, <code>CLK = 0</code> mantém <code>Q</code>{" "}
+    travado no último valor, enquanto as transições de <code>D</code> não
+    atravessam para a saída.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <DLatchWaveformDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Cada alteração de <code>D</code> dentro da janela transparente aparece em{" "}
+    <code>Q</code> após o pequeno atraso das portas; quando <code>CLK</code> cai
+    para <code>0</code>, <code>Q</code> permanece no último nível mesmo que{" "}
+    <code>D</code> continue mudando.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A tabela funcional reúne os três casos: <code>CLK = 0</code> isola o latch,{" "}
+    <code>CLK = 1</code> e <code>D = 0</code> gravam zero, e{" "}
+    <code>CLK = 1</code> e <code>D = 1</code> gravam um.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <AcademicTable
     centered
@@ -119,6 +158,22 @@
     caption="Tabela 7.2: Tabela funcional do D latch. X indica don't-care: com CLK = 0, D não altera Q."
   />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>CLK = 0</code>, os sinais internos <code>S</code> e <code>R</code>{" "}
+    ficam ambos em <code>0</code> e o núcleo <code>NOR</code> retém{" "}
+    <code>Q</code>; com <code>CLK = 1</code>, o par de portas <code>AND</code>{" "}
+    repassa <code>D</code> e <code>¬D</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A transparência durante todo o nível alto explica a condição de corrida
+    descrita na <strong>Figura 7.4b</strong>: enquanto <code>CLK = 1</code>, a
+    saída pode mudar várias vezes dentro do mesmo semiciclo se <code>D</code>{" "}
+    depender de <code>Q</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <RuleBand label="LIMITE DA SENSIBILIDADE AO NÍVEL">

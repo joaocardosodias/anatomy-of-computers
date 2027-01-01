@@ -987,11 +987,10 @@ export function EditorialPlate({
           )}
         </div>
       </div>
-      <figcaption className="editorial-plate-caption">
-        {normalizedFigure && (
-          <span className="editorial-plate-fig">{normalizedFigure}</span>
+      <figcaption className="diagram-caption">
+        {renderRichText(
+          normalizedFigure ? `${normalizedFigure}: ${caption}` : caption
         )}
-        <span className="editorial-plate-text">{renderRichText(caption)}</span>
       </figcaption>
     </figure>
   );

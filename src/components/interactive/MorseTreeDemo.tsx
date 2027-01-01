@@ -248,7 +248,7 @@ export function MorseTreeDemo() {
             <g
               key="root"
               onClick={() => selectTreeNode("")}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", outline: "none" }}
               role="button"
               tabIndex={0}
               aria-pressed={code === ""}
@@ -298,7 +298,7 @@ export function MorseTreeDemo() {
           <g
             key={node.code}
             onClick={() => selectTreeNode(node.code)}
-            style={{ cursor: "pointer" }}
+            style={{ cursor: "pointer", outline: "none" }}
             role="button"
             tabIndex={0}
             aria-pressed={isSelected}

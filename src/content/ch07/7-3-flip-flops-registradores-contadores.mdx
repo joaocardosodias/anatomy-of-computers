@@ -10,9 +10,9 @@
       <em>edge-triggered</em> (sensível à borda do clock): em vez de permanecer
       transparente durante todo o nível alto <code>CLK = 1</code> como o{" "}
       <em>latch</em> da Seção 7.2, ele atualiza sua saída <code>Q</code> apenas
-      no instante de uma transição específica do clock (neste capítulo, a borda
-      de subida <code>0 → 1</code>) e ignora qualquer variação na entrada no
-      restante do ciclo.
+      no instante de uma transição específica do clock (a borda de subida{" "}
+      <code>0 → 1</code>) e ignora qualquer variação na entrada no restante do
+      ciclo.
     </DropCapParagraph>
   </BroadsheetCol>
 
@@ -32,7 +32,7 @@
 
     O <strong>D flip-flop</strong> resolve essa corrida encadeando dois
     estágios controlados por fases opostas do clock, arquitetura chamada de{" "}
-    <em>master-slave</em> (<strong>Figura 7.6a</strong>). O primeiro estágio
+    <em>master-slave</em> (<strong>Figura 7.5a</strong>). O primeiro estágio
     (<em>master</em>) é um D latch completo (um inversor, duas portas{" "}
     <code>AND</code> e duas <code>NOR</code>) habilitado pelo sinal invertido{" "}
     <code>¬CLK</code>. O segundo estágio (<em>slave</em>) recebe{" "}
@@ -69,7 +69,7 @@
 
   <BroadsheetCol>
     No domínio do tempo, esse isolamento em duas fases produz a forma de onda da{" "}
-    <strong>Figura 7.6b</strong>: a saída <code>Q<sub>FF</sub></code> só muda
+    <strong>Figura 7.5b</strong>: a saída <code>Q<sub>FF</sub></code> só muda
     nos instantes marcados pelas bordas de subida de <code>CLK</code>, ignorando
     todas as transições intermediárias de <code>D</code> enquanto o clock
     permanece em <code>0</code> ou em <code>1</code>.
@@ -82,7 +82,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Na <strong>Figura 7.6b</strong>, a primeira borda de subida captura{" "}
+    Na <strong>Figura 7.5b</strong>, a primeira borda de subida captura{" "}
     <code>D = 1</code> e sustenta <code>Q<sub>FF</sub> = 1</code> mesmo depois
     de <code>D</code> cair para <code>0</code> ainda dentro do semiciclo alto; a
     segunda borda lê <code>D = 0</code> e zera <code>Q<sub>FF</sub></code>,
@@ -118,7 +118,7 @@
     evita-se interromper o clock com uma porta <code>AND</code>{" "}
     (<code>EN · CLK</code>), que atrasaria a borda e criaria pulsos espúrios; em
     vez disso, coloca-se um <code>MUX 2:1</code> (Seção 6.4) antes de cada{" "}
-    <code>D</code> (<strong>Figura 7.7a</strong>), realimentando{" "}
+    <code>D</code> (<strong>Figura 7.6a</strong>), realimentando{" "}
     <code>Q<sub>i</sub></code> com <code>EN = 0</code> e selecionando{" "}
     <code>D<sub>i</sub></code> com <code>EN = 1</code>. Como os flip-flops da
     Seção 7.3.1 podem acordar em <code>0</code> ou <code>1</code> ao ligar a
@@ -158,14 +158,14 @@
     Ligar a saída <code>Q[n−1:0]</code> de um registrador a um circuito
     combinacional que soma <code>1</code> e devolver o resultado para{" "}
     <code>D[n−1:0]</code> transforma o registrador em um{" "}
-    <strong>contador binário síncrono</strong> (<strong>Figura 7.7b</strong>).
+    <strong>contador binário síncrono</strong> (<strong>Figura 7.6b</strong>).
     Como a parcela somada é a constante <code>1</code> na coluna menos
     significativa, não são necessários full-adders: uma cadeia de <code>n</code>{" "}
     <em>half-adders</em> (Seção 6.1) resolve o incremento completo.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    Na <strong>Figura 7.7b</strong>, a constante <code>1</code> entra no pino{" "}
+    Na <strong>Figura 7.6b</strong>, a constante <code>1</code> entra no pino{" "}
     <code>B</code> de <code>HA<sub>0</sub></code>, cada estágio recebe seu
     próprio bit <code>Q<sub>i</sub></code> na entrada <code>A</code>, propaga o
     carry-out <code>C<sub>o</sub></code> para a entrada <code>B</code> do
@@ -195,7 +195,7 @@
 
   <BroadsheetCol>
     Uma alternativa que dispensa os half-adders é o <em>ripple counter</em>{" "}
-    (contador assíncrono, <strong>Figura 7.7c</strong>). Nele, cada{" "}
+    (contador assíncrono, <strong>Figura 7.6c</strong>). Nele, cada{" "}
     <code>DFF<sub>i</sub></code> liga sua saída invertida{" "}
     <code>¬Q<sub>i</sub></code> de volta à própria entrada <code>D</code>,
     invertendo o bit a cada borda recebida. O <code>CLK</code> externo entra

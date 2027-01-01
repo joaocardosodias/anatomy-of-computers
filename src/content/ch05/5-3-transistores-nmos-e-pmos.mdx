@@ -132,12 +132,13 @@
     que fazem as ligações químicas). Em um cristal puro, cada átomo divide seus
     4 elétrons com 4 vizinhos por meio de <strong>ligações covalentes</strong>{" "}
     (ligações formadas pelo compartilhamento de pares de elétrons), formando um
-    cristal travado, quase sem cargas livres para conduzir corrente. A Figura
-    5.14 mostra essa rede regular.
+    cristal travado, quase sem cargas livres para conduzir corrente. Cada átomo
+    compartilha seus quatro elétrons de valência com quatro vizinhos (Figura
+    5.14).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <SiliconPureDiagram />
 </BroadsheetSpan>
 
@@ -157,7 +158,7 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <SiliconTypeNDiagram />
 </BroadsheetSpan>
 
@@ -175,9 +176,24 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <SiliconTypePDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    No silício Tipo N, os elétrons livres excedem as lacunas e são os
+    portadores majoritários; no Tipo P, ocorre o inverso. Os dois tipos
+    complementares podem ser fabricados lado a lado em um mesmo cristal, o que
+    permite formar junções e canais controlados por tensão.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A dopagem não altera a estrutura cristalina do silício, apenas sua
+    população de portadores. É essa sobreposição de regiões Tipo N e Tipo P que
+    dá origem às quatro partes do MOSFET examinadas a seguir.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -243,13 +259,13 @@
     esses elétrons de subir para o gate (<code>I<sub>gate</sub> = 0</code>), eles ficam
     livres para deslizar na <strong>horizontal</strong>: a diferença de tensão
     entre source (<code>0 V</code>) e drain (<code>3,3 V</code>) os puxa de um
-    lado ao outro, fechando a chave sem mover nenhuma peça. Veja as três etapas
-    na Figura 5.17 (o quadro de canto superior esquerdo exibe o símbolo
-    elétrico do nMOS em sincronia com o corte físico).
+    lado ao outro, fechando a chave sem mover nenhuma peça. O desenho da Figura
+    5.17 mostra o corte físico nos dois estados do gate, e o quadro de canto
+    superior esquerdo exibe o símbolo elétrico do nMOS em sincronia com o canal.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <NmosCutawayDiagram />
 </BroadsheetSpan>
 
@@ -268,12 +284,12 @@
     separadas por um vão, representando o óxido isolante. O pMOS ganha uma
     bolinha na entrada do gate, a mesma bolinha de inversão das portas da{" "}
     <strong>Seção 4.1</strong>, indicando que ele fecha com nível lógico{" "}
-    <code>0</code>. Veja o corte físico do pMOS e seu símbolo elétrico
-    sincronizado na Figura 5.18.
+    <code>0</code>. O corte físico do pMOS e seu símbolo elétrico sincronizado
+    aparecem na Figura 5.18.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <PmosCutawayDiagram />
 </BroadsheetSpan>
 
@@ -368,14 +384,31 @@
     A regra de projeto decorrente desses quatro casos é direta:{" "}
     <strong>use nMOS para puxar a saída até <code>GND</code> (0 forte)</strong>{" "}
     e <strong>use pMOS para puxar a saída até <code>VDD</code> (1 forte)</strong>.
-    A <strong>Figura 5.19</strong> exibe os modos lado a lado e a{" "}
-    <strong>Tabela 5.4</strong> resume o comportamento dos dois transistores.
+    O nMOS entrega um 0 forte e sofre ao passar 1; o pMOS faz o inverso. A
+    Figura 5.19 compara os dois transistores com o nível testado em 1 (VDD) e em
+    0 (GND).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <StrongWeakComparisonDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Quando o nível selecionado é <code>1</code> (VDD), o nMOS entra como{" "}
+    <code>1 fraco</code> e para em <code>2,6 V</code>, enquanto o pMOS entrega{" "}
+    <code>1 forte</code> até <code>3,3 V</code>. Quando o nível é <code>0</code>{" "}
+    (GND), o nMOS conduz o <code>0 forte</code> até <code>0,0 V</code> e o pMOS
+    para em <code>0,7 V</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O tipo de silício, os portadores do canal e a condição de gate explicam por
+    que cada transistor leva vantagem em um nível: o nMOS puxa para GND, e o
+    pMOS puxa para VDD.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -427,13 +460,32 @@
     outro abre. Assim, não existe caminho contínuo entre <code>VDD</code> e{" "}
     <code>GND</code> em nenhum dos dois estados lógicos. Essa combinação recebe
     o nome de par complementar <strong>CMOS</strong> (
-    <em>Complementary MOS</em>). Compare os dois inversores na Figura 5.20.
+    <em>Complementary MOS</em>). No desenho da Figura 5.20, o inversor com
+    pull-up resistivo aparece ao lado do par complementar para a mesma entrada{" "}
+    <code>A</code>, nos dois estados lógicos.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <PullUpVsCmosDemo />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>A = 1</code>, o nMOS do inversor com pull-up fecha e mantém
+    corrente contínua de <code>VDD</code> até <code>GND</code> pelo resistor;
+    com <code>A = 0</code>, o nMOS abre e o resistor puxa a saída para{" "}
+    <code>VDD</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No par complementar CMOS, <code>A = 1</code> fecha o nMOS e abre o pMOS;{" "}
+    <code>A = 0</code> faz o oposto. Em nenhum dos dois estados existe caminho
+    condutor simultâneo entre <code>VDD</code> e <code>GND</code>, de modo que a
+    corrente estática cai para a ordem de vazamento.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 
 <SourcesFooter
   items={[

@@ -59,7 +59,7 @@ const ABACUS_COLS = [
  * 2.1 — Tábua de contar romana com calculi: XLIV (44) + XXVII (27) = LXXI (71).
  */
 export function AbacusBoardDiagram({
-  caption = "Soma com calculi romanos: trocas locais de fichas produzem LXXI (71).",
+  caption = "Figura 2.2: Soma com calculi romanos: trocas locais de fichas produzem LXXI (71).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("abacus");
 
@@ -344,7 +344,7 @@ const COBALT_CHANNELS: ColorChannel[] = [
  * 2.4 — Anatomia hexadecimal da cor azul-cobalto #1B4F9C (3 bytes / 6 nibbles).
  */
 export function HexColorAnatomyDiagram({
-  caption = "#1B4F9C separado em R, G e B: cada par hexadecimal vira dois nibbles de 4 bits.",
+  caption = "Figura 2.6: #1B4F9C separado em R, G e B: cada par hexadecimal vira dois nibbles de 4 bits.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("hex-color");
 
@@ -720,7 +720,7 @@ export function HexColorAnatomyDiagram({
  * 2.5 — Estouro de 8 bits (overflow): 255 + 1 em largura fixa.
  */
 export function OverflowOdometerDiagram({
-  caption = "Estouro de 8 bits (255 + 1): o carry atravessa as células e o 9º bit descartado zera o resultado.",
+  caption = "Figura 2.7: Estouro de 8 bits (255 + 1): o carry atravessa as células e o 9º bit descartado zera o resultado.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("overflow");
 

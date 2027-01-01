@@ -1093,7 +1093,7 @@ const CORNER_PARITY = 0;
  * 2.6 — Grade 4×4 com paridade par bidimensional (5×5) localizando o erro em L2 × C3.
  */
 export function ParityGrid2DDiagram({
-  caption = "Paridade par bidimensional: linha L2 e coluna C3 ímpares localizam o erro na célula (L2, C3).",
+  caption = "Figura 2.8: Paridade par bidimensional: linha L2 e coluna C3 ímpares localizam o erro na célula (L2, C3).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("parity2d");
 

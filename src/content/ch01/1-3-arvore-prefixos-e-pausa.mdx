@@ -7,9 +7,9 @@
   <BroadsheetCol>
     <DropCapParagraph>
       Quando alguém recebe uma mensagem em Morse na ponta do telégrafo, a
-      primeira preocupação prática não é contar quantas combinações existem no
-      papel, e sim descobrir exatamente onde termina uma letra e onde começa a
-      próxima. Como as letras do Morse têm comprimentos diferentes, variando de
+      primeira preocupação prática é descobrir exatamente onde termina uma letra
+      e onde começa a próxima, antes de contar quantas combinações existem no
+      papel. Como as letras do Morse têm comprimentos diferentes, variando de
       um a quatro pulsos, sequências curtas coincidem com o início de sequências
       mais longas. Na matemática e na computação, dizemos que uma sequência
       curta é <strong>prefixo</strong> de outra mais comprida quando os primeiros
@@ -61,18 +61,26 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <MorsePartitionsDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  O exemplo de <code>L</code> mostra que o Morse opera, na prática, como um{" "}
-  <strong>alfabeto de três símbolos no tempo</strong>: o ponto, o traço e o
-  silêncio. O ponto e o traço formam cada letra, enquanto o silêncio medido de
-  três unidades atua como marcador de fronteira que impede duas letras vizinhas
-  de se fundirem em uma terceira. Sem o silêncio, a economia obtida ao encurtar{" "}
-  <code>E</code> e <code>T</code> se converte em ambiguidade na recepção.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O exemplo de <code>L</code> expõe o que o Morse precisa para funcionar:
+    sem as pausas de três unidades, <code>· — · ·</code> se decompõe nas oito
+    partições aceitas pelo alfabeto (Figura 1.3). O código opera, na prática,
+    como um <strong>alfabeto de três símbolos no tempo</strong>: o ponto, o
+    traço e o silêncio.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O ponto e o traço formam cada letra, enquanto o silêncio medido de três
+    unidades atua como marcador de fronteira que impede duas letras vizinhas de
+    se fundirem em uma terceira. Sem o silêncio, a economia obtida ao encurtar{" "}
+    <code>E</code> e <code>T</code> se converte em ambiguidade na recepção.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -101,8 +109,8 @@
     para os dez algarismos de <code>0</code> a <code>9</code>. A solução adotada
     pelo código Morse internacional foi descer mais um degrau na árvore e usar{" "}
     <strong>5 pulsos</strong> para cada dígito. Esse quinto nível acrescenta{" "}
-    <code>2⁵ = 32</code> novas combinações, mais do que o bastante para abrigar
-    os dez algarismos em um padrão visual simétrico e ainda deixar espaço amplo
+    <code>2⁵ = 32</code> novas combinações, suficientes para abrigar os dez
+    algarismos em um padrão visual simétrico e ainda deixar espaço
     para sinais de pontuação e avisos de serviço: de <code>1</code> a{" "}
     <code>5</code>, os pontos avançam um a um (<code>1 = · — — — —</code>,{" "}
     <code>2 = · · — — —</code>, <code>3 = · · · — —</code>,{" "}
@@ -166,7 +174,21 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Cada nível da árvore dobra o número de caminhos possíveis: dos 2 padrões de
+    um pulso aos 16 do quarto nível, as 16 posições finais completam 30 vagas
+    acumuladas, das quais 26 correspondem às letras do alfabeto.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Percorrer a árvore é escolher um galho a cada pulso: à esquerda fica o
+    ponto, à direita o traço (Figura 1.4), e a sequência de pulsos até a folha
+    determina a letra alcançada.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <MorseTreeDemo />
 </BroadsheetSpan>
 

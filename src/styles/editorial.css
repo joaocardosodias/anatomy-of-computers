@@ -62,6 +62,7 @@
   --rule-strong: #1f1f1f;
   --accent: #1b4f9c;
   --accent-deep: #133870;
+  --switch-blink-blue: #0b63d8;
   --accent-wash: #e8effa;
   --accent-tint: rgba(27, 79, 156, 0.06);
   --hatch-stripe: rgba(27, 79, 156, 0.1);
@@ -84,6 +85,7 @@
   --rule-strong: #ffffff;
   --accent: #7db0f8;
   --accent-deep: #b2d0fb;
+  --switch-blink-blue: #4f9dff;
   --accent-wash: #1e3150;
   --accent-tint: rgba(125, 176, 248, 0.16);
   --hatch-stripe: rgba(125, 176, 248, 0.22);
@@ -421,7 +423,7 @@ pre code {
 }
 
 .broadsheet-span .editorial-plate {
-  max-width: 760px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
@@ -587,28 +589,26 @@ pre code {
 .academic-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
-  line-height: 1.44;
+  font-size: 0.82rem;
+  line-height: 1.42;
   font-variant-numeric: tabular-nums;
   border-top: 1.25px solid var(--rule-strong);
   border-bottom: 1.25px solid var(--rule-strong);
-  border-left: 1px solid var(--rule-strong);
-  border-right: 1px solid var(--rule-strong);
 }
 
 .academic-table th {
   font-weight: 600;
   text-align: left;
-  padding: 0.5rem 0.85rem 0.45rem;
+  padding: 0.42rem 0.65rem 0.38rem;
   border-bottom: 1px solid var(--rule-strong);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .academic-table td {
-  padding: 0.48rem 0.85rem;
+  padding: 0.4rem 0.65rem;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
   color: var(--ink-secondary);
@@ -620,7 +620,7 @@ pre code {
 
 .academic-table th:last-child,
 .academic-table td:last-child {
-  padding-right: 0.85rem;
+  padding-right: 0.65rem;
 }
 
 .academic-table--align-right th:last-child,
@@ -638,10 +638,13 @@ pre code {
 }
 
 .academic-table-caption {
-  margin-top: 0.42rem;
-  font-size: 0.78rem;
+  margin: 0.5rem auto 0;
+  max-width: 78ch;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.45;
   font-style: italic;
-  color: var(--ink-muted);
+  color: var(--accent);
   text-align: center;
 }
 
@@ -695,8 +698,11 @@ pre code {
 }
 
 .diagram-caption {
-  margin-top: 0.42rem;
-  font-size: 0.78rem;
+  margin: 0.5rem auto 0;
+  max-width: 78ch;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.45;
   font-style: italic;
   color: var(--accent);
   text-align: center;
@@ -2021,15 +2027,15 @@ a.sidebar-subitem--active:hover {
 }
 
 .broadsheet-span .academic-table {
-  font-size: 0.94rem;
+  font-size: 0.82rem;
 }
 
 .broadsheet-span .academic-table th {
-  padding: 0.58rem 0.95rem 0.5rem;
+  padding: 0.42rem 0.65rem 0.38rem;
 }
 
 .broadsheet-span .academic-table td {
-  padding: 0.62rem 0.95rem 0.58rem;
+  padding: 0.4rem 0.65rem;
 }
 
 .broadsheet-span .worked-calc {
@@ -2163,6 +2169,20 @@ a.sidebar-subitem--active:hover {
 
 .circuit-switch-arm {
   transition: transform 0.26s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@keyframes circuitSwitchBlink {
+  0%,
+  100% {
+    stroke: var(--switch-blink-blue);
+  }
+  50% {
+    stroke: var(--ink);
+  }
+}
+
+.circuit-switch-blink {
+  animation: circuitSwitchBlink 1.35s ease-in-out infinite;
 }
 
 .circuit-relay-armature {

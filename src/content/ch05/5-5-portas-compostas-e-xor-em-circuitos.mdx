@@ -19,8 +19,8 @@
     limitam a blocos isolados de duas entradas. A mesma regra que combina
     transistores em série e em paralelo permite fundir operações inteiras em um
     único estágio CMOS, reduzindo área e atraso. Ao mesmo tempo, as
-    propriedades físicas dos elétrons e das lacunas limitam quantas entradas
-    podemos empilhar em uma mesma porta.
+    propriedades físicas dos elétrons e das lacunas limitam o número de
+    entradas empilhadas em uma mesma porta.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -48,7 +48,7 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    Em CMOS estático, podemos sintetizar <code>Y = ¬(A·B + C)</code> em{" "}
+    O CMOS estático sintetiza <code>Y = ¬(A·B + C)</code> em{" "}
     <strong>um único estágio com apenas 6 transistores</strong>. A regra vale
     para qualquer expressão booleana negada na saída: constrói-se primeiro a{" "}
     <code>PDN</code> (nMOS) diretamente da parte não negada, convertendo cada
@@ -153,14 +153,67 @@
     Contando também os inversores que geram os sinais complementares, o{" "}
     <code>XOR</code> baseado em transmission gates cai para{" "}
     <strong>8 a 12 transistores</strong>, ocupando menos silício e consumindo
-    menos energia do que a rede clássica de 4 portas <code>NAND</code>. Veja as
-    implementações lado a lado na <strong>Figura 5.24</strong>.
+    menos energia do que a rede clássica de 4 portas <code>NAND</code>. As três
+    estratégias aparecem separadas nas Figuras 5.24a, 5.24b e 5.24c: AND de 6T
+    em dois estágios, AOI21 de 6T em um estágio e variantes de XOR com 16T ou
+    8–12T.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <CmosCompoundXorDiagram />
+<BroadsheetSpan>
+  <CmosAndDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Uma porta <code>AND</code> não inversora custa 6T porque a <code>NAND</code>{" "}
+    de 4T já entrega a saída negada e o <code>NOT</code> final acrescenta 2T e
+    mais um estágio.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O custo total aparece no cartão sob o esquema: a combinação de dois blocos
+    em série soma <code>4T + 2T = 6T</code> e acrescenta um segundo atraso de
+    propagação ao caminho da <code>NAND</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <CmosAoiDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A porta <code>AOI21</code> mantém a negação externa e funde{" "}
+    <code>A·B + C</code> em uma única rede dual de 6T, com{" "}
+    <code>PUN</code> e <code>PDN</code> construídas por série e paralelo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em vez de encadear <code>AND + OR + NOT</code> (14T), o bloco resolve a
+    função em um estágio: três pMOS na <code>PUN</code> e três nMOS na{" "}
+    <code>PDN</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <CmosXorVariantsDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para o <code>XOR</code>, quatro <code>NAND</code> padrão custam 16T em três
+    estágios; a forma CMOS com inversores de entrada e AOI22 fica em 12T; as
+    chaves <em>transmission gate</em> reduzem o custo para 8T a 12T, com um ou
+    dois estágios conforme o buffer.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    As três opções diferem em estrutura, estágios e custo (Tabela 5.7). O
+    arranjo de 4 NANDs minimiza o número de tipos de célula, enquanto o AOI22
+    e as transmission gates trocam portas por uma topologia mais compacta.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -179,10 +232,10 @@
   <BroadsheetCol>
     <SectionHeading number="5.5.3" title="Atraso de propagação, fan-in e limites físicos" />
 
-    Se podemos empilhar quantos transistores quisermos em série na{" "}
-    <code>PUN</code> ou na <code>PDN</code>, por que não construir uma porta{" "}
-    <code>NAND</code> ou <code>NOR</code> de 16 entradas em um único estágio?
-    A limitação é física e decorre de dois fenômenos ligados ao{" "}
+    O empilhamento em série de transistores na <code>PUN</code> ou na{" "}
+    <code>PDN</code> não tem limite teórico, mas construir uma porta{" "}
+    <code>NAND</code> ou <code>NOR</code> de 16 entradas em um único estágio
+    esbarra em dois fenômenos físicos ligados ao{" "}
     <strong>atraso de propagação</strong> (o tempo que a saída leva para
     responder a uma mudança na entrada).
 

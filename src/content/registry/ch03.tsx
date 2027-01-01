@@ -24,9 +24,6 @@ import {
   TwosComplementWheelDiagram,
   Utf8BitLayoutDiagram,
 } from "../../components/diagrams/Ch03Diagrams";
-import { Float32ExplorerDemo } from "../../components/interactive/Float32ExplorerDemo";
-import { TextEncodingDemo } from "../../components/interactive/TextEncodingDemo";
-import { TwosComplementDemo } from "../../components/interactive/TwosComplementDemo";
 
 import Sec3_1 from "../ch03/3-1-negativos-e-complemento-de-2.mdx";
 import Sec3_2 from "../ch03/3-2-aritmetica-extensao-e-overflow.mdx";
@@ -56,9 +53,6 @@ export const components: Record<string, ComponentType<any>> = {
   TwosComplementWeightsDiagram,
   TwosComplementWheelDiagram,
   Utf8BitLayoutDiagram,
-  Float32ExplorerDemo,
-  TextEncodingDemo,
-  TwosComplementDemo,
 };
 
 export const sections: Record<string, ComponentType<any>> = {

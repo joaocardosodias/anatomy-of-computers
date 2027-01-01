@@ -117,23 +117,26 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <MintermsSopDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  O segundo exemplo é a paridade de três bits, <code>A ⊕ B ⊕ C</code>, a
-  mesma ideia do bit de paridade da Seção 2.6. Na
-  Seção 4.1, o <code>XOR</code> foi definido para duas entradas; com três, é
-  preciso conferir que a ordem das operações não importa. Uma tabela de oito
-  linhas mostra que <code>(A ⊕ B) ⊕ C</code> e <code>A ⊕ (B ⊕ C)</code>{" "}
-  coincidem (o <code>XOR</code> é associativo), por isso os parênteses podem
-  ser omitidos. Além disso, cada <code>⊕</code> inverte o
-  resultado acumulado quando a nova entrada vale <code>1</code> e o mantém
-  quando ela vale <code>0</code>; por isso, a saída final vale <code>1</code>{" "}
-  exatamente quando há uma quantidade ímpar de entradas iguais a{" "}
-  <code>1</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Cada linha ativa da tabela-verdade gera um termo com as três variáveis da
+    função, negadas quando o bit vale <code>0</code> e normais quando vale{" "}
+    <code>1</code>; a porta <code>OR</code> final soma os quatro produtos
+    (Figura 4.8).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O segundo exemplo é a paridade de três bits, <code>A ⊕ B ⊕ C</code>, a mesma
+    ideia do bit de paridade da Seção 2.6. O <code>XOR</code> é associativo, de
+    modo que <code>(A ⊕ B) ⊕ C</code> e <code>A ⊕ (B ⊕ C)</code> coincidem, e a
+    saída final vale <code>1</code> quando há uma quantidade ímpar de entradas
+    iguais a <code>1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <WorkedCalculation

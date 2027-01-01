@@ -272,22 +272,9 @@ export function StrongWeakComparisonDiagram() {
 
   return (
     <DiagramFigure
-      viewBox="0 0 680 340"
+      viewBox="12 10 656 312"
       caption="Figura 5.19: Níveis fortes e fracos em nMOS e pMOS ao passar 0 (GND) ou 1 (VDD)."
     >
-      <g
-        role="button"
-        tabIndex={0}
-        aria-label={`Alternar nível a passar (atual ${isPassingOne ? "1 (VDD)" : "0 (GND)"})`}
-        onClick={() => setTarget((v) => (v === 1 ? 0 : 1))}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setTarget((v) => (v === 1 ? 0 : 1));
-          }
-        }}
-        style={{ cursor: "pointer", outline: "none" }}
-      >
           <defs>
             <pattern
               id={`${uid}-hatch`}
@@ -303,8 +290,12 @@ export function StrongWeakComparisonDiagram() {
 
           <rect x="0" y="0" width="680" height="340" fill={PAPER} />
 
+          {/* Divisor central entre os painéis */}
+          <line x1="340" y1="14" x2="340" y2="314" stroke={RULE} strokeWidth="1.2" />
+
           {panels.map(({ px, spec }) => {
             const isPmos = spec.kind === "pmos";
+            const gateValue: 0 | 1 = isPmos ? 0 : 1;
             const cx = px + 159;
             const railX = px + 44;
             const nodeX = px + 274;
@@ -319,24 +310,6 @@ export function StrongWeakComparisonDiagram() {
 
             return (
               <g key={spec.kind}>
-                {/* Moldura do painel */}
-                <rect
-                  x={px}
-                  y="14"
-                  width="318"
-                  height="312"
-                  fill={PAPER}
-                  stroke={RULE_STRONG}
-                  strokeWidth="1"
-                />
-                <line
-                  x1={px}
-                  y1="14"
-                  x2={px + 318}
-                  y2="14"
-                  stroke={spec.strong ? ACCENT : INK}
-                  strokeWidth="2"
-                />
                 <text
                   x={px + 14}
                   y="34"
@@ -491,18 +464,63 @@ export function StrongWeakComparisonDiagram() {
                   pinched={!spec.strong}
                 />
 
-                {/* Rótulo do Gate */}
+                {/* Bola de entrada no gate */}
                 <text
                   x={cx}
-                  y="68"
+                  y="59"
                   textAnchor="middle"
                   fontFamily={MONO}
                   fontSize="8.4"
                   fontWeight="700"
-                  fill={isPmos ? INK : ACCENT_DEEP}
+                  fill={gateValue === 1 ? ACCENT_DEEP : INK}
                 >
                   {spec.gateLabel}
                 </text>
+                <g
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Alternar nível a passar entre 0 e 1 (atual ${isPassingOne ? "1 (VDD)" : "0 (GND)"})`}
+                  aria-pressed={isPassingOne}
+                  onClick={() => setTarget((v) => (v === 1 ? 0 : 1))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setTarget((v) => (v === 1 ? 0 : 1));
+                    }
+                  }}
+                  style={{ cursor: "pointer", outline: "none" }}
+                >
+                  <circle
+                    cx={cx}
+                    cy="84"
+                    r="13"
+                    fill="none"
+                    stroke={gateValue === 1 ? ACCENT : RULE_STRONG}
+                    strokeDasharray="2.5 2"
+                    strokeWidth="1"
+                    opacity="0.75"
+                  />
+                  <circle
+                    cx={cx}
+                    cy="84"
+                    r="9.8"
+                    fill={gateValue === 1 ? ACCENT : PAPER}
+                    stroke={gateValue === 1 ? ACCENT_DEEP : INK}
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x={cx}
+                    y="87.2"
+                    textAnchor="middle"
+                    fontFamily={MONO}
+                    fontSize="10"
+                    fontWeight="700"
+                    fill={gateValue === 1 ? PAPER : INK}
+                    style={{ pointerEvents: "none" }}
+                  >
+                    {gateValue}
+                  </text>
+                </g>
 
                 {/* Estado do canal */}
                 <text
@@ -760,7 +778,6 @@ export function StrongWeakComparisonDiagram() {
               </g>
             );
           })}
-      </g>
     </DiagramFigure>
   );
 }
@@ -778,42 +795,15 @@ export function PullUpVsCmosDemo() {
 
   return (
     <DiagramFigure
-      viewBox="0 0 680 308"
+      viewBox="12 10 656 286"
       caption="Figura 5.20: Inversor com pull-up resistivo (corrente contínua em A = 1) vs. par complementar CMOS (corrente estática nula)."
     >
-      <g
-        role="button"
-        tabIndex={0}
-        aria-label={`Alternar entrada compartilhada A (atual ${inputA})`}
-        onClick={() => setInputA((v) => (v === 1 ? 0 : 1))}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setInputA((v) => (v === 1 ? 0 : 1));
-          }
-        }}
-        style={{ cursor: "pointer", outline: "none" }}
-      >
           <rect x="0" y="0" width="680" height="308" fill={PAPER} />
 
+          {/* Divisor central entre os painéis */}
+          <line x1="340" y1="14" x2="340" y2="294" stroke={RULE} strokeWidth="1.2" />
+
           {/* ============== PAINEL ESQUERDO: PULL-UP RESISTIVO ============== */}
-          <rect
-            x="14"
-            y="14"
-            width="318"
-            height="280"
-            fill={PAPER}
-            stroke={RULE_STRONG}
-            strokeWidth="1"
-          />
-          <line
-            x1="14"
-            y1="14"
-            x2="332"
-            y2="14"
-            stroke={pullUpWasting ? INK : ACCENT}
-            strokeWidth="2"
-          />
           <text
             x="28"
             y="34"
@@ -973,7 +963,7 @@ export function PullUpVsCmosDemo() {
             kind="nmos"
             closed={isHigh}
             orientation="vertical"
-            gateEnd={84}
+            gateEnd={100}
           />
           <text
             x="78"
@@ -984,8 +974,53 @@ export function PullUpVsCmosDemo() {
             fontWeight="700"
             fill={isHigh ? ACCENT_DEEP : INK}
           >
-            {`A = ${inputA}`}
+            A
           </text>
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={`Alternar entrada compartilhada A (atual ${inputA})`}
+            aria-pressed={isHigh}
+            onClick={() => setInputA((v) => (v === 1 ? 0 : 1))}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setInputA((v) => (v === 1 ? 0 : 1));
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <circle
+              cx="100"
+              cy="198"
+              r="13"
+              fill="none"
+              stroke={isHigh ? ACCENT : RULE_STRONG}
+              strokeDasharray="2.5 2"
+              strokeWidth="1"
+              opacity="0.75"
+            />
+            <circle
+              cx="100"
+              cy="198"
+              r="9.8"
+              fill={isHigh ? ACCENT : PAPER}
+              stroke={isHigh ? ACCENT_DEEP : INK}
+              strokeWidth="1.5"
+            />
+            <text
+              x="100"
+              y="201.2"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="10"
+              fontWeight="700"
+              fill={isHigh ? PAPER : INK}
+              style={{ pointerEvents: "none" }}
+            >
+              {inputA}
+            </text>
+          </g>
           <text
             x="166"
             y="194"
@@ -1033,16 +1068,6 @@ export function PullUpVsCmosDemo() {
           </text>
 
           {/* ============== PAINEL DIREITO: INVERSOR CMOS ============== */}
-          <rect
-            x="348"
-            y="14"
-            width="318"
-            height="280"
-            fill={PAPER}
-            stroke={RULE_STRONG}
-            strokeWidth="1"
-          />
-          <line x1="348" y1="14" x2="666" y2="14" stroke={ACCENT} strokeWidth="2" />
           <text
             x="362"
             y="34"
@@ -1105,17 +1130,8 @@ export function PullUpVsCmosDemo() {
             stroke={isHigh ? ACCENT_DEEP : INK}
             strokeWidth="1.7"
           />
-          <line
-            x1="406"
-            y1="150"
-            x2="418"
-            y2="150"
-            stroke={isHigh ? ACCENT_DEEP : INK}
-            strokeWidth="1.7"
-          />
-          <circle cx="418" cy="150" r="2.6" fill={isHigh ? ACCENT_DEEP : INK} />
           <text
-            x="400"
+            x="397"
             y="153"
             textAnchor="end"
             fontFamily={MONO}
@@ -1123,8 +1139,53 @@ export function PullUpVsCmosDemo() {
             fontWeight="700"
             fill={isHigh ? ACCENT_DEEP : INK}
           >
-            {`A = ${inputA}`}
+            A
           </text>
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={`Alternar entrada compartilhada A (atual ${inputA})`}
+            aria-pressed={isHigh}
+            onClick={() => setInputA((v) => (v === 1 ? 0 : 1))}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setInputA((v) => (v === 1 ? 0 : 1));
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <circle
+              cx="418"
+              cy="150"
+              r="13"
+              fill="none"
+              stroke={isHigh ? ACCENT : RULE_STRONG}
+              strokeDasharray="2.5 2"
+              strokeWidth="1"
+              opacity="0.85"
+            />
+            <circle
+              cx="418"
+              cy="150"
+              r="9.8"
+              fill={isHigh ? ACCENT : PAPER}
+              stroke={isHigh ? ACCENT_DEEP : INK}
+              strokeWidth="1.5"
+            />
+            <text
+              x="418"
+              y="153.2"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="10"
+              fontWeight="700"
+              fill={isHigh ? PAPER : INK}
+              style={{ pointerEvents: "none" }}
+            >
+              {inputA}
+            </text>
+          </g>
 
           {/* MOSFET pMOS real no topo (com bolinha) */}
           <MosfetSymbol
@@ -1246,7 +1307,6 @@ export function PullUpVsCmosDemo() {
           >
             I = 0 · zero calor parado
           </text>
-      </g>
     </DiagramFigure>
   );
 }

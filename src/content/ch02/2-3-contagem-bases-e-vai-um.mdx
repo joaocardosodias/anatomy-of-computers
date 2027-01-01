@@ -180,6 +180,19 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A cascata de vai-uns cresce na direção oposta à base: em base 2, cada
+    coluna só suporta dois símbolos e transborda a cada dois passos; em base 8,
+    o limite chega em oito; em base 10, em dez.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Ao alcançar <code>16</code>, a representação binária já exige cinco
+    dígitos, e as três bases acusam vai-um em momentos diferentes do caminho.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <AcademicTable
     headers={["Decimal", "Octal", "Binário", "Marco de contagem"]}
@@ -200,18 +213,42 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A mesma quantidade de pontos pode ser acompanhada em três odômetros
+    simultâneos: dois dígitos decimais, dois octais e cinco binários. Mudar de
+    base não altera os pontos contados; muda apenas o instante em que cada
+    odômetro transborda.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    No desenho da Figura 2.4, os cartões da direita marcam com{" "}
+    <code>VAI-UM</code> ou <code>EMPRÉSTIMO</code> a coluna que mudou na última
+    passagem; dentro do bloco de quantidade, os controles <code>−1</code> e{" "}
+    <code>+1</code> deslocam o contador.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <PositionalCounterDemo />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Na figura interativa acima, os três contadores avançam juntos sobre a mesma
-  quantidade física de pontos. A coleção de pontos nunca muda de natureza;
-  apenas o momento em que cada coluna esgota os seus símbolos e
-  dispara um vai-um varia conforme o tamanho da base. <strong>Pergunta:</strong>{" "}
-  quando a contagem está em <code>15</code>, quais dígitos mudam ao avançar para{" "}
-  <code>16</code> em cada base, e quais bases sofrem vai-um nesse passo?
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Ao passar de <code>15</code> para <code>16</code>, o odômetro decimal vira{" "}
+    <code>15 → 16</code> com vai-um na coluna das dezenas; o octal vira{" "}
+    <code>17 → 20</code> com vai-um na coluna das oitavas; o binário vira{" "}
+    <code>01111 → 10000</code>, com quatro vai-uns em cascata até a coluna{" "}
+    <code>2⁴</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A coleção de pontos nunca muda de natureza: o que varia é o momento em que
+    cada base esgota os seus símbolos em uma coluna. Quanto menor a base, mais
+    cedo a coluna transborda e dispara o carry para a posição vizinha à
+    esquerda.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>

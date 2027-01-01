@@ -4,6 +4,7 @@ import {
   SequentialPathFlow,
   type FlowSegment,
 } from "../EditorialPrimitives";
+import { DiagramFigure } from "../diagrams/diagramTheme";
 
 const MIN_COUNT = 0;
 const MAX_COUNT = 31;
@@ -15,7 +16,7 @@ const DOT_SLOTS = Array.from({ length: MAX_COUNT }, (_, idx) => {
   return {
     idx,
     cx: 60.5 + col * 21,
-    cy: 115 + row * 27,
+    cy: 104 + row * 22,
   };
 });
 
@@ -43,11 +44,6 @@ export function PositionalCounterDemo() {
       }
       return next;
     });
-  };
-
-  const resetCount = () => {
-    setPrevCount(0);
-    setCount(0);
   };
 
   const decDigits = toPaddedDigits(count, 10, 2);
@@ -140,27 +136,12 @@ export function PositionalCounterDemo() {
   ];
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 2.1 · ODÔMETRO POSICIONAL
-          </div>
-          <h3 className="interactive-lab-title">
-            A mesma quantidade nas bases 10, 8 e 2
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Avance ou recue de 0 a 31 para ver o vai-um em cada base.
-        </span>
-      </div>
+    <DiagramFigure
+      viewBox="0 0 760 356"
+      caption="Figura 2.4: A mesma quantidade, de 0 a 31, nas bases decimal, octal e binária."
+    >
+      <rect x="0" y="0" width="760" height="356" fill="var(--paper)" />
 
-      <div className="interactive-lab-canvas">
-        <svg
-          viewBox="0 0 760 336"
-          role="img"
-          aria-label={`Grade com ${count} pontos representando a mesma quantidade nas bases decimal (${decDigits.join("")}), octal (${octDigits.join("")}) e binária (${binDigits.join("")})`}
-        >
           <RedHatchDefs prefix={idPrefix} />
 
           {/* Rótulos superiores */}
@@ -254,7 +235,7 @@ export function PositionalCounterDemo() {
           />
           <text
             x="134"
-            y="62"
+            y="58"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="8.8"
@@ -265,7 +246,7 @@ export function PositionalCounterDemo() {
           </text>
           <text
             x="134"
-            y="78"
+            y="72"
             textAnchor="middle"
             fontFamily="Newsreader, Georgia, serif"
             fontSize="11.5"
@@ -276,9 +257,9 @@ export function PositionalCounterDemo() {
           </text>
           <line
             x1="44"
-            y1="91"
+            y1="84"
             x2="224"
-            y2="91"
+            y2="84"
             stroke="var(--rule)"
             strokeWidth="1"
           />
@@ -300,15 +281,15 @@ export function PositionalCounterDemo() {
 
           <line
             x1="44"
-            y1="220"
+            y1="188"
             x2="224"
-            y2="220"
+            y2="188"
             stroke="var(--rule)"
             strokeWidth="1"
           />
           <text
             x="134"
-            y="258"
+            y="220"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="28"
@@ -319,7 +300,7 @@ export function PositionalCounterDemo() {
           </text>
           <text
             x="134"
-            y="279"
+            y="238"
             textAnchor="middle"
             fontFamily="IBM Plex Mono, monospace"
             fontSize="9.5"
@@ -482,55 +463,64 @@ export function PositionalCounterDemo() {
               </g>
             );
           })}
-        </svg>
 
-        <div className="interactive-controls">
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => stepCount(-1)}
-            disabled={count <= MIN_COUNT}
-            aria-label="Decrementar quantidade em 1"
+      {/* Controles clicáveis dentro do bloco de quantidade */}
+      {[
+        { x: 83, label: "−1", onClick: () => stepCount(-1), aria: "Decrementar quantidade em 1" },
+        { x: 139, label: "+1", onClick: () => stepCount(1), aria: "Incrementar quantidade em 1" },
+      ].map((btn) => (
+        <g
+          key={btn.label}
+          role="button"
+          tabIndex={0}
+          aria-label={btn.aria}
+          onClick={btn.onClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              btn.onClick();
+            }
+          }}
+          style={{ cursor: "pointer", outline: "none" }}
+        >
+          <rect
+            x={btn.x}
+            y="247"
+            width="46"
+            height="46"
+            fill="var(--paper-subtle)"
+          />
+          <rect
+            x={btn.x + 6}
+            y="253"
+            width="34"
+            height="34"
+            fill="var(--accent)"
+            stroke="var(--accent-deep)"
+            strokeWidth="1.1"
+          />
+          <text
+            x={btn.x + 23}
+            y="274.5"
+            textAnchor="middle"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="11"
+            fontWeight="700"
+            fill="var(--paper)"
           >
-            -1
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => stepCount(1)}
-            disabled={count >= MAX_COUNT}
-            aria-label="Incrementar quantidade em 1"
-          >
-            +1
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={resetCount}
-            aria-label="Zerar quantidade"
-          >
-            Zerar
-          </button>
-        </div>
+            {btn.label}
+          </text>
+        </g>
+      ))}
 
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">EXPANSÃO</span>
-          <strong>Base 10:</strong> <code>{decExpansion}</code>
-          {" · "}
-          <strong>Base 8:</strong> <code>{octExpansion}</code>
-          {" · "}
-          <strong>Base 2:</strong> <code>{binExpansion}</code>.
-          {rolledBases.length > 0 && (
-            <>
-              {" "}
-              <strong>{isIncrement ? "Vai-um:" : "Empréstimo:"}</strong> ao passar de <code>{prevCount}</code>{" "}
-              para <code>{count}</code> ({isIncrement ? "soma" : "recuo"}), a
-              coluna superior mudou na base{" "}
-              <strong>{rolledBases.join(", ")}</strong>.
-            </>
-          )}
-        </div>
-      </div>
-    </div>
+      <text x="380" y="326" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.6" fill="var(--ink-muted)">
+        {`Base 10: ${decExpansion} · Base 8: ${octExpansion} · Base 2: ${binExpansion}`}
+      </text>
+      {rolledBases.length > 0 && (
+        <text x="380" y="344" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.8" fontWeight="600" fill="var(--accent-deep)">
+          {`${isIncrement ? "Vai-um" : "Empréstimo"} de ${prevCount} para ${count}: ${rolledBases.join(", ")}`}
+        </text>
+      )}
+    </DiagramFigure>
   );
 }

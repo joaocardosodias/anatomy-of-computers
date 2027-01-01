@@ -26,7 +26,7 @@
     <SectionHeading number="7.7.1" title="Matriz 2D: decodificador de linha e MUX de coluna" />
 
     O endereço <code>Addr[k−1:0]</code> de <code>k</code> bits divide-se em
-    duas partes (<strong>Figura 7.15</strong>). Os bits mais significativos
+    duas partes (<strong>Figura 7.12</strong>). Os bits mais significativos
     entram no decodificador de linha, ativando exclusivamente uma única{" "}
     <em>wordline</em> (<em>one-hot</em>). Essa linha abre todas as células
     correspondentes sobre as bitlines verticais, permitindo que os{" "}
@@ -59,18 +59,30 @@
     Na maioria das arquiteturas, a menor unidade com endereço próprio na RAM é o
     byte (8 bits, Seção 1.5), organização chamada de memória{" "}
     <em>byte-addressable</em> (endereçável por byte). Em um espaço de{" "}
-    <code>2<sup>32</sup></code> endereços, cada número sequencial (<code>0x00000000</code>,{" "}
-    <code>0x00000001</code>, <code>0x00000002</code>) aponta para 1 byte
-    distinto.
+    <code>2<sup>32</sup></code> endereços, cada número sequencial
+    (<code>0x00000000</code>, <code>0x00000001</code>,{" "}
+    <code>0x00000002</code>) aponta para 1 byte distinto.
 
     Valores inteiros e aritméticos, porém, costumam ter 16, 32 ou 64 bits,
     ocupando 2, 4 ou 8 bytes consecutivos. Gravar uma palavra de 32 bits como{" "}
     <code>0x12345678</code> a partir do endereço <code>0x100</code> exige uma
     convenção fixa para decidir em qual ordem os bytes <code>0x12</code>,{" "}
-    <code>0x34</code>, <code>0x56</code> e <code>0x78</code> ocupam as
-    posições <code>0x100</code> a <code>0x103</code>.
+    <code>0x34</code>, <code>0x56</code> e <code>0x78</code> ocupam as posições{" "}
+    <code>0x100</code> a <code>0x103</code>.
   </BroadsheetCol>
 
+  <BroadsheetCol>
+    Independentemente da ordem escolhida, os controladores de memória operam em
+    um único ciclo quando o endereço base é múltiplo da largura do dado, regra
+    chamada de <strong>alinhamento</strong>: uma palavra de 4 bytes iniciada em{" "}
+    <code>0x100</code> ou <code>0x104</code> respeita a fronteira de palavra do
+    barramento, enquanto um endereço desalinhado pode ser atendido em hardware,
+    dividido em dois acessos ou sinalizar um erro de alinhamento, conforme a
+    arquitetura.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="7.7.3" title="Big-endian e little-endian na memória" />
 
@@ -82,20 +94,18 @@
     <code>0x34</code>, <code>0x56</code> e pelo byte menos significativo (LSB,{" "}
     <code>0x78</code>) em <code>0x103</code>; essa disposição acompanha a ordem
     de leitura hexadecimal humana e é adotada em cabeçalhos de protocolos de
-    rede. Na ordem <strong>little-endian</strong>, ocorre o inverso: o LSB (
+    rede.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na ordem <strong>little-endian</strong>, ocorre o inverso: o LSB (
     <code>0x78</code>) fica no menor endereço (<code>0x100</code>) e o MSB (
     <code>0x12</code>) fica em <code>0x103</code>, convenção empregada por x86 e
     pela maior parte dos sistemas RISC-V e ARM.
 
     A troca afeta apenas a ordem entre bytes inteiros, nunca a posição dos 8
     bits dentro de cada byte (<code>0x12</code> permanece{" "}
-    <code>0001 0010₂</code> nas duas convenções). Além da ordenação, os
-    controladores de memória operam em um único ciclo quando o endereço base é
-    múltiplo da largura do dado, regra chamada de <strong>alinhamento</strong>:
-    uma palavra de 4 bytes iniciada em <code>0x100</code> ou <code>0x104</code>{" "}
-    respeita a fronteira de palavra do barramento, enquanto um endereço
-    desalinhado pode ser atendido em hardware, dividido em dois acessos ou
-    sinalizar um erro de alinhamento em hardware, conforme a arquitetura.
+    <code>0001 0010₂</code> nas duas convenções).
   </BroadsheetCol>
 </BroadsheetColumns>
 
@@ -113,16 +123,35 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  A <strong>Figura 7.16</strong> permite alternar entre{" "}
-  big-endian e little-endian e inspecionar como uma palavra de
-  32 bits é distribuída byte a byte a partir do endereço base.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em qualquer uma das ordens, os oito bits internos de cada byte permanecem
+    inalterados; a convenção escolhe apenas qual byte ocupa o menor endereço{" "}
+    <code>0x100</code> e qual ocupa o maior endereço <code>0x103</code>. O mapa
+    da Figura 7.13 reúne os dois modos e destaca o byte que ocupa o menor
+    endereço.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <EndiannessMemoryLab />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    No modo little-endian, <code>0x100</code> recebe o byte menos significativo{" "}
+    <code>LSB</code> e <code>0x103</code> recebe o mais significativo{" "}
+    <code>MSB</code>; no modo big-endian, essa ordem se inverte. O byte que
+    ocupa o menor endereço aparece destacado em cobalto.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A leitura em bits confirma que a troca de endianness não é uma inversão de
+    bits: <code>0x12</code> continua sendo <code>0001 0010₂</code> em qualquer
+    posição. A convenção altera somente a ordem entre bytes inteiros nos
+    endereços consecutivos.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

@@ -22,8 +22,10 @@
     complemento de 2 ou a luminância de um pixel em uma fotografia. Sem o
     contrato de interpretação que chamamos de <strong>codificação de texto</strong>{" "}
     (<em>character encoding</em>), um arquivo contendo a sequência hexadecimal{" "}
-    <code>41 42 43</code> não é mais a palavra <code>"ABC"</code> do que é o
-    número inteiro <code>4.276.803</code>. A história dessa convenção revela
+    <code>41 42 43</code> só se lê como <code>"ABC"</code> quando se aplica uma
+    tabela que associa esses bytes a caracteres; sem ela, os mesmos bytes também
+    podem ser lidos como o número inteiro <code>4.276.803</code>. A história
+    dessa convenção revela
     uma sequência de compromissos entre economia de bits, limitações
     eletromecânicas, rivalidades comerciais e a necessidade inevitável de
     representar todas as escritas do planeta em um único espaço numérico.
@@ -61,7 +63,7 @@
 <BroadsheetSpan>
   <EditorialPlate
     src="plate-3-5-teletype.webp"
-    figure="Figura 3.2"
+    figure="Figura 3.9"
     caption="Terminal teletipo com teclado e leitor de fita de papel perfurada."
   />
 </BroadsheetSpan>
@@ -188,7 +190,7 @@
 
     A solução definitiva nasceu no fim dos anos 1980 com a iniciativa do{" "}
     <strong>Unicode</strong> (cuja primeira especificação saiu em 1991). A
-    ideia central do Unicode foi separar duas coisas que as tabelas antigas
+    ideia central do Unicode foi separar dois conceitos que as tabelas antigas
     misturavam: a <em>identidade abstrata</em> de um caractere e a{" "}
     <em>maneira como ele é gravado em bytes</em>. O Unicode atribui a cada
     caractere do mundo um número inteiro abstrato chamado{" "}
@@ -286,19 +288,29 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <Utf8BitLayoutDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Para ver o mecanismo em ação, acompanhamos passo a passo a codificação em
-  UTF-8 de dois caracteres muito comuns no cotidiano lusófono e europeu: a letra{" "}
-  <code>'ç'</code> (<code>U+00E7</code>) e o símbolo do euro <code>'€'</code>{" "}
-  (<code>U+20AC</code>). O processo consiste apenas em descobrir a faixa
-  correspondente ao <em>code point</em>, escrever seu valor em binário e
-  distribuir os bits da direita para a esquerda nas posições marcadas por{" "}
-  <code>x</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A codificação em UTF-8 de dois caracteres comuns no cotidiano lusófono e
+    europeu mostra o mecanismo em ação: <code>'ç'</code> (<code>U+00E7</code>)
+    exige 11 bits e dois bytes; <code>'€'</code> (<code>U+20AC</code>) exige 16
+    bits e três bytes. Em ambos, os bits do <em>code point</em> preenchem os{" "}
+    <code>x</code> dos moldes da UTF-8, da direita para a esquerda (Figura
+    3.10).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O tamanho do <em>code point</em> decide quantos bytes UTF-8 ele ocupa:
+    letras latinas simples cabem em 1 byte, caracteres acentuados usam 2, o
+    símbolo <code>€</code> usa 3 e emojis usam 4. Em <code>Café</code>,{" "}
+    <code>C</code>, <code>a</code> e <code>f</code> ocupam 1 byte cada;{" "}
+    <code>é</code> ocupa 2 bytes, com prefixo <code>110</code> no primeiro e
+    continuação <code>10</code> no segundo.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <WorkedCalculation
@@ -315,19 +327,24 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  O mesmo mecanismo explica o mojibake mais comum hoje. A palavra{" "}
-  <code>"ação"</code>, gravada em UTF-8, ocupa seis bytes:{" "}
-  <code>61 C3 A7 C3 A3 6F</code> (o <code>ç</code> e o <code>ã</code> usam
-  dois bytes cada). Um programa que leia esses bytes como ISO-8859-1 mostra{" "}
-  <code>"aÃ§Ã£o"</code>, porque nessa tabela <code>0xC3</code> é{" "}
-  <code>'Ã'</code>, <code>0xA7</code> é <code>'§'</code> e <code>0xA3</code>{" "}
-  é <code>'£'</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O mesmo mecanismo explica o mojibake mais comum hoje. A palavra{" "}
+    <code>"ação"</code>, gravada em UTF-8, ocupa seis bytes:{" "}
+    <code>61 C3 A7 C3 A3 6F</code> (o <code>ç</code> e o <code>ã</code> usam
+    dois bytes cada). Um programa que leia esses bytes como ISO-8859-1 mostra{" "}
+    <code>"aÃ§Ã£o"</code>, porque nessa tabela <code>0xC3</code> é{" "}
+    <code>'Ã'</code>, <code>0xA7</code> é <code>'§'</code> e <code>0xA3</code>{" "}
+    é <code>'£'</code>.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
-  <TextEncodingDemo />
-</BroadsheetSpan>
+  <BroadsheetCol>
+    O emoji <code>🚀</code> (<code>U+1F680</code>) ocupa 4 bytes em UTF-8 —{" "}
+    <code>11110</code> no primeiro e três bytes <code>10</code> — e 4 bytes em
+    UTF-16 por causa do par substituto; em UTF-32 qualquer <em>code point</em>{" "}
+    ocupa 4 bytes fixos. O mesmo símbolo muda de tamanho conforme a codificação.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable

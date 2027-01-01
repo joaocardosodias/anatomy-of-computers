@@ -575,23 +575,22 @@ export function SiliconTypePDiagram() {
    ========================================================================== */
 function MosCutawayBase({
   kind,
-  step,
-  onStep,
+  active,
+  onToggle,
 }: {
   kind: "n" | "p";
-  step: 1 | 2 | 3;
-  onStep: (s: 1 | 2 | 3) => void;
+  active: boolean;
+  onToggle: () => void;
 }) {
   const uid = useSvgId(kind === "n" ? "nmos" : "pmos");
   const isN = kind === "n";
 
-  // Etapa 1: Gate desligado (sem campo, sem canal, lâmpada apagada)
-  // Etapa 2: Gate ligado formando o canal (atrai minoritários ↑, repele majoritários ↓)
-  // Etapa 3: Canal formado conduzindo (6 portadores fluindo + lâmpada acesa)
-  const gateActive = step >= 2;
-  const conducting = step === 3;
-  const gateOn = isN ? gateActive : !gateActive;
-  const gateLabel = gateOn ? "Gate = 1 (3,3 V)" : "Gate = 0 (0 V)";
+  // Apenas dois estados: gate inativo (sem canal, lâmpada apagada) e gate ativo
+  // (canal formado e conduzindo, com 6 portadores em fluxo e lâmpada acesa).
+  const gateActive = active;
+  const conducting = active;
+  const gateValue: 0 | 1 = isN ? (active ? 1 : 0) : (active ? 0 : 1);
+  const gateLabel = gateValue === 1 ? "Gate = 1 (3,3 V)" : "Gate = 0 (0 V)";
 
   // Coordenadas exatas da seção transversal (viewBox 680 × 384)
   const subTop = 186;
@@ -604,7 +603,6 @@ function MosCutawayBase({
   const chX2 = dX1;
   const sContactX = 162;
   const dContactX = 518;
-  const channelCarrierX = [244, 282, 320, 358, 396, 436] as const;
   const channelMidY = subTop + 11;
   const channelPath = `M ${chX1 - 10} ${channelMidY} L ${chX2 + 10} ${channelMidY}`;
   const flowDuration = 1.65;
@@ -621,9 +619,7 @@ function MosCutawayBase({
   const minority: "e" | "h" = isN ? "e" : "h";
   const majority: "e" | "h" = isN ? "h" : "e";
 
-  // 6 portadores em repouso nas ilhas de Source e Drain (presentes nas 3 etapas).
-  // Na etapa 2, o canal azul e os 6 portadores emergem juntos por trás do Source
-  // (x = 220 → 460) uma única vez e travam alinhados sob o óxido.
+  // 6 portadores em repouso nas ilhas de Source e Drain.
   const sourceRest: [number, number][] = [
     [128, 204],
     [162, 204],
@@ -635,7 +631,7 @@ function MosCutawayBase({
     [552, 204],
   ];
 
-  // Portadores majoritários do substrato (se afastam suavemente para baixo na etapa 2 e 3)
+  // Portadores majoritários do substrato (se afastam suavemente para baixo quando o canal se forma)
   const subCarriers: [number, number, number][] = [
     // Flanco esquerdo (sob Source, estacionários)
     [114, 260, 260],
@@ -651,7 +647,7 @@ function MosCutawayBase({
     [494, 296, 296],
     [542, 300, 300],
     [574, 326, 326],
-    // Região central superior (repelidos abaixo da zona de depleção y = 282 nas Etapas 2 e 3)
+    // Região central superior (repelidos abaixo da zona de depleção y = 282 no estado ativo)
     [242, 218, 294],
     [280, 232, 302],
     [318, 218, 294],
@@ -671,23 +667,8 @@ function MosCutawayBase({
     ? "Figura 5.17: Transistor nMOS: gate em nível alto forma o canal de elétrons entre source e drain."
     : "Figura 5.18: Transistor pMOS: gate em nível baixo forma o canal de lacunas entre source e drain.";
 
-  const nextStep = () => onStep(step === 3 ? 1 : ((step + 1) as 1 | 2 | 3));
-
   return (
     <DiagramFigure viewBox="0 0 680 384" caption={caption}>
-      <g
-        role="button"
-        tabIndex={0}
-        aria-label={`Avançar etapa do transistor ${isN ? "nMOS" : "pMOS"} (etapa atual ${step} de 3)`}
-        onClick={nextStep}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            nextStep();
-          }
-        }}
-        style={{ cursor: "pointer", outline: "none" }}
-      >
           <defs>
             <clipPath id={`${uid}-chclip`}>
               <rect x={chX1} y={subTop} width={chX2 - chX1} height="24" />
@@ -728,7 +709,7 @@ function MosCutawayBase({
               G
             </text>
             <text x="116" y="75" textAnchor="end" fontFamily={MONO} fontSize="6.6" fontWeight="700" fill={conducting ? ACCENT_DEEP : MUTED}>
-              {conducting ? "ON" : gateActive ? "CANAL" : "OFF"}
+              {conducting ? "ON" : "OFF"}
             </text>
           </g>
 
@@ -792,11 +773,56 @@ function MosCutawayBase({
             Drain (D)
           </text>
 
-          {/* ==================== TERMINAL GATE + BADGE I_gate = 0 ==================== */}
-          <line x1="340" y1="144" x2="340" y2="40" stroke={gateActive ? ACCENT : INK} strokeWidth="2" />
-          <text x="340" y="28" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={gateActive ? ACCENT_DEEP : INK}>
+          {/* ==================== BOLA DE ENTRADA NO GATE + BADGE I_gate = 0 ==================== */}
+          <line x1="340" y1="144" x2="340" y2="54" stroke={gateActive ? ACCENT : INK} strokeWidth="2" />
+          <text x="340" y="17" textAnchor="middle" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={gateValue === 1 ? ACCENT_DEEP : INK}>
             {gateLabel}
           </text>
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={`Alternar gate do transistor ${isN ? "nMOS" : "pMOS"} entre 0 e 1 (atual ${gateValue})`}
+            aria-pressed={gateValue === 1}
+            onClick={onToggle}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggle();
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <circle
+              cx="340"
+              cy="40"
+              r="14"
+              fill="none"
+              stroke={gateValue === 1 ? ACCENT : RULE_STRONG}
+              strokeDasharray="2.5 2"
+              strokeWidth="1"
+              opacity="0.75"
+            />
+            <circle
+              cx="340"
+              cy="40"
+              r="10.5"
+              fill={gateValue === 1 ? ACCENT : PAPER}
+              stroke={gateValue === 1 ? ACCENT_DEEP : INK}
+              strokeWidth="1.6"
+            />
+            <text
+              x="340"
+              y="43.8"
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize="10.5"
+              fontWeight="700"
+              fill={gateValue === 1 ? PAPER : INK}
+              style={{ pointerEvents: "none" }}
+            >
+              {gateValue}
+            </text>
+          </g>
 
           <line x1="340" y1="78" x2="356" y2="78" stroke={RULE_STRONG} strokeWidth="1.2" />
           <rect
@@ -853,27 +879,7 @@ function MosCutawayBase({
           })}
 
           {/* ==================== CANAL CONDUTOR (atrás das bordas N/P) ==================== */}
-          {/* Etapa 2: canal azul + 6 portadores alinhados sob o óxido (estático, sem animação de entrada) */}
-          {step === 2 && (
-            <g clipPath={`url(#${uid}-chclip)`}>
-              <g>
-                <rect
-                  x={chX1}
-                  y={subTop}
-                  width={chX2 - chX1}
-                  height="22"
-                  fill={ACCENT}
-                  opacity="0.52"
-                />
-                {channelCarrierX.map((cx) => (
-                  <Carrier key={cx} x={cx} y={channelMidY} kind={minority} r={5.4} emphasis />
-                ))}
-              </g>
-            </g>
-          )}
-
-          {/* Etapa 3: canal cheio estático + 6 portadores fluindo por trás das ilhas N/P */}
-          {step === 3 && (
+          {conducting && (
             <>
               <rect
                 x={chX1}
@@ -920,8 +926,8 @@ function MosCutawayBase({
             </g>
           ))}
 
-          {/* Contorno tracejado sutil das barreiras N–P / P–N na Etapa 1 (aberta) */}
-          {step === 1 && (
+          {/* Contorno tracejado sutil das barreiras N–P / P–N no estado desligado */}
+          {!gateActive && (
             <g opacity="0.72">
               <path
                 d={`M ${sX1 - 6} ${subTop + 2} L ${sX1 - 6} ${subTop + 44} Q ${sX1 - 6} ${subTop + 60} ${sX1 + 10} ${subTop + 60} L ${sX2 - 10} ${subTop + 60} Q ${sX2 + 6} ${subTop + 60} ${sX2 + 6} ${subTop + 44} L ${sX2 + 6} ${subTop + 2}`}
@@ -944,37 +950,15 @@ function MosCutawayBase({
           <rect x={sContactX - 17} y="174" width="34" height="12" fill={INK} />
           <rect x={dContactX - 17} y="174" width="34" height="12" fill={INK} />
 
-          {/* Etapa 1: aviso de barreira isolante N–P / P–N */}
-          {step === 1 && (
+          {/* Estado desligado: aviso de barreira isolante N–P / P–N */}
+          {!gateActive && (
             <text x="340" y={subTop + 18} textAnchor="middle" fontFamily={MONO} fontSize="7.5" fontWeight="700" fill={MUTED} letterSpacing="0.04em">
               {isN ? "barreira N–P · substrato bloqueia" : "barreira P–N · substrato bloqueia"}
             </text>
           )}
 
-          {/* Etapa 2: rótulos nítidos de atração (↑) e repulsão (↓) na zona de depleção */}
-          {step === 2 && (
-            <g>
-              <text x="340" y="228" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={ACCENT_DEEP}>
-                {isN
-                  ? "+ puxa elétrons (−) do source para o canal ↑"
-                  : "− puxa lacunas (+) do source para o canal ↑"}
-              </text>
-
-              {[268, 340, 412].map((rx) => (
-                <g key={rx} stroke={MUTED} strokeWidth="1.2" fill="none" className="circuit-mag-pulse">
-                  <line x1={rx} y1="238" x2={rx} y2="256" strokeDasharray="2 2" />
-                  <polyline points={`${rx - 3},252 ${rx},257 ${rx + 3},252`} />
-                </g>
-              ))}
-
-              <text x="340" y="272" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={MUTED}>
-                {isN ? "+ repele lacunas (+) ↓" : "− repele elétrons (−) ↓"}
-              </text>
-            </g>
-          )}
-
-          {/* Etapa 3: duas forças simultâneas (vertical mantém o canal + horizontal empurra S → D) */}
-          {step === 3 && (
+          {/* Estado ativo: duas forças simultâneas (vertical mantém o canal + horizontal empurra S → D) */}
+          {conducting && (
             <g>
               <text x="340" y="224" textAnchor="middle" fontFamily={MONO} fontSize="7.6" fontWeight="700" fill={ACCENT_DEEP}>
                 {isN ? "+ mantém elétrons sob o óxido ↑" : "− mantém lacunas sob o óxido ↑"}
@@ -995,8 +979,8 @@ function MosCutawayBase({
             </g>
           )}
 
-          {/* Portadores em repouso dentro das ilhas S e D (presentes nas 3 etapas sem piscar) */}
-          <g opacity={step === 1 ? 1 : 0.7} style={{ transition: "opacity 0.25s ease" }}>
+          {/* Portadores em repouso dentro das ilhas S e D */}
+          <g opacity={!gateActive ? 1 : 0.7} style={{ transition: "opacity 0.25s ease" }}>
             {[...sourceRest, ...drainRest].map(([rx, ry], i) => (
               <Carrier key={`island-rest-${i}`} x={rx} y={ry} kind={minority} r={4.5} />
             ))}
@@ -1054,34 +1038,31 @@ function MosCutawayBase({
           {/* Resumo na base do SVG */}
           <text x="340" y="372" textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight="700" fill={gateActive ? ACCENT_DEEP : MUTED}>
             {renderSvgText(
-              step === 1
-                ? "etapa 1: chave aberta · sem canal condutor · corrente no gate = 0"
-                : step === 2
-                  ? isN
-                    ? "etapa 2: placa + puxa elétrons (−) do source ao canal ↑ e repele lacunas (+) ↓"
-                    : "etapa 2: placa − puxa lacunas (+) do source ao canal ↑ e repele elétrons (−) ↓"
-                  : isN
-                    ? "etapa 3: chave fechada · elétrons fluem de source → drain · I_gate = 0"
-                    : "etapa 3: chave fechada · lacunas fluem de source → drain · I_gate = 0"
+              conducting
+                ? isN
+                  ? "gate = 1: canal de elétrons formado · source → drain · I_gate = 0"
+                  : "gate = 0: canal de lacunas formado · source → drain · I_gate = 0"
+                : isN
+                  ? "gate = 0: sem canal condutor · corrente no gate = 0"
+                  : "gate = 1: sem canal condutor · corrente no gate = 0"
             )}
           </text>
-      </g>
     </DiagramFigure>
   );
 }
 
 /* ==========================================================================
-   FIGURA 5.17: Transistor nMOS em ação (inicia na Etapa 3: conduzindo)
+   FIGURA 5.17: Transistor nMOS em ação (gate alterna entre 0 e 1)
    ========================================================================== */
 export function NmosCutawayDiagram() {
-  const [step, setStep] = useState<1 | 2 | 3>(3);
-  return <MosCutawayBase kind="n" step={step} onStep={setStep} />;
+  const [active, setActive] = useState(true);
+  return <MosCutawayBase kind="n" active={active} onToggle={() => setActive((v) => !v)} />;
 }
 
 /* ==========================================================================
-   FIGURA 5.18: Transistor pMOS em ação (inicia na Etapa 3: conduzindo)
+   FIGURA 5.18: Transistor pMOS em ação (gate alterna entre 0 e 1)
    ========================================================================== */
 export function PmosCutawayDiagram() {
-  const [step, setStep] = useState<1 | 2 | 3>(3);
-  return <MosCutawayBase kind="p" step={step} onStep={setStep} />;
+  const [active, setActive] = useState(true);
+  return <MosCutawayBase kind="p" active={active} onToggle={() => setActive((v) => !v)} />;
 }

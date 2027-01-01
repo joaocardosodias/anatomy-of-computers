@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { renderRichText, renderSvgText } from "../RichText";
 import {
   ArrowHead,
@@ -14,7 +15,92 @@ import {
   RULE_STRONG,
   SERIF,
 } from "./diagramTheme";
-import { AndGate, Junction, MuxGate, NotGate, OrGate, XorGate } from "./LogicGates";
+import { AndGate, Junction, MuxGate, NotGate, OrGate, Wire, XorGate } from "./LogicGates";
+import { AluArchitectureInteractive } from "../interactive/Ch06CombinationalLabs";
+
+function BitInputBall({
+  x,
+  y,
+  label,
+  value,
+  onToggle,
+  ariaLabel,
+  labelX = x,
+  labelY = y - 24,
+  labelAnchor = "middle",
+  r = 10,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  value: 0 | 1;
+  onToggle: () => void;
+  ariaLabel: string;
+  labelX?: number;
+  labelY?: number;
+  labelAnchor?: "start" | "middle" | "end";
+  r?: number;
+}) {
+  const active = value === 1;
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-pressed={active}
+      aria-label={ariaLabel}
+      onClick={onToggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onToggle();
+        }
+      }}
+      style={{ cursor: "pointer", outline: "none" }}
+    >
+      <text
+        x={labelX}
+        y={labelY}
+        textAnchor={labelAnchor}
+        fontFamily={MONO}
+        fontSize="9.5"
+        fontWeight="700"
+        fill={active ? COBALT_DARK : INK}
+      >
+        {renderSvgText(label)}
+      </text>
+      <circle
+        cx={x}
+        cy={y}
+        r={r + 3.2}
+        fill="none"
+        stroke={active ? COBALT : RULE_STRONG}
+        strokeDasharray="2.5 2"
+        strokeWidth="1"
+        opacity="0.75"
+      />
+      <circle
+        cx={x}
+        cy={y}
+        r={r}
+        fill={active ? COBALT : PAPER}
+        stroke={active ? COBALT_DARK : INK}
+        strokeWidth="1.6"
+      />
+      <text
+        x={x}
+        y={y + 3.5}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={r >= 10 ? "9.5" : "8.8"}
+        fontWeight="700"
+        fill={active ? PAPER : INK}
+        style={{ pointerEvents: "none" }}
+      >
+        {value}
+      </text>
+    </g>
+  );
+}
 
 /** Chave horizontal tipográfica estilo livro clássico (dir="up" aponta para cima; dir="down" aponta para baixo). */
 function CurlyBrace({
@@ -71,7 +157,16 @@ export function BinaryAdditionPaperDiagram({
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 266" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg
+        viewBox="0 0 680 266"
+        className="diagram-svg"
+        role="img"
+        aria-label={
+          caption
+            ? caption.replace(/_/g, " ")
+            : "Soma binária armada: 0110₂ + 0111₂ = 1101₂, com carry a partir da coluna 1."
+        }
+      >
         <rect x="0" y="0" width="680" height="266" fill={PAPER} />
 
         {/* Divisor vertical discreto */}
@@ -190,6 +285,13 @@ export function BinaryAdditionPaperDiagram({
 export function HalfAdderDiagram({
   caption = "Figura 6.2: Half-adder com XOR para a soma S e AND para o carry C_out.",
 }: DiagramProps) {
+  const [a, setA] = useState<0 | 1>(1);
+  const [b, setB] = useState<0 | 1>(0);
+  const sum = (a ^ b) as 0 | 1;
+  const carry = (a & b) as 0 | 1;
+  const toggleA = () => setA((v) => (v === 1 ? 0 : 1));
+  const toggleB = () => setB((v) => (v === 1 ? 0 : 1));
+
   return (
     <figure className="diagram-figure">
       <svg viewBox="0 0 680 212" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
@@ -197,46 +299,106 @@ export function HalfAdderDiagram({
 
         {/* Esquemático aberto centralizado */}
         <g transform="translate(115, 0)">
-          <text x="48" y="56" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
-            A
-          </text>
-          <text x="48" y="86" textAnchor="end" fontFamily={MONO} fontSize="11.5" fontWeight="700" fill={INK}>
-            B
-          </text>
+          {/* Bolas de entrada A e B */}
+          {[
+            { label: "A", y: 42, value: a, toggle: toggleA, aria: `Alternar A (atual ${a})` },
+            { label: "B", y: 82, value: b, toggle: toggleB, aria: `Alternar B (atual ${b})` },
+          ].map((pin) => {
+            const active = pin.value === 1;
+            return (
+              <g
+                key={pin.label}
+                role="button"
+                tabIndex={0}
+                aria-pressed={active}
+                aria-label={pin.aria}
+                onClick={pin.toggle}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    pin.toggle();
+                  }
+                }}
+                style={{ cursor: "pointer", outline: "none" }}
+              >
+                <text
+                  x="20"
+                  y={pin.y + 3.5}
+                  textAnchor="end"
+                  fontFamily={MONO}
+                  fontSize="11.5"
+                  fontWeight="700"
+                  fill={active ? COBALT_DARK : INK}
+                >
+                  {pin.label}
+                </text>
+                <circle
+                  cx="44"
+                  cy={pin.y}
+                  r="13.2"
+                  fill="none"
+                  stroke={active ? COBALT : RULE_STRONG}
+                  strokeDasharray="2.5 2"
+                  strokeWidth="1"
+                  opacity="0.75"
+                />
+                <circle
+                  cx="44"
+                  cy={pin.y}
+                  r="10"
+                  fill={active ? COBALT : PAPER}
+                  stroke={active ? COBALT_DARK : INK}
+                  strokeWidth="1.6"
+                />
+                <text
+                  x="44"
+                  y={pin.y + 3.5}
+                  textAnchor="middle"
+                  fontFamily={MONO}
+                  fontSize="9.5"
+                  fontWeight="700"
+                  fill={active ? PAPER : INK}
+                  style={{ pointerEvents: "none" }}
+                >
+                  {pin.value}
+                </text>
+              </g>
+            );
+          })}
 
           {/* Fios ortogonais A e B -> XOR (topo) e AND (base) */}
-          <line x1="56" y1="52" x2="184" y2="52" stroke={INK} strokeWidth="1.35" />
-          <path d="M 96 52 L 96 142 L 185 142" fill="none" stroke={INK} strokeWidth="1.35" />
-          <circle cx="96" cy="52" r="2.6" fill={INK} />
+          <Wire d="M 54 42 L 70 42 L 70 52 L 184 52" active={a === 1} />
+          <Wire d="M 96 52 L 96 142 L 185 142" active={a === 1} />
+          <Junction x={96} y={52} active={a === 1} />
 
-          <line x1="56" y1="82" x2="132" y2="82" stroke={INK} strokeWidth="1.35" />
-          <path d="M 132 82 L 132 72 L 184 72" fill="none" stroke={INK} strokeWidth="1.35" />
-          <path d="M 132 82 L 132 162 L 185 162" fill="none" stroke={INK} strokeWidth="1.35" />
-          <circle cx="132" cy="82" r="2.6" fill={INK} />
+          <Wire d="M 54 82 L 132 82" active={b === 1} />
+          <Wire d="M 132 82 L 132 72 L 184 72" active={b === 1} />
+          <Wire d="M 132 82 L 132 162 L 185 162" active={b === 1} />
+          <Junction x={132} y={82} active={b === 1} />
 
-          {/* Porta XOR grande com destaque COBALT (cy=62, altura 40) */}
-          <XorGate x={176} y={62} w={62} h={40} highlight strokeWidth={1.5} fontSize={9.2} label="XOR" />
+          {/* Porta XOR grande com saída S */}
+          <XorGate x={176} y={62} w={62} h={40} active={sum === 1} strokeWidth={1.5} fontSize={9.2} label="XOR" />
 
-          {/* Porta AND grande com preenchimento sutil PAPER_SUBTLE (cy=152, altura 40) */}
-          <AndGate x={185} y={152} w={53} h={40} fill={PAPER_SUBTLE} strokeWidth={1.45} fontSize={9.2} label="AND" />
+          {/* Porta AND grande com saída C_out */}
+          <AndGate x={185} y={152} w={53} h={40} active={carry === 1} strokeWidth={1.45} fontSize={9.2} label="AND" />
 
           {/* Saídas horizontais com setas finas */}
-          <line x1="238" y1="62" x2="306" y2="62" stroke={COBALT_DARK} strokeWidth="1.4" />
-          <ArrowHead x={308} y={62} dir="right" color={COBALT_DARK} size={3.6} />
-          <text x="318" y="66" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={COBALT_DARK}>
-            S = A ⊕ B
+          <Wire d="M 238 62 L 306 62" active={sum === 1} width={1.4} />
+          <ArrowHead x={308} y={62} dir="right" color={sum === 1 ? COBALT_DARK : INK} size={3.6} />
+          <text x="318" y="66" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={sum === 1 ? COBALT_DARK : INK}>
+            S = {sum}
           </text>
           <text x="318" y="81" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
-            (bit da soma)
+            A ⊕ B · bit da soma
           </text>
 
-          <line x1="238" y1="152" x2="306" y2="152" stroke={INK} strokeWidth="1.35" />
-          <ArrowHead x={308} y={152} dir="right" color={INK} size={3.6} />
-          <text x="318" y="156" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={INK}>
-            {renderSvgText("C_out = A · B")}
+          <Wire d="M 238 152 L 306 152" active={carry === 1} width={1.35} />
+          <ArrowHead x={308} y={152} dir="right" color={carry === 1 ? COBALT_DARK : INK} size={3.6} />
+          <text x="318" y="156" fontFamily={MONO} fontSize="11.2" fontWeight="700" fill={carry === 1 ? COBALT_DARK : INK}>
+            {renderSvgText(`C_out = ${carry}`)}
           </text>
           <text x="318" y="171" fontFamily={SERIF} fontSize="10.5" fontStyle="italic" fill={MUTED}>
-            (carry)
+            A · B · carry
           </text>
         </g>
       </svg>
@@ -253,7 +415,7 @@ export function HalfAdderBlockDiagram({
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 184" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="92 20 516 140" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="184" fill={PAPER} />
 
         {/* Entradas A e B */}
@@ -308,16 +470,17 @@ export function HalfAdderBlockDiagram({
 }
 
 /**
- * 6.4: Full-adder (2 × Half Adder + OR, zero dobras/cruzamentos) e símbolo em bloco Full Adder (estilo Code).
+ * 6.4a: Circuito aberto do full-adder (2 × Half Adder + OR).
  */
-export function FullAdderBlockDiagram({
-  caption = "Figura 6.4: Full-adder com dois half-adders e uma porta OR; à direita, o bloco FA.",
+export function FullAdderDiagram({
+  caption = "Figura 6.4a: Full-adder aberto com dois half-adders e uma porta OR.",
 }: DiagramProps) {
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 218" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="110 24 460 180" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="218" fill={PAPER} />
 
+        <g transform="translate(97, 0)">
         {/* Rótulos de entrada à esquerda */}
         <text x="56" y="70" textAnchor="end" fontFamily={MONO} fontSize="9.8" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("C_in")}
@@ -418,12 +581,25 @@ export function FullAdderBlockDiagram({
         <text x="430" y="142" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("C_out")}
         </text>
+        </g>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
 
-        {/* Conector de equivalência central */}
-        <text x="488" y="118" textAnchor="middle" fontFamily={MONO} fontSize="17" fill={MUTED}>
-          ≡
-        </text>
+/**
+ * 6.4b: Símbolo encapsulado do Full Adder (FA).
+ */
+export function FullAdderBlockDiagram({
+  caption = "Figura 6.4b: Bloco FA do full-adder: entradas CI, A e B; saídas S e C_out.",
+}: DiagramProps) {
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="100 40 486 164" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="218" fill={PAPER} />
 
+        <g transform="translate(-248, 0)">
         {/* Símbolo em bloco Full Adder à direita */}
         <text x="530" y="84" textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("C_in")}
@@ -474,6 +650,7 @@ export function FullAdderBlockDiagram({
         <text x="651" y="139" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("C_out")}
         </text>
+        </g>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
@@ -486,33 +663,62 @@ export function FullAdderBlockDiagram({
 export function RippleCarry4BitDiagram({
   caption = "Figura 6.6: Ripple-carry adder de 4 bits: quatro blocos FA em cascata, com carry de C₀ a C₄.",
 }: DiagramProps) {
+  const [aBits, setABits] = useState<(0 | 1)[]>([0, 0, 0, 0]);
+  const [bBits, setBBits] = useState<(0 | 1)[]>([0, 0, 0, 0]);
+  const [c0, setC0] = useState<0 | 1>(0);
+
+  const carries: (0 | 1)[] = [c0, 0, 0, 0, 0];
+  const sums: (0 | 1)[] = [0, 0, 0, 0];
+  for (let i = 0; i < 4; i++) {
+    const total = aBits[i] + bBits[i] + carries[i];
+    sums[i] = (total & 1) as 0 | 1;
+    carries[i + 1] = ((total >> 1) & 1) as 0 | 1;
+  }
+
   const boxes = [
-    { x: 68, bit: "3" },
-    { x: 218, bit: "2" },
-    { x: 368, bit: "1" },
-    { x: 518, bit: "0" },
+    { x: 36, bit: 3 },
+    { x: 190, bit: 2 },
+    { x: 344, bit: 1 },
+    { x: 498, bit: 0 },
   ];
-  const carries = [
-    { leftX: 368, rightX: 518, label: "C₁" },
-    { leftX: 218, rightX: 368, label: "C₂" },
-    { leftX: 68, rightX: 218, label: "C₃" },
+  const boxW = 122;
+  const boxH = 86;
+  const boxY = 84;
+  const carryPairs = [
+    { leftBit: 1, rightBit: 0, label: "C₁" },
+    { leftBit: 2, rightBit: 1, label: "C₂" },
+    { leftBit: 3, rightBit: 2, label: "C₃" },
   ];
+
+  const toggleBit = (
+    setter: React.Dispatch<React.SetStateAction<(0 | 1)[]>>,
+    bit: number
+  ) => {
+    setter((prev) => {
+      const next = [...prev];
+      next[bit] = next[bit] === 1 ? 0 : 1;
+      return next;
+    });
+  };
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 288" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="288" fill={PAPER} />
+      <svg viewBox="0 0 680 320" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="320" fill={PAPER} />
 
         {/* Curvas em S do vai-um (CO -> CI) entre blocos adjacentes */}
-        {carries.map(({ leftX, rightX, label }) => {
-          const midX = (leftX + 96 + rightX) / 2;
-          const coX = rightX + 22;
-          const ciX = leftX + 78;
+        {carryPairs.map(({ leftBit, rightBit, label }) => {
+          const leftX = boxes.find((b) => b.bit === leftBit)!.x;
+          const rightX = boxes.find((b) => b.bit === rightBit)!.x;
+          const active = carries[rightBit + 1] === 1;
+          const coX = rightX + 26;
+          const ciX = leftX + 102;
+          const midX = (leftX + boxW + rightX) / 2;
           const d = `M ${coX} 170 L ${coX} 188 Q ${coX} 198 ${coX - 10} 198 L ${midX + 10} 198 Q ${midX} 198 ${midX} 188 L ${midX} 66 Q ${midX} 56 ${midX - 10} 56 L ${ciX + 10} 56 Q ${ciX} 56 ${ciX} 66 L ${ciX} 82`;
           return (
             <g key={label}>
-              <path d={d} fill="none" stroke={COBALT_DARK} strokeWidth="1.4" />
-              <ArrowHead x={ciX} y={84} dir="down" color={COBALT_DARK} size={3.2} />
+              <path d={d} fill="none" stroke={active ? COBALT : INK} strokeWidth={active ? 1.8 : 1.3} />
+              <ArrowHead x={ciX} y={84} dir="down" color={active ? COBALT : INK} size={3.2} />
               <text
                 x={(midX + ciX) / 2}
                 y="49"
@@ -520,7 +726,7 @@ export function RippleCarry4BitDiagram({
                 fontFamily={MONO}
                 fontSize="8.6"
                 fontWeight="700"
-                fill={COBALT_DARK}
+                fill={active ? COBALT_DARK : MUTED}
               >
                 {label}
               </text>
@@ -528,75 +734,69 @@ export function RippleCarry4BitDiagram({
           );
         })}
 
+        {/* Linhas de entrada A_i e B_i e bolas clicáveis */}
+        {boxes.map(({ x, bit }) => (
+          <g key={`inputs-${bit}`}>
+            <Wire d={`M ${x + 26} 34 L ${x + 26} 82`} active={aBits[bit] === 1} width={1.35} />
+            <ArrowHead x={x + 26} y={84} dir="down" color={aBits[bit] === 1 ? COBALT_DARK : INK} size={3.2} />
+            <Wire d={`M ${x + 64} 34 L ${x + 64} 82`} active={bBits[bit] === 1} width={1.35} />
+            <ArrowHead x={x + 64} y={84} dir="down" color={bBits[bit] === 1 ? COBALT_DARK : INK} size={3.2} />
+
+            <BitInputBall x={x + 26} y={34} label={`A_${bit}`} value={aBits[bit] as 0 | 1} onToggle={() => toggleBit(setABits, bit)} ariaLabel={`Alternar A${bit} (atual ${aBits[bit]})`} labelY={14} r={9.5} />
+            <BitInputBall x={x + 64} y={34} label={`B_${bit}`} value={bBits[bit] as 0 | 1} onToggle={() => toggleBit(setBBits, bit)} ariaLabel={`Alternar B${bit} (atual ${bBits[bit]})`} labelY={14} r={9.5} />
+          </g>
+        ))}
+
         {/* Quatro blocos FA (MSB à esquerda -> LSB à direita) */}
         {boxes.map(({ x, bit }) => (
           <g key={bit}>
-            {/* Entradas A_i e B_i no topo */}
-            <text x={x + 22} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-              {renderSvgText(`A_${bit}`)}
-            </text>
-            <line x1={x + 22} y1="32" x2={x + 22} y2="82" stroke={INK} strokeWidth="1.35" />
-            <ArrowHead x={x + 22} y={84} dir="down" color={INK} size={3.2} />
-
-            <text x={x + 48} y="24" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-              {renderSvgText(`B_${bit}`)}
-            </text>
-            <line x1={x + 48} y1="32" x2={x + 48} y2="82" stroke={INK} strokeWidth="1.35" />
-            <ArrowHead x={x + 48} y={84} dir="down" color={INK} size={3.2} />
-
-            {/* Corpo do bloco FA */}
-            <rect x={x} y="84" width="96" height="86" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
-            <text x={x + 22} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
+            <rect x={x} y={boxY} width={boxW} height={boxH} fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
+            <text x={x + 26} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
               A
             </text>
-            <text x={x + 48} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
+            <text x={x + 64} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fill={MUTED}>
               B
             </text>
-            <text x={x + 78} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+            <text x={x + 102} y="98" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
               CI
             </text>
-            <text x={x + 48} y="132" textAnchor="middle" fontFamily={SERIF} fontSize="16" fill={INK}>
+            <text x={x + 61} y="132" textAnchor="middle" fontFamily={SERIF} fontSize="16" fill={INK}>
               FA
             </text>
-            <text x={x + 22} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+            <text x={x + 26} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
               CO
             </text>
-            <text x={x + 68} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
+            <text x={x + 86} y="161" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
               S
             </text>
 
-            {/* Saída de soma S_i na base */}
-            <line x1={x + 68} y1="170" x2={x + 68} y2="216" stroke={INK} strokeWidth="1.35" />
-            <ArrowHead x={x + 68} y={218} dir="down" color={INK} size={3.2} />
-            <text x={x + 76} y="207" textAnchor="start" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-              {renderSvgText(`S_${bit}`)}
+            {/* Saída de soma S_i */}
+            <Wire d={`M ${x + 86} 170 L ${x + 86} 216`} active={sums[bit] === 1} width={1.35} />
+            <ArrowHead x={x + 86} y={218} dir="down" color={sums[bit] === 1 ? COBALT_DARK : INK} size={3.2} />
+            <text x={x + 94} y="207" textAnchor="start" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={sums[bit] === 1 ? COBALT_DARK : INK}>
+              {renderSvgText(`S_${bit} = ${sums[bit]}`)}
             </text>
           </g>
         ))}
 
         {/* Entrada Carry In (C₀) no bloco FA 0 */}
-        <text x="602" y="34" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fill={COBALT_DARK}>
-          Carry In
-        </text>
-        <text x="602" y="47" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-          C₀
-        </text>
-        <line x1="596" y1="54" x2="596" y2="82" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={596} y={84} dir="down" color={COBALT_DARK} size={3.2} />
+        <Wire d="M 600 34 L 600 82" active={c0 === 1} width={1.4} />
+        <ArrowHead x={600} y={84} dir="down" color={c0 === 1 ? COBALT_DARK : INK} size={3.2} />
+        <BitInputBall x={600} y={34} label="C_0" value={c0} onToggle={() => setC0(c0 === 1 ? 0 : 1)} ariaLabel={`Alternar C0 (atual ${c0})`} labelY={14} r={9.5} />
 
         {/* Saída Carry Out (C₄) do bloco FA 3 */}
-        <line x1="90" y1="170" x2="90" y2="248" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={90} y={250} dir="down" color={COBALT_DARK} size={3.2} />
-        <text x="90" y="266" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fill={COBALT_DARK}>
+        <Wire d="M 62 170 L 62 248" active={carries[4] === 1} width={1.4} />
+        <ArrowHead x={62} y={250} dir="down" color={carries[4] === 1 ? COBALT_DARK : INK} size={3.2} />
+        <text x="62" y="266" textAnchor="middle" fontFamily={SERIF} fontSize="11.5" fill={COBALT_DARK}>
           Carry Out
         </text>
-        <text x="90" y="279" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-          C₄
+        <text x="62" y="280" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={carries[4] === 1 ? COBALT_DARK : INK}>
+          {renderSvgText(`C_4 = ${carries[4]}`)}
         </text>
 
         {/* Chave inferior: Soma de 4 bits */}
-        <CurlyBrace x1={132} x2={592} y={228} dir="down" height={12} color={INK} />
-        <text x="362" y="262" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
+        <CurlyBrace x1={100} x2={616} y={228} dir="down" height={12} color={INK} />
+        <text x="358" y="266" textAnchor="middle" fontFamily={SERIF} fontSize="13.5" fill={INK}>
           Soma de 4 bits
         </text>
       </svg>
@@ -703,25 +903,24 @@ export function RippleCarry4BitBlockDiagram({
 }
 
 /**
- * 6.8: Bloco Complemento de 1 (4 portas XOR em paralelo ≡ símbolo em bloco).
+ * 6.8a: Circuito aberto do Complemento de 1 com quatro portas XOR controladas por Sub.
  */
-export function OnesComplementBlockDiagram({
-  caption = "Figura 6.8: Complemento de 1: quatro XOR controladas por Sub e seu símbolo em bloco.",
+export function OnesComplementDiagram({
+  caption = "Figura 6.8a: Circuito aberto do complemento de 1: quatro XOR controladas por Sub.",
 }: DiagramProps) {
-  const colXs = [132, 198, 264, 330];
-  const rx = [490, 534, 578, 622];
+  const colXs = [262, 328, 394, 460];
   const bitLabels = ["3", "2", "1", "0"];
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 226" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="110 10 460 212" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="226" fill={PAPER} />
 
-        {/* Barramento de controle Sub à esquerda */}
-        <text x="72" y="70" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
+        {/* Barramento de controle Sub */}
+        <text x="202" y="70" textAnchor="end" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
           Sub
         </text>
-        <line x1="80" y1="66" x2="322" y2="66" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <line x1="210" y1="66" x2="452" y2="66" stroke={COBALT_DARK} strokeWidth="1.4" />
 
         {/* Quatro portas XOR verticais em paralelo */}
         {colXs.map((cx, i) => (
@@ -746,29 +945,43 @@ export function OnesComplementBlockDiagram({
             </text>
           </g>
         ))}
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
 
-        {/* Símbolo de equivalência */}
-        <text x="388" y="120" textAnchor="middle" fontFamily={MONO} fontSize="17" fill={MUTED}>
-          ≡
-        </text>
+/**
+ * 6.8b: Bloco encapsulado do Complemento de 1 (4 × XOR).
+ */
+export function OnesComplementBlockDiagram({
+  caption = "Figura 6.8b: Bloco Complemento de 1: entradas In₃…In₀, controle Sub e saídas Out₃…Out₀.",
+}: DiagramProps) {
+  const rx = [274, 318, 362, 406];
+  const bitLabels = ["3", "2", "1", "0"];
 
-        {/* Entrada de controle Sub no bloco encapsulado (topo-esquerdo) */}
-        <text x="435" y="94" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 10 660 212" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="226" fill={PAPER} />
+
+        {/* Entrada de controle Sub no bloco encapsulado */}
+        <text x="219" y="94" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
           Sub
         </text>
-        <line x1="420" y1="101" x2="454" y2="101" stroke={COBALT_DARK} strokeWidth="1.35" />
-        <ArrowHead x={456} y={101} dir="right" color={COBALT_DARK} size={3.2} />
+        <line x1="204" y1="101" x2="238" y2="101" stroke={COBALT_DARK} strokeWidth="1.35" />
+        <ArrowHead x={240} y={101} dir="right" color={COBALT_DARK} size={3.2} />
 
-        {/* Bloco encapsulado Complemento de 1 (simétrico em torno de x=556) */}
-        <rect x="456" y="70" width="200" height="96" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
-        <text x="556" y="124" textAnchor="middle" fontFamily={SERIF} fontSize="13.2" fill={INK}>
+        {/* Bloco encapsulado Complemento de 1 */}
+        <rect x="240" y="70" width="200" height="96" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.45" />
+        <text x="340" y="124" textAnchor="middle" fontFamily={SERIF} fontSize="13.2" fill={INK}>
           Complemento de 1
         </text>
-        <text x="556" y="137" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
+        <text x="340" y="137" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fill={MUTED}>
           (4 × XOR)
         </text>
 
-        {/* 4 entradas superiores e 4 saídas inferiores simétricas (34px de margem em ambos os lados) */}
+        {/* 4 entradas superiores e 4 saídas inferiores simétricas */}
         {rx.map((x, i) => (
           <g key={`blk-${i}`}>
             <line x1={x} y1="28" x2={x} y2="68" stroke={INK} strokeWidth="1.25" />
@@ -954,22 +1167,14 @@ export function RippleAdderSubtractorDiagram({
  * 6.5: Somador Carry-Lookahead (CLA) de 4 bits contrastando profundidade crítica com ripple-carry.
  */
 export function CarryLookaheadDiagram({
-  caption = "Figura 6.14: Carry-lookahead (CLA) de 4 bits: P_i e G_i calculam C_1 a C_4 em paralelo; abaixo, 9Δ no RCA contra 4Δ no CLA.",
+  caption = "Figura 6.14a: Carry-lookahead (CLA) de 4 bits: P_i e G_i calculam C_1 a C_4 em paralelo em dois níveis lógicos.",
 }: DiagramProps) {
   const ys = [92, 128, 164, 200];
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 370" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+      <svg viewBox="0 44 680 220" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="370" fill={PAPER} />
-        <rect x="16" y="16" width="648" height="338" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          CARRY-LOOKAHEAD (CLA) · 4 BITS
-        </text>
-        <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
-          Gerar (G) · Propagar (P)
-        </text>
 
         {/* C_0 com haste vertical longa (y=62..90) e derivação clara em y=72 para P_0 ⊕ C_0 */}
         <text x="328" y="58" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("C_0")}</text>
@@ -1047,47 +1252,6 @@ export function CarryLookaheadDiagram({
         <ArrowHead x={618} y={228} dir="right" color={INK} size={3.2} />
         <text x="625" y="231" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>{renderSvgText("C_4")}</text>
 
-        {/* Comparação de caminho crítico */}
-        <rect x="30" y="246" width="620" height="78" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.95" />
-        <text x="44" y="264" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>
-          COMPARAÇÃO DE CAMINHO CRÍTICO (4 BITS)
-        </text>
-
-        {/* Barra Ripple-Carry */}
-        <text x="44" y="286" fontFamily={MONO} fontSize="8" fill={MUTED}>
-          Ripple-Carry
-        </text>
-        {[0, 1, 2, 3].map((k) => (
-          <g key={k}>
-            <rect x={144 + k * 96} y="274" width="90" height="17" fill={PAPER} stroke={INK} strokeWidth="1" />
-            <text x={189 + k * 96} y="285.5" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fill={INK}>
-              {renderSvgText(`FA_${k} (${k === 0 ? "3Δ" : "2Δ"})`)}
-            </text>
-          </g>
-        ))}
-        <text x="538" y="286" fontFamily={MONO} fontSize="8" fontWeight="700" fill={MUTED}>
-          total 9Δ · O(n)
-        </text>
-
-        {/* Barra CLA */}
-        <text x="44" y="311" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          CLA paralelo
-        </text>
-        <rect x="144" y="299" width="76" height="17" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.15" />
-        <text x="182" y="310.5" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fontWeight="700" fill={COBALT_DARK}>
-          P / G (1Δ)
-        </text>
-        <rect x="226" y="299" width="98" height="17" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.15" />
-        <text x="275" y="310.5" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fontWeight="700" fill={COBALT_DARK}>
-          CLA (2Δ)
-        </text>
-        <rect x="330" y="299" width="70" height="17" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.15" />
-        <text x="365" y="310.5" textAnchor="middle" fontFamily={MONO} fontSize="7.5" fontWeight="700" fill={COBALT_DARK}>
-          XOR (1Δ)
-        </text>
-        <text x="414" y="311" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          total 4Δ · O(log n) em árvore
-        </text>
         </g>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
@@ -1195,22 +1359,14 @@ export function ArrayMultiplierDiagram({
 export function BarrelShifterDiagram({
   caption = "Figura 6.16: Barrel shifter lógico esquerdo de 4 bits: dois estágios de MUX 2:1 controlados por s₀ e s₁ (k = 0 a 3).",
 }: DiagramProps) {
-  const laneYs = [104, 152, 200, 248]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
+  const laneYs = [104, 170, 236, 302]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
   const s0Tracks = [178, 152, 126]; // d2->MUX3, d1->MUX2, d0->MUX1
   const s1Tracks = [416, 384]; // m1->MUX3, m0->MUX2
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 356" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="356" fill={PAPER} />
-        <rect x="16" y="16" width="648" height="324" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          BARREL SHIFTER LÓGICO ESQUERDO · 4 BITS
-        </text>
-        <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
-          {renderSvgText("k = 2·s_1 + s_0 (0 a 3)")}
-        </text>
+      <svg viewBox="0 44 680 376" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="430" fill={PAPER} />
 
         {/* Títulos dos estágios */}
         <text x="250" y="68" textAnchor="middle" fontFamily={SERIF} fontSize="12" fontStyle="italic" fill={INK}>
@@ -1221,8 +1377,8 @@ export function BarrelShifterDiagram({
         </text>
 
         {/* Barramentos verticais compartilhados s₀ e s₁ (atrás dos trapézios MUX) */}
-        <line x1="250" y1="104" x2="250" y2="284" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <line x1="492" y1="104" x2="492" y2="284" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <line x1="250" y1="104" x2="250" y2="358" stroke={COBALT_DARK} strokeWidth="1.4" />
+        <line x1="492" y1="104" x2="492" y2="358" stroke={COBALT_DARK} strokeWidth="1.4" />
 
         {/* Fios retos horizontais d_i -> pino 0 (estágio 0) e m_i -> pino 0 (estágio 1) */}
         {laneYs.map((y, idx) => (
@@ -1288,10 +1444,10 @@ export function BarrelShifterDiagram({
               </text>
 
               {/* MUX 2:1 estágio 0 (trapézio) */}
-              <MuxGate x={218} y={y - 16} w={64} h={32} taper={5} label="MUX" pins={["0", "1"]} strokeWidth={1.3} />
+              <MuxGate x={218} y={y - 24} w={64} h={48} taper={14} label="MUX" pins={["0", "1"]} strokeWidth={1.35} />
 
               {/* MUX 2:1 estágio 1 (trapézio) */}
-              <MuxGate x={460} y={y - 16} w={64} h={32} taper={5} highlight label="MUX" pins={["0", "1"]} strokeWidth={1.3} />
+              <MuxGate x={460} y={y - 24} w={64} h={48} taper={14} highlight label="MUX" pins={["0", "1"]} strokeWidth={1.35} />
 
               {/* Saída y_i */}
               <line x1="524" y1={y} x2="604" y2={y} stroke={COBALT_DARK} strokeWidth="1.4" />
@@ -1304,18 +1460,18 @@ export function BarrelShifterDiagram({
         })}
 
         {/* Pílulas de controle s₀ e s₁ */}
-        <ellipse cx="250" cy="296" rx="54" ry="12" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.25" />
-        <text x="250" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
+        <ellipse cx="250" cy="370" rx="54" ry="12" fill={PAPER_SUBTLE} stroke={INK} strokeWidth="1.25" />
+        <text x="250" y="373.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={INK}>
           {renderSvgText("s_0 (+0 ou +1)")}
         </text>
 
-        <ellipse cx="492" cy="296" rx="54" ry="12" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.25" />
-        <text x="492" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
+        <ellipse cx="492" cy="370" rx="54" ry="12" fill={COBALT_WASH} stroke={COBALT_DARK} strokeWidth="1.25" />
+        <text x="492" y="373.5" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={COBALT_DARK}>
           {renderSvgText("s_1 (+0 ou +2)")}
         </text>
 
         {/* Legenda compacta */}
-        <text x="340" y="326" textAnchor="middle" fontFamily={SERIF} fontSize="10.2" fontStyle="italic" fill={MUTED}>
+        <text x="340" y="400" textAnchor="middle" fontFamily={SERIF} fontSize="10.2" fontStyle="italic" fill={MUTED}>
           s = 0 mantém a posição (pino 0) · s = 1 desloca à esquerda (pino 1)
         </text>
       </svg>
@@ -1325,171 +1481,118 @@ export function BarrelShifterDiagram({
 }
 
 /**
- * 6.7: Decodificador 2→4 com Enable em portas NOT+AND e expansão hierárquica para 3→8.
+ * 6.10a: Decodificador 2→4 interativo com Enable, trilhos complementares e saídas one-hot.
  */
-export function DecoderDiagram({
-  caption = "Figura 6.10: Decodificador 2 → 4 com Enable e saídas one-hot; à direita, dois blocos 2 → 4 formam um 3 → 8.",
+export function Decoder2To4Diagram({
+  caption = "Figura 6.10a: Decodificador 2 → 4 com Enable ativo-alto: dois inversores e quatro portas AND de três entradas.",
 }: DiagramProps) {
+  const [en, setEn] = useState<0 | 1>(1);
+  const [a1, setA1] = useState<0 | 1>(0);
+  const [a0, setA0] = useState<0 | 1>(0);
+
   const railX = {
-    en: 46,
-    a1: 72,
-    a1n: 102,
-    a0: 132,
-    a0n: 162,
+    en: 72,
+    a1: 138,
+    a1n: 206,
+    a0: 276,
+    a0n: 344,
   };
-  const outYs = [118, 162, 206, 250];
   const terms = [
-    { y: 118, taps: [railX.en, railX.a1n, railX.a0n], label: "Y_0 = EN·¬A_1·¬A_0" },
-    { y: 162, taps: [railX.en, railX.a1n, railX.a0], label: "Y_1 = EN·¬A_1·A_0" },
-    { y: 206, taps: [railX.en, railX.a1, railX.a0n], label: "Y_2 = EN·A_1·¬A_0" },
-    { y: 250, taps: [railX.en, railX.a1, railX.a0], label: "Y_3 = EN·A_1·A_0" },
+    { y: 156, taps: [railX.en, railX.a1n, railX.a0n], label: "Y_0 = EN·¬A_1·¬A_0" },
+    { y: 206, taps: [railX.en, railX.a1n, railX.a0], label: "Y_1 = EN·¬A_1·A_0" },
+    { y: 256, taps: [railX.en, railX.a1, railX.a0n], label: "Y_2 = EN·A_1·¬A_0" },
+    { y: 306, taps: [railX.en, railX.a1, railX.a0], label: "Y_3 = EN·A_1·A_0" },
   ];
+
+  const railActive = (rx: number) => {
+    if (rx === railX.en) return en === 1;
+    if (rx === railX.a1) return a1 === 1;
+    if (rx === railX.a1n) return a1 === 0;
+    if (rx === railX.a0) return a0 === 1;
+    return a0 === 0;
+  };
+
+  const code = (a1 << 1) | a0;
+  const gateX = 420;
 
   return (
     <figure className="diagram-figure">
-      <svg viewBox="0 0 680 340" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="340" fill={PAPER} />
+      <svg viewBox="0 0 680 396" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="396" fill={PAPER} />
 
-        {/* Painel 1: 2->4 em portas */}
-        <rect x="16" y="16" width="336" height="308" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="46" x2="352" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="28" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
+        <text x="28" y="28" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={INK}>
           DECODIFICADOR 2 → 4 (PORTAS)
         </text>
-        <text x="340" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+        <text x="652" y="28" textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
           one-hot
         </text>
 
-        {/* Rótulos dos trilhos verticais */}
-        <text x={railX.en} y="66" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          EN
+        {/* Balls de entrada EN, A1 e A0 */}
+        <BitInputBall x={railX.en} y={66} label="EN" value={en} onToggle={() => setEn(en === 1 ? 0 : 1)} ariaLabel={`Alternar Enable (atual ${en})`} labelY={42} />
+        <BitInputBall x={railX.a1} y={66} label="A_1" value={a1} onToggle={() => setA1(a1 === 1 ? 0 : 1)} ariaLabel={`Alternar A1 (atual ${a1})`} labelY={42} />
+        <BitInputBall x={railX.a0} y={66} label="A_0" value={a0} onToggle={() => setA0(a0 === 1 ? 0 : 1)} ariaLabel={`Alternar A0 (atual ${a0})`} labelY={42} />
+
+        <text x={railX.a1n} y="86" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={a1 === 0 ? COBALT_DARK : MUTED}>
+          {renderSvgText("¬A_1")}
         </text>
-        <text x={railX.a1} y="66" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_1")}</text>
-        <text x={railX.a1n} y="66" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>{renderSvgText("¬A_1")}</text>
-        <text x={railX.a0} y="66" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_0")}</text>
-        <text x={railX.a0n} y="66" textAnchor="middle" fontFamily={MONO} fontSize="8" fill={MUTED}>{renderSvgText("¬A_0")}</text>
+        <text x={railX.a0n} y="86" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={a0 === 0 ? COBALT_DARK : MUTED}>
+          {renderSvgText("¬A_0")}
+        </text>
 
         {/* Trilhos verticais */}
-        <line x1={railX.en} y1="72" x2={railX.en} y2="268" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <line x1={railX.a1} y1="72" x2={railX.a1} y2="268" stroke={INK} strokeWidth="1.2" />
-        <line x1={railX.a1n} y1="90" x2={railX.a1n} y2="268" stroke={MUTED} strokeWidth="1.1" />
-        <line x1={railX.a0} y1="72" x2={railX.a0} y2="268" stroke={INK} strokeWidth="1.2" />
-        <line x1={railX.a0n} y1="90" x2={railX.a0n} y2="268" stroke={MUTED} strokeWidth="1.1" />
+        <Wire d={`M ${railX.en} 66 L ${railX.en} 322`} active={en === 1} width={1.5} />
+        <Wire d={`M ${railX.a1} 66 L ${railX.a1} 322`} active={a1 === 1} width={1.5} />
+        <Wire d={`M ${railX.a0} 66 L ${railX.a0} 322`} active={a0 === 1} width={1.5} />
 
-        {/* Inversores padrão (triângulo + bolha) para ¬A_1 e ¬A_0 */}
-        <line x1={railX.a1} y1="79" x2={railX.a1 + 4} y2="79" stroke={INK} strokeWidth="1" />
-        <Junction x={railX.a1} y={79} r={2} />
-        <NotGate x={railX.a1 + 4} y={79} w={20} h={12} bubbleR={2.5} />
-        <path d={`M ${railX.a1 + 24} 79 L ${railX.a1n} 79 L ${railX.a1n} 90`} fill="none" stroke={MUTED} strokeWidth="1.1" />
+        {/* Inversores A1 e A0 */}
+        <Wire d={`M ${railX.a1} 110 L 148 110`} active={a1 === 1} />
+        <Junction x={railX.a1} y={110} active={a1 === 1} r={2.6} />
+        <NotGate x={148} y={110} w={36} h={24} bubbleR={3.4} active={a1 === 0} />
+        <Wire d={`M 184 110 L ${railX.a1n} 110`} active={a1 === 0} />
+        <Wire d={`M ${railX.a1n} 110 L ${railX.a1n} 322`} active={a1 === 0} width={1.5} />
 
-        <line x1={railX.a0} y1="79" x2={railX.a0 + 4} y2="79" stroke={INK} strokeWidth="1" />
-        <Junction x={railX.a0} y={79} r={2} />
-        <NotGate x={railX.a0 + 4} y={79} w={20} h={12} bubbleR={2.5} />
-        <path d={`M ${railX.a0 + 24} 79 L ${railX.a0n} 79 L ${railX.a0n} 90`} fill="none" stroke={MUTED} strokeWidth="1.1" />
+        <Wire d={`M ${railX.a0} 110 L 286 110`} active={a0 === 1} />
+        <Junction x={railX.a0} y={110} active={a0 === 1} r={2.6} />
+        <NotGate x={286} y={110} w={36} h={24} bubbleR={3.4} active={a0 === 0} />
+        <Wire d={`M 322 110 L ${railX.a0n} 110`} active={a0 === 0} />
+        <Wire d={`M ${railX.a0n} 110 L ${railX.a0n} 322`} active={a0 === 0} width={1.5} />
 
-        {/* 4 portas AND com 3 entradas */}
-        {terms.map((t, idx) => (
-          <g key={idx}>
-            {[-6, 0, 6].map((dy, ti) => {
-              const rx = t.taps[ti];
-              return (
-                <g key={ti}>
-                  <circle cx={rx} cy={t.y + dy} r="2.2" fill={ti === 0 ? COBALT_DARK : INK} />
-                  <line x1={rx} y1={t.y + dy} x2="190" y2={t.y + dy} stroke={ti === 0 ? COBALT : INK} strokeWidth="1.05" />
-                </g>
-              );
-            })}
-            <AndGate x={190} y={t.y} highlight={idx === 2} label="AND" />
-            <line x1="218" y1={t.y} x2="234" y2={t.y} stroke={idx === 2 ? COBALT_DARK : INK} strokeWidth="1.25" />
-            <text
-              x="239"
-              y={t.y + 3}
-              fontFamily={MONO}
-              fontSize="7.6"
-              fontWeight={idx === 2 ? "700" : "600"}
-              fill={idx === 2 ? COBALT_DARK : INK}
-            >
-              {renderSvgText(t.label)}
-            </text>
-          </g>
-        ))}
+        {/* Quatro termos AND e saídas Y0..Y3 */}
+        {terms.map((term, idx) => {
+          const active = term.taps.every((rx) => railActive(rx));
+          return (
+            <g key={idx}>
+              {[-9, 0, 9].map((dy, ti) => {
+                const rx = term.taps[ti];
+                const tapActive = railActive(rx);
+                return (
+                  <g key={ti}>
+                    <Junction x={rx} y={term.y + dy} active={tapActive} r={2.4} />
+                    <Wire d={`M ${rx} ${term.y + dy} L ${gateX} ${term.y + dy}`} active={tapActive} width={1.35} />
+                  </g>
+                );
+              })}
+              <AndGate x={gateX} y={term.y} w={58} h={42} active={active} label="AND" strokeWidth={1.45} fontSize={9.2} />
+              <Wire d={`M ${gateX + 58} ${term.y} L 496 ${term.y}`} active={active} width={1.35} />
+              <circle cx="506" cy={term.y} r="8.5" fill={active ? COBALT : PAPER_SUBTLE} stroke={active ? COBALT_DARK : INK} strokeWidth="1.5" />
+              <text x="506" y={term.y + 3.4} textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={active ? PAPER : INK}>
+                {active ? "1" : "0"}
+              </text>
+              <text x="520" y={term.y + 3.2} fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={active ? COBALT_DARK : INK}>
+                {renderSvgText(term.label)}
+              </text>
+            </g>
+          );
+        })}
 
-        <rect x="28" y="282" width="312" height="28" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.9" />
-        <text x="184" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fontWeight="600" fill={INK}>{renderSvgText("Se EN = 0, todas as saídas Y_0..Y_3 permanecem em 0")}</text>
-
-        {/* Painel 2: Expansão 3->8 com dois 2->4 */}
-        <rect x="368" y="16" width="296" height="308" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="368" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="380" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-          EXPANSÃO 3 → 8
+        <rect x="28" y="346" width="624" height="30" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
+        <text x="340" y="365.5" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText(
+            en === 0
+              ? "EN = 0 · todas as saídas Y_0..Y_3 permanecem em 0"
+              : `EN = 1 · A_1A_0 = ${a1}${a0}₂ · Y_${code} = 1`
+          )}
         </text>
-        <text x="652" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          2 × (2→4)
-        </text>
-
-        {/* Barramento compartilhado A_1, A_0 */}
-        <text x="382" y="114" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_1")}</text>
-        <text x="382" y="132" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_0")}</text>
-        <line x1="404" y1="111" x2="486" y2="111" stroke={INK} strokeWidth="1.15" />
-        <line x1="404" y1="129" x2="486" y2="129" stroke={INK} strokeWidth="1.15" />
-        <circle cx="426" cy="111" r="2.1" fill={INK} />
-        <path d="M 426 111 L 426 219 L 486 219" fill="none" stroke={INK} strokeWidth="1.15" />
-        <circle cx="440" cy="129" r="2.1" fill={INK} />
-        <path d="M 440 129 L 440 237 L 486 237" fill="none" stroke={INK} strokeWidth="1.15" />
-
-        {/* A_2 controlando Enable de cada bloco */}
-        <text x="382" y="168" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("A_2")}</text>
-        <line x1="404" y1="165" x2="452" y2="165" stroke={COBALT_DARK} strokeWidth="1.25" />
-        <circle cx="416" cy="165" r="2.2" fill={COBALT_DARK} />
-        {/* Para DEC superior (via NOT) */}
-        <path d="M 416 165 L 416 150 L 452 150" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <NotGate x={452} y={150} highlight />
-        <line x1="474" y1="150" x2="486" y2="150" stroke={COBALT_DARK} strokeWidth="1.2" />
-        {/* Para DEC inferior (direto) */}
-        <path d="M 452 165 L 452 258 L 486 258" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-
-        {/* DEC superior (Y_0..Y_3) */}
-        <rect x="486" y="88" width="98" height="76" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <text x="535" y="118" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
-          DEC 2 → 4
-        </text>
-        <text x="535" y="133" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
-          (metade baixa)
-        </text>
-        <text x="492" y="153" fontFamily={MONO} fontSize="7.2" fontWeight="700" fill={COBALT_DARK}>
-          EN
-        </text>
-        {outYs.map((_, i) => (
-          <g key={`lo-${i}`}>
-            <line x1="584" y1={98 + i * 18} x2="610" y2={98 + i * 18} stroke={INK} strokeWidth="1.15" />
-            <text x="615" y={101 + i * 18} fontFamily={MONO} fontSize="8" fontWeight="600" fill={INK}>
-              {renderSvgText(`Y_${i}`)}
-            </text>
-          </g>
-        ))}
-
-        {/* DEC inferior (Y_4..Y_7) */}
-        <rect x="486" y="196" width="98" height="76" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.25" />
-        <text x="535" y="226" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-          DEC 2 → 4
-        </text>
-        <text x="535" y="241" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
-          (metade alta)
-        </text>
-        <text x="492" y="261" fontFamily={MONO} fontSize="7.2" fontWeight="700" fill={COBALT_DARK}>
-          EN
-        </text>
-        {outYs.map((_, i) => (
-          <g key={`hi-${i}`}>
-            <line x1="584" y1={206 + i * 18} x2="610" y2={206 + i * 18} stroke={COBALT_DARK} strokeWidth="1.15" />
-            <text x="615" y={209 + i * 18} fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-              {renderSvgText(`Y_${i + 4}`)}
-            </text>
-          </g>
-        ))}
-
-        <rect x="380" y="282" width="272" height="28" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
-        <text x="516" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("A_2 = 0 ativa Y_0..Y_3 · A_2 = 1 ativa Y_4..Y_7")}</text>
       </svg>
       {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
     </figure>
@@ -1497,126 +1600,222 @@ export function DecoderDiagram({
 }
 
 /**
- * 6.9: Multiplexador 2:1 em portas e árvore 4:1 construída com três MUX 2:1.
+ * 6.10b: Expansão hierárquica 3→8 com dois decodificadores 2→4 e Enable pelo bit A_2.
  */
-export function MuxDiagram({
-  caption = "Figura 6.12: MUX 2:1 com portas NOT, AND e OR; à direita, árvore de três MUX 2:1 formando um MUX 4:1.",
+export function DecoderExpansionDiagram({
+  caption = "Figura 6.10b: Expansão 3 → 8 com dois blocos 2 → 4: A_2 habilita um dos blocos via inversor e define a metade ativa.",
 }: DiagramProps) {
+  const outYs = [118, 162, 206, 250];
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 480" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="480" fill={PAPER} />
+
+        <g transform="translate(-434, 0) scale(1.5)">
+          <text x="380" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
+            EXPANSÃO 3 → 8
+          </text>
+          <text x="652" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+            2 × (2→4)
+          </text>
+
+          <text x="382" y="114" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_1")}</text>
+          <text x="382" y="132" fontFamily={MONO} fontSize="8" fontWeight="700" fill={INK}>{renderSvgText("A_0")}</text>
+          <line x1="404" y1="111" x2="486" y2="111" stroke={INK} strokeWidth="1.15" />
+          <line x1="404" y1="129" x2="486" y2="129" stroke={INK} strokeWidth="1.15" />
+          <circle cx="426" cy="111" r="2.1" fill={INK} />
+          <path d="M 426 111 L 426 219 L 486 219" fill="none" stroke={INK} strokeWidth="1.15" />
+          <circle cx="440" cy="129" r="2.1" fill={INK} />
+          <path d="M 440 129 L 440 237 L 486 237" fill="none" stroke={INK} strokeWidth="1.15" />
+
+          <text x="382" y="168" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("A_2")}</text>
+          <line x1="404" y1="165" x2="452" y2="165" stroke={COBALT_DARK} strokeWidth="1.25" />
+          <circle cx="416" cy="165" r="2.2" fill={COBALT_DARK} />
+          <path d="M 416 165 L 416 150 L 452 150" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
+          <NotGate x={452} y={150} highlight />
+          <line x1="474" y1="150" x2="486" y2="150" stroke={COBALT_DARK} strokeWidth="1.2" />
+          <path d="M 452 165 L 452 258 L 486 258" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
+
+          <rect x="486" y="88" width="98" height="76" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
+          <text x="535" y="118" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>
+            DEC 2 → 4
+          </text>
+          <text x="535" y="133" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
+            (metade baixa)
+          </text>
+          <text x="492" y="153" fontFamily={MONO} fontSize="7.2" fontWeight="700" fill={COBALT_DARK}>
+            EN
+          </text>
+          {outYs.map((_, i) => (
+            <g key={`lo-${i}`}>
+              <line x1="584" y1={98 + i * 18} x2="610" y2={98 + i * 18} stroke={INK} strokeWidth="1.15" />
+              <text x="615" y={101 + i * 18} fontFamily={MONO} fontSize="8" fontWeight="600" fill={INK}>
+                {renderSvgText(`Y_${i}`)}
+              </text>
+            </g>
+          ))}
+
+          <rect x="486" y="196" width="98" height="76" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.25" />
+          <text x="535" y="226" textAnchor="middle" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
+            DEC 2 → 4
+          </text>
+          <text x="535" y="241" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
+            (metade alta)
+          </text>
+          <text x="492" y="261" fontFamily={MONO} fontSize="7.2" fontWeight="700" fill={COBALT_DARK}>
+            EN
+          </text>
+          {outYs.map((_, i) => (
+            <g key={`hi-${i}`}>
+              <line x1="584" y1={206 + i * 18} x2="610" y2={206 + i * 18} stroke={COBALT_DARK} strokeWidth="1.15" />
+              <text x="615" y={209 + i * 18} fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+                {renderSvgText(`Y_${i + 4}`)}
+              </text>
+            </g>
+          ))}
+
+          <rect x="380" y="282" width="272" height="28" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
+          <text x="516" y="299.5" textAnchor="middle" fontFamily={MONO} fontSize="7.8" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("A_2 = 0 ativa Y_0..Y_3 · A_2 = 1 ativa Y_4..Y_7")}</text>
+        </g>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * 6.12a: Multiplexador 2:1 interativo em portas NOT, AND e OR.
+ */
+export function Mux2To1Diagram({
+  caption = "Figura 6.12a: MUX 2:1 com portas NOT, AND e OR: Y = ¬S·D_0 + S·D_1.",
+}: DiagramProps) {
+  const [d0, setD0] = useState<0 | 1>(0);
+  const [d1, setD1] = useState<0 | 1>(1);
+  const [s, setS] = useState<0 | 1>(0);
+  const nS = (s === 0 ? 1 : 0) as 0 | 1;
+  const p0 = (d0 === 1 && nS === 1 ? 1 : 0) as 0 | 1;
+  const p1 = (d1 === 1 && s === 1 ? 1 : 0) as 0 | 1;
+  const y = (p0 | p1) as 0 | 1;
+
   return (
     <figure className="diagram-figure">
       <svg viewBox="0 0 680 340" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
         <rect x="0" y="0" width="680" height="340" fill={PAPER} />
 
-        {/* Painel 1: MUX 2:1 em portas */}
-        <rect x="16" y="16" width="322" height="308" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="46" x2="338" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="28" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-          MUX 2:1 (PORTAS LÓGICAS)
-        </text>
-        <text x="326" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          1 seletor
-        </text>
+        <g transform="translate(72, -8) scale(1.55)">
+          <text x="28" y="38" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
+            MUX 2:1 (PORTAS LÓGICAS)
+          </text>
+          <text x="326" y="38" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+            1 seletor
+          </text>
 
-        {/* Entradas D_0, D_1, S */}
-        <text x="34" y="103" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>{renderSvgText("D_0")}</text>
-        <text x="34" y="163" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={INK}>{renderSvgText("D_1")}</text>
-        <text x="36" y="206" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
-          S
-        </text>
+          <BitInputBall x={42} y={100} label="D_0" value={d0} onToggle={() => setD0(d0 === 1 ? 0 : 1)} ariaLabel={`Alternar D0 (atual ${d0})`} labelX={16} labelY={103.5} labelAnchor="end" r={9.5} />
+          <BitInputBall x={42} y={160} label="D_1" value={d1} onToggle={() => setD1(d1 === 1 ? 0 : 1)} ariaLabel={`Alternar D1 (atual ${d1})`} labelX={16} labelY={163.5} labelAnchor="end" r={9.5} />
+          <BitInputBall x={42} y={203} label="S" value={s} onToggle={() => setS(s === 1 ? 0 : 1)} ariaLabel={`Alternar S (atual ${s})`} labelX={16} labelY={206.5} labelAnchor="end" r={9.5} />
 
-        {/* D_0 e D_1 -> ANDs */}
-        <line x1="58" y1="100" x2="150" y2="100" stroke={INK} strokeWidth="1.2" />
-        <line x1="58" y1="160" x2="150" y2="160" stroke={INK} strokeWidth="1.2" />
+          <Wire d="M 52 100 L 150 100" active={d0 === 1} width={1.2} />
+          <Wire d="M 52 160 L 150 160" active={d1 === 1} width={1.2} />
 
-        {/* S -> NOT -> AND superior e S direto -> AND inferior */}
-        <path d="M 52 203 L 82 203 L 82 110 L 96 110" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <NotGate x={96} y={110} highlight />
-        <line x1="118" y1="110" x2="150" y2="110" stroke={COBALT_DARK} strokeWidth="1.2" />
+          <Wire d="M 52 203 L 82 203 L 82 110 L 96 110" active={s === 1} width={1.2} />
+          <NotGate x={96} y={110} w={22} h={18} bubbleR={3} active={nS === 1} />
+          <Wire d="M 118 110 L 150 110" active={nS === 1} width={1.2} />
 
-        <path d="M 82 203 L 132 203 L 132 170 L 150 170" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <circle cx="82" cy="203" r="2.2" fill={COBALT_DARK} />
+          <Wire d="M 82 203 L 132 203 L 132 170 L 150 170" active={s === 1} width={1.2} />
+          <Junction x={82} y={203} active={s === 1} r={2.2} />
 
-        {/* Portas AND e OR */}
-        <AndGate x={150} y={105} label="AND" />
-        <AndGate x={150} y={165} label="AND" />
+          <AndGate x={150} y={105} active={p0 === 1} label="AND" />
+          <AndGate x={150} y={165} active={p1 === 1} label="AND" />
 
-        <path d="M 178 105 L 204 105 L 204 130 L 222 130" fill="none" stroke={INK} strokeWidth="1.2" />
-        <path d="M 178 165 L 204 165 L 204 140 L 222 140" fill="none" stroke={INK} strokeWidth="1.2" />
-        <OrGate x={219} y={135} highlight label="OR" />
-        <line x1="247" y1="135" x2="294" y2="135" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={294} y={135} dir="right" color={COBALT_DARK} />
-        <text x="301" y="138" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
-          Y
-        </text>
+          <Wire d="M 178 105 L 204 105 L 204 130 L 222 130" active={p0 === 1} width={1.2} />
+          <Wire d="M 178 165 L 204 165 L 204 140 L 222 140" active={p1 === 1} width={1.2} />
+          <OrGate x={219} y={135} active={y === 1} label="OR" />
+          <Wire d="M 247 135 L 306 135" active={y === 1} width={1.35} />
+          <ArrowHead x={308} y={135} dir="right" color={y === 1 ? COBALT_DARK : INK} />
+          <text x="314" y="138" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={y === 1 ? COBALT_DARK : INK}>
+            {`Y = ${y}`}
+          </text>
 
-        {/* Equação e tabela resumo */}
-        <rect x="30" y="232" width="294" height="76" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.95" />
-        <text x="177" y="253" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("Y = ¬S · D_0 + S · D_1")}</text>
-        <line x1="48" y1="264" x2="306" y2="264" stroke={RULE} strokeWidth="0.8" />
-        <text x="108" y="282" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fill={INK}>{renderSvgText("S = 0 → Y = D_0")}</text>
-        <text x="246" y="282" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fill={INK}>{renderSvgText("S = 1 → Y = D_1")}</text>
-        <text x="177" y="298" textAnchor="middle" fontFamily={SERIF} fontSize="9.3" fontStyle="italic" fill={MUTED}>
-          Atua como chave seletora controlada por S
-        </text>
+        </g>
+      </svg>
+      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
+    </figure>
+  );
+}
 
-        {/* Painel 2: Árvore MUX 4:1 (3 x 2:1) */}
-        <rect x="354" y="16" width="310" height="308" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="354" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="366" y="35" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
+/**
+ * 6.12b: Árvore MUX 4:1 interativa com três MUX 2:1 em dois níveis.
+ */
+export function Mux4To1TreeDiagram({
+  caption = "Figura 6.12b: Árvore de três MUX 2:1 formando um MUX 4:1, com S_0 no primeiro nível e S_1 no segundo.",
+}: DiagramProps) {
+  const [d0, setD0] = useState<0 | 1>(1);
+  const [d1, setD1] = useState<0 | 1>(0);
+  const [d2, setD2] = useState<0 | 1>(1);
+  const [d3, setD3] = useState<0 | 1>(0);
+  const [s0, setS0] = useState<0 | 1>(0);
+  const [s1, setS1] = useState<0 | 1>(0);
+
+  const mux0Out = (s0 === 0 ? d0 : d1) as 0 | 1;
+  const mux1Out = (s0 === 0 ? d2 : d3) as 0 | 1;
+  const yOut = (s1 === 0 ? mux0Out : mux1Out) as 0 | 1;
+  const selected = (s1 << 1) | s0;
+
+  return (
+    <figure className="diagram-figure">
+      <svg viewBox="0 0 680 480" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
+        <rect x="0" y="0" width="680" height="480" fill={PAPER} />
+
+        <text x="28" y="32" fontFamily={MONO} fontSize="10.2" fontWeight="700" fill={INK}>
           ÁRVORE MUX 4:1
         </text>
-        <text x="652" y="35" textAnchor="end" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
+        <text x="652" y="32" textAnchor="end" fontFamily={MONO} fontSize="8.8" fontWeight="700" fill={COBALT_DARK}>
           3 × MUX 2:1
         </text>
 
-        {/* Entradas D_0..D_3 */}
-        {[
-          { y: 92, label: "D_0" },
-          { y: 120, label: "D_1" },
-          { y: 176, label: "D_2" },
-          { y: 204, label: "D_3" },
-        ].map((inp) => (
-          <g key={inp.label}>
-            <text x="380" y={inp.y + 3} textAnchor="end" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
-              {renderSvgText(inp.label)}
-            </text>
-            <line x1="386" y1={inp.y} x2="416" y2={inp.y} stroke={INK} strokeWidth="1.2" />
-          </g>
-        ))}
+        {/* Entradas D0..D3 */}
+        <BitInputBall x={72} y={118} label="D_0" value={d0} onToggle={() => setD0(d0 === 1 ? 0 : 1)} ariaLabel={`Alternar D0 (atual ${d0})`} labelX={48} labelY={121.5} labelAnchor="end" />
+        <BitInputBall x={72} y={152} label="D_1" value={d1} onToggle={() => setD1(d1 === 1 ? 0 : 1)} ariaLabel={`Alternar D1 (atual ${d1})`} labelX={48} labelY={155.5} labelAnchor="end" />
+        <BitInputBall x={72} y={276} label="D_2" value={d2} onToggle={() => setD2(d2 === 1 ? 0 : 1)} ariaLabel={`Alternar D2 (atual ${d2})`} labelX={48} labelY={279.5} labelAnchor="end" />
+        <BitInputBall x={72} y={310} label="D_3" value={d3} onToggle={() => setD3(d3 === 1 ? 0 : 1)} ariaLabel={`Alternar D3 (atual ${d3})`} labelX={48} labelY={313.5} labelAnchor="end" />
 
-        {/* Linhas de seleção S_0 (por trás do MUX inferior para não cruzar o rótulo) */}
-        <line x1="442" y1="128" x2="442" y2="168" stroke={INK} strokeWidth="1.15" />
-        <line x1="442" y1="212" x2="442" y2="238" stroke={INK} strokeWidth="1.15" />
+        <Wire d="M 82 118 L 230 118" active={d0 === 1} width={1.5} />
+        <Wire d="M 82 152 L 230 152" active={d1 === 1} width={1.5} />
+        <Wire d="M 82 276 L 230 276" active={d2 === 1} width={1.5} />
+        <Wire d="M 82 310 L 230 310" active={d3 === 1} width={1.5} />
 
-        {/* MUX 2:1 superior (D_0, D_1) */}
-        <MuxGate x={416} y={78} w={52} h={56} taper={12} label="MUX" sublabel="2:1" strokeWidth={1.2} />
+        {/* Primeiro nível: dois MUX 2:1 controlados por S0 */}
+        <MuxGate x={230} y={84} w={88} h={102} taper={14} label="MUX" sublabel="2:1" pins={["0", "1"]} active={mux0Out === 1} strokeWidth={1.35} />
+        <MuxGate x={230} y={242} w={88} h={102} taper={14} label="MUX" sublabel="2:1" pins={["0", "1"]} active={mux1Out === 1} strokeWidth={1.35} />
 
-        {/* MUX 2:1 inferior (D_2, D_3) */}
-        <MuxGate x={416} y={162} w={52} h={56} taper={12} label="MUX" sublabel="2:1" strokeWidth={1.2} />
+        {/* Ligações do primeiro para o segundo nível */}
+        <Wire d="M 318 135 L 374 135 L 374 204 L 430 204" active={mux0Out === 1} width={1.45} />
+        <Wire d="M 318 293 L 374 293 L 374 240 L 430 240" active={mux1Out === 1} width={1.45} />
 
-        {/* Ligações intermediárias -> MUX final */}
-        <path d="M 468 106 L 494 106 L 494 134 L 518 134" fill="none" stroke={INK} strokeWidth="1.25" />
-        <path d="M 468 190 L 494 190 L 494 162 L 518 162" fill="none" stroke={INK} strokeWidth="1.25" />
+        {/* MUX final controlado por S1 */}
+        <MuxGate x={430} y={168} w={96} h={108} taper={14} label="MUX" sublabel="2:1" pins={["0", "1"]} active={yOut === 1} strokeWidth={1.45} />
 
-        {/* MUX 2:1 final */}
-        <MuxGate x={518} y={120} w={52} h={56} taper={12} highlight label="MUX" sublabel="2:1" strokeWidth={1.35} />
-
-        {/* Saída Y */}
-        <line x1="570" y1="148" x2="616" y2="148" stroke={COBALT_DARK} strokeWidth="1.4" />
-        <ArrowHead x={616} y={148} dir="right" color={COBALT_DARK} />
-        <text x="623" y="151" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
-          Y
+        <Wire d="M 526 222 L 604 222" active={yOut === 1} width={1.5} />
+        <ArrowHead x={606} y={222} dir="right" color={yOut === 1 ? COBALT_DARK : INK} size={3.6} />
+        <text x="614" y="226" fontFamily={MONO} fontSize="11" fontWeight="700" fill={yOut === 1 ? COBALT_DARK : INK}>
+          {`Y = ${yOut}`}
         </text>
 
-        {/* Rótulo S_0 e linha de seleção S_1 */}
-        <text x="442" y="252" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={INK}>{renderSvgText("S_0 (LSB)")}</text>
+        {/* Seletor S0 entre os dois níveis e seletor S1 na base */}
+        <Wire d="M 274 214 L 274 179" active={s0 === 1} width={1.35} />
+        <Wire d="M 274 214 L 274 249" active={s0 === 1} width={1.35} />
+        <BitInputBall x={274} y={214} label="S_0 (LSB)" value={s0} onToggle={() => setS0(s0 === 1 ? 0 : 1)} ariaLabel={`Alternar S0 (atual ${s0})`} labelX={248} labelY={217.5} labelAnchor="end" />
 
-        <line x1="544" y1="170" x2="544" y2="238" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <text x="544" y="252" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("S_1 (MSB)")}</text>
+        <Wire d="M 480 402 L 480 269" active={s1 === 1} width={1.35} />
+        <BitInputBall x={480} y={402} label="S_1 (MSB)" value={s1} onToggle={() => setS1(s1 === 1 ? 0 : 1)} ariaLabel={`Alternar S1 (atual ${s1})`} labelX={504} labelY={405.5} labelAnchor="start" />
 
-        <rect x="368" y="268" width="282" height="40" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
-        <text x="509" y="285" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>{renderSvgText("S_1 S_0 seleciona D_0, D_1, D_2 ou D_3")}</text>
-        <text x="509" y="299" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
+        {/* Rodapé com leitura atual */}
+        <rect x="28" y="430" width="624" height="36" fill={COBALT_WASH} stroke={COBALT} strokeWidth="0.9" />
+        <text x="340" y="447" textAnchor="middle" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={COBALT_DARK}>
+          {renderSvgText(`S_1 S_0 = ${s1}${s0}₂ → Y = D_${selected} = ${yOut}`)}
+        </text>
+        <text x="340" y="460" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fill={MUTED}>
           Generalização: MUX 2ᵏ:1 exige 2ᵏ − 1 blocos 2:1
         </text>
       </svg>
@@ -1626,133 +1825,10 @@ export function MuxDiagram({
 }
 
 /**
- * 6.11: Arquitetura completa da ALU combinando Adder/Subtractor, Unidade Lógica, Shifter, MUX e flags NZCV.
+ * 6.17: ALU combinacional interativa com seleção por ALUOp e flags N, Z, C e V.
  */
 export function AluArchitectureDiagram({
   caption = "Figura 6.17: ALU combinacional de n bits: somador/subtrator, unidade lógica e shifter selecionados por ALUOp[3:0], com flags N, Z, C e V.",
 }: DiagramProps) {
-  return (
-    <figure className="diagram-figure">
-      <svg viewBox="0 0 680 376" className="diagram-svg" role="img" aria-label={caption.replace(/_/g, " ")}>
-        <rect x="0" y="0" width="680" height="376" fill={PAPER} />
-        <rect x="16" y="16" width="648" height="344" fill={PAPER} stroke={RULE_STRONG} strokeWidth="1" />
-        <line x1="16" y1="46" x2="664" y2="46" stroke={RULE} strokeWidth="0.9" />
-        <text x="30" y="35" fontFamily={MONO} fontSize="9.5" fontWeight="700" fill={INK}>
-          ARQUITETURA COMPLETA DA ALU (n BITS)
-        </text>
-        <text x="650" y="35" textAnchor="end" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
-          A, B, ALUOp[3:0] → R, NZCV
-        </text>
-
-        {/* Barramentos de entrada A e B */}
-        <text x="34" y="101" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
-          A[n−1:0]
-        </text>
-        <text x="34" y="127" fontFamily={MONO} fontSize="8.6" fontWeight="700" fill={INK}>
-          B[n−1:0]
-        </text>
-        <line x1="88" y1="98" x2="156" y2="98" stroke={INK} strokeWidth="1.8" />
-        <line x1="88" y1="124" x2="156" y2="124" stroke={INK} strokeWidth="1.8" />
-
-        {/* Barramentos verticais para as outras unidades */}
-        <circle cx="108" cy="98" r="2.5" fill={INK} />
-        <path d="M 108 98 L 108 262 L 156 262" fill="none" stroke={INK} strokeWidth="1.5" />
-        <circle cx="108" cy="178" r="2.4" fill={INK} />
-        <line x1="108" y1="178" x2="156" y2="178" stroke={INK} strokeWidth="1.5" />
-
-        <circle cx="128" cy="124" r="2.5" fill={INK} />
-        <path d="M 128 124 L 128 282 L 156 282" fill="none" stroke={INK} strokeWidth="1.5" />
-        <circle cx="128" cy="202" r="2.4" fill={INK} />
-        <line x1="128" y1="202" x2="156" y2="202" stroke={INK} strokeWidth="1.5" />
-
-        {/* Bloco 1: Somador / Subtrator */}
-        <rect x="156" y="74" width="196" height="68" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1.35" />
-        <text x="254" y="102" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={COBALT_DARK}>
-          Somador / Subtrator
-        </text>
-        <text x="254" y="118" textAnchor="middle" fontFamily={MONO} fontSize="7.7" fill={INK}>{renderSvgText("ADD (A+B) · SUB (A−B) · C_0 = Sub")}</text>
-
-        {/* Bloco 2: Unidade Lógica bit a bit */}
-        <rect x="156" y="156" width="196" height="66" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <text x="254" y="184" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-          Unidade Lógica (bit a bit)
-        </text>
-        <text x="254" y="200" textAnchor="middle" fontFamily={MONO} fontSize="7.7" fill={MUTED}>
-          AND · OR · XOR · NOT
-        </text>
-
-        {/* Bloco 3: Deslocador (Barrel Shifter) */}
-        <rect x="156" y="238" width="196" height="62" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <text x="254" y="265" textAnchor="middle" fontFamily={MONO} fontSize="9.2" fontWeight="700" fill={INK}>
-          Shifter (Barrel)
-        </text>
-        <text x="254" y="281" textAnchor="middle" fontFamily={MONO} fontSize="7.7" fill={MUTED}>
-          SHL · SHR · SAR (estágios 2ᵏ)
-        </text>
-
-        {/* Saídas das 3 unidades para o MUX */}
-        <path d="M 352 108 L 386 108 L 386 132 L 414 132" fill="none" stroke={COBALT_DARK} strokeWidth="1.6" />
-        <line x1="352" y1="189" x2="414" y2="189" stroke={INK} strokeWidth="1.6" />
-        <path d="M 352 269 L 386 269 L 386 246 L 414 246" fill="none" stroke={INK} strokeWidth="1.6" />
-
-        {/* MUX de Saída */}
-        <MuxGate x={414} y={104} w={58} h={170} taper={20} fill={PAPER} highlight label="MUX" sublabel="Saída" strokeWidth={1.5} />
-
-        {/* Controle ALUOp */}
-        <text x="443" y="294" textAnchor="middle" fontFamily={MONO} fontSize="8.4" fontWeight="700" fill={COBALT_DARK}>
-          ALUOp[3:0]
-        </text>
-        <line x1="443" y1="282" x2="443" y2="264" stroke={COBALT_DARK} strokeWidth="1.3" />
-        <ArrowHead x={443} y={264} dir="up" color={COBALT_DARK} size={3.2} />
-        {/* Derivação sutil de Sub a partir de ALUOp */}
-        <path d="M 412 291 L 398 291 L 398 62 L 254 62 L 254 74" fill="none" stroke={COBALT} strokeWidth="1" strokeDasharray="3 2" />
-        <ArrowHead x={254} y={74} dir="down" color={COBALT} size={3} />
-        <text x="326" y="59" textAnchor="middle" fontFamily={MONO} fontSize="7.2" fill={COBALT_DARK}>
-          Sub (decodificado)
-        </text>
-
-        {/* Saída de resultado R */}
-        <line x1="472" y1="189" x2="578" y2="189" stroke={COBALT_DARK} strokeWidth="2.1" />
-        <ArrowHead x={578} y={189} dir="right" color={COBALT_DARK} size={4.2} />
-        <text x="584" y="192" fontFamily={MONO} fontSize="9" fontWeight="700" fill={COBALT_DARK}>
-          R[n−1:0]
-        </text>
-
-        {/* Derivações de R para N e Z */}
-        <circle cx="526" cy="189" r="2.6" fill={COBALT_DARK} />
-        <path d="M 526 189 L 526 226" fill="none" stroke={COBALT_DARK} strokeWidth="1.2" />
-        <text x="532" y="212" fontFamily={MONO} fontSize="7.1" fill={COBALT_DARK}>
-          R[n−1], R==0
-        </text>
-
-        {/* Derivações de C_out e V do Somador/Subtrator para Flags */}
-        <path d="M 352 88 L 496 88 L 496 270 L 508 270" fill="none" stroke={INK} strokeWidth="1.15" strokeDasharray="3 2" />
-        <text x="406" y="81" textAnchor="start" fontFamily={MONO} fontSize="7.2" fill={INK}>{renderSvgText("C_n, V = Cₙ₋₁ ⊕ Cₙ")}</text>
-
-        {/* Bloco Flags NZCV */}
-        <rect x="508" y="226" width="136" height="82" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="1.2" />
-        <rect x="508" y="226" width="136" height="20" fill={COBALT_WASH} stroke={COBALT} strokeWidth="1" />
-        <text x="576" y="239.5" textAnchor="middle" fontFamily={MONO} fontSize="8" fontWeight="700" fill={COBALT_DARK}>
-          FLAGS DE ESTADO
-        </text>
-        <text x="520" y="261" fontFamily={MONO} fontSize="7.7" fontWeight="700" fill={INK}>
-          N = R[n−1]
-        </text>
-        <text x="520" y="275" fontFamily={MONO} fontSize="7.7" fontWeight="700" fill={INK}>
-          Z = (R == 0)
-        </text>
-        <text x="520" y="289" fontFamily={MONO} fontSize="7.7" fontWeight="700" fill={INK}>{renderSvgText("C = C_n / bit deslocado")}</text>
-        <text x="520" y="302" fontFamily={MONO} fontSize="7.7" fontWeight="700" fill={INK}>
-          V = Cₙ₋₁ ⊕ Cₙ
-        </text>
-
-        {/* Barra de rodapé */}
-        <rect x="30" y="324" width="620" height="24" fill={PAPER_SUBTLE} stroke={RULE_STRONG} strokeWidth="0.9" />
-        <text x="340" y="339.5" textAnchor="middle" fontFamily={MONO} fontSize="7.4" fontWeight="600" fill={INK}>
-          ALUOp[3:0] é decodificado em Sub, operação lógica, tipo de deslocamento e seleção do MUX; as unidades calculam em paralelo.
-        </text>
-      </svg>
-      {caption && <figcaption className="diagram-caption">{renderRichText(caption)}</figcaption>}
-    </figure>
-  );
+  return <AluArchitectureInteractive caption={caption} />;
 }

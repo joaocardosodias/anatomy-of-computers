@@ -65,6 +65,19 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
+    O laço ímpar não possui ponto de equilíbrio estável: qualquer nível
+    injetado percorre as três portas e retorna invertido, alimentando a próxima
+    alternância. A saída <code>Y</code> transforma esse atraso em uma onda
+    quadrada contínua.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <RingOscillatorDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
     Se cada inversor introduz um atraso <code>t<sub>NOT</sub></code>, a onda
     percorre as três portas uma vez para inverter de <code>0</code> para{" "}
     <code>1</code> e outra vez para retornar de <code>1</code> para{" "}
@@ -73,16 +86,22 @@
     inversor realimentado em si mesmo (<code>Y = ¬Y</code>) não sustenta essa
     oscilação no silício: em um único estágio CMOS, o atraso contínuo de carga
     e descarga das capacitâncias internas (Seção 5.5.3) faz o nó estacionar
-    perto de <code>V<sub>DD</sub> / 2</code>,
-    onde pMOS e nMOS conduzem juntos. Três inversores é o menor número ímpar
-    capaz de acumular atraso de fase e ganho suficientes para tornar esse
-    ponto instável e manter a onda alternando entre <code>0</code> e{" "}
-    <code>1</code>.
+    perto de <code>V<sub>DD</sub> / 2</code>, onde pMOS e nMOS conduzem juntos.
+    Três inversores é o menor número ímpar capaz de acumular atraso de fase e
+    ganho suficientes para tornar esse ponto instável e manter a onda alternando
+    entre <code>0</code> e <code>1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A forma de onda da saída <code>Y</code> alterna entre <code>0</code> e{" "}
+    <code>1</code> com meio período igual a três atrasos de porta; cada volta
+    completa pelo anel inverte o nível e fecha um ciclo de{" "}
+    <code>6 · t<sub>NOT</sub></code> (Figura 7.1c).
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan>
-  <RingOscillatorDiagram />
+  <RingOscillatorWaveformDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
@@ -158,6 +177,20 @@
 <BroadsheetSpan>
   <ClockWaveformDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O trecho em nível alto mostra a fração do período em que o clock permanece
+    em <code>1</code>; as transições verticais marcam as bordas de subida e de
+    descida, e <code>T</code> é o intervalo entre duas subidas consecutivas.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A relação entre frequência e período atravessa das escalas eletromecânicas
+    às portas CMOS atuais: saltos de mil vezes na frequência encurtam o período
+    na mesma proporção, chegando a <code>250 ps</code> em <code>4 GHz</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable

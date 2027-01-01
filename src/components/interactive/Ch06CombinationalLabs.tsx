@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { renderRichText } from "../RichText";
 import {
   ACCENT,
   ACCENT_DEEP,
   ACCENT_WASH,
+  DiagramFigure,
   INK,
   MUTED,
   PAPER,
@@ -14,7 +14,6 @@ import {
 import {
   AndGate,
   Junction,
-  NotGate,
   OrGate,
   SignalDot,
   Wire,
@@ -24,9 +23,6 @@ import {
 /* ==========================================================================
    Laboratórios interativos do Capítulo 06 (Lógica Combinacional):
    - FIGURA 6.5:  FullAdderCircuitLab
-   - FIGURA 6.11: DecoderInteractiveLab
-   - FIGURA 6.13: MuxInteractiveLab
-   - FIGURA 6.18: AluInteractiveLab
 
    Regras: apenas variáveis CSS do tema (claro/escuro), sem timers,
    sem hex fixo, sem travessão longo, fiação ortogonal em 90°,
@@ -115,80 +111,172 @@ function GateXor({
   return <XorGate x={x - 3} y={y} w={w + 6} h={h} anchor="center" active={active} label={label} strokeWidth={active ? 2 : 1.5} />;
 }
 
-function GateNotSmall({
+function ClickPin({
   x,
   y,
-  active,
+  value,
+  label,
+  labelOffset = 16,
+  align = "end",
+  ariaLabel,
+  onClick,
 }: {
   x: number;
   y: number;
-  active: boolean;
+  value: Bit;
+  label?: string;
+  labelOffset?: number;
+  align?: "start" | "middle" | "end";
+  ariaLabel: string;
+  onClick: () => void;
 }) {
-  return <NotGate x={x - 8} y={y} w={19} h={14} bubbleR={3.2} active={active} strokeWidth={1.4} />;
+  const active = value === 1;
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      style={{ cursor: "pointer", outline: "none" }}
+    >
+      <circle
+        cx={x}
+        cy={y}
+        r={14.5}
+        fill="none"
+        stroke={active ? ACCENT_DEEP : RULE_STRONG}
+        strokeDasharray="2.5 2"
+        strokeWidth={1}
+        opacity={0.75}
+      />
+      <SignalDot x={x} y={y} value={value} label={label} align={align} labelOffset={labelOffset} />
+    </g>
+  );
 }
 
-function BitToggleRow({
-  prefix,
-  value,
-  onChange,
-  showDec = false,
+function BitCell({
+  x,
+  y,
+  bit,
+  ariaLabel,
+  onClick,
 }: {
-  prefix: string;
-  value: number;
-  onChange: (next: number) => void;
-  showDec?: boolean;
+  x: number;
+  y: number;
+  bit: Bit;
+  ariaLabel: string;
+  onClick: () => void;
+}) {
+  const active = bit === 1;
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      style={{ cursor: "pointer", outline: "none" }}
+    >
+      <circle
+        cx={x + 14}
+        cy={y + 13}
+        r="13.2"
+        fill="none"
+        stroke={active ? ACCENT_DEEP : RULE_STRONG}
+        strokeDasharray="2.5 2"
+        strokeWidth="1"
+        opacity="0.75"
+      />
+      <circle
+        cx={x + 14}
+        cy={y + 13}
+        r="10.5"
+        fill={active ? ACCENT : PAPER}
+        stroke={active ? ACCENT_DEEP : INK}
+        strokeWidth="1.5"
+      />
+      <text
+        x={x + 14}
+        y={y + 16.5}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="10.2"
+        fontWeight="700"
+        fill={active ? PAPER : INK}
+        style={{ pointerEvents: "none" }}
+      >
+        {bit}
+      </text>
+    </g>
+  );
+}
+
+function SvgChoice({
+  x,
+  y,
+  w,
+  h,
+  label,
+  active,
+  ariaLabel,
+  onClick,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  label: string;
+  active: boolean;
+  ariaLabel: string;
+  onClick: () => void;
 }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        gap: "0.35rem",
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
       }}
+      style={{ cursor: "pointer", outline: "none" }}
     >
-      <span
-        style={{
-          fontFamily: MONO,
-          fontSize: "0.68rem",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          color: MUTED,
-          fontWeight: 600,
-          marginRight: "0.2rem",
-        }}
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        fill={active ? ACCENT : PAPER}
+        stroke={active ? ACCENT_DEEP : RULE_STRONG}
+        strokeWidth={active ? 1.4 : 0.9}
+      />
+      <text
+        x={x + w / 2}
+        y={y + h / 2 + 3}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize="8.4"
+        fontWeight="700"
+        letterSpacing="0.02em"
+        fill={active ? PAPER : INK}
       >
-        {prefix}:
-      </span>
-      {[3, 2, 1, 0].map((idx) => {
-        const bit = ((value >> idx) & 1) as Bit;
-        return (
-          <button
-            key={idx}
-            type="button"
-            className={bit === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={bit === 1}
-            onClick={() => onChange(toggleBit(value, idx))}
-            style={{ padding: "0.3rem 0.56rem", minWidth: "2.35rem" }}
-            title={`${prefix}${idx} = ${bit}`}
-          >
-            {bit}
-          </button>
-        );
-      })}
-      {showDec && (
-        <span
-          style={{
-            fontFamily: MONO,
-            fontSize: "0.72rem",
-            color: MUTED,
-            marginLeft: "0.25rem",
-          }}
-        >
-          ({value} / {formatSigned4(value)})
-        </span>
-      )}
-    </div>
+        {label}
+      </text>
+    </g>
   );
 }
 
@@ -209,77 +297,10 @@ export function FullAdderCircuitLab() {
   const total = a + b + cin;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 6.5 · FULL-ADDER INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Circuito interno dos blocos HA 1 e HA 2: as cinco portas
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          {renderRichText(
-            "Alterne A, B e C_in e acompanhe os sinais S₁, C₁ e C₂ até S e C_out."
-          )}
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-          }}
-        >
-          <button
-            type="button"
-            className={a === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={a === 1}
-            onClick={() => setA(a === 1 ? 0 : 1)}
-          >
-            A = {a}
-          </button>
-          <button
-            type="button"
-            className={b === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={b === 1}
-            onClick={() => setB(b === 1 ? 0 : 1)}
-          >
-            B = {b}
-          </button>
-          <button
-            type="button"
-            className={cin === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={cin === 1}
-            onClick={() => setCin(cin === 1 ? 0 : 1)}
-          >
-            {renderRichText(`C_in = ${cin}`)}
-          </button>
-          <span
-            style={{
-              fontFamily: MONO,
-              fontSize: "0.76rem",
-              color: MUTED,
-              marginLeft: "0.4rem",
-            }}
-          >
-            {`${a} + ${b} + ${cin} = ${total} (binário ${cout}${sum})`}
-          </span>
-        </div>
-
-        <svg
-          viewBox="0 0 680 264"
-          role="img"
-          aria-label={`Full-adder com A=${a}, B=${b}, C de entrada=${cin}. Saídas S=${sum} e C de saída=${cout}.`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
-        >
-          <rect x="0" y="0" width="680" height="264" fill={PAPER} />
+    <DiagramFigure
+      viewBox="0 0 680 264"
+      caption="Figura 6.5: Full-adder com dois half-adders e uma porta OR."
+    >
 
           {/* Rótulos dos estágios */}
           <rect
@@ -309,11 +330,11 @@ export function FullAdderCircuitLab() {
           </text>
 
           {/* Fios de entrada A e B até XOR1 e AND1 */}
-          <Wire d="M 64 66 L 185 66" active={a === 1} />
+          <Wire d="M 64 52 L 82 52 L 82 66 L 185 66" active={a === 1} />
           <Wire d="M 108 66 L 108 186 L 190 186" active={a === 1} />
           <Junction x={108} y={66} active={a === 1} />
 
-          <Wire d="M 64 90 L 185 90" active={b === 1} />
+          <Wire d="M 64 104 L 90 104 L 90 90 L 185 90" active={b === 1} />
           <Wire d="M 134 90 L 134 206 L 190 206" active={b === 1} />
           <Junction x={134} y={90} active={b === 1} />
 
@@ -358,715 +379,18 @@ export function FullAdderCircuitLab() {
           </text>
 
           {/* Nós de entrada */}
-          <SignalDot x={54} y={66} value={a} label="A" align="end" labelOffset={15} />
-          <SignalDot x={54} y={90} value={b} label="B" align="end" labelOffset={15} />
-          <SignalDot x={54} y={148} value={cin} label="Cin" align="end" labelOffset={15} />
+          <ClickPin x={54} y={52} value={a} label="A" align="end" labelOffset={26} ariaLabel={`Alternar A (atual ${a})`} onClick={() => setA(a === 1 ? 0 : 1)} />
+          <ClickPin x={54} y={104} value={b} label="B" align="end" labelOffset={26} ariaLabel={`Alternar B (atual ${b})`} onClick={() => setB(b === 1 ? 0 : 1)} />
+          <ClickPin x={54} y={148} value={cin} label="C_in" align="end" labelOffset={26} ariaLabel={`Alternar C_in (atual ${cin})`} onClick={() => setCin(cin === 1 ? 0 : 1)} />
 
           {/* Nós de saída */}
           <SignalDot x={612} y={86} value={sum} label="S" align="start" labelOffset={16} />
-          <SignalDot x={612} y={172} value={cout} label="Cout" align="start" labelOffset={16} />
-        </svg>
+          <SignalDot x={612} y={172} value={cout} label="C_out" align="start" labelOffset={16} />
 
-        <div className={cout === 1 ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">{`${cout}${sum}₂ = ${total}₁₀`}</span>
-          HA 1 soma <code>A + B</code> dando <strong>S₁ = {s1}</strong> e <strong>C₁ = {c1}</strong>; HA 2 soma <code>{renderRichText("S₁ + C_in")}</code> dando <strong>S = {sum}</strong> e <strong>C₂ = {c2}</strong>; a porta OR entrega <strong>{renderRichText(`C_out = C₁ + C₂ = ${cout}`)}</strong>.
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
-   FIGURA 6.10 · Ripple-Carry Adder e Subtrator de 4 bits
-   ========================================================================== */
-
-export function RippleAdderSubtractorLab() {
-  const [a, setA] = useState(5);
-  const [b, setB] = useState(2);
-  const [sub, setSub] = useState<Bit>(0);
-
-  const SUB = ["₀", "₁", "₂", "₃", "₄"];
-  const SERIF = "var(--font-serif)";
-
-  const bXor: Bit[] = [0, 1, 2, 3].map((i) => (((b >> i) & 1) ^ sub) as Bit);
-  const carries: Bit[] = [sub, 0, 0, 0, 0];
-  const sums: Bit[] = [0, 0, 0, 0];
-  for (let i = 0; i < 4; i++) {
-    const ai = (a >> i) & 1;
-    const bi = bXor[i];
-    const ci = carries[i];
-    sums[i] = (ai ^ bi ^ ci) as Bit;
-    carries[i + 1] = ((ai & bi) | (ci & (ai ^ bi))) as Bit;
-  }
-  const result = (sums[3] << 3) | (sums[2] << 2) | (sums[1] << 1) | sums[0];
-  const cFlag = carries[4];
-  const vFlag = (carries[3] ^ carries[4]) as Bit;
-
-  // Posições X dos 4 somadores (MSB à esquerda, LSB à direita)
-  const faX = [184, 300, 416, 532]; // índices 0->bit3, 1->bit2, 2->bit1, 3->bit0
-
-  return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 6.10 · RIPPLE-CARRY ADDER E SUBTRATOR DE 4 BITS
-          </div>
-          <h3 className="interactive-lab-title">
-            Inversão condicional por XOR, cadeia de carry e distinção C vs. V
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          {renderRichText(
-            "Alterne ADD/SUB e acompanhe C = C₄ (sem inversão) e V = C₃ ⊕ C₄."
-          )}
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: "0.65rem",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.1rem" }}>
-            <BitToggleRow prefix="A[3:0]" value={a} onChange={setA} showDec />
-            <BitToggleRow prefix="B[3:0]" value={b} onChange={setB} showDec />
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.55rem" }}>
-            <button
-              type="button"
-              className={sub === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={sub === 1}
-              onClick={() => setSub(sub === 1 ? 0 : 1)}
-            >
-              {sub === 1 ? "SUB (Sub = 1)" : "ADD (Sub = 0)"}
-            </button>
-            <button
-              type="button"
-              className="editorial-btn"
-              onClick={() => {
-                setA(7);
-                setB(2);
-                setSub(0);
-              }}
-            >
-              7 + 2 (V=1)
-            </button>
-            <button
-              type="button"
-              className="editorial-btn"
-              onClick={() => {
-                setA(5);
-                setB(8);
-                setSub(1);
-              }}
-            >
-              5 − 8
-            </button>
-          </div>
-        </div>
-
-        <svg
-          viewBox="0 0 680 310"
-          role="img"
-          aria-label={`Ripple-carry adder e subtrator de 4 bits interativo: A=${a}, B=${b}, modo ${sub ? "SUB" : "ADD"}, resultado binário ${toBin4(result)}, C=${cFlag}, V=${vFlag}`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
-        >
-          <rect x="0" y="0" width="680" height="310" fill={PAPER} />
-
-          {/* Barramento horizontal compartilhado Sub (entra nos 4 XOR e em C₀) */}
-          <Wire d="M 82 54 L 614 54 L 614 179 L 569 179" active={sub === 1} />
-          <g>
-            <ellipse
-              cx="54"
-              cy="54"
-              rx="28"
-              ry="12"
-              fill={sub === 1 ? ACCENT_WASH : PAPER_SUBTLE}
-              stroke={sub === 1 ? ACCENT_DEEP : INK}
-              strokeWidth={sub === 1 ? 1.6 : 1.3}
-            />
-            <text
-              x="54"
-              y="57.5"
-              textAnchor="middle"
-              fontFamily={MONO}
-              fontSize="8.6"
-              fontWeight="700"
-              fill={sub === 1 ? ACCENT_DEEP : INK}
-            >
-              {`Sub=${sub}`}
-            </text>
-          </g>
-
-          {[3, 2, 1, 0].map((bit, col) => {
-            const cx = faX[col];
-            const ai = ((a >> bit) & 1) as Bit;
-            const bi = ((b >> bit) & 1) as Bit;
-            const bxi = bXor[bit];
-            const si = sums[bit];
-            const xorX = cx + 19;
-            return (
-              <g key={bit}>
-                {/* A_i descendo direto no FA (halo PAPER separa do barramento Sub em y=54) */}
-                <path d={`M ${cx - 19} 32 L ${cx - 19} 148`} fill="none" stroke={PAPER} strokeWidth={5.5} />
-                <Wire d={`M ${cx - 19} 32 L ${cx - 19} 148`} active={ai === 1} />
-                <text
-                  x={cx - 19}
-                  y="23"
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="8.8"
-                  fontWeight="700"
-                  fill={ai === 1 ? ACCENT_DEEP : INK}
-                >
-                  {`A${SUB[bit]}=${ai}`}
-                </text>
-
-                {/* B_i entrando no XOR (halo PAPER separa do barramento Sub em y=54) */}
-                <path d={`M ${xorX + 7} 32 L ${xorX + 7} 84.5`} fill="none" stroke={PAPER} strokeWidth={5.5} />
-                <Wire d={`M ${xorX + 7} 32 L ${xorX + 7} 84.5`} active={bi === 1} />
-                <text
-                  x={xorX + 8}
-                  y="23"
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="8.8"
-                  fontWeight="700"
-                  fill={bi === 1 ? ACCENT_DEEP : INK}
-                >
-                  {`B${SUB[bit]}=${bi}`}
-                </text>
-
-                {/* Derivação da linha Sub até o XOR (para no arco externo em y=84.5) */}
-                <Wire d={`M ${xorX - 7} 54 L ${xorX - 7} 84.5`} active={sub === 1} />
-                <Junction x={xorX - 7} y={54} active={sub === 1} />
-
-                {/* Porta XOR vertical real (B_i ⊕ Sub) */}
-                <g>
-                  <path
-                    d={`M ${xorX - 15} 82 Q ${xorX} 91 ${xorX + 15} 82`}
-                    fill="none"
-                    stroke={bxi === 1 ? ACCENT_DEEP : INK}
-                    strokeWidth={sub === 1 || bxi === 1 ? 1.55 : 1.3}
-                  />
-                  <path
-                    d={`M ${xorX - 15} 87 Q ${xorX} 96 ${xorX + 15} 87 L ${xorX + 15} 99 Q ${xorX + 13} 115 ${xorX} 123 Q ${xorX - 13} 115 ${xorX - 15} 99 Z`}
-                    fill={bxi === 1 ? ACCENT_WASH : PAPER_SUBTLE}
-                    stroke={bxi === 1 ? ACCENT_DEEP : INK}
-                    strokeWidth={sub === 1 || bxi === 1 ? 1.55 : 1.3}
-                  />
-                  <text
-                    x={xorX}
-                    y="107"
-                    textAnchor="middle"
-                    fontFamily={MONO}
-                    fontSize="6.8"
-                    fontWeight="700"
-                    fill={bxi === 1 ? ACCENT_DEEP : MUTED}
-                  >
-                    XOR
-                  </text>
-                </g>
-
-                {/* Saída do XOR para o FA */}
-                <Wire d={`M ${xorX} 123 L ${xorX} 148`} active={bxi === 1} />
-
-                {/* Bloco Full-Adder FA_i (cantos retos 0px) */}
-                <rect
-                  x={cx - 37}
-                  y={148}
-                  width={74}
-                  height={62}
-                  fill={si === 1 ? ACCENT_WASH : PAPER_SUBTLE}
-                  stroke={si === 1 ? ACCENT_DEEP : INK}
-                  strokeWidth={1.5}
-                />
-                <text
-                  x={cx}
-                  y={175}
-                  textAnchor="middle"
-                  fontFamily={SERIF}
-                  fontSize="14.5"
-                  fill={INK}
-                >
-                  {`FA${SUB[bit]}`}
-                </text>
-                <text
-                  x={cx}
-                  y={194}
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="7.8"
-                  fill={MUTED}
-                >
-                  {`${ai} + ${bxi} + ${carries[bit]}`}
-                </text>
-
-                {/* Saída S_i */}
-                <Wire d={`M ${cx} 210 L ${cx} 244`} active={si === 1} />
-                <SignalDot x={cx} y={254} value={si} />
-                <text
-                  x={cx}
-                  y={278}
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="8.8"
-                  fontWeight="700"
-                  fill={INK}
-                >
-                  {`S${SUB[bit]}`}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Cadeia de Carry C₀ -> C₁ -> C₂ -> C₃ -> C₄ */}
-          <text
-            x="592"
-            y="170"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="7.9"
-            fontWeight="700"
-            fill={carries[0] === 1 ? ACCENT_DEEP : MUTED}
-          >
-            {`C₀=${carries[0]}`}
+          <text x="340" y="250" textAnchor="middle" fontFamily={MONO} fontSize="8.6" fill={cout === 1 ? ACCENT_DEEP : MUTED}>
+            {`${a} + ${b} + ${cin} = ${total}  (${cout}${sum}₂)`}
           </text>
-          {[0, 1, 2].map((col) => {
-            const cIdx = 3 - col;
-            const cVal = carries[cIdx];
-            const xRight = faX[col + 1] - 37;
-            const xLeft = faX[col] + 37;
-            return (
-              <g key={`c-${cIdx}`}>
-                <Wire d={`M ${xRight} 179 L ${xLeft} 179`} active={cVal === 1} />
-                <text
-                  x={(xLeft + xRight) / 2}
-                  y="170"
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize="7.9"
-                  fontWeight="700"
-                  fill={cVal === 1 ? ACCENT_DEEP : MUTED}
-                >
-                  {`C${SUB[cIdx]}=${cVal}`}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Saída C = C₄ (Carry/Borrow bruto) */}
-          <Wire d="M 147 179 L 68 179" active={cFlag === 1} />
-          <SignalDot x={58} y={179} value={cFlag} label="C = C₄" align="end" labelOffset={14} />
-
-          {/* Detector de overflow com sinal: porta XOR vertical V = C₃ ⊕ C₄ (fios param no arco externo em y=234) */}
-          <line x1={176} y1={222} x2={192} y2={222} stroke={PAPER} strokeWidth={7} />
-          <Wire d="M 242 179 L 242 222 L 114 222 L 114 234" active={carries[3] === 1} />
-          <Junction x={242} y={179} active={carries[3] === 1} />
-          <Wire d="M 94 179 L 94 234" active={cFlag === 1} />
-          <Junction x={94} y={179} active={cFlag === 1} />
-          <g>
-            <path
-              d="M 85 231 Q 104 242 123 231"
-              fill="none"
-              stroke={vFlag === 1 ? ACCENT_DEEP : INK}
-              strokeWidth={vFlag === 1 ? 1.8 : 1.4}
-            />
-            <path
-              d="M 85 237 Q 104 248 123 237 L 123 251 Q 121 267 104 275 Q 87 267 85 251 Z"
-              fill={vFlag === 1 ? ACCENT_WASH : PAPER_SUBTLE}
-              stroke={vFlag === 1 ? ACCENT_DEEP : INK}
-              strokeWidth={vFlag === 1 ? 1.8 : 1.4}
-            />
-            <text
-              x="104"
-              y="258"
-              textAnchor="middle"
-              fontFamily={MONO}
-              fontSize="7.8"
-              fontWeight="700"
-              fill={vFlag === 1 ? ACCENT_DEEP : INK}
-            >
-              XOR
-            </text>
-          </g>
-          <Wire d="M 104 275 L 104 286" active={vFlag === 1} />
-          <text
-            x="104"
-            y="299"
-            textAnchor="middle"
-            fontFamily={MONO}
-            fontSize="8.2"
-            fontWeight="700"
-            fill={vFlag === 1 ? ACCENT_DEEP : INK}
-          >
-            {`V = ${vFlag} (C₃ ⊕ C₄)`}
-          </text>
-        </svg>
-
-        <div className={vFlag === 1 ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">
-            {`${toBin4(result)}₂ · C=${cFlag} · V=${vFlag}`}
-          </span>
-          {(() => {
-            const fmtSigned = (n: number) => (n < 0 ? `−${Math.abs(n)}` : String(n));
-            const sA = fmtSigned(toSigned4(a));
-            const sbVal = toSigned4(b);
-            const sB = sub === 1 && sbVal < 0 ? `(${fmtSigned(sbVal)})` : fmtSigned(sbVal);
-            const sR = fmtSigned(toSigned4(result));
-            return (
-              <>
-                Sem sinal (módulo 16): <strong>{a} {sub ? "−" : "+"} {b} → {result}</strong> (C = C₄ = {cFlag}{sub ? (cFlag === 1 ? ": sem empréstimo, A ≥ B" : ": com empréstimo, A < B") : ""}; erro sem sinal = C₄ ⊕ Sub = {cFlag ^ sub}). Com sinal (complemento de 2): <strong>{sA} {sub ? "−" : "+"} {sB} → {sR}</strong>{vFlag === 1 ? " (OVERFLOW: o resultado real não cabe em −8..+7)." : " (sem overflow)."}
-              </>
-            );
-          })()}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
-   FIGURA 6.11 · Decodificador 2→4 Interativo
-   ========================================================================== */
-
-export function DecoderInteractiveLab() {
-  const [en, setEn] = useState<Bit>(1);
-  const [a1, setA1] = useState<Bit>(1);
-  const [a0, setA0] = useState<Bit>(0);
-
-  const code = (a1 << 1) | a0;
-  const outputs: Bit[] = [0, 1, 2, 3].map((k) => (en === 1 && code === k ? 1 : 0));
-
-  const railX = [150, 198, 250, 298, 342]; // A1, A1', A0, A0', EN
-  const rowY = [78, 126, 174, 222];
-  const mintermLabels = ["¬A1·¬A0", "¬A1·A0", "A1·¬A0", "A1·A0"];
-
-  return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 6.11 · DECODIFICADOR 2→4 INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Ativação one-hot com Enable e trilhos complementares
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Desligue Enable para zerar todas as saídas ou mude (A1, A0) para mover o único 1.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-          }}
-        >
-          <button
-            type="button"
-            className={en === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={en === 1}
-            onClick={() => setEn(en === 1 ? 0 : 1)}
-          >
-            Enable = {en}
-          </button>
-          <button
-            type="button"
-            className={a1 === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={a1 === 1}
-            onClick={() => setA1(a1 === 1 ? 0 : 1)}
-          >
-            A1 = {a1}
-          </button>
-          <button
-            type="button"
-            className={a0 === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={a0 === 1}
-            onClick={() => setA0(a0 === 1 ? 0 : 1)}
-          >
-            A0 = {a0}
-          </button>
-        </div>
-
-        <svg
-          viewBox="0 0 680 264"
-          role="img"
-          aria-label={`Decodificador 2 para 4 com Enable=${en}, A1=${a1}, A0=${a0}. Saídas Y=[${outputs.join(",")}]`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
-        >
-          <rect x="0" y="0" width="680" height="264" fill={PAPER} />
-
-          {/* Trilhos verticais */}
-          <Wire d={`M ${railX[0]} 36 L ${railX[0]} 236`} active={a1 === 1} />
-          <Wire d={`M ${railX[1]} 46 L ${railX[1]} 236`} active={a1 === 0} />
-          <Wire d={`M ${railX[2]} 36 L ${railX[2]} 236`} active={a0 === 1} />
-          <Wire d={`M ${railX[3]} 46 L ${railX[3]} 236`} active={a0 === 0} />
-          <Wire d={`M ${railX[4]} 36 L ${railX[4]} 236`} active={en === 1} />
-
-          {/* Conexões horizontais e inversores no topo */}
-          <Wire d={`M ${railX[0]} 46 L ${railX[1] - 8} 46`} active={a1 === 1} />
-          <GateNotSmall x={railX[1] - 12} y={46} active={a1 === 0} />
-          <Wire d={`M ${railX[2]} 46 L ${railX[3] - 8} 46`} active={a0 === 1} />
-          <GateNotSmall x={railX[3] - 12} y={46} active={a0 === 0} />
-
-          {/* Rótulos dos trilhos */}
-          {[
-            { x: railX[0], lbl: "A1", v: a1 },
-            { x: railX[1], lbl: "¬A1", v: (1 - a1) as Bit },
-            { x: railX[2], lbl: "A0", v: a0 },
-            { x: railX[3], lbl: "¬A0", v: (1 - a0) as Bit },
-            { x: railX[4], lbl: "EN", v: en },
-          ].map((r) => (
-            <text
-              key={r.lbl}
-              x={r.x}
-              y="26"
-              textAnchor="middle"
-              fontFamily={MONO}
-              fontSize="9"
-              fontWeight="700"
-              fill={r.v === 1 ? ACCENT_DEEP : MUTED}
-            >
-              {`${r.lbl}=${r.v}`}
-            </text>
-          ))}
-
-          {/* 4 portas AND + fios até Y0..Y3 */}
-          {[0, 1, 2, 3].map((k) => {
-            const y = rowY[k];
-            const needA1 = (k >> 1) & 1;
-            const needA0 = k & 1;
-            const xA1 = needA1 ? railX[0] : railX[1];
-            const xA0 = needA0 ? railX[2] : railX[3];
-            const activeA1 = needA1 ? a1 === 1 : a1 === 0;
-            const activeA0 = needA0 ? a0 === 1 : a0 === 0;
-            const out = outputs[k];
-            return (
-              <g key={k}>
-                <Wire d={`M ${xA1} ${y - 10} L 424 ${y - 10}`} active={activeA1} />
-                <Junction x={xA1} y={y - 10} active={activeA1} />
-
-                <Wire d={`M ${xA0} ${y} L 424 ${y}`} active={activeA0} />
-                <Junction x={xA0} y={y} active={activeA0} />
-
-                <Wire d={`M ${railX[4]} ${y + 10} L 424 ${y + 10}`} active={en === 1} />
-                <Junction x={railX[4]} y={y + 10} active={en === 1} />
-
-                <GateAnd x={446} y={y} active={out === 1} label="AND" />
-                <Wire d={`M 468 ${y} L 548 ${y}`} active={out === 1} />
-                <SignalDot x={558} y={y} value={out} label={`Y${k}`} align="start" labelOffset={16} />
-                <text x="610" y={y + 3.5} fontFamily={MONO} fontSize="8" fill={out === 1 ? ACCENT_DEEP : MUTED}>
-                  {mintermLabels[k]}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Texto lateral esquerdo */}
-          <text x="28" y="138" fontFamily={MONO} fontSize="8.2" fontWeight="700" fill={MUTED}>
-            ENDEREÇO
-          </text>
-          <text x="28" y="156" fontFamily={MONO} fontSize="14" fontWeight="700" fill={en === 1 ? ACCENT_DEEP : INK}>
-            {`${a1}${a0}₂ = ${code}`}
-          </text>
-          <text x="28" y="174" fontFamily={MONO} fontSize="7.6" fill={MUTED}>
-            {en === 1 ? `Y${code} ativo` : "todas em 0"}
-          </text>
-        </svg>
-
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">
-            {en === 1 ? `ONE-HOT: Y${code} = 1` : "DESABILITADO"}
-          </span>
-          {en === 1
-            ? `Com Enable = 1 e entrada ${a1}${a0}₂ (${code}), somente a porta AND de ${mintermLabels[code]} recebe três níveis 1 e acende Y${code}.`
-            : "Com Enable = 0, a terceira entrada de todas as portas AND cai para 0, mantendo Y0..Y3 apagadas independentemente de A1 e A0."}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
-   FIGURA 6.13 · Multiplexador 4:1 Interativo
-   ========================================================================== */
-
-export function MuxInteractiveLab() {
-  const [sel, setSel] = useState(2); // 0..3
-  const [data, setData] = useState<Bit[]>([0, 1, 1, 0]);
-
-  const s1 = ((sel >> 1) & 1) as Bit;
-  const s0 = (sel & 1) as Bit;
-  const yOut = data[sel];
-
-  const inY = [64, 108, 152, 196];
-  const outY = 130;
-
-  return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 6.13 · MULTIPLEXADOR 4:1 INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Seleção de canal e rota ortogonal interna até Y
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Escolha o canal com S1/S0 e altere D0..D3 para ver o caminho selecionado.
-        </span>
-      </div>
-
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.65rem",
-          }}
-        >
-          <button
-            type="button"
-            className={s1 === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={s1 === 1}
-            onClick={() => setSel(sel ^ 2)}
-          >
-            S1 = {s1}
-          </button>
-          <button
-            type="button"
-            className={s0 === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-            aria-pressed={s0 === 1}
-            onClick={() => setSel(sel ^ 1)}
-          >
-            S0 = {s0}
-          </button>
-          <span style={{ color: MUTED, fontFamily: MONO, fontSize: "0.7rem", marginLeft: "0.2rem" }}>
-            Dados:
-          </span>
-          {[0, 1, 2, 3].map((idx) => (
-            <button
-              key={idx}
-              type="button"
-              className={data[idx] === 1 ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={data[idx] === 1}
-              onClick={() =>
-                setData((prev) => {
-                  const next = [...prev];
-                  next[idx] = next[idx] === 1 ? 0 : 1;
-                  return next;
-                })
-              }
-            >
-              D{idx}={data[idx]}
-            </button>
-          ))}
-        </div>
-
-        <svg
-          viewBox="0 0 680 272"
-          role="img"
-          aria-label={`Multiplexador 4 para 1 selecionando D${sel}=${yOut}. Saída Y=${yOut}.`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
-        >
-          <rect x="0" y="0" width="680" height="272" fill={PAPER} />
-
-          {/* Corpo trapezoidal do MUX */}
-          <polygon
-            points="250,36 420,76 420,184 250,224"
-            fill={PAPER_SUBTLE}
-            stroke={INK}
-            strokeWidth={1.8}
-          />
-          <text x="378" y="106" textAnchor="middle" fontFamily={MONO} fontSize="8.5" fontWeight="700" fill={MUTED}>
-            MUX 4:1
-          </text>
-
-          {/* 4 caminhos internos ortogonais (inativos primeiro; selecionado por último para z-order limpo) */}
-          {[0, 1, 2, 3]
-            .filter((idx) => idx !== sel)
-            .concat([sel])
-            .map((idx) => {
-              const isSel = idx === sel;
-              const dVal = data[idx];
-              const y = inY[idx];
-              const midX = 335;
-              return (
-                <g key={idx}>
-                  <Wire d={`M 134 ${y} L 250 ${y}`} active={dVal === 1 && isSel} selected={isSel} />
-                  <SignalDot
-                    x={124}
-                    y={y}
-                    value={dVal}
-                    label={`D${idx}`}
-                    align="end"
-                    labelOffset={16}
-                  />
-                  {/* Etiqueta da porta dentro do trapézio */}
-                  <text
-                    x="262"
-                    y={y + 3.5}
-                    fontFamily={MONO}
-                    fontSize="8.2"
-                    fontWeight={isSel ? "700" : "500"}
-                    fill={isSel ? ACCENT_DEEP : MUTED}
-                  >
-                    {idx.toString(2).padStart(2, "0")}
-                  </text>
-                  {/* Fio interno ortogonal até a saída */}
-                  <Wire
-                    d={`M 282 ${y} L ${midX} ${y} L ${midX} ${outY} L 420 ${outY}`}
-                    active={isSel && dVal === 1}
-                    selected={isSel}
-                    width={isSel ? 2.6 : 1.05}
-                  />
-                </g>
-              );
-            })}
-
-          {/* Linhas de seleção S1 e S0 */}
-          <Wire d="M 314 246 L 314 209" active={s1 === 1} />
-          <Wire d="M 356 246 L 356 199" active={s0 === 1} />
-          <SignalDot x={314} y={248} value={s1} label="S1" align="end" labelOffset={16} />
-          <SignalDot x={356} y={248} value={s0} label="S0" align="start" labelOffset={16} />
-
-          {/* Saída Y */}
-          <Wire d={`M 420 ${outY} L 538 ${outY}`} active={yOut === 1} />
-          <SignalDot x={548} y={outY} value={yOut} label="Y" align="start" labelOffset={16} />
-          <text x="585" y={outY + 3.5} fontFamily={MONO} fontSize="9" fontWeight="700" fill={ACCENT_DEEP}>
-            {`(= D${sel})`}
-          </text>
-        </svg>
-
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">{`S=${s1}${s0}₂ → Y = D${sel} = ${yOut}`}</span>
-          O seletor <strong>{s1}{s0}₂</strong> acopla a entrada <strong>D{sel}</strong> diretamente à saída <strong>Y</strong> e ignora os outros três canais (mesmo quando valem 1).
-        </div>
-      </div>
-    </div>
+    </DiagramFigure>
   );
 }
 
@@ -1090,7 +414,9 @@ const ALU_CODES: Record<AluOp, string> = {
   SAR: "1000",
 };
 
-export function AluInteractiveLab() {
+export function AluArchitectureInteractive({
+  caption = "Figura 6.17: ALU combinacional de 4 bits: somador/subtrator, unidade lógica e shifter selecionados por ALUOp[3:0], com flags N, Z, C e V.",
+}: { caption?: string }) {
   const [a, setA] = useState(5);
   const [b, setB] = useState(3);
   const [op, setOp] = useState<AluOp>("ADD");
@@ -1133,71 +459,68 @@ export function AluInteractiveLab() {
   const activeUnitY = isArith ? 74 : isLogic ? 140 : 206;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 6.18 · ALU DE 4 BITS INTERATIVA
-          </div>
-          <h3 className="interactive-lab-title">
-            Unidades em paralelo, MUX de saída e flags N, Z, C, V
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Escolha A, B e ALUOp; apenas a unidade selecionada chega ao resultado R.
-        </span>
-      </div>
+    <DiagramFigure viewBox="0 0 680 420" caption={caption}>
+      <rect x="0" y="0" width="680" height="420" fill={PAPER} />
 
-      <div className="interactive-lab-canvas">
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: 0,
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.85rem",
-          }}
-        >
-          <BitToggleRow prefix="A" value={a} onChange={setA} showDec />
-          <BitToggleRow prefix="B" value={b} onChange={setB} showDec />
-        </div>
+      {/* Entradas A e B clicáveis dentro do SVG */}
+      <text x="20" y="26" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
+        A
+      </text>
+      {[3, 2, 1, 0].map((idx, i) => {
+        const bit = ((a >> idx) & 1) as Bit;
+        return (
+          <BitCell
+            key={`a-${idx}`}
+            x={58 + i * 34}
+            y={10}
+            bit={bit}
+            ariaLabel={`Alternar A${idx} (atual ${bit})`}
+            onClick={() => setA(toggleBit(a, idx))}
+          />
+        );
+      })}
+      <text x="204" y="26" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+        {`${a} (${formatSigned4(a)})`}
+      </text>
 
-        <div
-          className="interactive-controls"
-          style={{
-            marginTop: 0,
-            paddingTop: "0.65rem",
-            borderTop: "none",
-            paddingBottom: "0.75rem",
-            borderBottom: "1px solid var(--rule)",
-            gap: "0.4rem",
-          }}
-        >
-          <span style={{ fontFamily: MONO, fontSize: "0.68rem", color: MUTED, fontWeight: 600 }}>
-            ALUOp:
-          </span>
-          {ALU_OPS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={op === item ? "editorial-btn editorial-btn--active" : "editorial-btn"}
-              aria-pressed={op === item}
-              onClick={() => setOp(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+      <text x="20" y="58" fontFamily={MONO} fontSize="9" fontWeight="700" fill={INK}>
+        B
+      </text>
+      {[3, 2, 1, 0].map((idx, i) => {
+        const bit = ((b >> idx) & 1) as Bit;
+        return (
+          <BitCell
+            key={`b-${idx}`}
+            x={58 + i * 34}
+            y={42}
+            bit={bit}
+            ariaLabel={`Alternar B${idx} (atual ${bit})`}
+            onClick={() => setB(toggleBit(b, idx))}
+          />
+        );
+      })}
+      <text x="204" y="58" fontFamily={MONO} fontSize="8.2" fill={MUTED}>
+        {`${b} (${formatSigned4(b)})`}
+      </text>
 
-        <svg
-          viewBox="0 0 680 286"
-          role="img"
-          aria-label={`ALU de 4 bits executando ${op} com A=${toBin4(a)}, B=${toBin4(b)}. Resultado R=${toBin4(result)}, flags N=${flagN}, Z=${flagZ}, C=${flagC}, V=${flagV}`}
-          style={{ width: "100%", height: "auto", display: "block", marginTop: "0.65rem" }}
-        >
-          <rect x="0" y="0" width="680" height="286" fill={PAPER} />
+      <text x="20" y="111" fontFamily={MONO} fontSize="8" fontWeight="700" fill={MUTED}>
+        ALUOp
+      </text>
+      {ALU_OPS.map((item, i) => (
+        <SvgChoice
+          key={item}
+          x={58 + i * 64}
+          y={96}
+          w={54}
+          h={24}
+          label={item}
+          active={op === item}
+          ariaLabel={`Selecionar operação ${item}`}
+          onClick={() => setOp(item)}
+        />
+      ))}
+
+      <g transform="translate(0, 128)">
 
           {/* Entradas A e B */}
           <rect x="20" y="66" width="76" height="36" fill={PAPER_SUBTLE} stroke={INK} strokeWidth={1.4} />
@@ -1372,35 +695,7 @@ export function AluInteractiveLab() {
               </text>
             </g>
           ))}
-        </svg>
-
-        <div className={flagV === 1 ? "lab-readout lab-readout--alert" : "lab-readout"} aria-live="polite">
-          <span className="lab-readout-tag">
-            {`${op}: ${toBin4(result)}₂ · N=${flagN} Z=${flagZ} C=${flagC} V=${flagV}`}
-          </span>
-          {(() => {
-            const sR = toSigned4(result);
-            const sRText = sR >= 0 ? `+${sR}` : `−${Math.abs(sR)}`;
-            const cMeaning =
-              op === "ADD"
-                ? flagC === 1 ? "overflow sem sinal" : "sem overflow sem sinal"
-                : op === "SUB"
-                  ? flagC === 1 ? "sem empréstimo (A ≥ B)" : "com empréstimo (A < B)"
-                  : isShift
-                    ? `bit descartado = ${flagC}`
-                    : "forçada em 0";
-            return (
-              <>
-                Resultado: <strong>{result}</strong> (sem sinal) ou <strong>{sRText}</strong> (compl. 2).{" "}
-                <strong>N={flagN}</strong> ({flagN === 1 ? "negativo" : "não negativo"}),{" "}
-                <strong>Z={flagZ}</strong> ({flagZ === 1 ? "zero" : "diferente de zero"}),{" "}
-                <strong>C={flagC}</strong> ({cMeaning}),{" "}
-                <strong>V={flagV}</strong> ({isArith ? (flagV === 1 ? "overflow com sinal" : "sem overflow com sinal") : "forçada em 0"}).
-              </>
-            );
-          })()}
-        </div>
-      </div>
-    </div>
+              </g>
+    </DiagramFigure>
   );
 }

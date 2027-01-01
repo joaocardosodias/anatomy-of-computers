@@ -4,6 +4,7 @@ import {
   SequentialPathFlow,
   type FlowSegment,
 } from "../EditorialPrimitives";
+import { DiagramFigure } from "../diagrams/diagramTheme";
 
 const INITIAL_VALUE = 73; // 01001001₂ = 0x49 = 0o111
 
@@ -85,27 +86,12 @@ export function PositionalBaseDemo() {
         : `${binStr}₂ = ${activeWeights.join(" + ")} = ${value}₁₀ = ${hiVal}×16 + ${loVal} = 0x${hexStr}`;
 
   return (
-    <div className="interactive-lab">
-      <div className="interactive-lab-header">
-        <div>
-          <div className="interactive-lab-eyebrow">
-            FIGURA 2.2 · ESQUEMA INTERATIVO
-          </div>
-          <h3 className="interactive-lab-title">
-            Pesos posicionais, nibbles e conversão de bases
-          </h3>
-        </div>
-        <span className="interactive-lab-hint">
-          Clique nos bits no esquema ou nos botões abaixo.
-        </span>
-      </div>
+    <DiagramFigure
+      viewBox="0 0 760 394"
+      caption="Figura 2.5: Um byte (b7–b0) dividido em dois nibbles com conversão para hexadecimal, decimal e octal."
+    >
+      <rect x="0" y="0" width="760" height="394" fill="var(--paper)" />
 
-      <div className="interactive-lab-canvas">
-        <svg
-          viewBox="0 0 760 318"
-          role="img"
-          aria-label="Representação de um byte em dois nibbles de 4 bits com conversão direta para hexadecimal, decimal e octal"
-        >
           <RedHatchDefs prefix={idPrefix} />
 
           {/* Rótulos dos dois nibbles */}
@@ -190,7 +176,7 @@ export function PositionalBaseDemo() {
                     toggleBit(bitIdx);
                   }
                 }}
-                style={{ cursor: "pointer" }}
+                style={{ cursor: "pointer", outline: "none" }}
               >
                 <text
                   x={cx}
@@ -537,136 +523,59 @@ export function PositionalBaseDemo() {
           >
             grupos de 3: {octGroups}
           </text>
-        </svg>
 
-        {/* Faixa de 8 botões individuais para alternar bits */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "1rem",
-            marginTop: "0.9rem",
-            paddingTop: "0.85rem",
-            borderTop: "1px solid var(--rule)",
+      {/* Controles clicáveis dentro do desenho */}
+      {[
+        { x: 327, label: "−1", onClick: () => stepValue(-1), aria: "Decrementar valor em 1" },
+        { x: 387, label: "+1", onClick: () => stepValue(1), aria: "Incrementar valor em 1" },
+      ].map((btn) => (
+        <g
+          key={btn.label}
+          role="button"
+          tabIndex={0}
+          aria-label={btn.aria}
+          onClick={btn.onClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              btn.onClick();
+            }
           }}
+          style={{ cursor: "pointer", outline: "none" }}
         >
-          {[BIT_INDICES.slice(0, 4), BIT_INDICES.slice(4, 8)].map(
-            (group, gIdx) => (
-              <div
-                key={gIdx}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.66rem",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "var(--ink-muted)",
-                  }}
-                >
-                  {gIdx === 0 ? "b7–b4" : "b3–b0"}
-                </span>
-                <div
-                  style={{ display: "flex", gap: "3px" }}
-                  aria-label={
-                    gIdx === 0 ? "Bits do nibble alto" : "Bits do nibble baixo"
-                  }
-                >
-                  {group.map((bitIdx) => {
-                    const bit = ((value >> bitIdx) & 1) as 0 | 1;
-                    const weight = 1 << bitIdx;
-                    return (
-                      <div
-                        key={bitIdx}
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          gap: "2px",
-                        }}
-                      >
-                        <button
-                          type="button"
-                          className={
-                            bit === 1
-                              ? "bit-toggle bit-toggle--one"
-                              : "bit-toggle"
-                          }
-                          aria-pressed={bit === 1}
-                          aria-label={`Alternar bit b${bitIdx} (peso ${weight})`}
-                          title={`b${bitIdx} · peso ${weight}`}
-                          onClick={() => toggleBit(bitIdx)}
-                        >
-                          {bit}
-                        </button>
-                        <span
-                          style={{
-                            fontFamily: "var(--font-mono)",
-                            fontSize: "0.58rem",
-                            color: "var(--ink-muted)",
-                          }}
-                        >
-                          {weight}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )
-          )}
-        </div>
+          <rect
+            x={btn.x}
+            y="310"
+            width="46"
+            height="46"
+            fill="var(--paper-subtle)"
+          />
+          <rect
+            x={btn.x + 6}
+            y="316"
+            width="34"
+            height="34"
+            fill="var(--accent)"
+            stroke="var(--accent-deep)"
+            strokeWidth="1.1"
+          />
+          <text
+            x={btn.x + 23}
+            y="337.5"
+            textAnchor="middle"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="11"
+            fontWeight="700"
+            fill="var(--paper)"
+          >
+            {btn.label}
+          </text>
+        </g>
+      ))}
 
-        <div className="interactive-controls">
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => stepValue(-1)}
-            aria-label="Decrementar valor em 1 (módulo 256)"
-          >
-            -1
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => stepValue(1)}
-            aria-label="Incrementar valor em 1 (módulo 256)"
-          >
-            +1
-          </button>
-          <button
-            type="button"
-            className="editorial-btn"
-            onClick={() => setValue(0)}
-            aria-label="Zerar byte"
-          >
-            Zerar
-          </button>
-        </div>
-
-        <div className="lab-readout" aria-live="polite">
-          <span className="lab-readout-tag">DECOMPOSIÇÃO</span>
-          <code>{binaryEquation}</code>
-          {value === 0 ? (
-            <>
-              {" "}
-              — nenhum bit ativo; em octal corresponde a <code>0o000</code>.
-            </>
-          ) : (
-            <>
-              {" "}
-              — em octal: <code>0o{octStr}</code> ({octGroups}).
-            </>
-          )}
-        </div>
-      </div>
-    </div>
+      <text x="380" y="378" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="var(--ink-muted)">
+        {binaryEquation}
+      </text>
+    </DiagramFigure>
   );
 }

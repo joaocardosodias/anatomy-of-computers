@@ -76,7 +76,7 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <RelayCutawayActionDiagram />
 </BroadsheetSpan>
 
@@ -118,111 +118,189 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  <strong>Porta NOT (contato NC):</strong> usando o contato normalmente
-  fechado (<code>NC</code>) de um único relé, a lâmpada acende justamente
-  quando a entrada está desligada: quando a entrada vale <code>0</code> (bobina
-  desligada), a mola mantém a armadura encostada em <code>NC</code> e a lâmpada
-  acende (<code>1</code>); quando a entrada vale <code>1</code> (bobina
-  energizada), o núcleo puxa a armadura, abre <code>NC</code> e a saída cai
-  para <code>0</code> (<strong>Figura 5.7</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <strong>Porta NOT (contato NC):</strong> usando o contato normalmente
+    fechado (<code>NC</code>) de um único relé, a lâmpada acende justamente
+    quando a entrada está desligada.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    Quando a entrada vale <code>0</code> (bobina desligada), a mola mantém a
+    armadura encostada em <code>NC</code> e a lâmpada acende (
+    <code>1</code>); quando a entrada vale <code>1</code> (bobina energizada), o
+    núcleo puxa a armadura, abre <code>NC</code> e a saída cai para{" "}
+    <code>0</code> (<strong>Figura 5.7</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelayNotDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Porta AND (contatos NO em série):</strong> ligamos o contato{" "}
-  <code>NO</code> do relé <code>A</code> em sequência com o contato{" "}
-  <code>NO</code> do relé <code>B</code> entre <code>VDD</code> e a lâmpada. A
-  corrente só atravessa os dois relés se <code>A = 1</code> e{" "}
-  <code>B = 1</code> simultaneamente (<strong>Figura 5.8</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>A = 0</code> a lâmpada permanece
+    acesa pelo contato <code>NC</code>; ao energizar a bobina com{" "}
+    <code>A = 1</code>, a armadura muda de contato e a saída apaga. O relé
+    inverte o sinal sem resistor de pull-up nem corrente contínua desperdiçada.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    <strong>Porta AND (contatos NO em série):</strong> ligamos o contato{" "}
+    <code>NO</code> do relé <code>A</code> em sequência com o contato{" "}
+    <code>NO</code> do relé <code>B</code> entre <code>VDD</code> e a lâmpada. A
+    corrente só atravessa os dois relés se <code>A = 1</code> e{" "}
+    <code>B = 1</code> simultaneamente (<strong>Figura 5.8</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelaySeriesAndDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Porta OR (contatos NO em paralelo):</strong> ligamos o contato{" "}
-  <code>NO</code> de <code>A</code> e o contato <code>NO</code> de{" "}
-  <code>B</code> em ramos paralelos entre <code>VDD</code> e a lâmpada. Basta
-  qualquer um dos dois relés fechar para que a saída receba <code>VDD</code>{" "}
-  (<code>1</code>), como mostra a <strong>Figura 5.9</strong>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Fechar apenas <code>A</code> ou apenas{" "}
+    <code>B</code> deixa um dos contatos <code>NO</code> aberto e a lâmpada
+    apagada; só com os dois relés energizados a corrente atravessa a cadeia e
+    chega ao filamento.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    <strong>Porta OR (contatos NO em paralelo):</strong> ligamos o contato{" "}
+    <code>NO</code> de <code>A</code> e o contato <code>NO</code> de{" "}
+    <code>B</code> em ramos paralelos entre <code>VDD</code> e a lâmpada. Basta
+    qualquer um dos dois relés fechar para que a saída receba <code>VDD</code>{" "}
+    (<code>1</code>), como mostra a <strong>Figura 5.9</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelayParallelOrDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Porta NAND (contatos NC em paralelo):</strong> pelas{" "}
-  <strong>Leis de De Morgan</strong> (Seção 4.2), vale{" "}
-  <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados{" "}
-  (<code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
-  que pelo menos um relé está em repouso, e só apaga quando ambos são
-  energizados (<code>A = 1</code> e <code>B = 1</code>), conforme a <strong>Figura 5.10</strong>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Energizar qualquer um dos relés fecha um
+    ramo e acende a lâmpada; apenas com <code>A = 0</code> e{" "}
+    <code>B = 0</code> os dois contatos <code>NO</code> ficam abertos e a saída
+    permanece em <code>0</code>.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    <strong>Porta NAND (contatos NC em paralelo):</strong> pelas{" "}
+    <strong>Leis de De Morgan</strong> (Seção 4.2), vale{" "}
+    <code>¬(A · B) = ¬A + ¬B</code>. Ligando os contatos normalmente fechados{" "}
+    (<code>NC</code>) de dois relés em paralelo, a lâmpada permanece acesa sempre
+    que pelo menos um relé está em repouso, e só apaga quando ambos são
+    energizados (<code>A = 1</code> e <code>B = 1</code>), conforme a{" "}
+    <strong>Figura 5.10</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelayNandDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Porta NOR (contatos NC em série):</strong> novamente por De Morgan,{" "}
-  <code>¬(A + B) = ¬A · ¬B</code>. Ligando os contatos <code>NC</code> de dois
-  relés em série, a lâmpada só acende quando ambos os relés estão em repouso{" "}
-  (<code>A = 0</code> e <code>B = 0</code>); energizar qualquer um deles abre o
-  caminho e apaga a saída (<strong>Figura 5.11</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A lâmpada só se apaga quando os dois relés
+    estão energizados e ambos os contatos <code>NC</code> estão abertos; em
+    qualquer outro estado, o ramo fechado mantém a saída em <code>1</code>.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    <strong>Porta NOR (contatos NC em série):</strong> novamente por De Morgan,{" "}
+    <code>¬(A + B) = ¬A · ¬B</code>. Ligando os contatos <code>NC</code> de dois
+    relés em série, a lâmpada só acende quando ambos os relés estão em repouso
+    (<code>A = 0</code> e <code>B = 0</code>); energizar qualquer um deles abre o
+    caminho e apaga a saída (<strong>Figura 5.11</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelayNorDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Porta XOR (contatos cruzados NC/NO):</strong> os dois contatos do
-  primeiro relé (<code>NC</code> e <code>NO</code>) são ligados, cruzados,
-  aos dois contatos do segundo. É o mesmo circuito do{" "}
-  <em>interruptor paralelo</em> das escadas, que acende ou apaga uma lâmpada
-  a partir de dois pontos diferentes. A lâmpada acende exatamente quando as
-  entradas são diferentes (<code>A ≠ B</code>), como ilustra a <strong>Figura 5.12</strong>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com <code>A = 0</code> e{" "}
+    <code>B = 0</code> os dois contatos <code>NC</code> conduzem e a lâmpada
+    acende; energizar <code>A</code> ou <code>B</code> interrompe a série em
+    qualquer ponto e zera a saída.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    <strong>Porta XOR (contatos cruzados NC/NO):</strong> os dois contatos do
+    primeiro relé (<code>NC</code> e <code>NO</code>) são ligados, cruzados,
+    aos dois contatos do segundo. É o mesmo circuito do{" "}
+    <em>interruptor paralelo</em> das escadas, que acende ou apaga uma lâmpada
+    a partir de dois pontos diferentes. A lâmpada acende exatamente quando as
+    entradas são diferentes (<code>A ≠ B</code>), como ilustra a{" "}
+    <strong>Figura 5.12</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <RelayXorDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Com <code>NOT</code>, <code>AND</code>, <code>OR</code>, <code>NAND</code>,{" "}
-  <code>NOR</code> e <code>XOR</code> construídos com relés, qualquer função
-  booleana passa a ter uma montagem física. Falta resolver a segunda
-  limitação apontada na Seção 5.1.3: em todas as figuras acima (Figuras 5.7 a 5.12), as bobinas
-  ainda são acionadas por chaves manuais.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com entradas iguais (<code>0,0</code> ou{" "}
+    <code>1,1</code>) os dois caminhos cruzados ficam no mesmo estado e a
+    lâmpada apaga; com entradas diferentes (<code>0,1</code> ou{" "}
+    <code>1,0</code>), um único caminho fecha e acende a saída.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Com <code>NOT</code>, <code>AND</code>, <code>OR</code>,{" "}
+    <code>NAND</code>, <code>NOR</code> e <code>XOR</code> construídos com
+    relés, qualquer função booleana passa a ter uma montagem física. Falta
+    resolver a segunda limitação apontada na Seção 5.1.3: em todas as figuras
+    desta subseção (Figuras 5.7 a 5.12), as bobinas ainda são acionadas por
+    chaves manuais.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
     <SectionHeading number="5.2.3" title="Encadeamento de relés em cascata" />
 
     O contato de saída de um relé pode alimentar uma lâmpada ou a bobina de
-    outro relé. Na <strong>Figura 5.13</strong>, a chave de entrada
-    aciona apenas o primeiro relé; quando ele fecha seu contato{" "}
-    <code>NO</code>, a corrente da bateria local energiza a bobina do segundo,
-    que por sua vez acende a lâmpada. Nenhuma mão toca o segundo relé.
+    outro relé. A chave de entrada aciona
+    apenas o primeiro relé; quando ele fecha seu contato <code>NO</code>, a
+    corrente da bateria local energiza a bobina do segundo, que por sua vez
+    acende a lâmpada. Nenhuma mão toca o segundo relé.
+  </BroadsheetCol>
 
-    Esse encadeamento resolve a segunda limitação das chaves comuns. A saída
-    de uma porta passa a comandar a entrada da próxima, e cada estágio
-    restaura o sinal com sua própria fonte. Com relés, portanto, é possível
-    montar cadeias tão longas quanto se queira, em que o resultado de uma
-    operação lógica alimenta automaticamente a seguinte.
+  <BroadsheetCol>
+    Esse encadeamento resolve a segunda limitação das chaves comuns. A saída de
+    uma porta passa a comandar a entrada da próxima, e cada estágio restaura o
+    sinal com sua própria fonte. Com relés, portanto, é possível montar cadeias
+    tão longas quanto se queira, em que o resultado de uma operação lógica
+    alimenta automaticamente a seguinte.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <RelayCascadeDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Fechar a chave de entrada energiza a bobina
+    do primeiro relé; o contato <code>NO</code> desse relé fecha o circuito da
+    bateria local do segundo, cuja saída acende a lâmpada (Figura 5.13).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Cada estágio isola a bobina seguinte do sinal fraco anterior e repõe o
+    nível com a tensão de sua própria fonte. Essa restauração de sinal é o que
+    permite encadear portas sem que a atenuação se acumule ao longo da cadeia.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

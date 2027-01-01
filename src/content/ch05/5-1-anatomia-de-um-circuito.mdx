@@ -44,7 +44,7 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <BatteryBulbCircuitDiagram />
 </BroadsheetSpan>
 
@@ -114,23 +114,58 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  O segundo efeito físico da corrente é o aquecimento. Cada colisão dos
-  elétrons com os átomos do resistor transfere energia cinética para a rede
-  material, elevando sua temperatura. Esse fenômeno, chamado{" "}
-  <strong>efeito Joule</strong>, é quantificado pela potência{" "}
-  <code>P = V · I</code>. Substituindo <code>V = I · R</code>, obtemos{" "}
-  <code>P = I² · R</code>: dobrar a corrente em um mesmo resistor quadruplica o
-  calor gerado a cada segundo. Em circuitos integrados com bilhões de chaves
-  microscópicas, dissipar essa potência térmica sem superaquecer e danificar os
-  circuitos internos é uma restrição central da engenharia de hardware (<strong>Figura 5.2</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O segundo efeito físico da corrente é o aquecimento. Cada colisão dos
+    elétrons com os átomos do resistor transfere energia cinética para a rede
+    material, elevando sua temperatura. Esse fenômeno, chamado{" "}
+    <strong>efeito Joule</strong>, é quantificado pela potência{" "}
+    <code>P = V · I</code>. Substituindo <code>V = I · R</code>, obtemos{" "}
+    <code>P = I² · R</code>: dobrar a corrente em um mesmo resistor quadruplica
+    o calor gerado a cada segundo.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
-  <JouleHeatingDiagram />
+  <BroadsheetCol>
+    O calor vem das colisões dos elétrons com os átomos do resistor. Com{" "}
+    <code>1× I</code> os portadores atravessam a rede devagar; com{" "}
+    <code>2× I</code> ou <code>3× I</code>, a velocidade e a taxa de colisões
+    sobem, e as ondas de calor no desenho ficam mais intensas (Figura 5.2a).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <JouleCollisionDiagram />
 </BroadsheetSpan>
 
 <BroadsheetColumns>
+  <BroadsheetCol>
+    Em <code>1× I</code> as colisões são espaçadas; em <code>2× I</code> a
+    velocidade dobra e cada elétron colide duas vezes mais vezes por segundo; em{" "}
+    <code>3× I</code> a rede recebe três vezes mais colisões por segundo. A
+    consequência quantitativa aparece em <code>P = I² · R</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A potência dissipada no mesmo resistor cresce com o quadrado da corrente:
+    dobrar a corrente quadruplica o calor por segundo, e triplicá-la eleva a
+    potência a nove vezes. As barras <code>1× P</code>, <code>4× P</code> e{" "}
+    <code>9× P</code> na base do desenho traduzem essa proporção (Figura 5.2b).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <JoulePowerDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A barra de <code>2× I</code> tem o dobro da corrente, mas quatro vezes a
+    potência da barra de <code>1× I</code>; a de <code>3× I</code> sobe para
+    nove vezes. Em circuitos integrados com bilhões de chaves microscópicas,
+    dissipar essa potência térmica sem superaquecer e danificar os circuitos
+    internos é uma restrição central da engenharia de hardware.
+  </BroadsheetCol>
+
   <BroadsheetCol>
     A Lei de Ohm também explica o acidente mais temido em qualquer bancada: o{" "}
     <strong>curto-circuito</strong>. Considere um fio fino de cobre ligado
@@ -138,8 +173,23 @@
     sem nenhum resistor ou carga no caminho. Como a resistência do fio é
     minúscula (digamos, <code>R ≈ 0,05 Ω</code>), a equação{" "}
     <code>I = V / R</code> prevê uma corrente de <code>66 A</code> com{" "}
-    <code>3,3 V</code>, dissipando
-    mais de <code>217 W</code> concentrados em um único fio fino de metal.
+    <code>3,3 V</code>, dissipando mais de <code>217 W</code> concentrados em um
+    único fio fino de metal. No desenho da Figura 5.3, esse ramo aparece ao
+    lado do circuito normal com carga de <code>330 Ω</code>; a chave do
+    curto-circuito fecha esse caminho de baixa resistência.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <ShortCircuitDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O ramo da esquerda conduz <code>10 mA</code> e dissipa <code>33 mW</code> na
+    carga; o ramo da direita, com a chave fechada, conduz <code>66 A</code> e
+    dissipa cerca de <code>218 W</code> no fio, aquecendo-o até romper. Abrir a
+    chave interrompe esse caminho.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -149,14 +199,9 @@
     uma porta bem construída nunca deve conectar a saída simultaneamente a{" "}
     <code>VDD</code> e a <code>GND</code> através de caminhos de baixa
     resistência. Sempre que um caminho fecha para o terra, o caminho para a
-    alimentação precisa estar aberto, e vice-versa. A <strong>Figura 5.3</strong>{" "}
-    ilustra esse cenário.
+    alimentação precisa estar aberto, e vice-versa.
   </BroadsheetCol>
 </BroadsheetColumns>
-
-<BroadsheetSpan strong>
-  <ShortCircuitDiagram />
-</BroadsheetSpan>
 
 <BroadsheetSpan>
   <WorkedCalculation
@@ -199,17 +244,24 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <SeriesSwitchDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Nas quatro combinações de entrada da <strong>Tabela 5.1</strong>, a lâmpada
-  acende apenas quando <code>A = 1</code> <strong>e</strong> <code>B = 1</code>,
-  reproduzindo a tabela-verdade da porta <code>AND</code> do{" "}
-  <strong>Capítulo 4</strong>. Se qualquer uma das chaves estiver aberta, o
-  único caminho de retorno para a bateria é interrompido.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com apenas uma das chaves fechada, o caminho permanece interrompido e a
+    lâmpada fica apagada; a corrente circula apenas quando <code>A = 1</code> e{" "}
+    <code>B = 1</code> simultaneamente, reproduzindo a porta <code>AND</code> do{" "}
+    <strong>Capítulo 4</strong>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Nas quatro combinações de entrada, só a última mantém os dois contatos
+    fechados e o único caminho de retorno completo até a bateria. Qualquer
+    abertura interrompe a série e zera a saída.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -224,22 +276,37 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Na segunda configuração, duas chaves ocupam caminhos alternativos lado a
-  lado, que se separam e voltam a se unir antes da lâmpada. Essa montagem
-  chama-se ligação em <strong>paralelo</strong> (<strong>Figura 5.5</strong>).
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A ligação em série implementa o produto lógico <code>A · B</code>: os
+    contatos precisam conduzir ao mesmo tempo para que a corrente complete o
+    laço.
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    Na segunda configuração, duas chaves ocupam caminhos alternativos lado a
+    lado, que se separam e voltam a se unir antes da lâmpada. Essa montagem
+    chama-se ligação em <strong>paralelo</strong> (<strong>Figura 5.5</strong>).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <ParallelSwitchDiagram />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Basta fechar <code>A = 1</code> <strong>ou</strong> <code>B = 1</code> (ou
-  ambas) para a corrente encontrar um caminho até a lâmpada. Dois interruptores
-  em paralelo implementam fisicamente a porta <code>OR</code>, conforme a{" "}
-  <strong>Tabela 5.2</strong>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Basta fechar <code>A = 1</code> <strong>ou</strong> <code>B = 1</code> (ou
+    ambas) para a corrente encontrar um caminho até a lâmpada. Dois
+    interruptores em paralelo implementam fisicamente a porta <code>OR</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A lâmpada permanece apagada somente quando <code>A = 0</code> e{" "}
+    <code>B = 0</code>, isto é, quando os dois ramos estão abertos; em qualquer
+    outra combinação, pelo menos um ramo fecha o circuito.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -254,21 +321,26 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Com chaves comuns (onde <code>0 = aberto</code> e <code>1 = fechado</code>),
-  as ligações em série e em paralelo implementam <code>AND</code> e
-  <code>OR</code>. Restam duas limitações. A primeira é a inversão: nas
-  ligações em série e em paralelo, abrir uma chave sempre corta corrente e
-  nunca a libera. Há uma alternativa (ligar a chave em paralelo com a lâmpada
-  para desviar a corrente quando ela fecha), mas isso mantém um caminho contínuo entre{" "}
-  <code>VDD</code> e <code>GND</code> através de um resistor, desperdiçando
-  energia enquanto a lâmpada estiver apagada. A segunda limitação é que
-  todas essas chaves dependem de um dedo humano para mudar de estado, de
-  modo que a saída de uma porta não consegue comandar a entrada da
-  seguinte. Para inverter sinais sem desperdício e encadear portas
-  automaticamente, precisamos de uma chave controlada por{" "}
-  <strong>outra corrente elétrica</strong>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com chaves comuns (onde <code>0 = aberto</code> e <code>1 = fechado</code>),
+    as ligações em série e em paralelo implementam <code>AND</code> e{" "}
+    <code>OR</code>. Resta a limitação da inversão: nas ligações em série e em
+    paralelo, abrir uma chave sempre corta corrente e nunca a libera. Há uma
+    alternativa (ligar a chave em paralelo com a lâmpada para desviar a corrente
+    quando ela fecha), mas isso mantém um caminho contínuo entre{" "}
+    <code>VDD</code> e <code>GND</code> através de um resistor, desperdiçando
+    energia enquanto a lâmpada estiver apagada.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A segunda limitação é que todas essas chaves dependem de um dedo humano para
+    mudar de estado, de modo que a saída de uma porta não consegue comandar a
+    entrada da seguinte. Para inverter sinais sem desperdício e encadear portas
+    automaticamente, precisamos de uma chave controlada por{" "}
+    <strong>outra corrente elétrica</strong>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

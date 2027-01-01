@@ -153,7 +153,22 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Replicar o bit de sinal preserva o valor em qualquer largura porque cada
+    novo bit à esquerda repete o peso negativo do antigo MSB e acrescenta a
+    mesma potência positiva, deixando a soma inalterada.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Preencher com zeros faz o contrário: em <code>11111011₂</code>, o MSB deixa
+    de valer <code>−128</code> e passa a valer <code>+128</code>; o valor{" "}
+    <code>−5</code> se transforma em <code>+251</code>. Replicar o bit de sinal
+    mantém <code>−5</code> (Figura 3.4).
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <SignExtensionDiagram />
 </BroadsheetSpan>
 
@@ -207,9 +222,28 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <SignedOverflowDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em <code>(−5) + (+7)</code>, o carry que entra na coluna de sinal é igual ao
+    que sai, então <code>V = 0</code> e o resultado <code>+2</code> é válido.
+    Em <code>(+100) + (+50)</code>, a soma de dois positivos deveria continuar
+    positiva, mas o bit de sinal muda para <code>1</code>: os carries que
+    entram e saem de <code>b₇</code> diferem e <code>V = 1</code> denuncia
+    overflow (Figura 3.5).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    <code>C</code> e <code>V</code> respondem a perguntas diferentes:
+    <code>C</code> é o transporte que sai da última coluna e indica estouro sem
+    sinal; <code>V</code> compara os carries das duas últimas colunas e indica
+    estouro na faixa com sinal. As quatro contas seguintes exercitam todas as
+    combinações dos dois sinalizadores.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <WorkedCalculation
@@ -246,6 +280,22 @@
     }
   />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em quatro contas de 8 bits, <code>C</code> e <code>V</code> se combinam de
+    todas as formas: há casos com <code>C = 1</code> e <code>V = 0</code>, com{" "}
+    <code>V = 1</code> e <code>C = 0</code> e com ambos iguais. Por isso{" "}
+    <code>C</code> sozinho não serve para detectar overflow com sinal.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A regra <code>V = Cₙ₋₁ ⊕ Cₙ</code> olha apenas a coluna mais significativa:
+    se o carry que entra nela difere do que sai, o bit de sinal mudou de sentido
+    e o resultado não cabe na faixa. Os seis cenários da Tabela 3.2 cobrem essas
+    combinações e mostram quando o resultado ainda é válido em complemento de 2.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable

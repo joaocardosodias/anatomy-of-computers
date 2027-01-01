@@ -117,6 +117,23 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Para conferir a expansão em um caso concreto, a Figura 6.14a calcula{" "}
+    <code>A = 1011₂</code> (11) mais <code>B = 0110₂</code> (6) com{" "}
+    <code>C₀ = 0</code>. Cada coluna <code>i</code> gera <code>Pᵢ</code> e{" "}
+    <code>Gᵢ</code> em paralelo e recebe o carry correspondente do bloco CLA
+    central.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O quadro a seguir reúne os valores intermediários coluna a coluna. O carry
+    final <code>C₄</code> aparece diretamente da equação expandida, sem esperar
+    a propagação em série de <code>C₁</code>, <code>C₂</code> e{" "}
+    <code>C₃</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <FramedBox label="EXEMPLO NUMÉRICO · 1011₂ + 0110₂ (11 + 6 = 17) COM CLA" variant="code">
     Com <code>A = 1011₂</code>, <code>B = 0110₂</code> e{" "}
@@ -133,6 +150,7 @@
         [<code>2</code>, <code>0</code>, <code>1</code>, <code>0</code>, <code>1</code>, <code>1</code>, <code>0</code>],
         [<code>3</code>, <code>1</code>, <code>0</code>, <code>0</code>, <code>1</code>, <code>1</code>, <code>0</code>],
       ]}
+      caption="Tabela 6.6: Valores intermediários do exemplo 1011₂ + 0110₂ (11 + 6 = 17) no CLA de 4 bits, com Gᵢ, Pᵢ, carries e bits de soma."
     />
 
     O carry final <code>C<sub>4</sub></code> é obtido diretamente de{" "}
@@ -168,20 +186,40 @@
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A <strong>Figura 6.14</strong> ilustra essa arquitetura: os geradores{" "}
-    <code>P<sub>i</sub></code> e <code>G<sub>i</sub></code> trabalham em paralelo e alimentam uma
-    única unidade CLA que entrega <code>C₁, C₂, C₃</code> e{" "}
-    <code>C₄</code> simultaneamente aos somadores de cada bit. Já a{" "}
-    <strong>Tabela 6.6</strong> compara o atraso estimado em níveis de porta (
-    <code>Δ</code>) entre o ripple-carry adder (RCA) e o CLA hierárquico para
-    larguras comuns, usando a contagem de 6.1.4 (<code>1Δ</code> por porta
-    simples) e a hipótese de blocos CLA com fan-in de até 5.
+    A unidade central recebe os pares <code>P<sub>i</sub></code> e <code>G<sub>i</sub></code> gerados em paralelo e entrega <code>C₁ … C₄</code> simultaneamente aos somadores de cada bit; cada <code>XOR</code> à direita forma <code>S<sub>i</sub> = P<sub>i</sub> ⊕ C<sub>i</sub></code> (Figura 6.14a).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <CarryLookaheadDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Cada coluna <code>i</code> recebe <code>Aᵢ</code> e <code>Bᵢ</code> e gera <code>Pᵢ</code> e <code>Gᵢ</code> no primeiro nível. A unidade central combina esses sinais em dois níveis de portas e entrega todos os carries <code>C₁ … C₄</code> sem esperar a propagação em série; cada porta <code>XOR</code> à direita forma a soma <code>Sᵢ = Pᵢ ⊕ Cᵢ</code>. A unidade central combina esses sinais em dois níveis de
+    portas e entrega todos os carries <code>C₁ … C₄</code> sem esperar a
+    propagação em série; cada porta <code>XOR</code> à direita forma a soma{" "}
+    <code>Sᵢ = Pᵢ ⊕ Cᵢ</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em 4 bits, o ripple-carry encadeia quatro estágios (<code>3Δ + 2Δ + 2Δ + 2Δ = 9Δ</code>), enquanto o CLA paralelo gasta <code>1Δ</code> para gerar <code>P/G</code>, <code>2Δ</code> na lógica central e <code>1Δ</code> no <code>XOR</code> final, totalizando <code>4Δ</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O atraso do ripple-carry cresce com <code>O(n)</code> porque cada bloco{" "}
+    <code>FA</code> espera o carry do vizinho; o do CLA cresce com{" "}
+    <code>O(log n)</code> em árvore, pois os níveis superiores combinam grupos
+    inteiros em paralelo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para larguras comuns de 4 a 64 bits, a mesma contagem de <code>1Δ</code> por
+    porta simples e fan-in até 5 mostra o ganho do CLA sobre o RCA (Tabela 6.7).
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -192,7 +230,7 @@
       ["32 bits", "65Δ", "3 níveis (8 blocos → 2 grupos → topo)", "8Δ", "8,1×"],
       ["64 bits", "129Δ", "3 níveis (16 blocos → 4 grupos → topo)", "8Δ", "16,1×"],
     ]}
-    caption="Tabela 6.6: Comparação de atraso teórico em níveis unitários de porta (Δ) entre ripple-carry adder (RCA: 3Δ no primeiro estágio + 2Δ em cada um dos n−1 estágios restantes) e carry-lookahead (CLA) hierárquico com blocos de 4 bits. Modelo didático idealizado: 1Δ para gerar P/G, 2Δ por nível de lógica CLA (AND–OR de fan-in até 5) e 1Δ para o XOR final da soma; em CMOS fabricado, portas compostas, fan-out e fios também influenciam."
+    caption="Tabela 6.7: Comparação de atraso teórico em níveis unitários de porta (Δ) entre ripple-carry adder (RCA: 3Δ no primeiro estágio + 2Δ em cada um dos n−1 estágios restantes) e carry-lookahead (CLA) hierárquico com blocos de 4 bits. Modelo didático idealizado: 1Δ para gerar P/G, 2Δ por nível de lógica CLA (AND–OR de fan-in até 5) e 1Δ para o XOR final da soma; em CMOS fabricado, portas compostas, fan-out e fios também influenciam."
   />
 </BroadsheetSpan>
 
@@ -208,8 +246,7 @@
     <code>j</code> posições para a esquerda (se <code>B<sub>j</sub> = 1</code>)
     ou toda zerada (se <code>B<sub>j</sub> = 0</code>). Isso significa que a
     tabuada binária inteira se reduz a uma grade de portas <code>AND</code>:{" "}
-    <code>p<sub>ij</sub> = A<sub>i</sub> · B<sub>j</sub></code>. A{" "}
-    <strong>Figura 6.15</strong> mostra essas 16 portas para <code>n = 4</code>.
+    <code>p<sub>ij</sub> = A<sub>i</sub> · B<sub>j</sub></code>. A grade de 16 portas <code>AND</code> cruza os bits de <code>A</code> e <code>B</code> para produzir <code>p<sub>ij</sub> = A<sub>i</sub> · B<sub>j</sub></code> em <code>n = 4</code> (Figura 6.15).
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -234,9 +271,25 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <ArrayMultiplierDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    As 16 portas <code>AND</code> cruzam os
+    bits de <code>A</code> e <code>B</code> para formar os produtos parciais; as
+    três fileiras seguintes de <code>HA</code> e <code>FA</code> somam esses
+    produtos deslocados linha a linha.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O resultado desce pelas colunas até as saídas <code>P₇ … P₀</code>: os bits
+    menos significativos atravessam a malha sem carry, enquanto os superiores
+    acumulam os carries das fileiras. O custo em portas cresce com{" "}
+    <code>n²</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetColumns>
   <BroadsheetCol>
@@ -271,11 +324,17 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  A <strong>Tabela 6.7</strong> compara os três tipos de deslocamento aplicados
-  a números de 8 bits, mostrando como <code>SAR</code> preserva o bit de sinal
-  em complemento de 2.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Em 8 bits, <code>SHL</code> preenche com zeros à direita, <code>SHR</code> com zeros à esquerda e <code>SAR</code> copia o bit de sinal para preservar o valor em complemento de 2 (Tabela 6.8).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Para cada operação, a tabela informa a entrada, o número de posições
+    deslocadas e a saída em 8 bits, além do efeito decimal na interpretação sem
+    sinal e em complemento de 2.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -287,7 +346,7 @@
       [<code>SAR</code>, <code>0001 0100</code>, "2", <code>0000 0101</code>, "+20 → +5 (÷ 4 em compl. 2)"],
       [<code>SAR</code>, <code>1111 1011</code>, "1", <code>1111 1101</code>, "−5 → −3 (÷ 2 arredondado para −∞)"],
     ]}
-    caption="Tabela 6.7: Comparação entre deslocamentos lógico à esquerda (SHL), lógico à direita (SHR) e aritmético à direita (SAR) em números de 8 bits. A última linha mostra um caso não exato: SAR de −5 em 1 posição dá −3, pois −5/2 = −2,5 é arredondado para menos infinito."
+    caption="Tabela 6.8: Comparação entre deslocamentos lógico à esquerda (SHL), lógico à direita (SHR) e aritmético à direita (SAR) em números de 8 bits. A última linha mostra um caso não exato: SAR de −5 em 1 posição dá −3, pois −5/2 = −2,5 é arredondado para menos infinito."
   />
 </BroadsheetSpan>
 
@@ -309,19 +368,30 @@
     pontas livres). Assim, um barrel shifter de 32 bits executa qualquer
     deslocamento de <code>0</code> a <code>31</code> posições em{" "}
     <strong><code>log₂(32) = 5</code> estágios</strong> (pois{" "}
-    <code>2⁵ = 32</code>; em 64 bits, são <code>6</code> estágios). A{" "}
-    <strong>Figura 6.16</strong> mostra um barrel shifter lógico esquerdo de 4
-    bits com dois estágios (<code>2⁰</code> e <code>2¹</code>), onde{" "}
-    <code>d<sub>3</sub>…d<sub>0</sub></code> são os bits de entrada,{" "}
-    <code>y<sub>3</sub>…y<sub>0</sub></code> os de saída e{" "}
-    <code>s<sub>0</sub>, s<sub>1</sub></code> os bits binários do deslocamento{" "}
-    <code>k = 2·s<sub>1</sub> + s<sub>0</sub></code>.
+    <code>2⁵ = 32</code>; em 64 bits, são <code>6</code> estágios). O barrel shifter decompõe <code>k</code> em binário com estágios de passo <code>1, 2, 4, …</code>; em 4 bits, dois estágios controlados por <code>s₀</code> e <code>s₁</code> levam <code>d₃…d₀</code> a <code>y₃…y₀</code>, com <code>k = 2·s₁ + s₀</code> (Figura 6.16).
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <BarrelShifterDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os quatro bits de entrada <code>d₃ … d₀</code> atravessam dois bancos
+    de MUX 2:1: o primeiro estágio
+    desloca uma posição quando <code>s₀ = 1</code>, e o segundo desloca duas
+    posições quando <code>s₁ = 1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A combinação <code>s₁s₀</code> seleciona o deslocamento total{" "}
+    <code>k = 2·s₁ + s₀</code>, de <code>0</code> a <code>3</code>, e as
+    entradas constantes <code>0</code> preenchem as posições livres à direita.
+    Em <code>n</code> bits, bastam <code>log₂ n</code> estágios de MUX para
+    deslocar qualquer valor de <code>0</code> a <code>n − 1</code> posições.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

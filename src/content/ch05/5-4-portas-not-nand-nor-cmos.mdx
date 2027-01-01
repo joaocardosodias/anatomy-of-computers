@@ -20,9 +20,9 @@
     inversor <code>NOT</code>, a porta <code>NAND</code> e a porta{" "}
     <code>NOR</code> obedecem a esse mesmo desenho dual, cuja ausência de curto
     em regime estacionário (entradas estáveis) decorre diretamente das Leis de
-    De Morgan. Essa estrutura física também explica o custo assimétrico visto
-    na Tabela 4.5 (Seção 4.4): no silício, portas inversoras custam menos
-    transistores que portas não inversoras.
+    De Morgan. Essa estrutura física também explica o custo assimétrico
+    registrado na Tabela 4.5 (Seção 4.4): no silício, portas inversoras custam
+    menos transistores que portas não inversoras.
   </BroadsheetCol>
 
   <BroadsheetCol>
@@ -61,12 +61,13 @@
     <code>1</code>) abre e isola <code>Y</code> de <code>GND</code>, produzindo{" "}
     <code>Y = 1</code>. Quando <code>A = 1</code>, o pMOS abre e isola{" "}
     <code>Y</code> de <code>VDD</code>, enquanto o nMOS fecha e puxa{" "}
-    <code>Y</code> para <code>GND</code>, produzindo <code>Y = 0</code>. A{" "}
-    <strong>Figura 5.21</strong> exibe os dois estados do inversor CMOS.
+    <code>Y</code> para <code>GND</code>, produzindo <code>Y = 0</code>. No
+    inversor da Figura 5.21, os dois estados de <code>A</code> aparecem com os
+    transistores fechados e o valor de <code>Y</code> correspondente.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <CmosNotDiagram />
 </BroadsheetSpan>
 
@@ -128,13 +129,94 @@
     pMOS em <strong>série</strong> no topo: a saída só alcança <code>VDD</code>{" "}
     quando <code>A = 0</code> e <code>B = 0</code> fecham os dois pMOS ao
     mesmo tempo. Ambas custam exatamente <strong>4 transistores</strong>, como
-    mostra a <strong>Figura 5.22</strong>.
+    mostram as <strong>Figuras 5.22a e 5.22b</strong>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
-  <CmosGatesDiagram />
+<BroadsheetSpan>
+  <CmosNandDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A porta <code>NAND</code> mantém os dois pMOS em paralelo na{" "}
+    <code>PUN</code> e os dois nMOS em série na <code>PDN</code>:{" "}
+    <code>A = 0</code> ou <code>B = 0</code> fecha pelo menos um pMOS e puxa{" "}
+    <code>Y</code> para <code>VDD</code>, enquanto <code>A = B = 1</code> fecha
+    a série de nMOS e leva <code>Y</code> a <code>GND</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A <strong>Tabela 5.4a</strong> registra as quatro combinações de entrada da
+    NAND: a saída permanece em <code>1</code> em três linhas e só cai para{" "}
+    <code>0</code> na linha em que <code>A = 1</code> e <code>B = 1</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "B", "¬(A · B)"]}
+    rows={[
+      ["0", "0", <strong key="nand00" style={{ color: "var(--accent)" }}>1</strong>],
+      ["0", "1", <strong key="nand01" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "0", <strong key="nand10" style={{ color: "var(--accent)" }}>1</strong>],
+      ["1", "1", "0"],
+    ]}
+    caption="Tabela 5.4a: Tabela-verdade da porta NAND CMOS (4T)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A porta <code>NOR</code> inverte as ligações: os dois pMOS ficam em série e
+    os dois nMOS em paralelo. Assim, <code>Y</code> só sobe a <code>VDD</code>{" "}
+    quando <code>A = 0</code> e <code>B = 0</code>, e cai a <code>GND</code> se
+    qualquer entrada vale <code>1</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A <strong>Tabela 5.4b</strong> espelha a da NAND pela dualidade de De
+    Morgan: a saída vale <code>1</code> apenas em <code>A = 0</code> e{" "}
+    <code>B = 0</code> e permanece em <code>0</code> nas outras três
+    combinações.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <CmosNorDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A tabela-verdade da NOR acompanha o esquema: a saída só permanece em{" "}
+    <code>1</code> quando as duas entradas estão em <code>0</code>; em qualquer
+    outra combinação, pelo menos um nMOS em paralelo puxa <code>Y</code> para{" "}
+    <code>GND</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <AcademicTable
+    centered
+    headers={["A", "B", "¬(A + B)"]}
+    rows={[
+      ["0", "0", <strong key="nor00" style={{ color: "var(--accent)" }}>1</strong>],
+      ["0", "1", "0"],
+      ["1", "0", "0"],
+      ["1", "1", "0"],
+    ]}
+    caption="Tabela 5.4b: Tabela-verdade da porta NOR CMOS (4T)."
+  />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A dualidade entre as duas redes explica por que as tabelas são complementares
+    nas mesmas combinações de entrada: onde a <code>PUN</code> conduz, a{" "}
+    <code>PDN</code> está aberta, e vice-versa.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <ProofPlate
@@ -265,21 +347,19 @@
   <BroadsheetCol>
     <SectionHeading number="5.4.4" title="Níveis lógicos e margem de ruído em CMOS 3,3 V" />
 
-    Com os transistores nMOS e pMOS (Seção 5.3) e as redes complementares
-    <code>PUN</code>/<code>PDN</code> definidos, podemos fechar o contrato
-    elétrico que protege os bits contra interferências. Como um circuito CMOS
-    decide se a tensão em um fio representa <code>0</code> ou <code>1</code>?
-    Se exigíssemos exatos <code>0,000 V</code> para <code>0</code> e exatos{" "}
-    <code>3,300 V</code> para <code>1</code>, nenhuma máquina funcionaria:
+    Com os transistores nMOS e pMOS (Seção 5.3) e as redes complementares{" "}
+    <code>PUN</code>/<code>PDN</code> definidos, o contrato elétrico que protege
+    os bits contra interferências precisa fixar faixas de tensão para{" "}
+    <code>0</code> e <code>1</code>. Exigir exatamente <code>0,000 V</code> para{" "}
+    <code>0</code> e <code>3,300 V</code> para <code>1</code> seria inviável:
     pequenas correntes drenadas pelos fios causam quedas de tensão{" "}
     (<code>ΔV = I · R<sub>fio</sub></code>, pela Lei de Ohm da Seção 5.1), e campos
     eletromagnéticos externos somam oscilações ao sinal.
 
     A <strong>Seção 1.5.1</strong> resolveu o problema com uma faixa proibida,
-    usando uma alimentação de <code>5 V</code> como exemplo. Agora podemos
-    dar os números de um circuito real de <code>3,3 V</code>. Para que chips
-    de fabricantes diferentes conversem, a norma JESD8C, do consórcio de
-    fabricantes JEDEC, fixa quatro limiares de tensão entre a saída de uma
+    usando uma alimentação de <code>5 V</code> como exemplo. Em uma alimentação
+    real de <code>3,3 V</code>, os números vêm da norma JESD8C, do consórcio de
+    fabricantes JEDEC, que fixa quatro limiares de tensão entre a saída de uma
     porta e a entrada da seguinte. Os valores abaixo são os da interface
     chamada LVTTL, a mais comum em <code>3,3 V</code> e aceita pela maioria
     das portas CMOS. <code>V<sub>OL</sub></code> e <code>V<sub>OH</sub></code> são limites de
@@ -325,16 +405,41 @@
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan>
-  A <strong>Figura 5.23</strong> reúne a escala de limiares LVTTL/CMOS de{" "}
-  <code>3,3 V</code> (<code>V<sub>OL</sub></code>, <code>V<sub>IL</sub></code>, <code>V<sub>IH</sub></code>{" "}
-  e <code>V<sub>OH</sub></code>) e destaca as margens de ruído <code>NM<sub>L</sub></code> e{" "}
-  <code>NM<sub>H</sub></code> ao redor da faixa proibida.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A interface LVTTL/CMOS de <code>3,3 V</code> fixa quatro limiares —{" "}
+    <code>V<sub>OL</sub></code>, <code>V<sub>IL</sub></code>,{" "}
+    <code>V<sub>IH</sub></code> e <code>V<sub>OH</sub></code> — em uma escala
+    linear (Figura 5.23).
+  </BroadsheetCol>
 
-<BroadsheetSpan strong>
+  <BroadsheetCol>
+    A barra da esquerda representa a saída do transmissor; a da direita, a
+    entrada do receptor. As faixas destacadas entre elas indicam as margens de
+    ruído <code>NM<sub>L</sub></code> e <code>NM<sub>H</sub></code> ao redor da
+    faixa proibida entre <code>0,8 V</code> e <code>2,0 V</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <OhmsLawCircuitDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O transmissor garante <code>0</code> abaixo de <code>V<sub>OL</sub> = 0,4 V</code>{" "}
+    e <code>1</code> acima de <code>V<sub>OH</sub> = 2,4 V</code>; o receptor
+    aceita <code>0</code> até <code>V<sub>IL</sub> = 0,8 V</code> e{" "}
+    <code>1</code> a partir de <code>V<sub>IH</sub> = 2,0 V</code>. As duas
+    diferenças formam as margens de <code>0,4 V</code> mostradas entre as barras.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Esses quatro limiares e as duas margens formam o contrato elétrico entre
+    transmissor e receptor: cada linha da Tabela 5.6 dá o valor típico e o papel
+    de um limiar no contrato.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -381,15 +486,21 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Os limites da norma são deliberadamente folgados. Uma saída CMOS que
-  alimenta poucas entradas fica muito mais perto dos trilhos, a poucos
-  centésimos de volt de <code>0 V</code> e de <code>3,3 V</code>, porque o
-  transistor fechado liga a saída diretamente a um deles. Como cada porta
-  restaura o nível a partir de <code>VDD</code> e <code>GND</code>, as margens{" "}
-  <code>NM<sub>L</sub></code> e <code>NM<sub>H</sub></code> se mantêm mesmo
-  depois de dezenas de estágios em cascata.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os limites da norma são deliberadamente folgados. Uma saída CMOS que
+    alimenta poucas entradas fica muito mais perto dos trilhos, a poucos
+    centésimos de volt de <code>0 V</code> e de <code>3,3 V</code>, porque o
+    transistor fechado liga a saída diretamente a um deles.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Como cada porta restaura o nível a partir de <code>VDD</code> e{" "}
+    <code>GND</code>, as margens <code>NM<sub>L</sub></code> e{" "}
+    <code>NM<sub>H</sub></code> se mantêm mesmo depois de dezenas de estágios
+    em cascata.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

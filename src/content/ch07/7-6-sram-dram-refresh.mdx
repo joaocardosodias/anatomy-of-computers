@@ -27,7 +27,7 @@
     A <strong>SRAM</strong> (<em>Static RAM</em>) retoma o par de inversores
     CMOS cruzados da Seção 7.1 (4 transistores) e acrescenta dois transistores
     nMOS de acesso (<code>M<sub>5</sub></code> e <code>M<sub>6</sub></code>),
-    formando a célula 6T (<strong>Figura 7.14a</strong>). As portas de{" "}
+    formando a célula 6T (<strong>Figura 7.11a</strong>). As portas de{" "}
     <code>M<sub>5</sub></code> e <code>M<sub>6</sub></code> ligam-se a uma linha
     horizontal de seleção chamada <em>wordline</em> (<code>WL</code>), e seus
     terminais externos conectam-se a duas linhas verticais complementares
@@ -53,52 +53,90 @@
 
 <BroadsheetColumns>
   <BroadsheetCol>
-    <SectionHeading number="7.6.2" title="Célula DRAM 1T1C, leitura destrutiva e refresh" />
-
-    Um capacitor de poucas dezenas de femtofarads retém carga elétrica por um tempo finito: mesmo
-    isolado por um transistor em corte, correntes de fuga esvaziam sua tensão
-    em dezenas de milissegundos. Apesar desse vazamento, substituir os seis
-    transistores da SRAM por um único transistor nMOS de acesso e um capacitor
-    (Seção 5.3) forma a célula <strong>DRAM</strong> (<em>Dynamic RAM</em>){" "}
-    <strong>1T1C</strong> (<strong>Figura 7.14b</strong>). A <code>WL</code>{" "}
-    controla a conexão entre a <code>BL</code> e o capacitor, cuja carga codifica
-    o bit: carregado equivale a <code>1</code>, descarregado perto de{" "}
-    <code>GND</code> equivale a <code>0</code>. Essa economia multiplica a
-    densidade por área de silício tipicamente em mais de 5 vezes frente à SRAM,
-    conforme o nó de fabricação e a geometria do capacitor, mas impõe duas
-    limitações físicas diretas.
-
-    A primeira é a leitura destrutiva. Como a bitline percorre milhares
-    de células, sua capacitância parasita <code>C<sub>BL</sub></code> é dezenas
-    de vezes maior que a capacitância do capacitor da célula{" "}
-    <code>C<sub>cell</sub></code>. Ao ativar <code>WL = 1</code>, a carga do
-    capacitor se redistribui pela bitline e desloca a tensão da linha em
-    dezenas de milivolts em torno de <code>V<sub>DD</sub> / 2</code>. Um amplificador sensível
-    na base da coluna, chamado <em>sense amplifier</em>, detecta esse pequeno
-    desvio, restaura o nível lógico cheio e regrava imediatamente o capacitor
-    antes de desligar <code>WL</code>.
+    Com <code>WL = 0</code>, o núcleo de inversores cruzados permanece isolado e
+    retém o bit indefinidamente enquanto houver <code>V<sub>DD</sub></code>.
   </BroadsheetCol>
 
   <BroadsheetCol>
-    A segunda limitação é a reposição periódica da carga perdida por fuga. Para
-    evitar que um <code>1</code> decaia até parecer <code>0</code>, cada linha
-    da matriz precisa passar por ciclos regulares de <em>refresh</em> (leitura e
-    regravação automática pelo sense amplifier). Nos padrões JEDEC de
-    DRAM, a janela típica de retenção na faixa comercial de temperatura é de{" "}
-    <code>64 ms</code>, frequentemente reduzida para <code>32 ms</code> acima de{" "}
-    <code>85 °C</code>.
+    Com <code>WL = 1</code>, as bitlines leem a pequena diferença de tensão
+    amplificada pelo <em>sense amplifier</em> ou impõem um novo estado durante a
+    escrita.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
-    Essas leituras de manutenção consomem energia em repouso e competem com o
-    tempo disponível para acessos normais, contribuindo para a maior latência da
-    DRAM em relação à SRAM. Em contrapartida, a SRAM dispensa refresh e
-    responde em poucos nanossegundos, mas cobra mais área de silício e custo por
-    bit por causa de seus 6 transistores.
+<BroadsheetColumns>
+  <BroadsheetCol>
+    <SectionHeading number="7.6.2" title="Célula DRAM 1T1C, leitura destrutiva e refresh" />
+
+    Um capacitor de poucas dezenas de femtofarads retém carga elétrica por um
+    tempo finito: mesmo isolado por um transistor em corte, correntes de fuga
+    esvaziam sua tensão em dezenas de milissegundos. Apesar desse vazamento,
+    substituir os seis transistores da SRAM por um único transistor nMOS de
+    acesso e um capacitor (Seção 5.3) forma a célula <strong>DRAM</strong>{" "}
+    (<em>Dynamic RAM</em>) <strong>1T1C</strong>{" "}
+    (<strong>Figura 7.11b</strong>). A <code>WL</code> controla a conexão entre a{" "}
+    <code>BL</code> e o capacitor, cuja carga codifica o bit: carregado equivale
+    a <code>1</code>, descarregado perto de <code>GND</code> equivale a{" "}
+    <code>0</code>. Essa economia multiplica a densidade por área de silício
+    tipicamente em mais de 5 vezes frente à SRAM, conforme o nó de fabricação e
+    a geometria do capacitor, mas impõe duas limitações físicas diretas.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A primeira é a leitura destrutiva. Como a bitline percorre milhares de
+    células, sua capacitância parasita <code>C<sub>BL</sub></code> é dezenas de
+    vezes maior que a capacitância do capacitor da célula{" "}
+    <code>C<sub>cell</sub></code>. Ao ativar <code>WL = 1</code>, a carga do
+    capacitor se redistribui pela bitline e desloca a tensão da linha em dezenas
+    de milivolts em torno de <code>V<sub>DD</sub> / 2</code>. Um amplificador
+    sensível na base da coluna, chamado <em>sense amplifier</em>, detecta esse
+    pequeno desvio, restaura o nível lógico cheio e regrava imediatamente o
+    capacitor antes de desligar <code>WL</code>.
   </BroadsheetCol>
 </BroadsheetColumns>
 
 <BroadsheetSpan>
   <DramCellDiagram />
 </BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    No desenho, o transistor <code>M₁</code> controla a passagem entre a bitline{" "}
+    <code>BL</code> e o capacitor <code>C</code>; quando a wordline é desligada,
+    o canal corta e a carga fica isolada.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A segunda limitação é a reposição periódica da carga perdida por fuga. Para
+    evitar que um <code>1</code> decaia até parecer <code>0</code>, cada linha da
+    matriz precisa passar por ciclos regulares de <em>refresh</em>, com leitura e
+    regravação automática pelo <em>sense amplifier</em>. Nos padrões JEDEC de
+    DRAM, a janela típica de retenção na faixa comercial de temperatura é de{" "}
+    <code>64 ms</code>, reduzida para <code>32 ms</code> acima de{" "}
+    <code>85 °C</code>.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
+  <DramRefreshDiagram />
+</BroadsheetSpan>
+
+<BroadsheetColumns>
+  <BroadsheetCol>
+    A carga cai continuamente entre os pulsos de refresh, como mostra a curva de
+    retenção da Figura 7.11c; cada ciclo de leitura e regravação devolve a
+    tensão ao topo da curva antes que ela cruze o limiar mínimo de leitura. Sem esse socorro periódico, um <code>1</code> armazenado
+    acabaria interpretado como <code>0</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Essas leituras de manutenção consomem energia em repouso e competem com o
+    tempo disponível para acessos normais, contribuindo para a maior latência da
+    DRAM em relação à SRAM. Em contrapartida, a SRAM dispensa refresh e responde
+    em poucos nanossegundos, mas cobra mais área de silício e custo por bit por
+    causa de seus 6 transistores. SRAM e DRAM ocupam extremos opostos: uma troca densidade por velocidade e ausência de refresh; a outra troca refresh e leitura destrutiva por alta densidade e menor custo por bit.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -114,7 +152,6 @@
     caption="Tabela 7.5: Comparação estrutural entre elemento sequencial por borda (flip-flop) e as células de memória RAM."
   />
 </BroadsheetSpan>
-
 
 <SourcesFooter
   items={[

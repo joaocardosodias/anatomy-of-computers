@@ -111,6 +111,20 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Seis pontos independentes, cada um liso ou em relevo, rendem{" "}
+    <code>2⁶ = 64</code> padrões — da célula vazia, usada como espaço entre
+    palavras, às 63 combinações restantes.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Na leitura tátil, os dedos percorrem as duas colunas de três posições
+    (Figura 1.5). O relevo de cada ponto é a única informação disponível; a
+    grade fixa é o que permite reconhecer combinações inteiras pelo tato.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <EditorialPlate
     src="plate-1-4-braille.webp"
@@ -233,6 +247,22 @@
   />
 </BroadsheetSpan>
 
+<BroadsheetColumns>
+  <BroadsheetCol>
+    As séries <code>K–T</code> e <code>U–Z</code> repetem os desenhos iniciais
+    acrescentando os pontos inferiores <code>3</code> e <code>6</code>; a
+    regularidade permite derivar cada letra da primeira série sem decorar 26
+    formas soltas (Tabela 1.5).
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    A exceção é o <code>W</code>, formado pelos pontos{" "}
+    <code>2, 4, 5, 6</code>: o alfabeto francês de 1824 não usava essa letra, e
+    ela só precisou ser encaixada quando o Braille chegou a países que a
+    empregavam. A configuração livre restante resolveu o encaixe.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
 <BroadsheetSpan>
   <AcademicTable
     headers={["Série", "Letras", "Pontos fixos inferiores", "Regra de derivação"]}
@@ -246,20 +276,41 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan strong>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Os pontos inferiores funcionam como marcadores de série, mas há outro
+    mecanismo que muda o significado sem alterar a geometria da célula: os
+    indicadores de modo. A mesma grade pode representar uma letra, um algarismo
+    ou uma maiúscula conforme o prefixo que a antecede.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Montar essas combinações no desenho e trocar o modo de leitura (Figura 1.6)
+    torna visível que os seis pontos são escolhas binárias independentes,
+    enquanto o prefixo decide como o receptor interpreta o padrão.
+  </BroadsheetCol>
+</BroadsheetColumns>
+
+<BroadsheetSpan>
   <BrailleCellDemo />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  <strong>Na Figura 1.6</strong>, ativar apenas o ponto{" "}
-  <code>1</code> na célula e alternar entre o modo de letras e o modo
-  numérico mostra como o mesmo padrão físico muda de interpretação quando o
-  prefixo <code>⠼</code> está presente. O mesmo ocorre com o padrão de{" "}
-  <code>J</code> (pontos <code>2, 4, 5</code>), que passa a corresponder
-  ao algarismo <code>0</code>. Em ambos os casos, Morse e Braille, um conjunto
-  pequeno de sinais físicos ganha significado por meio de um código combinado
-  que delimita o início e o fim de cada símbolo.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Com apenas o ponto <code>1</code> ativo, a célula representa{" "}
+    <code>A</code> em modo de letras e o algarismo <code>1</code> depois do
+    prefixo <code>⠼</code>. O mesmo relevo muda de sentido sem mudar de forma
+    conforme o modo ativo.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    O mesmo ocorre com o padrão de <code>J</code> (pontos{" "}
+    <code>2, 4, 5</code>), que passa a corresponder ao algarismo <code>0</code>.
+    Em ambos os casos, Morse e Braille, um conjunto pequeno de sinais físicos
+    ganha significado por meio de um código combinado que delimita o início e o
+    fim de cada símbolo.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <SourcesFooter
   items={[

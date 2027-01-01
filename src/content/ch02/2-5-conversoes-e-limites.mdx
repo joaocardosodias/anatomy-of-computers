@@ -9,8 +9,8 @@
       As quatro expressões que percorreram este capítulo (<code>73</code> em
       decimal, <code>0o111</code> em octal, <code>0b01001001</code> em binário e{" "}
       <code>0x49</code> em hexadecimal) designam exatamente a mesma quantidade.
-      O que muda de uma forma para outra não é o número em si, mas o tamanho da
-      base escolhida para agrupar os pesos posicionais. Saber transitar entre
+      O número permanece o mesmo; o que muda é o tamanho da base escolhida para
+      agrupar os pesos posicionais. Saber transitar entre
       essas notações com segurança permite conferir resultados por caminhos
       independentes e ler dados diretamente na forma mais conveniente para cada
       tarefa.
@@ -223,14 +223,19 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  Já entre <strong>binário, octal e hexadecimal</strong>, não há razão para
-  passar pela base 10. Como <code>8 = 2³</code> e <code>16 = 2⁴</code>, o
-  binário serve de ponte imediata entre octal e hexadecimal: basta expandir
-  cada dígito na sua base original para grupos de 3 ou 4 bits e reagrupá-lo na
-  outra largura, sempre partindo da direita para a esquerda e completando o
-  bloco mais à esquerda com zeros quando necessário.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    Já entre <strong>binário, octal e hexadecimal</strong>, não há razão para
+    passar pela base 10. Como <code>8 = 2³</code> e <code>16 = 2⁴</code>, o
+    binário serve de ponte imediata entre octal e hexadecimal.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Basta expandir cada dígito na sua base original para grupos de 3 ou 4 bits e
+    reagrupá-lo na outra largura, sempre partindo da direita para a esquerda e
+    completando o bloco mais à esquerda com zeros quando necessário.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <WorkedCalculation
@@ -268,11 +273,18 @@
   />
 </BroadsheetSpan>
 
-<BroadsheetSpan>
-  O primeiro zero de <code>000 111 101 101₂</code> em{" "}
-  <code>0x1ED</code> não altera o valor: ele apenas informa que os três bits
-  mais altos valem zero, resultando em <code>0o755</code>.
-</BroadsheetSpan>
+<BroadsheetColumns>
+  <BroadsheetCol>
+    O primeiro zero de <code>000 111 101 101₂</code> em <code>0x1ED</code> não
+    altera o valor: ele apenas informa que os três bits mais altos valem zero,
+    resultando em <code>0o755</code>.
+  </BroadsheetCol>
+
+  <BroadsheetCol>
+    Em qualquer conversão entre bases potência de dois, os grupos de bits
+    preservam os mesmos padrões; muda apenas a largura usada para lê-los.
+  </BroadsheetCol>
+</BroadsheetColumns>
 
 <BroadsheetSpan>
   <AcademicTable
@@ -312,11 +324,13 @@
     <code>+1</code>? O transporte propaga-se da direita para a esquerda em
     todas as oito colunas: <code>1 + 1</code> dá zero com vai-um na coluna
     seguinte, que por sua vez soma <code>1 + 1</code> e dá zero com vai-um, até
-    empurrar um nono bit para fora da largura disponível.
+    empurrar um nono bit para fora da largura disponível. A Figura 2.7 acompanha
+    esse estouro em <code>11111111₂ + 1</code>: o oitavo bit volta a zero e o
+    nono é descartado.
   </BroadsheetCol>
 </BroadsheetColumns>
 
-<BroadsheetSpan strong>
+<BroadsheetSpan>
   <OverflowOdometerDiagram />
 </BroadsheetSpan>
 

@@ -48,7 +48,7 @@ function ringSectorPath(
  * 3.1 — Círculo modular de 4 bits: sem sinal (0..15) vs complemento de 2 (-8..+7).
  */
 export function TwosComplementWheelDiagram({
-  caption = "Círculo modular de 4 bits: o complemento de 2 atribui a metade esquerda a −8…−1 e mantém um único zero.",
+  caption = "Figura 3.3: Círculo modular de 4 bits: o complemento de 2 atribui a metade esquerda a −8…−1 e mantém um único zero.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-wheel");
   const cx = 300;
@@ -336,7 +336,7 @@ export function TwosComplementWheelDiagram({
  * 3.2 — Extensão por zero vs extensão de sinal de 8 para 16 bits (11111011₂ = -5).
  */
 export function SignExtensionDiagram({
-  caption = "Extensão de 11111011₂ (−5) para 16 bits: zeros à esquerda dão +251; replicar o bit de sinal preserva −5.",
+  caption = "Figura 3.4: Extensão de 11111011₂ (−5) para 16 bits: zeros à esquerda dão +251; replicar o bit de sinal preserva −5.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("sign-ext");
   const lowBits = ["1", "1", "1", "1", "1", "0", "1", "1"];
@@ -638,7 +638,7 @@ export function SignExtensionDiagram({
  * 3.2 — Vai-um final (C) vs overflow com sinal (V) em 8 bits.
  */
 export function SignedOverflowDiagram({
-  caption = "Comparação em 8 bits: em (−5) + (+7) = +2, V = 0; em (+100) + (+50) = −106, V = 1 (overflow).",
+  caption = "Figura 3.5: Comparação em 8 bits: em (−5) + (+7) = +2, V = 0; em (+100) + (+50) = −106, V = 1 (overflow).",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("signed-ovf");
 
@@ -969,7 +969,7 @@ export function SignedOverflowDiagram({
  * 3.4 — Espaçamento uniforme (ponto fixo) vs espaçamento logarítmico (ponto flutuante).
  */
 export function FloatingPointSpacingDiagram({
-  caption = "Densidade em [0, 8]: no ponto fixo o passo Δ é constante; no ponto flutuante ele dobra a cada potência de 2.",
+  caption = "Figura 3.7: Densidade em [0, 8]: no ponto fixo o passo Δ é constante; no ponto flutuante ele dobra a cada potência de 2.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("fp-spacing");
   const x0 = 42;
@@ -1163,7 +1163,7 @@ export function FloatingPointSpacingDiagram({
  * 3.5 — Anatomia IEEE 754 binary32 de -13,625 (0xC15A0000).
  */
 export function Ieee754AnatomyDiagram({
-  caption = "IEEE 754 (binary32) de −13,625 (0xC15A0000): sinal (S), expoente (E) e fração (F), com bit implícito 1.",
+  caption = "Figura 3.8: IEEE 754 (binary32) de −13,625 (0xC15A0000): sinal (S), expoente (E) e fração (F), com bit implícito 1.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("ieee754");
   const sBit = "1";
@@ -1491,7 +1491,7 @@ const UTF8_ROWS: Utf8Row[] = [
  * 3.6 — Gabarito de bits dos formatos de 1, 2, 3 e 4 bytes em UTF-8.
  */
 export function Utf8BitLayoutDiagram({
-  caption = "Gabarito UTF-8 de 1 a 4 bytes: prefixos que tornam o código autossincronizante e compatível com ASCII.",
+  caption = "Figura 3.10: Gabarito UTF-8 de 1 a 4 bytes: prefixos que tornam o código autossincronizante e compatível com ASCII.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("utf8-layout");
   const startX = 114;
@@ -1668,7 +1668,7 @@ export function Utf8BitLayoutDiagram({
  * 3.1 — Como o peso negativo (−8) da coluna da esquerda determina o valor em 4 bits.
  */
 export function TwosComplementWeightsDiagram({
-  caption = "Pesos posicionais em complemento de 2 de 4 bits: apenas b₃ passa de +8 para −8; somar os bits ativos dá o valor.",
+  caption = "Figura 3.1: Pesos posicionais em complemento de 2 de 4 bits: apenas b₃ passa de +8 para −8; somar os bits ativos dá o valor.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-weights");
   const weights = [
@@ -1956,7 +1956,7 @@ export function TwosComplementWeightsDiagram({
  * 3.1 — Passo a passo visual da regra "inverter todos os bits e somar 1" (+5 → −5 em 4 bits).
  */
 export function TwosComplementNegationDiagram({
-  caption = "Por que inverter e somar 1 funciona: x + ~x = 1111₂ (−1); somar 1 zera o resultado.",
+  caption = "Figura 3.2: Por que inverter e somar 1 funciona: x + ~x = 1111₂ (−1); somar 1 zera o resultado.",
 }: DiagramProps) {
   const idPrefix = useSvgPrefix("twos-neg");
   const startX = 166;
